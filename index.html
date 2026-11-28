@@ -324,6 +324,12 @@ kbd { font: inherit; font-weight: 700; border: 1px solid var(--rule-2); border-b
 .every .options { max-height: 560px; overflow-y: auto; padding-right: 4px; }
 .chips { display: inline-flex; gap: 6px; flex-wrap: wrap; }
 .whatif .btn { justify-self: start; white-space: normal; text-align: left; margin-top: 4px; }
+.extra-drills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+.drill { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r-m); background: var(--surface); color: inherit; text-decoration: none; }
+.drill strong { font-size: 1.05rem; }
+.drill span { color: var(--ink-2); font-size: .95rem; }
+.drill:hover { border-color: var(--teal); }
+.drill:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -2396,9 +2402,10 @@ var src = '(' + OL.engineMain.toString() + ')();';
 worker = new Worker(URL.createObjectURL(new Blob(['var window = self; var OL = {};' + src], { type: 'application/javascript' })));
 worker.onmessage = function (e) {
 var m = e.data;
-if (!current || m.id !== current.id) return;
-if (current.onUpdate) current.onUpdate(m.result, !!m.done);
+var c = current;
+if (!c || m.id !== c.id) return;
 if (m.done) current = null;
+if (c.onUpdate) c.onUpdate(m.result, !!m.done);
 };
 return worker;
 }
@@ -2590,6 +2597,7 @@ return '<a class="skip" href="#main">Skip to content</a><header class="top"><div
 '<a href="#openings"' + (active === 'openings' ? ' aria-current="page"' : '') + '>Openings</a>' +
 '<a href="#levels-' + lastOpening() + '"' + (active === 'levels' ? ' aria-current="page"' : '') + '>Levels' + (due ? '<span class="due-pill" aria-label="' + due + ' due for review">' + due + '</span>' : '') + '</a>' +
 '<a href="#explore-' + lastOpening() + '"' + (active === 'explore' ? ' aria-current="page"' : '') + '>Explore</a>' +
+'<a href="#punish-' + lastOpening() + '"' + (active === 'punish' ? ' aria-current="page"' : '') + '>Punish</a>' +
 '</nav></div></header>';
 }
 function brandMark() {
@@ -2676,7 +2684,9 @@ return '<li class="' + cls + '"><span class="num" aria-hidden="true">' + num + '
 mount('levels', '<div class="wrap"><div class="page-head">' + pickerHtml('levels', op.id) +
 '<div class="title-row"><h1>' + esc(op.name) + '</h1><span class="meta side">' + SIDE_ICON(op.userSide === 'white') + 'You play ' + sideName(op) + ', ' + esc(op.moves) + '</span></div>' +
 '<div class="progress-line"><span class="meter" aria-hidden="true"><span style="width:' + Math.round(100 * passed / ls.length) + '%"></span></span>' + passed + ' of ' + ls.length + ' levels passed</div>' +
-review + '</div><ol class="ladder" aria-label="Levels">' + rungs + '</ol></div>');
+review + '</div><ol class="ladder" aria-label="Levels">' + rungs + '</ol>' +
+'<div class="extra-drills"><a class="drill" href="#explore-' + op.id + '"><strong>Every possible move</strong><span>See every move ' + (op.userSide === 'white' ? 'Black' : 'White') + ' can play, your best answer to each, and why.</span></a>' +
+'<a class="drill" href="#punish-' + op.id + '"><strong>Punish mistakes</strong><span>The computer plays a real mistake in this opening. Find the move that wins for you.</span></a></div></div>');
 bindPicker('levels');
 }
 function relDay(d) {
@@ -3149,17 +3159,135 @@ if (n) play({ from: C.sq(n.from), to: C.sq(n.to) }); else if (rows && rows[0]) p
 render();
 return function () { alive = false; clearTimeout(timer); OL.Engine.cancel(); };
 }
+function punishView(opId) {
+var op = L.opening(opId); rememberOpening(op.id);
+var user = op.userSide === 'white' ? 'w' : 'b', them = user === 'w' ? 'b' : 'w';
+var sideWord = function (c) { return c === 'w' ? 'White' : 'Black'; };
+var pool = [], seen = {};
+L.levels(op.id).forEach(function (lvl) {
+lvl.steps.forEach(function (s, j) {
+if (s.before.turn !== them || j < 1) return;
+var key = keyOf(s.before);
+if (!seen[key]) { seen[key] = 1; pool.push({ pos: s.before, sans: lvl.steps.slice(0, j).map(function (x) { return x.node.san; }) }); }
+});
+});
+var alive = true, timer = null, S = { streak: 0, solved: 0, tried: 0 }, R = null, used = {};
+mount('punish', '<div class="wrap"><div class="page-head">' + pickerHtml('punish', op.id) +
+'<p class="sub">The computer plays a real mistake from your opening. Find the move that punishes it. You get three tries, then the answer and why it works.</p></div>' +
+'<div class="play" style="padding-top:8px"><div class="play-board"><div class="board-frame"><div id="b"></div></div>' +
+'<div class="board-tools"><span class="kbd" id="score"></span><button class="btn btn-quiet" id="flip" type="button">' + icon('flip') + 'Flip board</button></div></div>' +
+'<section class="panel" aria-label="Punish the mistake"><h1>Punish the mistake</h1><div id="p" class="panel-body" aria-live="polite"></div></section></div></div>');
+bindPicker('punish');
+var board = makeBoard(document.getElementById('b'), user === 'b');
+document.getElementById('flip').onclick = function () { board.flip(); };
+board.el.addEventListener('illegal', function () { shake(board.el); });
+var san = function (pos, m) { return C.san(pos, { from: m.from, to: m.to }); };
+var same = function (a, b) { return a.from === b.from && a.to === b.to; };
+function next() {
+if (!pool.length) { R = { state: 'empty' }; return render(); }
+var cands = pool.filter(function (x) { return !used[keyOf(x.pos)]; });
+if (!cands.length) { used = {}; cands = pool; }
+var start = cands[Math.floor(Math.random() * cands.length)];
+used[keyOf(start.pos)] = 1;
+R = { state: 'finding', start: start };
+render();
+OL.Engine.analyse(start.pos, 2200, function (res, done) {
+if (!alive || R.start !== start || !done) return;
+var rows = res.moves, best = rows[0];
+var bad = rows.filter(function (x) { var loss = best.score - x.score; return loss >= 150 && loss < 2000 && x.score <= -80 && x.reply; });
+if (!bad.length) return next();
+bad.sort(function (a, b) { return (best.score - a.score) - (best.score - b.score); });
+var pick = bad[Math.floor(Math.random() * Math.min(bad.length, 6))];
+var after = C.apply(start.pos, pick);
+R = { state: 'yourturn', start: start, mistake: pick, loss: best.score - pick.score, oppBest: best, after: after, tries: 0, wrong: [], rows: null, pending: null };
+render();
+OL.Engine.analyse(after, 2000, function (res2, done2) {
+if (!alive || R.after !== after || !done2) return;
+R.rows = res2.moves;
+if (R.pending) { var m = R.pending; R.pending = null; judge(m); } else render();
+});
+});
+}
+board.onMove = function (from, to) {
+if (!R || R.state !== 'yourturn' || R.pending) return;
+var m = { from: from, to: to };
+if (!R.rows) { R.pending = m; return render(); }
+judge(m);
+};
+function judge(m) {
+var rows = R.rows, me = rows.filter(function (x) { return same(x, m); })[0];
+if (!me) return;
+var loss = rows[0].score - me.score;
+if (loss <= 40) {
+R.state = 'solved'; R.played = m; S.solved++; S.tried++; S.streak++;
+} else {
+R.tries++; R.wrong.push({ m: m, loss: loss });
+if (R.tries >= 3) { R.state = 'shown'; S.tried++; S.streak = 0; }
+}
+render();
+}
+function render() {
+var p = document.getElementById('p'); if (!p) return;
+document.getElementById('score').textContent = S.tried ? S.solved + ' of ' + S.tried + ' punished' + (S.streak > 1 ? ', streak ' + S.streak : '') : '';
+var h = '';
+if (!R || R.state === 'empty') { p.innerHTML = '<p class="empty">This opening has no book positions to practise yet.</p>'; return; }
+var start = R.start, ply = start.sans.length;
+if (R.state === 'finding') {
+board.set(start.pos, { interactive: false });
+h += '<div class="coach"><div class="coach-top">' + sideWord(them) + ' is thinking about a mistake</div><p class="thinking"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Picking a tempting wrong move…</p></div>';
+} else {
+var mSan = san(start.pos, R.mistake), why = OL.Explain.aboutMove(start.pos, R.mistake, null), g = OL.Explain.grade(R.loss);
+var shownPos = R.state === 'solved' ? C.apply(R.after, R.played) : R.pending ? C.apply(R.after, R.pending) : R.after;
+var arrows = R.state === 'shown' ? [{ from: R.rows[0].from, to: R.rows[0].to }] : [];
+board.set(shownPos, { last: R.state === 'solved' ? R.played : R.pending || R.mistake, arrows: arrows, interactive: R.state === 'yourturn' && !R.pending });
+h += '<div class="coach"><div class="coach-top"><span>' + sideWord(them) + ' played</span><span class="chips"><span class="chip r-' + g.rating + '">' + g.label + '</span></span></div>' +
+'<div class="coach-move coach-move-s">' + esc(label(ply, mSan)) + '</div>' +
+(why.length ? why : ['It looks natural, but it gives you a chance.']).map(function (t) { return '<p class="coach-why">' + esc(t) + '</p>'; }).join('') +
+'<p class="coach-why">The right move was ' + esc(label(ply, san(start.pos, R.oppBest))) + '.</p></div>';
+if (R.state === 'yourturn') {
+h += '<div class="coach coach-turn"><div class="coach-top">Your move</div><div class="coach-move coach-move-s">How do you punish it?</div>' +
+(R.wrong.length ? R.wrong.map(function (w) { return '<p class="coach-why">' + esc(san(R.after, w.m)) + ' is not it' + (w.loss > 150 ? ': it lets ' + sideWord(them) + ' off the hook.' : ': close, but there is something stronger.') + '</p>'; }).join('') : '') +
+(R.tries === 2 && R.rows ? '<p class="coach-hint">' + icon('next') + 'Hint: look at your ' + NAMEOF(R.after.b[R.rows[0].from]) + '.</p>' : '') +
+(R.pending ? '<p class="thinking"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Checking ' + esc(san(R.after, R.pending)) + '…</p>' : '<p class="coach-hint">' + (3 - R.tries) + (R.tries === 2 ? ' try' : ' tries') + ' left.</p>') + '</div>';
+}
+if (R.state === 'solved' || R.state === 'shown') {
+var best = R.rows[0], bm = { from: best.from, to: best.to }, bsan = san(R.after, bm);
+var reasons = OL.Explain.whyMove(R.after, bm, R.rows);
+h += '<div class="coach ' + (R.state === 'solved' ? 'is-done' : 'coach-turn') + '"><div class="coach-top"><span>' + (R.state === 'solved' ? icon('check') + 'Punished!' : 'The punishment') + '</span></div>' +
+'<div class="coach-move">' + esc(label(ply + 1, R.state === 'solved' ? san(R.after, R.played) : bsan)) + '</div>' +
+(R.state === 'solved' && !same(R.played, bm) ? '<p class="coach-why">Also strong: ' + esc(bsan) + '.</p>' : '') +
+reasons.map(function (t) { return '<p class="coach-why">' + esc(t) + '</p>'; }).join('') +
+(best.reply ? '<p class="coach-why">If ' + sideWord(them) + ' answers ' + esc(san(C.apply(R.after, bm), best.reply)) + ', you keep the advantage.</p>' : '') + '</div>';
+h += '<div class="actionbar"><button class="btn btn-primary" id="next" type="button">Next mistake</button>' +
+'<a class="btn" href="#explore-' + op.id + '-m-' + movesTo(start, R.mistake) + '">Explore this position</a></div>';
+}
+}
+h += sheetHtml(start.sans.concat(R.mistake ? [san(start.pos, R.mistake)] : []), ply, false);
+p.innerHTML = h;
+var n = document.getElementById('next'); if (n) n.onclick = next;
+}
+function movesTo(start, last) {
+var pos = C.start(), out = [];
+start.sans.forEach(function (s) { var m = C.legal(pos).filter(function (x) { return C.san(pos, x) === s; })[0]; out.push(C.name(m.from) + C.name(m.to)); pos = C.apply(pos, m); });
+out.push(C.name(last.from) + C.name(last.to));
+return out.join('-');
+}
+next();
+return function () { alive = false; clearTimeout(timer); OL.Engine.cancel(); };
+}
+var NAMEOF = function (p) { return { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' }[p.toLowerCase()]; };
 function route() {
 if (cleanup) { cleanup(); cleanup = null; }
 var h = location.hash.slice(1), view = h.split('-')[0], rest = h.slice(view.length + 1), a = rest, b = '';
 if (view === 'learn' || view === 'quiz') { var cut = rest.lastIndexOf('-'); a = rest.slice(0, cut); b = rest.slice(cut + 1); }
-var titles = { openings: 'Openings', levels: 'Levels', learn: 'Learn', quiz: 'Quiz', review: 'Review', explore: 'Explore' };
+var titles = { openings: 'Openings', levels: 'Levels', learn: 'Learn', quiz: 'Quiz', review: 'Review', explore: 'Explore', punish: 'Punish' };
 document.title = (titles[view] ? titles[view] + ' · ' : '') + 'Opening Lab';
 if (view === 'levels') cleanup = levelsView(a);
 else if (view === 'learn') cleanup = learnView(a, +b);
 else if (view === 'quiz') cleanup = quizView(a, b);
 else if (view === 'review') cleanup = quizView(a, 'review');
 else if (view === 'explore') { var mm = rest.split('-m-'); cleanup = exploreView(mm[0], mm[1]); }
+else if (view === 'punish') cleanup = punishView(a);
 else if (view === 'openings') cleanup = openingsView();
 else cleanup = home();
 window.scrollTo(0, 0);
