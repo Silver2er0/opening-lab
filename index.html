@@ -11,7 +11,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap" rel="stylesheet">
 <style>
-
 :root {
 --paper: #EEF0EC;
 --surface: #FBFCFA;
@@ -50,7 +49,6 @@ button { font: inherit; color: inherit; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--surface); padding: 10px 14px; border-radius: var(--r-s); z-index: 20; }
 .skip:focus { top: 12px; }
-
 .top { border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: saturate(1.2) blur(8px); position: sticky; top: 0; z-index: 10; }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
@@ -60,7 +58,6 @@ button { font: inherit; color: inherit; }
 .nav a:hover { color: var(--ink); background: rgba(23, 32, 51, .05); }
 .nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); border-radius: 0; }
 .due-pill { background: var(--ochre); color: #fff; border-radius: 99px; font-size: 12px; font-weight: 700; padding: 1px 7px; min-width: 20px; text-align: center; }
-
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: var(--r-m); border: 1px solid var(--rule-2); background: var(--surface); font-weight: 650; text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s, transform .1s; white-space: nowrap; }
 .btn:hover { border-color: var(--ink-2); }
 .btn:active { transform: translateY(1px); }
@@ -81,7 +78,6 @@ button { font: inherit; color: inherit; }
 .stars { display: inline-flex; gap: 2px; }
 .stars svg { width: 20px; height: 20px; }
 .star-on { fill: #C98A0B; } .star-off { fill: none; stroke: var(--rule-2); stroke-width: 1.5; }
-
 .board-frame { background: var(--frame); padding: clamp(6px, 1.4vw, 12px); border-radius: var(--r-l); box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.15); }
 .board { position: relative; aspect-ratio: 1; width: 100%; user-select: none; -webkit-user-select: none; touch-action: none; border-radius: 6px; overflow: hidden; }
 .board .sqs { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); position: absolute; inset: 0; }
@@ -114,7 +110,6 @@ button { font: inherit; color: inherit; }
 .ar-bad { stroke: var(--vermilion); } .ah-bad { fill: var(--vermilion); }
 .board.shake { animation: shake .28s; }
 @keyframes shake { 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
-
 .hero { padding: clamp(32px, 6vw, 72px) 0 clamp(40px, 6vw, 80px); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .hero h1 { font-size: clamp(38px, 5.4vw, 70px); font-weight: 800; letter-spacing: -0.035em; max-width: 14ch; }
@@ -151,7 +146,6 @@ button { font: inherit; color: inherit; }
 .flow p { color: var(--ink-2); margin-top: 8px; max-width: 34ch; }
 .flow { padding: 0; }
 .foot { padding: 28px 0 40px; color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--rule); }
-
 .page-head { padding: 32px 0 8px; display: grid; gap: 18px; }
 .seg { display: inline-flex; background: rgba(23, 32, 51, .06); border-radius: var(--r-m); padding: 4px; gap: 2px; flex-wrap: wrap; }
 .seg a { text-decoration: none; padding: 9px 16px; border-radius: 7px; font-weight: 650; color: var(--ink-2); min-height: 40px; display: inline-flex; align-items: center; }
@@ -182,7 +176,6 @@ button { font: inherit; color: inherit; }
 .rung-act .btn { min-height: 42px; }
 .lock-note { font-size: 14px; color: var(--ink-2); display: inline-flex; gap: 6px; align-items: center; }
 .lock-note svg { width: 16px; height: 16px; }
-
 .play { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr); gap: clamp(20px, 3vw, 44px); padding: 24px 0 48px; align-items: start; }
 .play-board { position: sticky; top: 84px; display: grid; gap: 12px; max-width: min(640px, calc(100vh - 130px)); width: 100%; }
 .board-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -238,7 +231,6 @@ button { font: inherit; color: inherit; }
 .mistakes i.x { background: var(--vermilion); border-color: var(--vermilion); }
 .kbd { font-size: 13px; color: var(--ink-2); }
 kbd { font: inherit; font-weight: 700; border: 1px solid var(--rule-2); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--surface); }
-
 .result { max-width: 720px; padding: 56px 0 72px; display: grid; gap: 22px; }
 .result .sub { color: var(--ink-2); font-size: 18px; max-width: 56ch; }
 .result h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 800; letter-spacing: -0.035em; }
@@ -250,7 +242,6 @@ kbd { font: inherit; font-weight: 700; border: 1px solid var(--rule-2); border-b
 .result-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 4px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
 .result-row b { display: block; font-size: 17px; }
 .result-row span { color: var(--ink-2); font-size: 15px; }
-
 @media (max-width: 960px) {
 .hero .wrap { grid-template-columns: 1fr; }
 .demo { justify-self: stretch; max-width: 560px; }
@@ -287,7 +278,6 @@ kbd { font: inherit; font-weight: 700; border: 1px solid var(--rule-2); border-b
 @media (prefers-reduced-motion: reduce) {
 *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
-
 .coach-move-s { font-size: clamp(24px, 2.6vw, 30px); }
 .coach-turn { border: 2px solid var(--blue); background: #F7F9FD; }
 .coach-turn.is-wrong { border-color: var(--vermilion); background: #FDF5F3; }
@@ -325,16 +315,21 @@ kbd { font: inherit; font-weight: 700; border: 1px solid var(--rule-2); border-b
 .cat-group td:nth-child(1) { width: 40%; } .cat-group td:nth-child(2) { width: 17%; }
 .cat-group td:nth-child(3) { width: 21%; } .cat-group td:nth-child(4) { width: 12%; } .cat-group td:nth-child(5) { width: 10%; text-align: right; }
 }
-
 .sheet td:first-child, .num, .meter + *, .mistakes, .progress-line, .c-prog { font-variant-numeric: tabular-nums; }
 #main:focus { outline: none; }
+.every { display: grid; gap: 10px; }
+.every-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; }
+.every-head h2 { font-size: 20px; font-weight: 800; }
+.every .sub { color: var(--ink-2); font-size: 15px; }
+.every .options { max-height: 560px; overflow-y: auto; padding-right: 4px; }
+.chips { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.whatif .btn { justify-self: start; white-space: normal; text-align: left; margin-top: 4px; }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <noscript><p style="padding:24px">Opening Lab needs JavaScript to run the board.</p></noscript>
 <script>
-
 window.OL = window.OL || {};
 (function (OL) {
 var FILES = 'abcdefgh';
@@ -465,11 +460,10 @@ function perft(pos, d) {
 if (!d) return 1;
 return legal(pos).reduce(function (sum, m) { return sum + perft(apply(pos, m), d - 1); }, 0);
 }
-OL.Chess = { start: start, sq: sq, name: name, colorOf: colorOf, legal: legal, apply: apply, san: san, inCheck: inCheck, kingSq: kingSq, perft: perft };
+OL.Chess = { attacked: attacked, start: start, sq: sq, name: name, colorOf: colorOf, legal: legal, apply: apply, san: san, inCheck: inCheck, kingSq: kingSq, perft: perft };
 })(window.OL);
 </script>
 <script>
-
 window.OL = window.OL || {};
 OL.OPENINGS = [
 {
@@ -1803,7 +1797,6 @@ lines: [
 ];
 </script>
 <script>
-
 window.OL = window.OL || {};
 (function (OL) {
 var C = OL.Chess;
@@ -1864,7 +1857,7 @@ if (store) return store;
 try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; }
 return store;
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {  } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* private mode: progress lasts for this visit */ } }
 function get(opId, key) { var s = load(); return (s[opId] && s[opId][key]) || {}; }
 function set(opId, key, patch) {
 var s = load();
@@ -1915,7 +1908,6 @@ _setStore: function (s) { store = s; } // tests
 })(window.OL);
 </script>
 <script>
-
 window.OL = window.OL || {};
 (function (OL) {
 var C = OL.Chess;
@@ -2123,7 +2115,427 @@ OL.Board = Board;
 })(window.OL);
 </script>
 <script>
-
+window.OL = window.OL || {};
+OL.engineMain = function () {
+var MATE = 100000, INF = 1000000;
+var VAL = [0, 82, 337, 365, 477, 1025, 0];
+var PST = [null,
+[0,0,0,0,0,0,0,0,98,134,61,95,68,126,34,-11,-6,7,26,31,65,56,25,-20,-14,13,6,21,23,12,17,-23,-27,-2,-5,12,17,6,10,-25,-26,-4,-4,-10,3,3,33,-12,-35,-1,-20,-23,-15,24,38,-22,0,0,0,0,0,0,0,0],
+[-167,-89,-34,-49,61,-97,-15,-107,-73,-41,72,36,23,62,7,-17,-47,60,37,65,84,129,73,44,-9,17,19,53,37,69,18,22,-13,4,16,13,28,19,21,-8,-23,-9,12,10,19,17,25,-16,-29,-53,-12,-3,-1,18,-14,-19,-105,-21,-58,-33,-17,-28,-19,-23],
+[-29,4,-82,-37,-25,-42,7,-8,-26,16,-18,-13,30,59,18,-47,-16,37,43,40,35,50,37,-2,-4,5,19,50,37,37,7,-2,-6,13,13,26,34,12,10,4,0,15,15,15,14,27,18,10,4,15,16,0,7,21,33,1,-33,-3,-14,-21,-13,-12,-39,-21],
+[32,42,32,51,63,9,31,43,27,32,58,62,80,67,26,44,-5,19,26,36,17,45,61,16,-24,-11,7,26,24,35,-8,-20,-36,-26,-12,-1,9,-7,6,-23,-45,-25,-16,-17,3,0,-5,-33,-44,-16,-20,-9,-1,11,-6,-71,-19,-13,1,17,16,7,-37,-26],
+[-28,0,29,12,59,44,43,45,-24,-39,-5,1,-16,57,28,54,-13,-17,7,8,29,56,47,57,-27,-27,-16,-16,-1,17,-2,1,-9,-26,-9,-10,-2,-4,3,-3,-14,2,-11,-2,-5,2,14,5,-35,-8,11,2,8,15,-3,1,-1,-18,-9,10,-15,-25,-31,-50],
+[-65,23,16,-15,-56,-34,2,13,29,-1,-20,-7,-8,-4,-38,-29,-9,24,2,-16,-20,6,22,-22,-17,-20,-12,-27,-30,-25,-14,-36,-49,-1,-27,-39,-46,-44,-33,-51,-14,-14,-22,-46,-44,-30,-15,-27,1,7,-8,-64,-43,-16,9,8,-15,36,12,-54,8,-28,24,14]
+];
+var KN = [], KG = [];
+(function () {
+var kn = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]], kg = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+for (var s = 0; s < 64; s++) {
+KN[s] = []; KG[s] = [];
+var r = s >> 3, c = s & 7;
+kn.forEach(function (d) { var rr = r + d[0], cc = c + d[1]; if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) KN[s].push(rr * 8 + cc); });
+kg.forEach(function (d) { var rr = r + d[0], cc = c + d[1]; if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) KG[s].push(rr * 8 + cc); });
+}
+})();
+var DIAG = [[-1,-1],[-1,1],[1,-1],[1,1]], ORTH = [[-1,0],[1,0],[0,-1],[0,1]];
+var B = new Int8Array(64), side = 1, castle = 0, ep = -1, kings = [0, 0];
+var stack = [], nodes = 0, deadline = 0, stop = false;
+var rnd = (function () { var x = 0x9e3779b9 | 0; return function () { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return x | 0; }; })();
+var ZP = [], ZP2 = [], ZC = [], ZC2 = [], ZE = [], ZE2 = [], ZS = rnd(), ZS2 = rnd();
+for (var zi = 0; zi < 13 * 64; zi++) { ZP.push(rnd()); ZP2.push(rnd()); }
+for (zi = 0; zi < 16; zi++) { ZC.push(rnd()); ZC2.push(rnd()); }
+for (zi = 0; zi < 64; zi++) { ZE.push(rnd()); ZE2.push(rnd()); }
+var h1 = 0, h2 = 0;
+var TT_SIZE = 1 << 20, TT_MASK = TT_SIZE - 1;
+var ttKey = new Int32Array(TT_SIZE), ttMove = new Int32Array(TT_SIZE), ttScore = new Int32Array(TT_SIZE), ttDepth = new Int8Array(TT_SIZE), ttFlag = new Int8Array(TT_SIZE);
+var killers = new Int32Array(128 * 2);
+function rehash() {
+h1 = 0; h2 = 0;
+for (var i = 0; i < 64; i++) if (B[i]) { h1 ^= ZP[(B[i] + 6) * 64 + i]; h2 ^= ZP2[(B[i] + 6) * 64 + i]; }
+h1 ^= ZC[castle]; h2 ^= ZC2[castle];
+if (ep >= 0) { h1 ^= ZE[ep]; h2 ^= ZE2[ep]; }
+if (side === -1) { h1 ^= ZS; h2 ^= ZS2; }
+}
+function zx(p, sq) { h1 ^= ZP[(p + 6) * 64 + sq]; h2 ^= ZP2[(p + 6) * 64 + sq]; }
+function load(pos) {
+var map = { p: 1, n: 2, b: 3, r: 4, q: 5, k: 6 };
+for (var i = 0; i < 64; i++) {
+var ch = pos.b[i];
+B[i] = ch === '.' ? 0 : (ch === ch.toUpperCase() ? 1 : -1) * map[ch.toLowerCase()];
+if (B[i] === 6) kings[0] = i; if (B[i] === -6) kings[1] = i;
+}
+side = pos.turn === 'w' ? 1 : -1;
+castle = (pos.castle.indexOf('K') >= 0 ? 1 : 0) | (pos.castle.indexOf('Q') >= 0 ? 2 : 0) | (pos.castle.indexOf('k') >= 0 ? 4 : 0) | (pos.castle.indexOf('q') >= 0 ? 8 : 0);
+ep = pos.ep;
+rehash();
+}
+function attacked(s, by) {
+var r = s >> 3, c = s & 7, i, t;
+var pr = by === 1 ? r + 1 : r - 1;
+if (pr >= 0 && pr < 8) {
+if (c > 0 && B[pr * 8 + c - 1] === by) return true;
+if (c < 7 && B[pr * 8 + c + 1] === by) return true;
+}
+var kn = KN[s]; for (i = 0; i < kn.length; i++) if (B[kn[i]] === 2 * by) return true;
+var kg = KG[s]; for (i = 0; i < kg.length; i++) if (B[kg[i]] === 6 * by) return true;
+for (i = 0; i < 4; i++) {
+var d = DIAG[i], rr = r + d[0], cc = c + d[1];
+while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) { t = B[rr * 8 + cc]; if (t) { if (t === 3 * by || t === 5 * by) return true; break; } rr += d[0]; cc += d[1]; }
+d = ORTH[i]; rr = r + d[0]; cc = c + d[1];
+while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) { t = B[rr * 8 + cc]; if (t) { if (t === 4 * by || t === 5 * by) return true; break; } rr += d[0]; cc += d[1]; }
+}
+return false;
+}
+function inCheck(s) { return attacked(kings[s === 1 ? 0 : 1], -s); }
+function gen(caps) {
+var out = [];
+for (var s = 0; s < 64; s++) {
+var p = B[s]; if (!p || (p > 0 ? 1 : -1) !== side) continue;
+var t = p * side, r = s >> 3, c = s & 7, i, to;
+if (t === 1) {
+var dir = side === 1 ? -8 : 8, last = side === 1 ? 0 : 7, home = side === 1 ? 6 : 1, nr = r + (side === 1 ? -1 : 1);
+to = s + dir;
+if (!B[to] && (!caps || nr === last)) {
+out.push(s | to << 6 | (nr === last ? 1 : 0) << 12);
+if (!caps && r === home && !B[to + dir]) out.push(s | (to + dir) << 6);
+}
+for (var dc = -1; dc <= 1; dc += 2) {
+var cc = c + dc; if (cc < 0 || cc > 7) continue;
+to = nr * 8 + cc;
+if (B[to] && (B[to] > 0 ? 1 : -1) === -side) out.push(s | to << 6 | (nr === last ? 1 : 0) << 12);
+else if (to === ep) out.push(s | to << 6 | 2 << 12);
+}
+} else if (t === 2 || t === 6) {
+var tg = t === 2 ? KN[s] : KG[s];
+for (i = 0; i < tg.length; i++) { to = tg[i]; var q = B[to]; if (q ? (q > 0 ? 1 : -1) === -side : !caps) out.push(s | to << 6); }
+if (t === 6 && !caps) {
+var e = side === 1 ? 60 : 4, kb = side === 1 ? 1 : 4, qb = side === 1 ? 2 : 8;
+if (s === e && !attacked(e, -side)) {
+if (castle & kb && !B[e + 1] && !B[e + 2] && B[e + 3] === 4 * side && !attacked(e + 1, -side) && !attacked(e + 2, -side)) out.push(e | (e + 2) << 6 | 3 << 12);
+if (castle & qb && !B[e - 1] && !B[e - 2] && !B[e - 3] && B[e - 4] === 4 * side && !attacked(e - 1, -side) && !attacked(e - 2, -side)) out.push(e | (e - 2) << 6 | 3 << 12);
+}
+}
+} else {
+var dirs = t === 3 ? DIAG : t === 4 ? ORTH : DIAG.concat(ORTH);
+for (i = 0; i < dirs.length; i++) {
+var rr = r + dirs[i][0], c2 = c + dirs[i][1];
+while (rr >= 0 && rr < 8 && c2 >= 0 && c2 < 8) {
+to = rr * 8 + c2; var x = B[to];
+if (x) { if ((x > 0 ? 1 : -1) === -side) out.push(s | to << 6); break; }
+if (!caps) out.push(s | to << 6);
+rr += dirs[i][0]; c2 += dirs[i][1];
+}
+}
+}
+}
+return out;
+}
+var CR = new Int8Array(64).fill(15);
+CR[63] = 15 & ~1; CR[56] = 15 & ~2; CR[60] = 15 & ~3; CR[7] = 15 & ~4; CR[0] = 15 & ~8; CR[4] = 15 & ~12;
+function make(m) {
+var f = m & 63, t = m >> 6 & 63, fl = m >> 12, p = B[f], cap = B[t];
+stack.push([m, cap, castle, ep, kings[0], kings[1], h1, h2]);
+zx(p, f); if (cap) zx(cap, t);
+var np = fl === 1 ? 5 * side : p;
+B[t] = np; B[f] = 0; zx(np, t);
+if (fl === 2) { var es = t + 8 * side; zx(B[es], es); B[es] = 0; stack[stack.length - 1][1] = -side; }
+if (fl === 3) {
+var rf = t > f ? f + 3 : f - 4, rt = t > f ? f + 1 : f - 1;
+zx(B[rf], rf); zx(B[rf], rt); B[rt] = B[rf]; B[rf] = 0;
+}
+if (p === 6) kings[0] = t; else if (p === -6) kings[1] = t;
+h1 ^= ZC[castle]; h2 ^= ZC2[castle];
+castle &= CR[f] & CR[t];
+h1 ^= ZC[castle]; h2 ^= ZC2[castle];
+if (ep >= 0) { h1 ^= ZE[ep]; h2 ^= ZE2[ep]; }
+ep = (p === 1 || p === -1) && Math.abs(t - f) === 16 ? (f + t) >> 1 : -1;
+if (ep >= 0) { h1 ^= ZE[ep]; h2 ^= ZE2[ep]; }
+side = -side; h1 ^= ZS; h2 ^= ZS2;
+}
+function unmake() {
+var u = stack.pop(), m = u[0], f = m & 63, t = m >> 6 & 63, fl = m >> 12;
+side = -side;
+B[f] = fl === 1 ? side : B[t];
+if (fl === 2) { B[t] = 0; B[t + 8 * side] = -side; } else B[t] = u[1];
+if (fl === 3) { if (t > f) { B[f + 3] = B[f + 1]; B[f + 1] = 0; } else { B[f - 4] = B[f - 1]; B[f - 1] = 0; } }
+castle = u[2]; ep = u[3]; kings[0] = u[4]; kings[1] = u[5]; h1 = u[6]; h2 = u[7];
+}
+function evaluate() {
+var s = 0;
+for (var i = 0; i < 64; i++) {
+var p = B[i]; if (!p) continue;
+if (p > 0) s += VAL[p] + PST[p][i]; else s -= VAL[-p] + PST[-p][i ^ 56];
+}
+return s * side;
+}
+function order(ms, hashMove, ply) {
+var n = ms.length, sc = new Int32Array(n), k1 = ply >= 0 ? killers[ply * 2] : 0, k2 = ply >= 0 ? killers[ply * 2 + 1] : 0;
+for (var i = 0; i < n; i++) {
+var m = ms[i], cap = B[m >> 6 & 63], fl = m >> 12;
+sc[i] = m === hashMove ? 1000000 : cap ? 100000 + VAL[cap < 0 ? -cap : cap] * 10 - (VAL[Math.abs(B[m & 63])] >> 4)
+: fl === 2 ? 100000 : fl === 1 ? 90000 : m === k1 ? 80000 : m === k2 ? 79000 : 0;
+}
+for (i = 1; i < n; i++) { var v = sc[i], mv = ms[i], j = i - 1; while (j >= 0 && sc[j] < v) { sc[j + 1] = sc[j]; ms[j + 1] = ms[j]; j--; } sc[j + 1] = v; ms[j + 1] = mv; }
+return ms;
+}
+function quiesce(alpha, beta, qd) {
+nodes++;
+var stand = evaluate();
+if (stand >= beta) return beta;
+if (stand > alpha) alpha = stand;
+if (qd > 6) return alpha;
+var ms = order(gen(true), 0, -1);
+for (var i = 0; i < ms.length; i++) {
+make(ms[i]);
+if (inCheck(-side)) { unmake(); continue; }
+var sc = -quiesce(-beta, -alpha, qd + 1);
+unmake();
+if (sc >= beta) return beta;
+if (sc > alpha) alpha = sc;
+}
+return alpha;
+}
+function search(depth, alpha, beta, ply) {
+if ((++nodes & 1023) === 0 && Date.now() > deadline) stop = true;
+if (stop) return 0;
+var check = inCheck(side);
+if (check) depth++;
+if (depth <= 0) return quiesce(alpha, beta, 0);
+var slot = h1 & TT_MASK, hashMove = 0;
+if (ttKey[slot] === h2) {
+hashMove = ttMove[slot];
+if (ttDepth[slot] >= depth) {
+var ts = ttScore[slot], tf = ttFlag[slot];
+if (tf === 0 || (tf === 1 && ts >= beta) || (tf === 2 && ts <= alpha)) return ts;
+}
+}
+var ms = order(gen(false), hashMove, ply), legal = 0, a0 = alpha, bestM = 0;
+for (var i = 0; i < ms.length; i++) {
+make(ms[i]);
+if (inCheck(-side)) { unmake(); continue; }
+legal++;
+var sc = -search(depth - 1, -beta, -alpha, ply + 1);
+unmake();
+if (stop) return 0;
+if (sc > alpha) { alpha = sc; bestM = ms[i]; }
+if (sc >= beta) {
+if (!B[ms[i] >> 6 & 63] && killers[ply * 2] !== ms[i]) { killers[ply * 2 + 1] = killers[ply * 2]; killers[ply * 2] = ms[i]; }
+store(slot, depth, beta, 1, ms[i]);
+return beta;
+}
+}
+if (!legal) return check ? -MATE + ply : 0;
+store(slot, depth, alpha, alpha > a0 ? 0 : 2, bestM);
+return alpha;
+}
+function store(slot, depth, score, flag, m) {
+if (score > MATE - 1000 || score < -MATE + 1000) return; // mate scores depend on the path; don't cache
+ttKey[slot] = h2; ttDepth[slot] = depth; ttScore[slot] = score; ttFlag[slot] = flag; ttMove[slot] = m;
+}
+function best(depth, ply) {
+var slot = h1 & TT_MASK, hm = ttKey[slot] === h2 ? ttMove[slot] : 0;
+var ms = order(gen(false), hm, ply), bestM = 0, alpha = -INF, legal = 0;
+for (var i = 0; i < ms.length; i++) {
+make(ms[i]);
+if (inCheck(-side)) { unmake(); continue; }
+legal++;
+var sc = -search(depth - 1, -INF, -alpha, ply + 1);
+unmake();
+if (stop) break;
+if (sc > alpha || !bestM) { alpha = sc; bestM = ms[i]; }
+}
+if (!legal) return { move: 0, score: inCheck(side) ? -MATE + ply : 0 };
+if (!stop) store(slot, depth, alpha, 0, bestM);
+return { move: bestM, score: alpha };
+}
+function rootMoves() {
+return gen(false).filter(function (m) { make(m); var ok = !inCheck(-side); unmake(); return ok; });
+}
+function analyse(pos, ms, onDepth, maxDepth) {
+load(pos);
+deadline = Date.now() + ms; stop = false; nodes = 0;
+var root = order(rootMoves(), 0, -1), result = null;
+killers.fill(0);
+for (var d = 1; d <= (maxDepth || 64); d++) {
+var rows = [];
+for (var i = 0; i < root.length; i++) {
+make(root[i]);
+var r = d > 1 ? best(d - 1, 1) : { move: 0, score: -quiesce(-INF, INF, 0) };
+if (d === 1) r.score = -r.score; // quiesce returned the opponent's view negated twice
+unmake();
+if (stop) break;
+rows.push({ from: root[i] & 63, to: root[i] >> 6 & 63, score: -r.score, reply: r.move ? { from: r.move & 63, to: r.move >> 6 & 63 } : null });
+}
+if (stop && result) break;
+if (rows.length === root.length) {
+rows.sort(function (a, b) { return b.score - a.score; });
+result = { depth: d, nodes: nodes, moves: rows };
+if (onDepth) onDepth(result);
+root = rows.map(function (x) { return root.filter(function (m) { return (m & 63) === x.from && (m >> 6 & 63) === x.to; })[0]; });
+if (Math.abs(rows[0].score) > MATE - 100) break;
+}
+if (stop || Date.now() > deadline) break;
+}
+return result || { depth: 0, nodes: nodes, moves: [] };
+}
+var api = { analyse: analyse, MATE: MATE };
+if (typeof WorkerGlobalScope !== 'undefined' && typeof self !== 'undefined' && self instanceof WorkerGlobalScope) {
+self.onmessage = function (e) {
+var q = e.data;
+var res = analyse(q.pos, q.ms, function (r) { self.postMessage({ id: q.id, partial: true, result: r }); }, q.maxDepth);
+self.postMessage({ id: q.id, done: true, result: res });
+};
+}
+return api;
+};
+OL.Engine = (function () {
+var worker = null, seq = 0, current = null;
+function ensure() {
+if (worker) return worker;
+var src = '(' + OL.engineMain.toString() + ')();';
+worker = new Worker(URL.createObjectURL(new Blob(['var window = self; var OL = {};' + src], { type: 'application/javascript' })));
+worker.onmessage = function (e) {
+var m = e.data;
+if (!current || m.id !== current.id) return;
+if (current.onUpdate) current.onUpdate(m.result, !!m.done);
+if (m.done) current = null;
+};
+return worker;
+}
+return {
+analyse: function (pos, ms, onUpdate) {
+if (current && worker) { worker.terminate(); worker = null; }
+current = { id: ++seq, onUpdate: onUpdate };
+ensure().postMessage({ id: current.id, pos: { b: pos.b, turn: pos.turn, castle: pos.castle, ep: pos.ep }, ms: ms });
+},
+cancel: function () { if (current && worker) { worker.terminate(); worker = null; } current = null; }
+};
+})();
+</script>
+<script>
+window.OL = window.OL || {};
+(function (OL) {
+var C = OL.Chess;
+var NAME = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+var VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+var col = function (p) { return C.colorOf(p); };
+var low = function (p) { return p.toLowerCase(); };
+var other = function (c) { return c === 'w' ? 'b' : 'w'; };
+var at = function (pos, sq) { return NAME[low(pos.b[sq])] + ' on ' + C.name(sq); };
+function loose(pos, c) {
+var out = [];
+for (var i = 0; i < 64; i++) {
+var p = pos.b[i];
+if (col(p) !== c || low(p) === 'k') continue;
+if (isLoose(pos, i)) out.push(i);
+}
+return out;
+}
+function attackersOf(pos, sq, by) {
+var out = [];
+for (var i = 0; i < 64; i++) if (col(pos.b[i]) === by && attacksFrom(pos, i, sq)) out.push(low(pos.b[i]));
+return out;
+}
+function isLoose(pos, sq) {
+var c = col(pos.b[sq]), atk = attackersOf(pos, sq, other(c));
+if (!atk.length) return false;
+var def = attackersOf(pos, sq, c), cheapest = Math.min.apply(null, atk.map(function (t) { return VAL[t]; }));
+return !def.length || cheapest < VAL[low(pos.b[sq])] || atk.length > def.length;
+}
+function attacksFrom(pos, from, to) {
+var p = low(pos.b[from]), fr = from >> 3, fc = from & 7, tr = to >> 3, tc = to & 7, dr = tr - fr, dc = tc - fc;
+if (p === 'p') return Math.abs(dc) === 1 && dr === (col(pos.b[from]) === 'w' ? -1 : 1);
+if (p === 'n') return (Math.abs(dr) === 1 && Math.abs(dc) === 2) || (Math.abs(dr) === 2 && Math.abs(dc) === 1);
+if (p === 'k') return Math.max(Math.abs(dr), Math.abs(dc)) === 1;
+var straight = dr === 0 || dc === 0, diag = Math.abs(dr) === Math.abs(dc);
+if ((p === 'r' && !straight) || (p === 'b' && !diag) || (p === 'q' && !straight && !diag) || (!dr && !dc)) return false;
+var sr = Math.sign(dr), sc = Math.sign(dc), r = fr + sr, c = fc + sc;
+while (r !== tr || c !== tc) { if (pos.b[r * 8 + c] !== '.') return false; r += sr; c += sc; }
+return true;
+}
+function threats(pos, sq) {
+var me = col(pos.b[sq]), out = [];
+for (var i = 0; i < 64; i++) {
+var p = pos.b[i];
+if (col(p) !== other(me) || low(p) === 'k' || !attacksFrom(pos, sq, i)) continue;
+if (isLoose(pos, i)) out.push(i);
+}
+return out;
+}
+function pawns(cp) { return (cp / 100).toFixed(1).replace('-0.0', '0.0'); }
+function evalWords(score) {
+if (score > 90000) return 'This leads to a forced checkmate for you.';
+if (score < -90000) return 'Careful: the engine sees a forced mate against you.';
+var s = score / 100;
+if (s > 2.5) return 'You end up clearly winning (about +' + pawns(score) + ').';
+if (s > 0.9) return 'You end up better (about +' + pawns(score) + ').';
+if (s > -0.4) return 'The position stays about equal (' + (s >= 0 ? '+' : '') + pawns(score) + ').';
+if (s > -1.2) return 'You are slightly worse here, but this is the best try (' + pawns(score) + ').';
+return 'The position is difficult; this move limits the damage (' + pawns(score) + ').';
+}
+function whyMove(pos, m, rows) {
+var me = pos.turn, piece = pos.b[m.from], t = low(piece), san = C.san(pos, m), after = C.apply(pos, m), r = [];
+var captured = pos.b[m.to] !== '.' ? pos.b[m.to] : (t === 'p' && m.to === pos.ep ? (me === 'w' ? 'p' : 'P') : null);
+var wasCheck = C.inCheck(pos);
+if (/#$/.test(san)) return ['It is checkmate.'];
+if (wasCheck) r.push(t === 'k' ? 'It gets your king out of check.' : captured ? 'It captures the checking piece.' : 'It blocks the check.');
+if (captured) {
+var defended = C.attacked(pos, m.to, other(me));
+if (!defended) r.push('It wins the ' + NAME[low(captured)] + ' on ' + C.name(m.to) + ' for free: nothing defends it.');
+else if (VAL[low(captured)] > VAL[t]) r.push('It wins material: your ' + NAME[t] + ' takes a more valuable ' + NAME[low(captured)] + '.');
+else if (VAL[low(captured)] === VAL[t]) r.push('It trades your ' + NAME[t] + ' for the ' + NAME[low(captured)] + ' on ' + C.name(m.to) + '.');
+else r.push('It recaptures on ' + C.name(m.to) + ' to keep the material level.');
+}
+var before = loose(pos, me), afterLoose = loose(after, me);
+var saved = before.filter(function (s) { return s !== m.from && afterLoose.indexOf(s) < 0 && after.b[s] === pos.b[s]; });
+if (before.indexOf(m.from) >= 0 && afterLoose.indexOf(m.to) < 0 && !captured) r.push('It moves your ' + NAME[t] + ' out of danger.');
+if (saved.length) r.push(attackersOf(after, saved[0], other(me)).length
+? 'It protects your ' + at(pos, saved[0]) + ', which was under attack.'
+: 'It removes the threat to your ' + at(pos, saved[0]) + '.');
+if (/\+$/.test(san) && !wasCheck) r.push('It gives check, so your opponent must respond to it.');
+var th = threats(after, m.to);
+if (th.length >= 2) r.push('It attacks two pieces at once: the ' + at(after, th[0]) + ' and the ' + at(after, th[1]) + '.');
+else if (th.length === 1) r.push('It attacks the ' + at(after, th[0]) + '.');
+if (t === 'k' && Math.abs(m.to - m.from) === 2) r.push('It castles: your king is safe and your rook joins the game.');
+var backRank = me === 'w' ? 7 : 0;
+if ((t === 'n' || t === 'b') && (m.from >> 3) === backRank) r.push('It develops a piece toward the centre.');
+var file = m.to & 7, rank = 8 - (m.to >> 3);
+if (t === 'p' && (file === 3 || file === 4) && rank >= 3 && rank <= 6 && !captured) r.push('It claims space in the centre.');
+if (t === 'p' && file === 2 && !captured && (rank === 4 || rank === 5)) r.push('It fights for the centre from the side.');
+var hanging = afterLoose.filter(function (s) { return s === m.to; });
+if (hanging.length && !captured && !/\+/.test(san)) r.push('Note: the piece can be challenged on ' + C.name(m.to) + ', so keep an eye on it.');
+if (rows && rows.length > 1) {
+var best = rows[0], second = rows[1], mine = rows.filter(function (x) { return x.from === m.from && x.to === m.to; })[0];
+if (mine && mine === best) {
+var gap = best.score - second.score;
+if (gap > 150) r.push('It is the only good move here: the next best is about ' + pawns(gap) + ' pawns worse.');
+else if (gap < 25) r.push('A few moves are about equally good; this is the engine’s top choice.');
+}
+if (mine) r.push(evalWords(mine.score));
+}
+if (!r.length) r.push('A useful improving move that keeps your position solid.');
+return r;
+}
+function aboutMove(pos, m, rows) {
+var after = C.apply(pos, m), r = [], me = pos.turn;
+var san = C.san(pos, m);
+if (/\+$/.test(san)) r.push('It gives check.');
+var th = threats(after, m.to);
+if (th.length) r.push('It threatens your ' + at(after, th[0]) + (th.length > 1 ? ' and your ' + at(after, th[1]) : '') + '.');
+var leftLoose = loose(after, me).filter(function (s) { return loose(pos, me).indexOf(s) < 0; });
+if (leftLoose.length) r.push('It leaves the ' + at(after, leftLoose[0]) + ' unprotected.');
+return r;
+}
+function grade(loss) {
+if (loss <= 30) return { rating: 'best', label: 'Best' };
+if (loss <= 80) return { rating: 'good', label: 'Good' };
+if (loss <= 180) return { rating: 'dubious', label: 'Inaccuracy' };
+return { rating: 'blunder', label: loss > 400 ? 'Blunder' : 'Mistake' };
+}
+OL.Explain = { whyMove: whyMove, aboutMove: aboutMove, grade: grade, evalWords: evalWords };
+})(window.OL);
+</script>
+<script>
 (function (OL) {
 var C = OL.Chess, L = OL.Levels;
 var app = document.getElementById('app');
@@ -2371,8 +2783,10 @@ if (k === 0 && !yours) h += '<div class="coach"><div class="coach-top">You play 
 if (k > 0 && (k - 1) % 2 !== user) {
 h += moveCard(k - 1);
 var alts = otherLines(ls, lvl, i, k - 1);
-if (alts.length) h += '<div class="whatif"><h2>If ' + who(k - 1).toLowerCase() + ' plays something else instead</h2><ul>' +
-alts.map(function (a) { return '<li><b>' + esc(label(k - 1, a.san)) + '</b>: you learn the answer in Level ' + (a.i + 1) + ', ' + esc(a.name) + '</li>'; }).join('') + '</ul></div>';
+var everyLink = '#explore-' + op.id + '-m-' + lvl.steps.slice(0, k - 1).map(function (s) { return C.name(s.from) + C.name(s.to); }).join('-');
+h += '<div class="whatif"><h2>If ' + who(k - 1).toLowerCase() + ' plays something else instead</h2>' + (alts.length ? '<ul>' +
+alts.map(function (a) { return '<li><b>' + esc(label(k - 1, a.san)) + '</b>: you learn the answer in Level ' + (a.i + 1) + ', ' + esc(a.name) + '</li>'; }).join('') + '</ul>' : '') +
+'<a class="btn" href="' + everyLink + '">' + icon('next') + 'See all ' + C.legal(lvl.steps[k - 1].before).length + ' possible moves and your best answer to each</a></div>';
 }
 if (yours) {
 if (note) {
@@ -2585,74 +2999,155 @@ document.getElementById('main').focus();
 startSession();
 return function () { clearTimeout(timer); };
 }
-function exploreView(opId) {
+var cache = {};
+var keyOf = function (pos) { return pos.b.join('') + pos.turn + pos.castle + pos.ep; };
+function exploreView(opId, moveStr) {
 var op = L.opening(opId); rememberOpening(op.id);
-var path = [], user = userIdx(op), msg = null, timer = null;
-mount('explore', '<div class="wrap"><div class="page-head">' + pickerHtml('explore', op.id) + '</div><div class="play" style="padding-top:8px"><div class="play-board"><div class="board-frame"><div id="b"></div></div>' +
-'<div class="board-tools"><span class="kbd">Play your move on the board. The computer answers.</span><button class="btn btn-quiet" id="flip" type="button">' + icon('flip') + 'Flip board</button></div></div>' +
+var user = op.userSide === 'white' ? 'w' : 'b', them = user === 'w' ? 'b' : 'w';
+var sideWord = function (c) { return c === 'w' ? 'White' : 'Black'; };
+var moves = (moveStr || '').split('-').filter(function (x) { return /^[a-h][1-8][a-h][1-8]$/.test(x); })
+.map(function (x) { return { from: C.sq(x.slice(0, 2)), to: C.sq(x.slice(2, 4)) }; });
+var timer = null, alive = true;
+mount('explore', '<div class="wrap"><div class="page-head">' + pickerHtml('explore', op.id) +
+'<p class="sub">Play any move for either side. Book moves come with a human explanation; for every other move the built-in engine finds your best answer and explains it.</p></div>' +
+'<div class="play" style="padding-top:8px"><div class="play-board"><div class="board-frame"><div id="b"></div></div>' +
+'<div class="board-tools"><span class="kbd">You can move either side’s pieces</span><button class="btn btn-quiet" id="flip" type="button">' + icon('flip') + 'Flip board</button></div></div>' +
 '<section class="panel" aria-label="Explore"><h1>' + esc(op.name) + '</h1><div id="p" class="panel-body" aria-live="polite"></div></section></div></div>');
 bindPicker('explore');
-var board = makeBoard(document.getElementById('b'), op.userSide === 'black');
+var board = makeBoard(document.getElementById('b'), user === 'b');
 document.getElementById('flip').onclick = function () { board.flip(); };
 board.el.addEventListener('illegal', function () { shake(board.el); });
 function walk() {
-var kids = op.tree, pos = C.start(), line = [];
-path.forEach(function (j) { var n = kids[j], m = { from: C.sq(n.from), to: C.sq(n.to) }; line.push({ n: n, m: m, kids: kids }); pos = C.apply(pos, m); kids = n.replies || []; });
-return { kids: kids, pos: pos, line: line };
+var pos = C.start(), kids = op.tree, line = [];
+moves.forEach(function (m) {
+var san = C.san(pos, m), node = kids ? kids.filter(function (n) { return n.san === san; })[0] : null;
+line.push({ m: m, san: san, node: node || null, before: pos, kids: kids });
+pos = C.apply(pos, m);
+kids = node ? node.replies : null;
+});
+return { pos: pos, line: line, kids: kids };
 }
-function auto() {
-clearTimeout(timer);
-var w = walk();
-if (w.kids.length && w.line.length % 2 !== user) timer = setTimeout(function () { path.push(0); render(); auto(); }, w.line.length ? 900 : 600);
+var pendingKey = null;
+function analysis(pos, ms) {
+var k = keyOf(pos), c = cache[k];
+if (pendingKey && pendingKey !== k && cache[pendingKey] && !cache[pendingKey].done) {
+if (cache[pendingKey].rows) cache[pendingKey].done = true; else delete cache[pendingKey];
 }
-function play(j) { clearTimeout(timer); path.push(j); msg = null; render(); auto(); }
-board.onMove = function (from, to) {
-var w = walk(), j = w.kids.findIndex(function (n) { return C.sq(n.from) === from && C.sq(n.to) === to; });
-if (j >= 0) play(j);
-else { msg = 'That move is not covered in this opening. Play the arrow move or pick one listed below.'; shake(board.el); render(); }
-};
-function optList(kids, k, skip, attr) {
-return '<div class="options">' + kids.map(function (n, j) {
-if (j === skip) return '';
-return '<button type="button" class="opt" ' + attr + '="' + j + '"><span class="opt-move">' + esc(label(k, n.san)) + '</span><span class="opt-top">' + chip(n.rating) + (j === 0 ? '<span class="opt-main">Main line</span>' : '') + '</span><span class="opt-why">' + esc(n.why) + '</span></button>';
-}).join('') + '</div>';
+if (!c || (!c.done && pendingKey !== k)) {
+pendingKey = k;
+c = cache[k] = { rows: null, depth: 0, done: false };
+OL.Engine.analyse(pos, ms, function (res, done) {
+c.rows = res.moves; c.depth = res.depth; c.done = done;
+if (done && pendingKey === k) pendingKey = null;
+if (alive) render();
+});
 }
+return c;
+}
+function play(m) {
+moves.push(m); sync();
+}
+function sync() {
+try { history.replaceState(null, '', '#explore-' + op.id + (moves.length ? '-m-' + moves.map(function (x) { return C.name(x.from) + C.name(x.to); }).join('-') : '')); } catch (e) {}
+render();
+}
+board.onMove = function (from, to) { play({ from: from, to: to }); };
+function row(pos, x) { return { from: x.from, to: x.to }; }
 function render() {
-var w = walk(), k = w.line.length, last = k ? w.line[k - 1] : null, yours = w.kids.length > 0 && k % 2 === user;
-var best = yours ? w.kids[0] : null;
-board.set(w.pos, { last: last && last.m, arrows: best ? [{ from: C.sq(best.from), to: C.sq(best.to) }] : [], interactive: yours });
+var w = walk(), pos = w.pos, k = w.line.length, last = k ? w.line[k - 1] : null;
+var mine = pos.turn === user, legal = C.legal(pos), over = !legal.length;
+var an = over ? null : analysis(pos, mine ? 1800 : 2600);
+var rows = an && an.rows;
+var bookBest = w.kids && w.kids.length ? w.kids[0] : null;
+var bestMove = mine ? (bookBest ? { from: C.sq(bookBest.from), to: C.sq(bookBest.to) } : rows && rows[0] ? row(pos, rows[0]) : null) : null;
+board.set(pos, { last: last && last.m, arrows: bestMove ? [{ from: bestMove.from, to: bestMove.to }] : [], interactive: !over });
 var h = '';
-if (msg) h += '<div class="coach is-wrong"><span class="label">' + icon('x') + esc(msg) + '</span></div>';
-if (!k) h += '<div class="coach"><div class="coach-top">You play ' + sideName(op) + ', ' + esc(op.moves) + '</div><p class="coach-why">' + esc(op.intro) + '</p></div>';
-if (last) {
-var theirs = (k - 1) % 2 !== user;
-h += '<div class="coach' + (theirs ? '' : ' is-correct') + '"><div class="coach-top"><span>' + (theirs ? (op.userSide === 'white' ? 'Black' : 'White') + ' played' : 'You played') + '</span>' + chip(last.n.rating) + '</div><div class="coach-move coach-move-s">' + esc(label(k - 1, last.n.san)) + '</div><p class="coach-why">' + esc(last.n.why) + '</p></div>';
-if (theirs && last.kids.length > 1) h += '<div class="whatif" style="border:0;padding:0"><h2>See a different reply instead</h2></div>' + optList(last.kids, k - 1, path[k - 1], 'data-swap');
+if (!k) h += '<div class="coach"><div class="coach-top">You play ' + sideWord(user) + ', ' + esc(op.moves) + '</div><p class="coach-why">' + esc(op.intro) + '</p></div>';
+else {
+var prevRows = (cache[keyOf(last.before)] || {}).rows, who = last.before.turn === user ? 'You played' : sideWord(last.before.turn) + ' played';
+var chipHtml = '', why = [];
+if (last.node) { chipHtml = chip(last.node.rating) + '<span class="chip r-good">Book</span>'; why.push(last.node.why); }
+else if (prevRows) {
+var me = prevRows.filter(function (x) { return x.from === last.m.from && x.to === last.m.to; })[0];
+if (me) { var g = OL.Explain.grade(prevRows[0].score - me.score); chipHtml = '<span class="chip r-' + g.rating + '">' + g.label + '</span>'; }
+if (last.before.turn === user) {
+why = OL.Explain.whyMove(last.before, last.m, null);
+if (me && prevRows[0] !== me && prevRows[0].score - me.score > 30) why.push('Better was ' + C.san(last.before, row(last.before, prevRows[0])) + '.');
+} else why = OL.Explain.aboutMove(last.before, last.m, prevRows);
+} else if (last.before.turn !== user) why = OL.Explain.aboutMove(last.before, last.m, null);
+if (!last.node && last.before.turn !== user && !why.length) why.push('A move outside the opening book.');
+h += '<div class="coach"><div class="coach-top"><span>' + who + '</span><span class="chips">' + chipHtml + '</span></div><div class="coach-move coach-move-s">' + esc(label(k - 1, last.san)) + '</div>' +
+why.map(function (t) { return '<p class="coach-why">' + esc(t) + '</p>'; }).join('') + '</div>';
 }
-if (best) {
-h += '<div class="coach coach-turn"><div class="coach-top"><span>Your move</span>' + chip(best.rating) + '</div><div class="coach-move">' + esc(label(k, best.san)) + '</div><p class="coach-why">' + esc(best.why) + '</p><p class="coach-hint">' + icon('next') + 'Play it on the board, following the arrow.</p></div>';
-if (w.kids.length > 1) h += '<div class="whatif" style="border:0;padding:0"><h2>Other moves you could play</h2></div>' + optList(w.kids, k, 0, 'data-pick');
-} else if (w.kids.length) h += '<p class="thinking"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>' + (op.userSide === 'white' ? 'Black' : 'White') + ' is replying…</p>';
-else h += '<div class="coach is-done"><span class="label">' + icon('check') + 'End of this line</span><p class="coach-why">The last explanation is your plan from here. Take back, or swap in a different reply above.</p></div>';
-h += sheetHtml(w.line.map(function (x) { return x.n.san; }), k - 1, true);
+if (over) {
+h += '<div class="coach is-done"><span class="label">' + icon('check') + (C.inCheck(pos) ? 'Checkmate' : 'Stalemate') + '</span></div>';
+} else if (mine) {
+h += '<div class="coach coach-turn"><div class="coach-top"><span>Your best move</span>' + (bookBest ? chip(bookBest.rating) + '<span class="chip r-good">Book</span>' : rows ? '<span class="chip r-best">Engine, depth ' + an.depth + '</span>' : '') + '</div>';
+if (!bestMove) h += '<p class="thinking"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Thinking…</p>';
+else {
+var bsan = C.san(pos, bestMove), reasons = [];
+if (bookBest) reasons.push(bookBest.why);
+OL.Explain.whyMove(pos, bestMove, rows).forEach(function (t) { if (reasons.indexOf(t) < 0) reasons.push(t); });
+if (bookBest && rows && rows[0] && (rows[0].from !== bestMove.from || rows[0].to !== bestMove.to) && rows[0].score - (rows.filter(function (x) { return x.from === bestMove.from && x.to === bestMove.to; })[0] || rows[0]).score > 60)
+reasons.push('The engine slightly prefers ' + C.san(pos, row(pos, rows[0])) + ' here, but the book move is the proven choice.');
+h += '<div class="coach-move">' + esc(label(k, bsan)) + '</div>' + reasons.map(function (t) { return '<p class="coach-why">' + esc(t) + '</p>'; }).join('') +
+'<p class="coach-hint">' + icon('next') + 'Play it on the board, or try any other move to see how it compares.</p>';
+}
+h += '</div>';
+if (rows && rows.length > 1) {
+h += '<div class="whatif"><h2>Other moves you could play</h2><ul>' + rows.slice(0, 6).filter(function (x) { return !bestMove || x.from !== bestMove.from || x.to !== bestMove.to; }).slice(0, 4).map(function (x) {
+var g = OL.Explain.grade(rows[0].score - x.score);
+return '<li><b>' + esc(C.san(pos, row(pos, x))) + '</b> <span class="chip r-' + g.rating + '">' + g.label + '</span></li>';
+}).join('') + '</ul></div>';
+}
+} else {
+var list = legal.map(function (m) {
+var san = C.san(pos, m), node = w.kids ? w.kids.filter(function (n) { return n.san === san; })[0] : null;
+var er = rows ? rows.filter(function (x) { return x.from === m.from && x.to === m.to; })[0] : null;
+return { m: m, san: san, node: node, er: er };
+});
+list.sort(function (a, b) {
+if (!!a.node !== !!b.node) return a.node ? -1 : 1;
+if (a.node && b.node) return w.kids.indexOf(a.node) - w.kids.indexOf(b.node);
+return (b.er ? b.er.score : -1e9) - (a.er ? a.er.score : -1e9);
+});
+h += '<div class="every"><div class="every-head"><h2>Every possible ' + sideWord(them) + ' move (' + list.length + ')</h2>' +
+(rows ? '<span class="kbd">Engine depth ' + an.depth + (an.done ? '' : ', still thinking…') + '</span>' : '<span class="kbd"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> Analysing…</span>') + '</div>' +
+'<p class="sub">Book moves first, then the rest from strongest to weakest. Click one to play it, or move a ' + sideWord(them).toLowerCase() + ' piece on the board.</p><div class="options">' +
+list.map(function (x, i) {
+var gradeHtml = x.node ? chip(x.node.rating) + '<span class="chip r-good">Book</span>' : x.er && rows ? (function () { var g = OL.Explain.grade(rows[0].score - x.er.score); return '<span class="chip r-' + g.rating + '">' + g.label + '</span>'; })() : '';
+var answer = '';
+if (x.node && x.node.replies && x.node.replies[0]) answer = 'Your answer: <b>' + esc(label(k + 1, x.node.replies[0].san)) + '</b>. ' + esc(x.node.replies[0].why);
+else if (x.er && x.er.reply) {
+var after = C.apply(pos, x.m), rm = x.er.reply, rs = C.san(after, rm);
+answer = 'Your answer: <b>' + esc(label(k + 1, rs)) + '</b>. ' + esc(OL.Explain.whyMove(after, rm, null)[0]);
+} else if (rows) answer = 'Ends the game or leaves no reply.';
+return '<button type="button" class="opt" data-i="' + legal.indexOf(x.m) + '"><span class="opt-move">' + esc(label(k, x.san)) + '</span><span class="opt-top">' + gradeHtml + '</span>' +
+'<span class="opt-why">' + (answer || 'Working out your best answer…') + '</span></button>';
+}).join('') + '</div></div>';
+}
+h += sheetHtml(w.line.map(function (x) { return x.san; }), k - 1, true);
 h += '<div class="actionbar sticky"><button class="btn" id="back" type="button"' + (k ? '' : ' disabled') + '>' + icon('back') + 'Take back</button>' +
-(best ? '<button class="btn btn-quiet" id="forme" type="button">Play it for me</button>' : '') +
-'<button class="btn" id="reset" type="button"' + (k ? '' : ' disabled') + '>' + icon('restart') + 'Restart</button></div>';
+(mine && bestMove ? '<button class="btn btn-primary" id="forme" type="button">Play the best move</button>' : '') +
+(!mine && !over ? '<button class="btn" id="likely" type="button">Play ' + (bookBest || (w.kids && w.kids[0]) ? 'the main line' : 'their best move') + '</button>' : '') +
+'<button class="btn btn-quiet" id="reset" type="button"' + (k ? '' : ' disabled') + '>' + icon('restart') + 'Restart</button></div>';
 var p = document.getElementById('p');
+if (!p) return;
+var scroll = window.scrollY;
 p.innerHTML = h;
-p.querySelectorAll('[data-pick]').forEach(function (b) { b.onclick = function () { play(+b.dataset.pick); }; });
-p.querySelectorAll('[data-swap]').forEach(function (b) { b.onclick = function () { clearTimeout(timer); path = path.slice(0, k - 1).concat([+b.dataset.swap]); msg = null; render(); auto(); }; });
-p.querySelectorAll('[data-jump]').forEach(function (b) { b.onclick = function () { clearTimeout(timer); path = path.slice(0, +b.dataset.jump); msg = null; render(); auto(); }; });
-if (best) document.getElementById('forme').onclick = function () { play(0); };
-document.getElementById('back').onclick = function () {
-clearTimeout(timer); msg = null;
-do { path.pop(); } while (path.length && path.length % 2 !== user); // back to your last decision
-render(); auto();
+window.scrollTo(0, scroll);
+p.querySelectorAll('[data-i]').forEach(function (b) { b.onclick = function () { play(legal[+b.dataset.i]); }; });
+p.querySelectorAll('[data-jump]').forEach(function (b) { b.onclick = function () { moves = moves.slice(0, +b.dataset.jump); sync(); }; });
+document.getElementById('back').onclick = function () { moves.pop(); sync(); };
+document.getElementById('reset').onclick = function () { moves = []; sync(); };
+var fm = document.getElementById('forme'); if (fm) fm.onclick = function () { play(bestMove); };
+var lk = document.getElementById('likely'); if (lk) lk.onclick = function () {
+var n = w.kids && w.kids[0];
+if (n) play({ from: C.sq(n.from), to: C.sq(n.to) }); else if (rows && rows[0]) play(row(pos, rows[0]));
 };
-document.getElementById('reset').onclick = function () { path = []; msg = null; render(); auto(); };
 }
-render(); auto();
-return function () { clearTimeout(timer); };
+render();
+return function () { alive = false; clearTimeout(timer); OL.Engine.cancel(); };
 }
 function route() {
 if (cleanup) { cleanup(); cleanup = null; }
@@ -2664,7 +3159,7 @@ if (view === 'levels') cleanup = levelsView(a);
 else if (view === 'learn') cleanup = learnView(a, +b);
 else if (view === 'quiz') cleanup = quizView(a, b);
 else if (view === 'review') cleanup = quizView(a, 'review');
-else if (view === 'explore') cleanup = exploreView(a);
+else if (view === 'explore') { var mm = rest.split('-m-'); cleanup = exploreView(mm[0], mm[1]); }
 else if (view === 'openings') cleanup = openingsView();
 else cleanup = home();
 window.scrollTo(0, 0);
