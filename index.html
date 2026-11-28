@@ -37,7 +37,7 @@ color-scheme: light;
 html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--rule-2) var(--paper); }
 body {
 margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font);
-font-size: 16px; line-height: 1.55; font-feature-settings: "tnum" 1; caret-color: var(--teal);
+font-size: 16px; line-height: 1.55; caret-color: var(--teal);
 }
 ::selection { background: var(--ink); color: var(--surface); }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
@@ -325,6 +325,9 @@ kbd { font: inherit; font-weight: 700; border: 1px solid var(--rule-2); border-b
 .cat-group td:nth-child(1) { width: 40%; } .cat-group td:nth-child(2) { width: 17%; }
 .cat-group td:nth-child(3) { width: 21%; } .cat-group td:nth-child(4) { width: 12%; } .cat-group td:nth-child(5) { width: 10%; text-align: right; }
 }
+
+.sheet td:first-child, .num, .meter + *, .mistakes, .progress-line, .c-prog { font-variant-numeric: tabular-nums; }
+#main:focus { outline: none; }
 </style>
 </head>
 <body>
@@ -2564,10 +2567,17 @@ return '<div class="result-row"><div><b>Level ' + (x.i + 1) + ', ' + esc(ls[x.i]
 }).join('') + '</div><div class="actionbar">' +
 (failed.length ? '<button class="btn btn-primary" id="again" type="button">' + icon('restart') + 'Try again</button><a class="btn" href="#learn-' + op.id + '-' + failed[0].i + '">Learn it again first</a>' : '') +
 (hasNext ? '<a class="btn btn-go" href="#learn-' + op.id + '-' + nextI + '">Next level: ' + esc(ls[nextI].name) + '</a>' : '') +
+(!failed.length ? '<button class="btn" id="retry" type="button">' + icon('restart') + (!reviewOnly && main.stars < 3 ? 'Try again for 3 stars' : 'Play it again') + '</button>' +
+(!reviewOnly ? '<a class="btn" href="#learn-' + op.id + '-' + main.i + '">Learn it again</a>' : '') : '') +
 '<a class="btn btn-quiet" href="#levels-' + op.id + '">All levels</a></div></section></div>');
 var again = document.getElementById('again');
 if (again) again.onclick = function () {
 rounds = failed.map(function (x) { return { i: x.i, review: x.review }; });
+startSession();
+};
+var retry = document.getElementById('retry');
+if (retry) retry.onclick = function () {
+rounds = S.results.map(function (x) { return { i: x.i, review: x.review }; });
 startSession();
 };
 document.getElementById('main').focus();
