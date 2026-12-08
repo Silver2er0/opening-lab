@@ -902,3 +902,20 @@ html.theme-fade, html.theme-fade body, html.theme-fade .top, html.theme-fade .pa
   .play .panel-body > .whatif { order: 3; }
   .play .panel-body > .actionbar { order: 4; }
 }
+
+/* ---------- Tempo: practice section ---------- */
+.practice { margin: 26px 0; padding: 22px 24px; border: 1px solid var(--rule); border-radius: var(--r-l); background: var(--surface); display: grid; gap: 16px; }
+.practice.is-done { border-color: color-mix(in srgb, var(--teal) 55%, var(--rule)); background: linear-gradient(135deg, color-mix(in srgb, var(--teal) 10%, var(--surface)), var(--surface) 60%); }
+.practice-head { display: grid; gap: 6px; }
+.practice-head h2 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.practice-head p { margin: 0; color: var(--ink-2); }
+.practice-badge { display: inline-flex; align-items: center; gap: 6px; width: fit-content; font-weight: 750; font-size: 14px; color: var(--teal-ink, var(--teal)); background: color-mix(in srgb, var(--teal) 14%, transparent); padding: 4px 10px 4px 8px; border-radius: 99px; }
+.practice-badge svg { width: 16px; height: 16px; }
+.practice-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.practice-opt { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border: 1px solid var(--rule-2); border-radius: var(--r-m, 12px); background: var(--paper); color: var(--ink); text-decoration: none; transition: transform .18s var(--ease), border-color .18s, box-shadow .18s; }
+.practice-opt:hover { transform: translateY(-2px); border-color: var(--teal); box-shadow: 0 10px 24px -14px rgba(23, 32, 51, .35); }
+.practice-opt strong { display: block; font-size: 17px; margin-bottom: 3px; }
+.practice-opt span span { display: block; color: var(--ink-2); font-size: 14.5px; line-height: 1.45; }
+.po-ic { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--ink); color: var(--surface); }
+.po-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 640px) { .practice { padding: 16px; } .practice-head h2 { font-size: 20px; } }
