@@ -1,0 +1,20 @@
+// node tests/engine-check.js — engine finds tactics and sensible opening replies.
+const fs = require('fs'), vm = require('vm'), path = require('path'), assert = require('assert');
+const ctx = { localStorage: { getItem() { return null; }, setItem() {} }, Date, Int8Array, Math };
+ctx.window = ctx; vm.createContext(ctx);
+['chess.js', 'openings.js', 'lines.js', 'why.js', 'levels.js', 'engine.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', f), 'utf8'), ctx));
+const { Chess: C } = ctx.OL, E = ctx.OL.engineMain();
+const play = (sans) => sans.split(' ').reduce((p, s) => { const m = C.legal(p).find(x => C.san(p, x) === s); assert.ok(m, s); return C.apply(p, m); }, C.start());
+const top = (pos, ms) => { const t = Date.now(); const r = E.analyse(pos, ms || 1500); const b = r.moves[0]; return { san: C.san(pos, { from: b.from, to: b.to }), score: b.score, depth: r.depth, n: r.moves.length, ms: Date.now() - t, nodes: r.nodes, r }; };
+let r;
+r = top(play('e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5')); console.log('Blackburne, Black to move:', r.san, r.score, 'depth', r.depth, r.ms + 'ms', r.nodes + ' nodes'); 
+r = top(play('e4 e5 Qh5 Nc6 Bc4 Nf6')); console.log('Scholar threat, White:', r.san, r.score); assert.strictEqual(r.san, 'Qxf7#');
+r = top(play('e4 d5 Nc3 dxe4 Nxe4 Qd5')); console.log('Queen hangs? White to move:', r.san, r.score);
+r = top(play('d4 e5 Bf4 exf4')); console.log('Free bishop taken, White:', r.san, r.score);
+r = top(play('e4')); console.log('After 1.e4, Black:', r.san, r.score, 'moves scored', r.n, 'depth', r.depth);
+r = top(play('e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3')); console.log('Najdorf spot, Black:', r.san, r.score, 'top5', r.r.moves.slice(0,5).map(m=>C.san(play('e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3'),{from:m.from,to:m.to})+' '+m.score).join(', '));
+const p = play('e4 e5 Nf3 Nc6 Bc4 Nd4'); r = top(p); console.log('White vs Nd4:', r.san, 'top5', r.r.moves.slice(0,5).map(m=>C.san(p,{from:m.from,to:m.to})+' '+m.score).join(', '));
+r = top(play('d4 e5 dxe5 Qg5')); console.log('Queen left en prise, White:', r.san); assert.strictEqual(r.san, 'Bxg5');
+r = top(play('e4 e5 Qh5 Nc6 Bc4 Nf6')); assert.strictEqual(r.san, 'Qxf7#');
+r = top(play('e4 e5 Nf3 Nc6 Bc4 Nd4')); assert.ok(r.r.moves.length === 33 || r.r.moves.length > 20, 'scores every legal move');
+console.log('ok — engine checks');

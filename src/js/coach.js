@@ -1,0 +1,381 @@
+/* Opening Lab coach: a chess teacher you can talk to while you practise.
+   It runs on Claude through the page's "sample" capability (the claude.ai copy of the site uses the viewer's own
+   Claude plan). Each board view tells the coach what is on the board; the coach can play lines on that board,
+   check them with the site's engine and draw arrows. Where Claude is not available the coach stays hidden. */
+window.OL = window.OL || {};
+OL.Coach = (function () {
+  var C = OL.Chess;
+  var sample = null, ready = false, ctx = null, board = null, demo = null, busy = false, abort = null;
+  var history = [], E = null, els = {};
+  var strip = function (s) { return String(s || '').replace(/[+#?!]/g, ''); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var moveLabel = function (ply, san) { var n = Math.floor(ply / 2) + 1; return ply % 2 === 0 ? n + '. ' + san : n + '… ' + san; };
+  var NAMES = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
+
+  // ---------- Positions ----------
+  function play(sans, from) {
+    var pos = from || C.start(), out = [];
+    for (var i = 0; i < sans.length; i++) {
+      var legal = C.legal(pos), want = strip(sans[i]), m = null;
+      for (var j = 0; j < legal.length; j++) if (strip(C.san(pos, legal[j])) === want) { m = legal[j]; break; }
+      if (!m) return { pos: pos, moves: out, bad: sans[i], at: i, legal: legal.map(function (x) { return C.san(pos, x); }) };
+      out.push({ m: m, san: C.san(pos, m), before: pos });
+      pos = C.apply(pos, m);
+    }
+    return { pos: pos, moves: out };
+  }
+  function fen(pos) { return OL.fen(pos).replace(/ 0 1$/, ''); }
+  function pieces(pos) {
+    var w = [], b = [];
+    pos.b.forEach(function (p, i) {
+      if (p === '.') return;
+      var t = (p.toUpperCase() === 'P' ? '' : p.toUpperCase()) + C.name(i);
+      (p === p.toUpperCase() ? w : b).push(t);
+    });
+    return 'White: ' + w.join(' ') + '\nBlack: ' + b.join(' ');
+  }
+  // The coach's own engine (Stockfish when it loads), so its checks never stop the board view's search.
+  function engine() { if (!E) E = OL.makeEngine(); return E; }
+  function evalText(score, turn) {
+    if (Math.abs(score) > 90000) return (score > 0 ? 'mate for ' : 'mate against ') + (turn === 'w' ? 'White' : 'Black');
+    var v = (score / 100).toFixed(1);
+    return (score >= 0 ? '+' : '') + v + ' for ' + (turn === 'w' ? 'White' : 'Black');
+  }
+  function topMoves(pos, ms, n) {
+    n = n || 3;
+    return engine().run(pos, ms, { multipv: n }).then(function (r) {
+      var legal = C.legal(pos);
+      return (r.moves || []).slice(0, n).map(function (x) {
+        var m = legal.filter(function (l) { return l.from === x.from && l.to === x.to; })[0];
+        var after = m ? C.apply(pos, m) : null, rep = null;
+        if (after && x.reply) { var rl = C.legal(after).filter(function (l) { return l.from === x.reply.from && l.to === x.reply.to; })[0]; if (rl) rep = C.san(after, rl); }
+        return { san: m ? C.san(pos, m) : '?', eval: evalText(x.score, pos.turn), reply: rep, depth: r.depth };
+      });
+    });
+  }
+
+  // ---------- What the board views tell the coach ----------
+  function context(o) {
+    var changed = !ctx || ctx.board !== board || ctx.op !== o.op || ctx.mode !== o.mode;
+    ctx = o; ctx.board = board;
+    if (changed) { history = []; if (els.log) paintLog(); }
+    if (els.chips) paintHead();
+    visible();
+  }
+  function current() {
+    if (!ctx) return null;
+    var r = play(ctx.sans || []), op = ctx.op && OL.OPENINGS ? OL.OPENINGS.filter(function (x) { return x.id === ctx.op; })[0] : null;
+    return { pos: r.pos, moves: r.moves, op: op, opName: ctx.openingName || (op ? op.name : 'this opening'),
+      side: ctx.userColor || (op ? op.userSide : 'white') };
+  }
+  function describe(cur) {
+    var c = ctx, pos = cur.pos, turn = pos.turn === 'w' ? 'White' : 'Black', legal = C.legal(pos);
+    var line = cur.moves.map(function (m, i) { return moveLabel(i, m.san); }).join(' ');
+    var t = 'Opening: ' + cur.opName + '. The student plays ' + (cur.side === 'black' ? 'Black' : 'White') + '.\n';
+    t += 'Screen: ' + ({ lesson: 'a lesson that shows each move with its reason', quiz: 'a quiz: the student must find the move', explore: 'free exploring of every move', punish: 'punish-the-mistake practice', drill: 'a drill of positions the student got wrong before', play: 'playing on against the computer after the lesson', fix: 'training on a mistake from the student\'s own game' }[c.mode] || c.mode) + '.\n';
+    t += 'Moves so far: ' + (line || '(start position)') + '\n';
+    t += 'FEN: ' + fen(pos) + '\n' + pieces(pos) + '\n';
+    t += turn + ' to move.' + (legal.length ? ' Legal moves: ' + legal.map(function (m) { return C.san(pos, m); }).join(' ') : ' No legal moves: the game is over.') + '\n';
+    if (c.prev) t += 'Last move ' + c.prev.san + ', lesson reason: ' + c.prev.why + '\n';
+    if (c.next) {
+      if (c.hidden) t += 'The answer the student must find (do NOT reveal it unless they ask for it straight out; give hints about the idea instead): ' + c.next.san + '. Reason: ' + c.next.why + '\n';
+      else t += 'Lesson move now' + (c.next.mine ? ' for the student' : ' for the opponent') + ': ' + c.next.san + '. Reason: ' + c.next.why + '\n';
+    }
+    if (c.played) t += 'In the student\'s real game they played ' + c.played + ' here, which was a mistake.\n';
+    if (c.note) t += c.note + '\n';
+    if (!legal.length) return Promise.resolve(t);
+    return topMoves(pos, 1500, 3).then(function (top) {
+      return t + (OL.engineName || 'Engine') + ' (side to move, depth ' + (top[0] ? top[0].depth : '?') + '): ' + top.map(function (x) { return x.san + ' (' + x.eval + (x.reply ? ', best reply ' + x.reply : '') + ')'; }).join('; ') + '\n';
+    });
+  }
+  var RULES = 'You are the chess coach inside Opening Lab, a site where a student learns chess openings move by move. ' +
+    'Teach like a kind, clear human coach. Use short, simple sentences: the student may not be a native English speaker. Answer in the language the student writes in. ' +
+    'Keep answers short: 2 to 6 sentences, then offer to show more. No headings, lists only when they really help, **bold** for moves is fine. Write moves in normal chess notation (SAN) with move numbers, like 9…Bf5 or 10.exf5.\n' +
+    'Be correct. Before you say a line wins or loses something, check it with the check_line tool (it runs Stockfish; its evaluation is from the side to move, +1.0 is about a pawn). Trust Stockfish over your own feeling about a position. Only use legal moves. ' +
+    'When a line explains the point, play it on the student\'s board with show_line (moves from the current position, at most 8), and talk about what they will see. Use draw_arrows to point at a threat, a weak square or a plan. ' +
+    'When the student asks "why not X?": check X, find the opponent\'s best answer, and explain what goes wrong (a piece is lost, the king gets unsafe, a key square or pawn is lost, time is wasted, the plan stops working). Show it on the board. If X is also good, say so honestly and say why the lesson prefers its move. ' +
+    'The lesson reasons you are given are part of the site\'s repertoire: build on them. In a quiz or drill, do not give away the hidden answer unless the student asks for it directly.';
+
+  // ---------- Tools Claude can use on the page ----------
+  function tools() {
+    return [
+      { name: 'check_line', description: 'Play moves from the current position (SAN, may be empty) and run the site chess engine on the position that results. Returns the moves played, any capture, whether it is check or mate, and Stockfish\'s best moves with their evaluation (side to move) and best replies. Use it before claiming a line wins or loses material.',
+        inputSchema: { type: 'object', properties: { moves: { type: 'array', items: { type: 'string' }, description: 'Moves in SAN from the current position, e.g. ["Bf5","exf5"]' } }, required: ['moves'] },
+        execute: function (input) {
+          var cur = current(); if (!cur) throw new Error('No board is open.');
+          var r = play(input.moves || [], cur.pos);
+          if (r.bad) return { error: 'Illegal move ' + r.bad + ' at step ' + (r.at + 1) + '.', legal_moves_there: r.legal.join(' ') };
+          var start = (ctx.sans || []).length, legal = C.legal(r.pos);
+          var out = {
+            line: r.moves.map(function (m, i) { return moveLabel(start + i, m.san); }).join(' '),
+            captures: r.moves.filter(function (m) { return m.before.b[m.m.to] !== '.'; }).map(function (m) { return m.san + ' takes a ' + NAMES[m.before.b[m.m.to].toLowerCase()]; }),
+            side_to_move: r.pos.turn === 'w' ? 'White' : 'Black',
+            game_over: legal.length ? null : (C.inCheck && C.inCheck(r.pos) ? 'checkmate' : 'stalemate'),
+            engine: OL.engineName || 'engine',
+            pieces: pieces(r.pos)
+          };
+          if (!legal.length) { out.best_moves = []; return out; }
+          return topMoves(r.pos, 2000, 3).then(function (top) { out.best_moves = top; out.engine = OL.engineName || 'engine'; return out; });
+        } },
+      { name: 'show_line', description: 'Play a line of moves on the student\'s board, one move at a time, starting from the current position. The student can step through it and then go back to their own position. Use it to show what happens.',
+        inputSchema: { type: 'object', properties: { moves: { type: 'array', items: { type: 'string' }, description: 'Moves in SAN from the current position, at most 8.' }, title: { type: 'string', description: 'A short name for the line, e.g. "What happens after 9…Bf5"' } }, required: ['moves'] },
+        execute: function (input) {
+          var cur = current(); if (!cur) throw new Error('No board is open.');
+          var r = play((input.moves || []).slice(0, 8), cur.pos);
+          if (r.bad) return { error: 'Illegal move ' + r.bad + ' at step ' + (r.at + 1) + '. Nothing was shown.', legal_moves_there: r.legal.join(' ') };
+          startDemo(cur.pos, r.moves, input.title || 'Coach line', (ctx.sans || []).length);
+          return { shown: r.moves.map(function (m, i) { return moveLabel((ctx.sans || []).length + i, m.san); }).join(' ') };
+        } },
+      { name: 'draw_arrows', description: 'Draw arrows on the board as it is shown now (the student\'s position, or the end of a line you showed). Colours: green for a good move or plan, red for a threat or mistake, blue for an idea.',
+        inputSchema: { type: 'object', properties: { arrows: { type: 'array', items: { type: 'object', properties: { from: { type: 'string' }, to: { type: 'string' }, color: { type: 'string', enum: ['green', 'red', 'blue'] } }, required: ['from', 'to'] } } }, required: ['arrows'] },
+        execute: function (input) {
+          if (!board) throw new Error('No board is open.');
+          var kind = { green: 'good', red: 'bad', blue: 'move' };
+          var arrows = (input.arrows || []).slice(0, 6).filter(function (a) { return /^[a-h][1-8]$/.test(a.from) && /^[a-h][1-8]$/.test(a.to); }).map(function (a) { return { from: C.sq(a.from), to: C.sq(a.to), kind: kind[a.color] || 'move' }; });
+          if (demo) { demo.arrows = arrows; paintDemo(); }
+          else if (board._real) { var o = Object.assign({}, board._real.opts || {}); o.arrows = arrows; board._origSet(board._real.pos, o); }
+          return { drawn: arrows.length };
+        } }
+    ];
+  }
+
+  // ---------- Showing lines on the board ----------
+  function startDemo(pos, moves, title, ply0) {
+    stopDemo(true);
+    demo = { frames: [{ pos: pos, last: null }].concat(moves.map(function (m) { return { pos: C.apply(m.before, m.m), last: m.m, san: m.san }; })), i: 0, title: title, ply0: ply0, arrows: [], timer: null };
+    paintDemo();
+    if (els.banner && narrow()) setTimeout(function () { if (demo && els.banner) els.banner.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+    var step = function () { if (!demo) return; if (demo.i < demo.frames.length - 1) { demo.i++; paintDemo(); demo.timer = setTimeout(step, 1000); } };
+    demo.timer = setTimeout(step, 700);
+  }
+  function stopDemo(silent) {
+    if (!demo) return;
+    clearTimeout(demo.timer); demo = null;
+    if (board && board._real) board._origSet(board._real.pos, board._real.opts);
+    paintEval();
+    if (!silent) paintDemo(); else if (els.demo) { els.demo.hidden = true; if (els.banner) els.banner.hidden = true; }
+  }
+  function paintDemo() {
+    if (!els.demo) return;
+    if (!demo) { els.demo.hidden = true; els.banner.hidden = true; return; }
+    var f = demo.frames[demo.i], n = demo.frames.length - 1;
+    if (board) board._origSet(f.pos, { last: f.last, arrows: demo.i === n ? demo.arrows : [], interactive: false });
+    var line = demo.frames.slice(1).map(function (x, j) { var on = j + 1 === demo.i; return '<button type="button" data-j="' + (j + 1) + '"' + (on ? ' class="on" aria-current="step"' : '') + '>' + esc(moveLabel(demo.ply0 + j, x.san)) + '</button>'; }).join('');
+    els.demo.hidden = false;
+    els.demo.innerHTML = '<div class="cc-demo-top"><strong>' + esc(demo.title) + '</strong><span>' + (demo.i ? 'Move ' + demo.i + ' of ' + n : 'Start') + '</span></div><div class="cc-demo-line">' + line + '</div>' +
+      '<div class="cc-demo-btns"><button type="button" data-d="prev" aria-label="Previous move">‹</button><button type="button" data-d="next" aria-label="Next move">›</button><button type="button" data-d="replay">Replay</button></div>';
+    els.banner.hidden = false;
+    els.bannerText.textContent = 'The coach’s line, ' + (demo.i ? 'move ' + demo.i + ' of ' + n : 'start');
+  }
+
+  // ---------- Evaluation bar (its own engine worker, so it never stops the site's own searches) ----------
+  var EV = { e: null, pos: null, t: null, score: null, depth: 0 };
+  function evalOff() { return !ctx || (!demo && (ctx.hidden || /^(quiz|drill|fix)$/.test(ctx.mode))); }
+  function paintEval() {
+    var bar = els.evalBar; if (!bar) return;
+    bar.hidden = evalOff();
+    bar.classList.toggle('flip', !!(board && board.flipped));
+    var s = EV.score, w;
+    if (s == null) { bar.setAttribute('aria-label', 'Evaluation: working it out'); return; }
+    var mate = Math.abs(s) > 90000, pawns = s / 100;
+    w = mate ? (s > 0 ? 100 : 0) : Math.round(100 / (1 + Math.exp(-pawns / 2.2)));
+    w = Math.max(4, Math.min(96, w)); if (mate) w = s > 0 ? 100 : 0;
+    var txt = mate ? 'M' : Math.abs(pawns).toFixed(1), whiteUp = s >= 0;
+    bar.querySelector('i').style.height = w + '%';
+    var b = bar.querySelector('b'), whiteEndLow = !bar.classList.contains('flip');
+    b.textContent = txt;
+    b.className = (whiteUp === whiteEndLow ? 'lo' : 'hi') + ' ' + (whiteUp ? 'w' : 'k');
+    bar.title = (OL.engineName || 'Engine') + (EV.depth ? ', depth ' + EV.depth : '') + (OL.sfStatus ? '. ' + OL.sfStatus : '');
+    bar.setAttribute('aria-label', 'Evaluation: ' + (mate ? (whiteUp ? 'White' : 'Black') + ' has a forced mate' : (Math.abs(pawns) < 0.15 ? 'equal' : (whiteUp ? 'White' : 'Black') + ' better by ' + txt)));
+  }
+  function evalPos(pos) {
+    if (!els.evalBar || evalOff()) return;
+    if (EV.pos && EV.pos.b.join('') === pos.b.join('') && EV.pos.turn === pos.turn) return;
+    EV.pos = pos;
+    clearTimeout(EV.t);
+    EV.t = setTimeout(function () {
+      if (!C.legal(pos).length) { EV.score = C.inCheck && C.inCheck(pos) ? (pos.turn === 'w' ? -100000 : 100000) : 0; paintEval(); return; }
+      if (!EV.e) EV.e = OL.makeEngine();
+      var sign = pos.turn === 'w' ? 1 : -1;
+      EV.e.analyse(pos, 2500, function (r, done) {
+        if (EV.pos !== pos) return;
+        var mv = r && r.moves && r.moves[0];
+        if (mv && (done || (r.depth || 0) >= 8)) { EV.score = sign * mv.score; EV.depth = r.depth; paintEval(); }
+      }, { multipv: 1 });
+    }, 120);
+  }
+
+  // ---------- The chat ----------
+  var AVA = '<span class="cc-ava" aria-hidden="true">♞︎</span>';
+  function md(s) {
+    return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>');
+  }
+  function aiMsg(html, live) { return '<div class="cc-row">' + AVA + '<div class="cc-msg ai' + (live ? ' live' : '') + '"><p>' + html + '</p></div></div>'; }
+  function paintLog(streaming) {
+    if (!els.log) return;
+    var h = history.map(function (t) { return t.role === 'user' ? '<div class="cc-msg me"><p>' + esc(t.content) + '</p></div>' : aiMsg(md(t.content)); }).join('');
+    if (streaming != null) h += aiMsg(streaming ? md(streaming) : '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> Thinking…', true);
+    if (!history.length && streaming == null) h = aiMsg(ctx && ctx.hidden ? 'Take your time. I won’t give the answer away, but ask me for a hint whenever you like.' : 'Ask me about any move: why it is played, why another move is worse, or what the plan is. I can play lines on your board to show you.');
+    els.log.innerHTML = h;
+    els.clear.hidden = !history.length;
+    if (history.length || streaming != null) scrollEnd();
+  }
+  function chips() {
+    var c = ctx || {}, list = [];
+    if (c.next && c.hidden) {
+      var hinted = history.some(function (t) { return t.role === 'user' && /hint/i.test(t.content); });
+      list.push(hinted ? 'Another hint' : 'Give me a hint', 'What is the idea here?');
+      if (c.prev) list.push('Why did they play ' + c.prev.san + '?');
+      list.push('Show the answer');
+      return list;
+    }
+    if (c.next) list.push('Why is ' + c.next.san + ' the move here?');
+    if (c.prev) list.push('Why did they play ' + c.prev.san + '?');
+    list.push('Why not another move?', 'What is the plan now?', 'What are the threats?');
+    return list.slice(0, 4);
+  }
+  function paintHead() {
+    if (!els.chips) return;
+    els.chips.innerHTML = chips().map(function (t) { return '<button type="button" class="cc-chip' + (t === 'Show the answer' ? ' quiet' : '') + '">' + esc(t) + '</button>'; }).join('');
+  }
+  function ask(text) {
+    text = String(text || '').trim();
+    if (!text || busy || !sample) return;
+    if (/^why not another move\?$/i.test(text)) { els.input.value = 'Why not '; els.input.focus(); return; }
+    if (/^another hint$/i.test(text)) text = 'Give me another hint, a bit more direct, but still not the answer.';
+    if (/^show the answer$/i.test(text)) text = 'Show me the answer, please, and explain it.';
+    var cur = current();
+    if (!cur) { history.push({ role: 'user', content: text }, { role: 'assistant', content: 'Open a lesson, a quiz or any board first, and then ask me about the position.' }); paintLog(); return; }
+    stopDemo();
+    busy = true; els.send.disabled = true;
+    history.push({ role: 'user', content: text, situation: '' });
+    var me = history[history.length - 1];
+    paintLog(''); paintHead();
+    describe(cur).then(function (situation) { me.situation = situation; send(); }, function () { send(); });
+  }
+  function send() {
+    var turns = history.slice(-12), input = turns.map(function (t, i) {
+      if (t.role === 'assistant') return { role: 'assistant', content: t.content };
+      var last = i === turns.length - 1;
+      return { role: 'user', content: (i === 0 ? RULES + '\n\n' : '') + (last ? 'The board now:\n' + t.situation + '\nThe student asks: ' : '') + t.content };
+    });
+    while (input.length && input[0].role !== 'user') input.shift();
+    if (input[0] && input[0].content.indexOf(RULES) !== 0) input[0].content = RULES + '\n\n' + input[0].content;
+    abort = new AbortController();
+    sample(input, { tools: tools(), modelTier: 'default', cache: false, signal: abort.signal, onText: function (x) { paintLog(x.text); } }).then(function (res) {
+      history.push({ role: 'assistant', content: (res && res.text) || '…' });
+    }).catch(function (e) {
+      var msg = e && e.code === 'rate_limited' ? 'Claude is busy right now. Wait a minute and ask again.'
+        : e && e.code === 'not_granted' ? 'The coach needs your permission to use Claude. Ask again and allow it.'
+        : e && e.name === 'AbortError' ? 'Stopped.' : 'Something went wrong talking to Claude. Try again.';
+      history.push({ role: 'assistant', content: (e && e.text ? e.text + '\n\n' : '') + msg });
+    }).then(function () { busy = false; abort = null; if (els.send) els.send.disabled = false; paintLog(); paintHead(); });
+  }
+
+  // ---------- The docked panel: the coach lives in the view's own side panel, next to the board ----------
+  function narrow() { return window.matchMedia('(max-width: 960px)').matches; }
+  function scrollEnd() {
+    if (!narrow()) { els.scroll.scrollTop = els.scroll.scrollHeight; return; }
+    var last = els.log.lastElementChild;
+    if (last) last.scrollIntoView({ block: 'nearest' });
+  }
+  function sizePanel() {
+    if (!els.panel || !els.panel.isConnected) return;
+    var pb = els.playBoard.getBoundingClientRect().height;
+    els.panel.closest('.play').style.setProperty('--cc-dock-h', els.dock.offsetHeight + 'px');
+    // phones and tablets: the page scrolls and the question box stays pinned to the bottom of the screen
+    els.panel.style.height = narrow() ? '' : Math.max(520, Math.round(pb)) + 'px';
+  }
+  function dock() {
+    var play = board.el.closest('.play'), panel = play && play.querySelector('.panel'), pb = play && play.querySelector('.play-board');
+    if (!panel || !pb) return false;
+    if (panel._cc) { els = panel._cc; return true; }
+    play.classList.add('cc-docked');
+    var scroll = document.createElement('div');
+    scroll.className = 'cc-scroll';
+    while (panel.firstChild) scroll.appendChild(panel.firstChild);
+    var thread = document.createElement('section');
+    thread.className = 'cc-thread'; thread.setAttribute('aria-label', 'Chat with the coach');
+    thread.innerHTML = '<div class="cc-thread-head"><strong>Your coach</strong><button type="button" class="cc-new">Clear chat</button></div><div class="cc-log" aria-live="polite"></div>';
+    scroll.appendChild(thread);
+    var dk = document.createElement('div');
+    dk.className = 'cc-dock';
+    var uid = 'cc-in-' + Math.random().toString(36).slice(2, 7);
+    dk.innerHTML = '<div class="cc-demo" hidden></div><div class="cc-chips" role="group" aria-label="Quick questions"></div>' +
+      '<form class="cc-form"><label class="visually-hidden" for="' + uid + '">Ask the coach</label><textarea id="' + uid + '" rows="1" placeholder="Ask why about any move…"></textarea><button type="submit" class="btn btn-go cc-send">Ask</button></form>' +
+      '<p class="cc-note">Answers come from Claude and the site engine. They can still be wrong now and then.</p>';
+    panel.appendChild(scroll); panel.appendChild(dk);
+    var banner = document.createElement('div');
+    banner.className = 'cc-banner'; banner.hidden = true;
+    banner.innerHTML = '<span></span><button type="button">Back to my position</button>';
+    pb.insertBefore(banner, pb.firstChild);
+    var frame = pb.querySelector('.board-frame'), bar = document.createElement('div');
+    bar.className = 'cc-eval'; bar.setAttribute('role', 'img'); bar.hidden = true;
+    bar.innerHTML = '<i></i><b></b>';
+    if (frame) frame.appendChild(bar);
+    els = { panel: panel, playBoard: pb, scroll: scroll, dock: dk, log: thread.querySelector('.cc-log'), clear: thread.querySelector('.cc-new'), chips: dk.querySelector('.cc-chips'), demo: dk.querySelector('.cc-demo'),
+      input: dk.querySelector('textarea'), send: dk.querySelector('.cc-send'), banner: banner, bannerText: banner.querySelector('span'), evalBar: frame ? bar : null };
+    panel._cc = els;
+    var form = dk.querySelector('form');
+    els.clear.onclick = function () { if (abort) abort.abort(); history = []; stopDemo(); paintLog(); paintHead(); };
+    form.onsubmit = function (e) { e.preventDefault(); var v = els.input.value; els.input.value = ''; els.input.style.height = ''; ask(v); };
+    els.input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+    els.input.addEventListener('input', function () { var t = els.input; t.style.height = ''; t.style.height = Math.min(120, t.scrollHeight + 2) + 'px'; });
+    els.chips.addEventListener('click', function (e) { var b = e.target.closest('.cc-chip'); if (b) ask(b.textContent); });
+    banner.querySelector('button').onclick = function () { stopDemo(); };
+    els.demo.addEventListener('click', function (e) {
+      if (!demo) return;
+      var j = e.target.closest('[data-j]'), b = e.target.closest('[data-d]');
+      if (!j && !b) return;
+      clearTimeout(demo.timer);
+      if (j) { demo.i = +j.dataset.j; return paintDemo(); }
+      var d = b.dataset.d;
+      if (d === 'prev') demo.i = Math.max(0, demo.i - 1);
+      if (d === 'next') demo.i = Math.min(demo.frames.length - 1, demo.i + 1);
+      if (d === 'replay') { var fr = demo.frames, t = demo.title, p0 = demo.ply0, ar = demo.arrows; startDemo(fr[0].pos, fr.slice(1).map(function (f, k) { return { m: f.last, san: f.san, before: fr[k].pos }; }), t, p0); demo.arrows = ar; return; }
+      paintDemo();
+    });
+    if (window.ResizeObserver) { var ro = new ResizeObserver(sizePanel); ro.observe(pb); ro.observe(dk); }
+    sizePanel();
+    paintLog(); paintHead();
+    return true;
+  }
+  function visible() {
+    var on = !!(ready && ctx && board && ctx.board === board && board.el && board.el.isConnected);
+    if (!on) { stopDemo(true); return; }
+    if (!dock()) return;
+    paintEval();
+    if (board._real) evalPos(demo ? demo.frames[demo.i].pos : board._real.pos);
+  }
+  // Every board the site makes comes through here, so the coach always knows the board on screen.
+  function attach(b) {
+    if (b._origSet) return;
+    var orig = b.set.bind(b), flip = b.flip.bind(b);
+    b._origSet = function (pos, opts) { orig(pos, opts); if (board === b && ready) evalPos(pos); };
+    b.set = function (pos, opts) {
+      var moved = !b._real || b._real.pos !== pos;
+      b._real = { pos: pos, opts: opts };
+      if (demo && board === b) return;
+      b._origSet(pos, opts);
+      if (moved && board === b && els.scroll && els.panel && els.panel.isConnected && !busy && !narrow() && document.activeElement !== els.input) els.scroll.scrollTop = 0;
+    };
+    b.flip = function (f) { flip(f); if (board === b) paintEval(); };
+    if (board !== b) { stopDemo(true); board = b; ctx = null; EV.pos = null; EV.score = null; }
+    setTimeout(visible, 0);
+  }
+  window.addEventListener('resize', function () { sizePanel(); });
+
+  // Claude is only there in the claude.ai copy of the site.
+  if (window.claude && typeof window.claude.use === 'function') {
+    OL.inClaude = true;
+    window.claude.use('sample').then(function (s) {
+      if (!s) return;
+      sample = s; ready = true;
+      document.documentElement.classList.add('cc-ready');
+      visible();
+    }).catch(function () {});
+  }
+
+  return { attach: attach, context: context, ask: ask, _play: play, _fen: fen, _describe: function () { var c = current(); return c ? describe(c) : null; }, _tools: tools,
+    _test: function (s) { sample = s; ready = true; visible(); } };
+})();

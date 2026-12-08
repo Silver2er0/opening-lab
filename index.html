@@ -327,6 +327,8 @@ kbd { font: inherit; font-weight: 700; border: 1px solid var(--rule-2); border-b
 .every .options { max-height: 560px; overflow-y: auto; padding-right: 4px; }
 .chips { display: inline-flex; gap: 6px; flex-wrap: wrap; }
 .whatif .btn { justify-self: start; white-space: normal; text-align: left; margin-top: 4px; }
+.mix-moves { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-2); line-height: 1.6; }
+.drill-mix { border-color: var(--teal); }
 .extra-drills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 28px 0 8px; }
 .drill { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r-m); background: var(--surface); color: inherit; text-decoration: none; }
 .drill strong { font-size: 1.05rem; }
@@ -699,6 +701,79 @@ color-scheme: dark;
 [data-theme="dark"] .mx-fix p { color: var(--ink-2); }
 [data-theme="dark"] .mx-card-num { background: #26324A; color: var(--ink); }
 [data-theme="dark"] .mx-card-num span { color: var(--ink-2); }
+.play.cc-docked .play-board { padding-left: 26px; }
+.play.cc-docked .panel { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 0; height: 640px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-l); box-shadow: var(--shadow); overflow: hidden; }
+.play.cc-docked .panel h1 { font-size: clamp(22px, 2.2vw, 30px); }
+.play.cc-docked .coach { box-shadow: none; padding: 18px; }
+.play.cc-docked .actionbar.sticky { position: sticky; bottom: 0; background: var(--surface); backdrop-filter: none; padding: 10px 0; margin: 0; z-index: 2; box-shadow: 0 -1px 0 var(--rule), 0 -14px 14px -10px var(--surface); }
+.cc-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px; display: grid; gap: 16px; align-content: start; }
+.cc-thread { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--rule); padding-top: 14px; }
+.cc-log { display: flex; flex-direction: column; gap: 18px; }
+.cc-msg.me + .cc-row, .cc-row + .cc-msg.me { margin-top: 4px; }
+.cc-thread-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 32px; }
+.cc-thread-head strong { font-size: 15px; }
+.cc-new { font: inherit; font-size: 14px; font-weight: 600; border: 0; background: none; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 32px; padding: 0 4px; }
+.cc-new:hover { color: var(--ink); }
+.cc-row { display: flex; gap: 10px; align-items: flex-start; }
+.cc-ava { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font-size: 21px; line-height: 1; }
+[data-theme="dark"] .cc-ava { color: #12161F; }
+.cc-msg { padding: 10px 13px; border-radius: 14px; font-size: 15.5px; line-height: 1.55; min-width: 0; }
+.cc-msg p { margin: 0; } .cc-msg p + p { margin-top: 8px; }
+.cc-msg.me { align-self: flex-end; max-width: 85%; background: var(--ink); color: var(--surface); border-bottom-right-radius: 4px; }
+.cc-msg.ai { flex: 1; background: var(--paper); border-top-left-radius: 4px; }
+.cc-msg.live { opacity: .92; }
+.cc-dock { flex: none; display: grid; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--rule); background: var(--surface); }
+.cc-demo { padding: 10px 12px; background: var(--blue-bg); border-radius: 12px; display: grid; gap: 8px; }
+.cc-demo[hidden] { display: none; }
+.cc-demo-top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; align-items: baseline; }
+.cc-demo-top span { color: var(--ink-2); white-space: nowrap; }
+.cc-demo-line { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.cc-demo-line button { font: inherit; font-weight: 600; font-size: 14.5px; font-variant-numeric: tabular-nums; border: 0; background: transparent; color: var(--ink); border-radius: 7px; padding: 2px 7px; min-height: 30px; cursor: pointer; }
+.cc-demo-line button.on { background: var(--ink); color: var(--surface); }
+.cc-demo-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.cc-demo-btns button { font: inherit; font-weight: 700; min-height: 38px; min-width: 44px; border-radius: 10px; border: 1px solid var(--rule-2); background: var(--surface); color: var(--ink); cursor: pointer; padding: 0 12px; }
+.cc-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.cc-chip { font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--rule-2); background: var(--surface); color: var(--ink); border-radius: 99px; padding: 6px 12px; min-height: 36px; cursor: pointer; text-align: left; }
+.cc-chip:hover { border-color: var(--ink-2); }
+.cc-chip.quiet { border-style: dashed; background: transparent; color: var(--ink-2); }
+.cc-form { display: flex; gap: 8px; align-items: flex-end; }
+.cc-form textarea { flex: 1; min-width: 0; resize: none; font: inherit; font-size: 16px; padding: 11px 12px; border: 1px solid var(--rule-2); border-radius: 12px; background: var(--surface); color: var(--ink); min-height: 46px; max-height: 120px; line-height: 1.4; }
+.cc-send { min-height: 46px; }
+.cc-note { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+.cc-banner { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; padding: 4px 5px 4px 14px; background: var(--ink); color: var(--surface); border-radius: 12px; font-weight: 600; font-size: 15px; }
+.cc-banner[hidden] { display: none; }
+.cc-banner { scroll-margin-top: 72px; }
+.cc-banner button { font: inherit; font-weight: 700; font-size: 15px; background: var(--surface); color: var(--ink); border: 0; border-radius: 9px; min-height: 36px; padding: 0 14px; cursor: pointer; white-space: nowrap; }
+.cc-eval { position: absolute; right: 100%; top: 0; bottom: 0; width: 18px; margin-right: 8px; border-radius: 6px; overflow: hidden; background: #2A2F3A; }
+.cc-eval[hidden] { display: none; }
+.cc-eval i { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: #F4F5F1; transition: height .4s ease; }
+.cc-eval.flip i { top: 0; bottom: auto; }
+.cc-eval b { position: absolute; left: 0; right: 0; text-align: center; font-size: 9.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.cc-eval b.lo { bottom: 5px; } .cc-eval b.hi { top: 5px; }
+.cc-eval b.w { color: #172033; } .cc-eval b.k { color: #F4F5F1; }
+@media (max-width: 960px) {
+.play.cc-docked .panel { position: static; height: auto !important; overflow: visible; }
+.cc-scroll { overflow: visible; }
+.cc-dock { position: sticky; bottom: 0; z-index: 6; border-radius: 0 0 var(--r-l) var(--r-l); box-shadow: 0 -8px 18px -10px rgba(23,32,51,.25); padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+.play.cc-docked .actionbar.sticky { bottom: var(--cc-dock-h, 0px); }
+.cc-row, .cc-msg { scroll-margin-bottom: calc(var(--cc-dock-h, 0px) + 12px); }
+}
+@media (max-width: 640px) {
+.play.cc-docked .play-board { padding-left: 14px; }
+.cc-eval { width: 8px; margin-right: 5px; border-radius: 4px; }
+.cc-eval b { display: none; }
+.cc-scroll { padding: 12px 14px; gap: 12px; }
+.cc-dock { padding: 8px 10px 10px; }
+.cc-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.cc-chips::-webkit-scrollbar { display: none; }
+.cc-chip { flex: none; white-space: nowrap; }
+.cc-note { display: none; }
+.cc-banner { font-size: 14px; }
+}
+.board-tools .sound-btn { margin-left: auto; }
+.next-hint { margin: 0; color: var(--ink-2); font-size: 15px; }
+.board-tools .kbd { flex: 1 1 0; min-width: 0; }
+.board-tools .btn { flex: none; }
 </style>
 </head>
 <body>
@@ -895,7 +970,7 @@ lines: [
 ] },
 { name: "Punish …Nxd5", after: "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5", moves: [
 ["Nxd5", "blunder", "A mistake: the knight on d5 is loose and f7 is exposed again."],
-["d4", "best", "Strongest: open the centre while Black's king is still stuck there."],
+["d4", "good", "Open the centre while Black's king is still stuck there (the Lolli Attack). Stockfish rates 6.Nxf7, the Fried Liver, a bit higher, but 6.d4 also keeps a clear edge and puts your own king in less danger."],
 ] },
 { name: "Fried Liver Attack", after: "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5", moves: [
 ["Nxf7", "gambit", "The Fried Liver: sacrifice the knight to drag Black's king out."],
@@ -915,7 +990,7 @@ lines: [
 ["Nd4", "trap", "Trap alert! e5 looks free — but it's the Blackburne–Shilling trap."],
 ["Nxd4", "best", "Correct: just trade knights."],
 ["exd4", "best", "Black recaptures."],
-["c3", "best", "Hit d4. You get the centre and a lead in development."],
+["O-O", "best", "Castle. You are ahead in development and Black's d4 pawn is a target: later c3 or Re1 and d3 hit it. Stockfish rates this about +1.3 for you, clearly better than 5.c3."],
 ] },
 { name: "Blackburne Trap: the mistake", after: "e4 e5 Nf3 Nc6 Bc4 Nd4", moves: [
 ["Nxe5", "blunder", "Greedy! This walks into the trap."],
@@ -942,7 +1017,7 @@ lines: [
 ["d4", "best", "Take the centre and develop fast with Bd3, O-O and c4."],
 ] },
 { name: "Petrov: punish the copycat", after: "e4 e5 Nf3 Nf6 Nxe5", moves: [
-["Nxe4", "blunder", "Copying you is a mistake here!"],
+["Nxe4", "dubious", "Copying you is a mistake here! After 4.Qe2 Stockfish rates you clearly better (about +0.8)."],
 ["Qe2", "best", "The queen lines up on the e-file. If Black's knight leaves e4, Nc6+ is a discovered check that wins the queen."],
 ] },
 { name: "Italian Game", after: "e4", moves: [
@@ -990,7 +1065,7 @@ lines: [
 ["Bb5+", "good", "White avoids the main lines."],
 ["Bd7", "best", "Block with the bishop and offer a trade."],
 ["Bxd7+", "best", "White trades."],
-["Qxd7", "best", "Plan …Nc6, …Nf6, …e6 — easy and comfortable."],
+["Qxd7", "best", "Plan …Nc6, …Nf6, …e6 — easy and solid. White keeps only a small edge."],
 ] },
 { name: "Alapin", after: "e4 c5", moves: [
 ["c3", "good", "The Alapin: White wants d4 backed by a pawn."],
@@ -1040,7 +1115,7 @@ lines: [
 { name: "Elephant Trap: the mistake", after: "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5", moves: [
 ["Nxd5", "blunder", "The Elephant Trap! Grabbing the pawn loses a piece."],
 ["Nxd5", "best", "Black gives up the queen on purpose…"],
-["Bxd8", "blunder", "You take the queen…"],
+["Bxd8", "best", "You take the queen… but the mistake was 6.Nxd5 a move ago. Now the trap springs."],
 ["Bb4+", "best", "…and Black checks."],
 ["Qd2", "only", "The only move."],
 ["Bxd2+", "best", "Black takes your queen back."],
@@ -1060,7 +1135,7 @@ lines: [
 ["a4", "best", "Attack the b5 pawn that holds c4."],
 ["c6", "good", "Black defends b5."],
 ["axb5", "best", "Take."],
-["cxb5", "best", "The long diagonal is now open."],
+["cxb5", "blunder", "This natural recapture is the real mistake: it opens the long diagonal to the a8 rook. After Qf3, Stockfish rates White as winning (more than +5)."],
 ["Qf3", "best", "The queen hits the a8 rook. …Bb7 just loses the bishop. You win material."],
 ] },
 { name: "Slav Defence", after: "d4 d5 c4", moves: [
@@ -1127,7 +1202,7 @@ lines: [
 ["Qxd8+", "best", "Trade queens: the famous Berlin endgame. Black can no longer castle, and you have the healthy kingside pawn majority."]
 ] },
 { name: "Steinitz Defence", after: "e4 e5 Nf3 Nc6 Bb5", moves: [
-["d6", "dubious", "Solid but cramped: Black defends e5 with a pawn."],
+["d6", "good", "Solid but a little passive: Black defends e5 with a pawn."],
 ["d4", "best", "Hit the centre right away."],
 ["Bd7", "best", "Black breaks the pin on the c6 knight."],
 ["Nc3", "best", "Develop and keep the pressure on e5. You have more space and an easy game."]
@@ -1175,7 +1250,7 @@ lines: [
 { name: "Kieseritzky Gambit", moves: [
 ["e4", "best", "Grabs the centre."],
 ["e5", "best", "Black claims the centre too."],
-["f4", "gambit", "Offer a pawn to open the f-file and win the centre with d4."],
+["f4", "gambit", "Offer a pawn to open the f-file and win the centre with d4. Stockfish rates the King's Gambit about −0.5 for you, so it is a fighting choice rather than the safest one: you get quick play in return."],
 ["exf4", "best", "Black accepts the pawn."],
 ["Nf3", "best", "Stop …Qh4+ and prepare d4."],
 ["g5", "good", "Black defends the extra pawn on f4."],
@@ -1358,7 +1433,7 @@ lines: [
 ["Bd3", "best", "White's bishop eyes h7."],
 ["Nc6", "best", "Develop and pressure d4."],
 ["c3", "best", "White supports d4."],
-["Nf6", "best", "Plan: …Bg4, …e6 and …Bd6 — equal and comfortable."]
+["Nf6", "best", "Plan: …Bg4, …e6 and …Bd6 — close to equal and easy to play."]
 ] }
 ]
 },
@@ -1368,7 +1443,7 @@ intro: "Challenge e4 on move one. Simple plans, few surprises, and you choose th
 lines: [
 { name: "Main line …Qa5", moves: [
 ["e4", "good", "White's most popular first move."],
-["d5", "best", "The Scandinavian: challenge e4 immediately."],
+["d5", "best", "The Scandinavian: challenge e4 immediately. Stockfish gives White a small edge here (as it does in most defences), but the lines are easy to learn."],
 ["exd5", "best", "White takes."],
 ["Qxd5", "best", "Recapture with the queen."],
 ["Nc3", "best", "White gains time by attacking your queen."],
@@ -1418,7 +1493,7 @@ lines: [
 ["f3", "good", "The Sämisch: rock-solid e4, planning Be3, Qd2 and O-O-O."],
 ["O-O", "best", "Castle."],
 ["Be3", "best", "White develops."],
-["e5", "best", "Strike the centre the same way."]
+["c5", "best", "Hit d4 at once. Stockfish's top choice (about −0.3, close to equal): if the centre opens, your g7 bishop bites down the long diagonal. The older 6…e5 lets White close the centre with an edge (about −0.9)."]
 ] },
 { name: "Fianchetto Variation", after: "d4 Nf6 c4 g6", moves: [
 ["Nf3", "good", "White keeps it flexible."],
@@ -1542,9 +1617,11 @@ lines: [
 ] },
 { name: "Against f4", after: "e4 g6 d4 Bg7 Nc3 d6", moves: [
 ["f4", "good", "White builds a big centre."],
-["c6", "best", "Prepare …d5 or …b5."],
+["a6", "best", "Stockfish's choice: prepare …b5 and …Bb7, so you can attack White's big centre from the side."],
 ["Nf3", "best", "White develops."],
-["Bg4", "best", "Pin the knight. Plan: …Qb6 and …Nd7."]
+["b5", "best", "Grab queenside space."],
+["Bd3", "best", "White develops and guards e4."],
+["Nd7", "best", "Develop the knight. Next …Bb7 and …c5 to hit d4. White has more space (Stockfish about +0.7), so stay patient and strike at the centre."]
 ] }
 ]
 },
@@ -1631,7 +1708,7 @@ lines: [
 ["Bd6", "best", "Challenge White's best bishop. Trading it removes White's most active piece. The position is equal and easy to play."]
 ] },
 { name: "Trap: don't copy White", after: "e4 e5 Nf3 Nf6 Nxe5", moves: [
-["Nxe4", "blunder", "Copying White looks natural, but now your knight is on the same file as your king."],
+["Nxe4", "dubious", "Copying White looks natural, but now your knight is on the same file as your king. Stockfish: after 4.Qe2 White is clearly better (about +0.8)."],
 ["Qe2", "best", "The queen lines up on the e-file. If your e4 knight moves, White's queen gives a discovered check."],
 ["Nf6", "blunder", "This retreat loses the queen."],
 ["Nc6+", "best", "A discovered check from the queen, and the knight attacks your queen on d8. You lose the queen. Remember: kick the knight with 3…d6 first."]
@@ -1757,7 +1834,7 @@ lines: [
 ["exd5", "best", "Recapture."],
 ["Nxd5", "blunder", "White grabs the pawn — and falls for it."],
 ["Nxd5", "best", "Give up your queen on purpose."],
-["Bxd8", "blunder", "White takes the queen."],
+["Bxd8", "best", "White takes the queen. The real mistake was 6.Nxd5 a move ago; now the trap springs."],
 ["Bb4+", "best", "Check!"],
 ["Qd2", "only", "White's only move."],
 ["Bxd2+", "best", "Take the queen back."],
@@ -1975,9 +2052,9 @@ lines: [
 ["Nc3", "best", "White develops."],
 ["Nf6", "best", "Develop and hold e4."],
 ["Bg5", "best", "White pins."],
-["e6", "best", "Solid."],
-["Nxe4", "best", "White wins the pawn back."],
-["Be7", "best", "Develop. Plan: …O-O, …d5 or …b6."]
+["g6", "best", "Fianchetto: the bishop goes to g7, and you keep the extra pawn for now. Stockfish's choice, about equal. The older 4…e6 lets 5.Nxe4 win the pawn back with an easy game for White."],
+["f3", "best", "White offers more material to open lines."],
+["d5", "best", "Hold e4 with a pawn and claim the centre. If 6.fxe4, take back with the knight (6…Nxe4): Stockfish rates that clearly better than 6…dxe4."]
 ] }
 ]
 },
@@ -2167,7 +2244,7 @@ id: "bird", name: "Bird's Opening", userSide: "white", moves: "1. f4",
 intro: "Control e5 from the side and build a kingside attack. Know From's Gambit and you're ready.",
 lines: [
 { name: "Main line", moves: [
-["f4", "best", "Bird's Opening: control e5."],
+["f4", "good", "Bird's Opening: control e5 from the side. Stockfish rates 1.e4 and 1.d4 a little higher, but 1.f4 is fully playable and leads to the kind of game you want."],
 ["d5", "best", "Black takes the centre."],
 ["Nf3", "best", "Develop."],
 ["Nf6", "best", "Black develops."],
@@ -2218,7 +2295,7 @@ petrov: [
 ["bxc3", "best", "White recaptures towards the centre."],
 ["Bg4", "best", "Pin the f3 knight and develop with pressure on d4."],
 ["Rb1", "best", "White's rook attacks b7 on the open b-file."],
-["Rb8", "best", "Guard b7 calmly. Next you castle with a comfortable position."],
+["Rb8", "best", "Guard b7 calmly. Next you castle with a solid position; Stockfish gives White only a small edge, as usual in the Petrov."],
 ["Re1", "best", "White puts the other rook on the e-file."],
 ["O-O", "best", "Castle. Your king is safe and your pieces are well placed."]
 ] },
@@ -2276,11 +2353,7 @@ petrov: [
 ["O-O", "best", "White castles."],
 ["Bd6", "best", "Develop actively. The bishop eyes h2 and White's kingside."],
 ["c4", "best", "White strikes at d5."],
-["c6", "best", "Support d5 with another pawn so your knight keeps its post."],
-["Nc3", "best", "White challenges your knight."],
-["Nxc3", "best", "Trade the knights."],
-["bxc3", "best", "White recaptures."],
-["O-O", "best", "Castle. Your pieces are well placed and the position is equal."]
+["O-O", "best", "Castle first. Stockfish rates the position close to equal. Avoid 7…c6 8.Nc3 Nxc3? because 9.dxc3! frees White's c1 bishop and opens the d-file against d5, and Stockfish then gives White a clear edge."]
 ] },
 { name: "Cochrane Gambit: 4.Nxf7", after: "e4 e5 Nf3 Nf6 Nxe5 d6", moves: [
 ["Nxf7", "gambit", "White gives up the knight to expose your king."],
@@ -2288,11 +2361,13 @@ petrov: [
 ["d4", "best", "White grabs the centre to open lines against your king."],
 ["c5", "best", "Hit d4 at once. Opening the position helps the side with more pieces: you."],
 ["dxc5", "best", "White opens the d-file."],
-["Nc6", "best", "Develop with tempo. Your pieces come out fast."],
-["Bc4+", "best", "White checks on the a2-g8 diagonal."],
-["Be6", "best", "Block the check and develop. Trading bishops reduces White's attackers."],
-["Bxe6+", "best", "White trades."],
-["Kxe6", "best", "Recapture. Your king looks exposed, but White has no pieces left to attack it. Next …Kf7 and …Be7 tidy up, and you stay a piece up."]
+["d5", "best", "Grab the centre and open lines for your pieces. Stockfish's choice: about +1.9 for you, much more than 6…Nc6."],
+["e5", "best", "White kicks your f6 knight."],
+["Ne4", "best", "Jump to the strong e4 square instead of retreating."],
+["Nd2", "best", "White challenges the knight."],
+["Nxd2", "best", "Trade it off. Fewer White attackers means a safer king for you."],
+["Bxd2", "best", "White recaptures."],
+["Bxc5", "best", "Win the pawn back and develop. You are a piece up for a pawn with an easy game: Stockfish about +1.7. Next …Nc6 and …Kg8 or …Rf8."]
 ] },
 { name: "Cochrane Gambit: 5.Nc3", after: "e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7 Kxf7", moves: [
 ["Nc3", "good", "White develops quickly and plans Bc4+ and d4."],
@@ -2446,7 +2521,11 @@ petrov: [
 ["e5", "best", "White kicks your other knight."],
 ["Ng8", "best", "Go back home. It looks passive, but you are a whole piece up and White's pawns will become targets."],
 ["Bc4", "best", "White develops and eyes f7."],
-["d6", "best", "Hit the e5 pawn and open the c8 bishop. Next …Be6 or …dxe5 breaks White's centre, and the extra piece decides."]
+["d5", "best", "Give a pawn back to open lines: your pieces come out fast and the extra piece starts to count. Stockfish: about +1.9 for you, clearly better than 7…d6."],
+["Bxd5", "best", "White takes the pawn."],
+["N8e7", "best", "Develop with tempo: the knight hits the d5 bishop."],
+["Bg5", "best", "White pins the knight."],
+["c6", "best", "Kick the bishop away. You are a piece for two pawns up and will finish developing with …Qb6 or …h6. Stockfish: about +2."]
 ] },
 { name: "3.Bc4: 4.Nc3", after: "e4 e5 Nf3 Nf6", moves: [
 ["Bc4", "good", "White ignores e4 and develops towards f7."],
@@ -2476,8 +2555,11 @@ petrov: [
 ["Nxe5+", "best", "White checks and wins a pawn back."],
 ["Kg8", "best", "Hide the king on g8. Your pieces will soon defend it."],
 ["Qh5", "best", "White threatens Qf7 mate."],
-["g6", "best", "Block the queen and stop the mate."],
-["Nxg6", "best", "White sacrifices again: if you take at once, Qxg6+ and Qxe4 win the knight back."],
+["Qe7", "best", "Guard f7 with the queen, which also hits the e5 knight. White has no attack left and you are a piece up: Stockfish about +6.5."]
+] },
+{ name: "Punish 4.Bxf7+: 6…g6", after: "e4 e5 Nf3 Nf6 Bc4 Nxe4 Bxf7+ Kxf7 Nxe5+ Kg8 Qh5", moves: [
+["g6", "good", "Block the queen and stop the mate. It also wins, but 6…Qe7 is simpler."],
+["Nxg6", "dubious", "White sacrifices again: if you take at once, Qxg6+ and Qxe4 win the knight back. (7.Qf3 would hold out longer.)"],
 ["Nf6", "best", "First move the knight away with tempo on the queen. Only then take on g6."],
 ["Qg5", "best", "The queen keeps hitting g6."],
 ["hxg6", "best", "Now take. Your knight is safe on f6, so White can't win it back."],
@@ -2586,7 +2668,7 @@ petrov: [
 ["d4", "good", "White opens the centre."],
 ["exd4", "best", "Take the pawn."],
 ["Nf3", "best", "White develops and attacks d4."],
-["d5", "best", "Hit back in the centre."],
+["d5", "good", "Hit back in the centre. Stockfish rates 4…Nxe4 (taking the pawn) a little higher, but 4…d5 is simpler and keeps the game close to equal."],
 ["exd5", "best", "White takes."],
 ["Bb4+", "best", "Develop with check."],
 ["c3", "best", "White blocks the check."],
@@ -2643,7 +2725,13 @@ petrov: [
 ["Bg7", "best", "Fianchetto and get ready to castle."],
 ["Nbc3", "best", "White develops."],
 ["d6", "best", "Solid. You are ahead in development, and White's queen is in the way of its own knights."]
-] }
+] },
+{ name: "3.d4: 5.dxe5", after: "e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 d5", moves: [
+["dxe5", "good", "White takes on e5 with the pawn instead of the knight."],
+["Nc5", "best", "Stockfish's choice: the knight steps back to c5 and offers to trade White's strong d3 bishop."],
+["Be2", "best", "White keeps the bishop."],
+["Be7", "best", "Develop and get ready to castle. Next …O-O and …c6 or …Nc6. Stockfish: about equal."]
+] },
 ],
 modern: [
 { name: "…a6: 6.Bd3", after: "e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 b5", moves: [
@@ -2726,9 +2814,9 @@ modern: [
 ["Nc3", "good", "White develops first."],
 ["Bg7", "best", "Bishop to the long diagonal."],
 ["f4", "good", "White grabs kingside space."],
-["d6", "best", "Control e5."],
+["c5", "best", "Hit d4 at once: your c5 pawn and g7 bishop work together, and White has not played d4 yet. Stockfish's choice: about +0.2 for you (3…d6 gives White a small edge)."],
 ["Nf3", "best", "White develops."],
-["c5", "best", "Hit d4 before White takes it: your bishop and pawn work together."]
+["Nc6", "best", "Develop and control d4. Next …e6 and …Nge7, or …d6. Stockfish: about +0.2 for you."]
 ] },
 { name: "Against 2.Nf3", after: "e4 g6", moves: [
 ["Nf3", "good", "White develops."],
@@ -2740,7 +2828,7 @@ modern: [
 ] },
 { name: "Against 2.f4", after: "e4 g6", moves: [
 ["f4", "good", "White grabs space."],
-["Bg7", "best", "Bishop to the long diagonal."],
+["Bg7", "good", "Bishop to the long diagonal."],
 ["Nf3", "best", "White develops."],
 ["d6", "best", "Control e5."],
 ["d4", "best", "White builds a big centre."],
@@ -2860,33 +2948,29 @@ modern: [
 ["d5", "best", "White closes the centre."],
 ["Ne7", "best", "Knight to the kingside. Plan: …Nh6 and …f5."]
 ] },
-{ name: "Sämisch: 7.d5", after: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5", moves: [
-["d5", "good", "White closes the centre."],
-["c6", "best", "Hit the d5 pawn and open the c-file."],
-["Qd2", "best", "White develops."],
-["cxd5", "best", "Trade."],
-["cxd5", "best", "White recaptures."],
-["a6", "best", "Prepare …b5, or …Nbd7-c5."]
+{ name: "Sämisch: 7.d5", after: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5", moves: [
+["d5", "good", "White closes the centre and gains space."],
+["e6", "best", "Challenge the d5 pawn at once, Benoni style."],
+["Qd2", "best", "White develops and connects."],
+["exd5", "best", "Open the e-file."],
+["cxd5", "best", "White recaptures with the pawn."],
+["a6", "best", "Prepare …b5 to grab space on the queenside. Next …Re8 hits e4. Stockfish: close to equal."]
 ] },
-{ name: "Sämisch: 7.Nge2", after: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5", moves: [
-["Nge2", "good", "White keeps the tension."],
-["c6", "best", "Prepare …b5 or …exd4."],
-["Qd2", "best", "White develops."],
-["Nbd7", "best", "Develop and support e5."],
-["d5", "best", "White closes the centre."],
-["cxd5", "best", "Trade."],
-["cxd5", "best", "White recaptures."],
-["a6", "best", "Prepare …b5 and …Nc5."]
+{ name: "Sämisch: 7.Nge2", after: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5", moves: [
+["Nge2", "good", "White keeps the tension and defends d4 again."],
+["cxd4", "best", "Take first, so White must recapture with a piece."],
+["Nxd4", "best", "White recaptures."],
+["Nc6", "best", "Develop and hit the d4 knight."],
+["Qd2", "best", "White defends and prepares to castle long."],
+["Qa5", "best", "Stockfish's choice: the queen pins the c3 knight and eyes a2 and the open c-file."]
 ] },
-{ name: "Sämisch: queen trade", after: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5", moves: [
-["dxe5", "good", "White trades."],
-["dxe5", "best", "Recapture."],
+{ name: "Sämisch: 7.dxc5", after: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5", moves: [
+["dxc5", "good", "White takes the pawn."],
+["dxc5", "best", "Recapture and open the d-file."],
 ["Qxd8", "best", "Queens come off."],
-["Rxd8", "best", "Recapture."],
-["Nd5", "best", "White jumps in."],
-["Nxd5", "best", "Take it."],
-["cxd5", "best", "White recaptures."],
-["c6", "best", "Undermine d5. The ending is fine for you."]
+["Rxd8", "best", "Recapture with the rook, straight onto the open file."],
+["Bxc5", "best", "White wins a pawn."],
+["Nc6", "best", "Develop. You are a pawn down, but far ahead in development and your g7 bishop hits b2 and c3. Stockfish: about equal."]
 ] },
 { name: "Four Pawns Attack", after: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6", moves: [
 ["f4", "good", "Four pawns in the centre: big, but loose."],
@@ -3179,7 +3263,7 @@ modern: [
 ["c3", "best", "Open the c-file. Black's d4 pawn is weak."]
 ] },
 { name: "Cozio 3…Nge7", after: "e4 e5 Nf3 Nc6 Bb5", moves: [
-["Nge7", "dubious", "An odd move."],
+["Nge7", "good", "The Cozio: rare but playable."],
 ["O-O", "best", "Castle."],
 ["g6", "best", "Black fianchettoes."],
 ["c3", "best", "Prepare d4."],
@@ -3195,7 +3279,7 @@ modern: [
 ["Bg5", "best", "Development with tempo."]
 ] },
 { name: "Smyslov 3…g6", after: "e4 e5 Nf3 Nc6 Bb5", moves: [
-["g6", "dubious", "Black fianchettoes."],
+["g6", "good", "Black fianchettoes."],
 ["c3", "best", "Prepare d4."],
 ["a6", "best", "Ask the bishop."],
 ["Ba4", "best", "Keep it."],
@@ -3239,7 +3323,7 @@ modern: [
 { name: "Norwegian 4…b5 and …Na5", after: "e4 e5 Nf3 Nc6 Bb5 a6 Ba4", moves: [
 ["b5", "good", "Black chases the bishop at once."],
 ["Bb3", "best", "Retreat."],
-["Na5", "dubious", "Black goes after the bishop."],
+["Na5", "good", "Black goes after the bishop."],
 ["O-O", "best", "Castle. Don't worry about the bishop."],
 ["d6", "best", "Black guards e5."],
 ["d4", "best", "Open the centre while Black's pieces are on the edge."],
@@ -3334,9 +3418,6 @@ OL.WHY.modern = {
 "e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 b5 Bd3 Nd7 Nf3 Bb7 O-O": "White castles short, so a pawn storm with h4 is less likely now.",
 "e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 b5 Bd3 Nd7 Nf3 Bb7 O-O c5": "The key break: hit d4 with a pawn. If d4 falls or White must push d5, your two bishops come to life. Follow with …Ngf6, …O-O and …Rc8.",
 "e4 g6 d4 Bg7 Nc3 d6 f4": "The Austrian-style setup: three pawns in the centre. It looks scary, but every pawn that moves forward leaves squares behind it, and your bishop already eyes d4.",
-"e4 g6 d4 Bg7 Nc3 d6 f4 c6": "Flexible: …c6 supports a later …d5 or …b5 and gives your queen the b6 square to attack d4 and b2. You avoid …Nf6 for now because e5 would kick it.",
-"e4 g6 d4 Bg7 Nc3 d6 f4 c6 Nf3": "White develops and supports d4 and e5.",
-"e4 g6 d4 Bg7 Nc3 d6 f4 c6 Nf3 Bg4": "Pin the knight that guards d4. With …Qb6 next you put more pressure on d4 and b2, and …Bxf3 can remove a key defender at the right moment.",
 "e4 g6 d4 Bg7 Nc3 d6 Nf3": "The calm Classical line. White develops normally and does not try to attack straight away.",
 "e4 g6 d4 Bg7 Nc3 d6 Nf3 Nf6": "Against a quiet setup you can develop the knight with pressure on e4. The game becomes a Pirc Defence, which your g7 bishop suits perfectly.",
 "e4 g6 d4 Bg7 Nc3 d6 Nf3 Nf6 Be2": "White develops calmly and prepares to castle.",
@@ -3392,9 +3473,6 @@ OL.WHY.modern = {
 "e4 g6 Nc3": "White develops before choosing a pawn setup. It may play d4, f4 or a closed Sicilian-style setup.",
 "e4 g6 Nc3 Bg7": "The bishop goes to its home on the long diagonal.",
 "e4 g6 Nc3 Bg7 f4": "White grabs kingside space, like a Grand Prix Attack.",
-"e4 g6 Nc3 Bg7 f4 d6": "Stop e5 and keep your bishop's line open.",
-"e4 g6 Nc3 Bg7 f4 d6 Nf3": "White develops and controls d4 and e5.",
-"e4 g6 Nc3 Bg7 f4 d6 Nf3 c5": "White has not played d4 yet, so take control of d4 yourself. Your c5 pawn and g7 bishop both hit d4, and …Nc6 comes next.",
 "e4 g6 Nf3": "White develops first. It usually comes back to the main lines after d4.",
 "e4 g6 Nf3 Bg7": "The bishop goes to the long diagonal.",
 "e4 g6 Nf3 Bg7 d4": "White takes the centre.",
@@ -3402,7 +3480,7 @@ OL.WHY.modern = {
 "e4 g6 Nf3 Bg7 d4 d6 Nc3": "White develops and protects e4.",
 "e4 g6 Nf3 Bg7 d4 d6 Nc3 Nf6": "Hit e4. This is the same position as the Classical line, so you already know the plan.",
 "e4 g6 f4": "White grabs kingside space before d4.",
-"e4 g6 f4 Bg7": "The bishop goes to the long diagonal, aiming at the queenside and the centre.",
+"e4 g6 f4 Bg7": "The bishop goes to the long diagonal, aiming at the queenside and the centre. Stockfish actually prefers 2…d5, hitting e4 at once (about +0.2 for you, against −0.5 after 2…Bg7), but 2…Bg7 keeps the normal Modern set-up you know.",
 "e4 g6 f4 Bg7 Nf3": "White develops.",
 "e4 g6 f4 Bg7 Nf3 d6": "Stop e5.",
 "e4 g6 f4 Bg7 Nf3 d6 d4": "White builds a huge pawn centre with d4, e4 and f4.",
@@ -3514,29 +3592,6 @@ OL.WHY['kings-indian'] = {
 "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3": "The Sämisch: f3 makes e4 rock-solid. White plans Be3, Qd2 and often castling long and storming your king with g4 and h4.",
 "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O": "Castle anyway. Your king is safe because the centre will stay under your control after …e5.",
 "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3": "White develops the bishop to support Qd2 and Bh6, trading off your best bishop.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5": "Strike the centre before White's attack starts. If White keeps the tension, …exd4 opens lines for your pieces.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5": "White closes the centre and gains space.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6": "Hit the d5 pawn and open the c-file. That file is your attacking road if White castles long.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2": "White develops the queen and may castle long.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5": "Trade now so the c-file is open for your rook.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5": "White recaptures, keeping the pawn on d5.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 d5 c6 Qd2 cxd5 cxd5 a6": "Prepare …b5 to attack on the queenside, and keep b5 away from White's pieces. …Nbd7-c5 is also coming.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 Nge2": "White keeps the tension and develops the knight to e2, where it supports d4 and can go to c3 or g3.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 Nge2 c6": "A useful flexible move. It prepares …b5 or …exd4 followed by …d5, and takes d5 away from White's knight.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 Nge2 c6 Qd2": "White develops.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 Nge2 c6 Qd2 Nbd7": "Develop and support e5. The knight can later go to c5 or b6.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 Nge2 c6 Qd2 Nbd7 d5": "White closes the centre.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 Nge2 c6 Qd2 Nbd7 d5 cxd5": "Open the c-file.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 Nge2 c6 Qd2 Nbd7 d5 cxd5 cxd5": "White recaptures.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 Nge2 c6 Qd2 Nbd7 d5 cxd5 cxd5 a6": "Prepare …b5 and …Nc5. Your queenside play is quick if White castles long.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 dxe5": "White trades queens to kill your attacking chances.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 dxe5 dxe5": "Recapture.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 dxe5 dxe5 Qxd8": "Queens off.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 dxe5 dxe5 Qxd8 Rxd8": "The rook takes the open d-file.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 dxe5 dxe5 Qxd8 Rxd8 Nd5": "The knight jumps in, hitting c7 and f6.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 dxe5 dxe5 Qxd8 Rxd8 Nd5 Nxd5": "Take the knight before it causes trouble.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 dxe5 dxe5 Qxd8 Rxd8 Nd5 Nxd5 cxd5": "White recaptures.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 dxe5 dxe5 Qxd8 Rxd8 Nd5 Nxd5 cxd5 c6": "Undermine d5 so it does not become strong. The ending is comfortable for you: White's f3 pawn blocks the knight and leaves dark squares weak.",
 "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4": "The Four Pawns Attack: c4, d4, e4 and f4. A huge centre, but White is behind in development, and every pawn move leaves a hole.",
 "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O": "Castle first so you are ready to strike at the centre.",
 "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3": "White develops and supports e5.",
@@ -3654,13 +3709,6 @@ Object.assign(OL.WHY['kings-indian'], {
 "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 dxe5 dxe5 Qxd8": "White trades queens. Without queens your kingside attack is gone, so the game becomes about piece activity.",
 "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 d5 a5 Bg5 h6 Bh4": "White keeps the pin. Taking on f6 would give you the bishop pair.",
 "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 Be3 Ng4 Bg5 f6 Bh4 Nc6 d5": "White closes the centre rather than let d4 fall, and kicks your knight.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 Nge2 c6 Qd2": "White connects queen and bishop, ready for Bh6 or castling long.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 Nge2 c6 Qd2 Nbd7 d5": "White closes the centre and gains space, so the play moves to the wings.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 Nge2 c6 Qd2 Nbd7 d5 cxd5": "Open the c-file now: it is your attacking road on the queenside.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 Nge2 c6 Qd2 Nbd7 d5 cxd5 cxd5": "White recaptures with the pawn, keeping the space-gaining d5 wedge.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 dxe5 dxe5": "Take back with the pawn. Your e5 pawn stays in the centre and your g7 bishop stays strong.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 dxe5 dxe5 Qxd8": "White trades queens to stop your counterattack.",
-"d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 dxe5 dxe5 Qxd8 Rxd8 Nd5 Nxd5 cxd5": "White recaptures with the pawn, which now sits on d5.",
 "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O": "Castle first. Against the Averbakh you want your king safe before choosing …c5 or …e5.",
 "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 h3 O-O": "Castle. h3 means White may play g4 later, but your king is still safest here.",
 "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 h3 O-O Bg5 c5 d5": "White gains space and closes the long diagonal to your bishop.",
@@ -3854,7 +3902,7 @@ OL.WHY['ruy-lopez'] = {
 "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4 Qxd4 c5 Qd5 Be6 Qc6+ Bd7 Qd5 c4": "The bishop on b3 is trapped: Noah's Ark. Never take on d4 with the queen in this line.",
 "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5": "The Norwegian: Black chases the bishop at once, hoping for …Na5 to win the bishop pair.",
 "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3": "The bishop retreats to b3.",
-"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3 Na5": "Black goes after the bishop. The knight on the edge is offside, though.",
+"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3 Na5": "The Norwegian Variation: Black goes after the bishop to win the bishop pair. It is rare but playable; the price is a knight on the edge and slower development, which you use by opening the centre.",
 "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3 Na5 O-O": "Castle and don't worry about the bishop. Your lead in development is worth more than the bishop pair.",
 "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3 Na5 O-O d6": "Black guards e5.",
 "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 b5 Bb3 Na5 O-O d6 d4": "Open the centre while Black's pieces are on the edge of the board and Black's king is in the middle.",
@@ -3899,10 +3947,10 @@ OL.WHY['ruy-lopez'] = {
 "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 h5 Bf4": "Develop the bishop and protect e5.",
 "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 h5 Bf4 Be7": "Black develops.",
 "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3 h5 Bf4 Be7 Rad1": "Take the open d-file. Plan: Ne2, c4 and a kingside pawn advance with your majority.",
-"e4 e5 Nf3 Nc6 Bb5 d6": "The old Steinitz Defence: Black defends e5 with a pawn. It is solid but cramped.",
+"e4 e5 Nf3 Nc6 Bb5 d6": "The old Steinitz Defence: Black defends e5 with a pawn. It is playable and solid, but a little passive: Black's pieces get less space than in the main lines.",
 "e4 e5 Nf3 Nc6 Bb5 d6 d4": "Hit the centre right away. The pin on c6 makes e5 hard to hold.",
 "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7": "Black breaks the pin on the c6 knight.",
-"e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3": "Develop and keep the pressure on e5. You have more space and an easy game.",
+"e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3": "Develop and keep the pressure on e5. You have more space and an easy game. Stockfish rates 5.Bxc6 a bit higher (about +0.9 against +0.5), but both moves keep a clear edge for you.",
 "e4 e5 Nf3 Nc6 Bb5 Bc5": "The Classical Defence: Black develops and aims at f2.",
 "e4 e5 Nf3 Nc6 Bb5 Bc5 O-O": "Castle first. That makes f2 safe and gets your rook ready.",
 "e4 e5 Nf3 Nc6 Bb5 Bc5 O-O Nd4": "Black wants to trade knights.",
@@ -3945,7 +3993,7 @@ OL.WHY['ruy-lopez'] = {
 "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O c6 Bc4 Nf6 Re1": "This protects e4 with the rook.",
 "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O c6 Bc4 Nf6 Re1 d6": "Black prepares …Be7 and castling.",
 "e4 e5 Nf3 Nc6 Bb5 Nd4 Nxd4 exd4 O-O c6 Bc4 Nf6 Re1 d6 c3": "Open the c-file. Black's d4 pawn will be weak, and your pieces are more active.",
-"e4 e5 Nf3 Nc6 Bb5 Nge7": "The Cozio: Black defends c6 with the knight, so Bxc6 no longer damages the pawns.",
+"e4 e5 Nf3 Nc6 Bb5 Nge7": "The Cozio: rare but playable. Black defends c6 with the knight, so Bxc6 no longer damages the pawns. The knight blocks the f8 bishop for a while, so you get a small lead in development.",
 "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O": "Castle.",
 "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6": "Black fianchettoes, since the knight on e7 blocks the bishop's normal path.",
 "e4 e5 Nf3 Nc6 Bb5 Nge7 O-O g6 c3": "Prepare d4.",
@@ -4005,7 +4053,7 @@ OL.WHY['ruy-lopez'] = {
 "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O": "Castle.",
 "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7": "Black develops.",
 "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 c4": "Hit d5, which supports the e4 knight. Once d5 falls, the knight has nothing to stand on.",
-"e4 e5 Nf3 Nf6 Nxe5 Nxe4": "A mistake: Black copies you without kicking your knight first.",
+"e4 e5 Nf3 Nf6 Nxe5 Nxe4": "A mistake: Black copies you without kicking your knight first. After 4.Qe2 Stockfish rates you clearly better (about +0.8).",
 "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2": "Pin the e4 knight to the black king. If the knight moves, a discovered check is coming.",
 "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6": "The blunder: Black moves the pinned knight.",
 "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+": "Discovered check from the queen, and the knight attacks Black's queen. You win the queen next move."
@@ -4114,9 +4162,6 @@ OL.WHY.petrov = {
 "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d3 Nf6 d4 d5 Bd3": "White develops the bishop to its best diagonal.",
 "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d3 Nf6 d4 d5 Bd3 Be7 O-O": "White castles.",
 "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Bd3 d5 O-O": "White castles and leaves your knight on e4 for now.",
-"e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Bd3 d5 O-O Bd6 c4 c6 Nc3 Nxc3": "Trade the knights. White's challenger disappears and your pawns on c6 and d5 stay solid.",
-"e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Bd3 d5 O-O Bd6 c4 c6 Nc3 Nxc3 bxc3": "White recaptures towards the centre.",
-"e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7 Kxf7 d4 c5 dxc5 Nc6 Bc4+ Be6 Bxe6+": "White trades bishops to keep your king exposed.",
 "e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7 Kxf7 Nc3 c5 Bc4+": "White checks on the a2-g8 diagonal, where your king stands.",
 "e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7 Kxf7 Nc3 c5 Bc4+ Be6": "Block the check with a piece that develops. Trading light-squared bishops removes White's best attacker.",
 "e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7 Kxf7 Nc3 c5 Bc4+ Be6 Bxe6+": "White trades and checks again.",
@@ -4331,7 +4376,7 @@ _setStore: function (s) { store = s; } // tests
 window.OL = window.OL || {};
 (function (OL) {
 var KEY = 'openingLab.user.v1', PROGRESS = 'openingLab.progress.v1';
-var DEFAULTS = { theme: 'walnut', coords: true, lastMove: true, speed: 'normal', sound: false, speak: false, dark: false, warn: true, strength: 'club' };
+var DEFAULTS = { theme: 'walnut', coords: true, lastMove: true, speed: 'normal', sound: true, speak: false, dark: false, warn: true, strength: 'club' };
 var data = null;
 function load() {
 if (data) return data;
@@ -4343,6 +4388,7 @@ data.daily = data.daily || {};
 data.pos = data.pos || {};
 data.mistakes = data.mistakes || {};
 data.settings = Object.assign({}, DEFAULTS, data.settings || {});
+if (!data.soundV2) { data.settings.sound = true; data.soundV2 = true; }
 return data;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* private mode */ } }
@@ -4434,17 +4480,45 @@ if (!o || o.app !== 'Opening Lab') throw new Error('This is not an Opening Lab b
 [KEY, PROGRESS].forEach(function (k) { if (o[k]) localStorage.setItem(k, JSON.stringify(o[k])); });
 data = null;
 }
-var ctx = null;
-OL.Sound = function (capture) {
-try {
-ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-var t = ctx.currentTime;
-(capture ? [0, 0.06] : [0]).forEach(function (dt) {
+var ctx = null, noise = null, master = null;
+function audio() {
+if (!ctx) {
+var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+var n = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.25), ctx.sampleRate), d = n.getChannelData(0);
+for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+noise = n;
+}
+if (ctx.state === 'suspended') ctx.resume();
+return ctx;
+}
+['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, function unlock() { if (load().settings.sound) audio(); window.removeEventListener(ev, unlock, true); }, true); });
+function env(g, t, peak, dur) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); }
+function click(t, peak, freq, q, dur) {
+var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+s.buffer = noise; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+env(g, t, peak, dur); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.02);
+}
+function body(t, peak, f0, f1, dur, type) {
 var o = ctx.createOscillator(), g = ctx.createGain();
-o.type = 'triangle'; o.frequency.setValueAtTime(capture ? 300 : 520, t + dt); o.frequency.exponentialRampToValueAtTime(capture ? 120 : 220, t + dt + 0.08);
-g.gain.setValueAtTime(0.0001, t + dt); g.gain.exponentialRampToValueAtTime(0.35, t + dt + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + dt + 0.09);
-o.connect(g); g.connect(ctx.destination); o.start(t + dt); o.stop(t + dt + 0.1);
-});
+o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+env(g, t, peak, dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02);
+}
+function clack(t, hard) {
+click(t, hard ? 1.0 : 0.8, hard ? 2300 : 1700, 1.1, hard ? 0.06 : 0.045);
+click(t + 0.003, hard ? 0.45 : 0.3, 3600, 2, 0.022);
+body(t, hard ? 0.55 : 0.45, hard ? 230 : 190, hard ? 95 : 90, hard ? 0.11 : 0.09);
+if (hard) click(t + 0.014, 0.5, 1300, 1.4, 0.05);
+}
+OL.Sound = function (kind) {
+try {
+if (kind === true) kind = 'capture'; else if (!kind) kind = 'move';
+if (!audio()) return;
+var t = ctx.currentTime + 0.005;
+if (kind === 'illegal') { body(t, 0.22, 150, 105, 0.14, 'triangle'); return; }
+if (kind === 'castle') { clack(t, false); clack(t + 0.1, false); }
+else clack(t, kind === 'capture' || kind === 'capture+check');
+if (kind === 'check' || kind === 'capture+check') { body(t + 0.06, 0.16, 880, 870, 0.3); body(t + 0.06, 0.07, 1320, 1310, 0.25); }
 } catch (e) { /* no audio */ }
 };
 OL.User = {
@@ -4515,7 +4589,17 @@ this.sqEls = [].slice.call(this.el.querySelectorAll('.sq'));
 this.pcsEl = this.el.querySelector('.pcs');
 this.arrowG = this.el.querySelector('.arrow-g');
 var drag = null;
+var cancel = function () {
+if (!drag) return;
+var d = drag; drag = null;
+d.node.classList.remove('dragging');
+try { self.el.releasePointerCapture(d.id); } catch (e) {}
+var p = self.pieces.filter(function (x) { return x.node === d.node; })[0];
+if (p) self.place(p);
+};
+this.cancelDrag = cancel;
 this.el.addEventListener('pointerdown', function (e) {
+if (drag) cancel();   // a drag that never finished (lost pointer): clean it up first
 var i = self.idxAt(e);
 if (i < 0 || !self.state.interactive) return;
 if (self.sel >= 0 && self.targets(self.sel).indexOf(i) >= 0) { self.tryMove(self.sel, i); e.preventDefault(); return; }
@@ -4543,11 +4627,18 @@ var d = drag; drag = null;
 d.node.classList.remove('dragging');
 if (!d.moved) return; // a plain click: keep the selection
 var to = self.idxAt(e);
-if (to >= 0 && self.targets(d.from).indexOf(to) >= 0) self.tryMove(d.from, to, true);
-else { self.place(self.pieceAt(d.from)); if (to >= 0 && to !== d.from) self.el.dispatchEvent(new CustomEvent('illegal')); }
+if (to >= 0 && self.targets(d.from).indexOf(to) >= 0) {
+var before = self.pos;
+self.tryMove(d.from, to, true);
+if (self.pos === before) { var p = self.pieces.filter(function (x) { return x.node === d.node; })[0]; if (p) self.place(p); }
+}
+else { self.place(self.pieceAt(d.from)); if (to >= 0 && to !== d.from) { self.el.dispatchEvent(new CustomEvent('illegal')); if (OL.Sound && OL.User && OL.User.settings().sound) OL.Sound('illegal'); } }
 };
 this.el.addEventListener('pointerup', end);
-this.el.addEventListener('pointercancel', end);
+this.el.addEventListener('pointercancel', function (e) { if (drag && e.pointerId === drag.id) cancel(); });
+this.el.addEventListener('lostpointercapture', function (e) { if (drag && e.pointerId === drag.id) setTimeout(function () { if (drag && drag.id === e.pointerId) cancel(); }, 0); });
+this.el.addEventListener('contextmenu', function () { cancel(); });
+window.addEventListener('blur', function () { cancel(); });
 this.el.addEventListener('keydown', function (e) {
 var t = e.target.closest && e.target.closest('.sq');
 if (!t) return;
@@ -4584,11 +4675,14 @@ this.onMove(from, to, dragged);
 };
 Board.prototype.set = function (pos, st) {
 var prev = this.pos;
+if (this.cancelDrag && prev && prev.b.join('') !== pos.b.join('')) this.cancelDrag();
 this.pos = pos;
 this.state = Object.assign({ last: null, arrows: [], marks: {}, interactive: false }, st || {});
 if (OL.Sound && OL.User && OL.User.settings().sound && prev && this.state.last && prev.b.join('') !== pos.b.join('')) {
 var count = function (b) { return b.filter(function (x) { return x !== '.'; }).length; };
-OL.Sound(count(pos.b) < count(prev.b));
+var L = this.state.last, cap = count(pos.b) < count(prev.b), kingMove = /k/i.test(pos.b[L.to] || '') && Math.abs((L.to % 8) - (L.from % 8)) === 2;
+var check = C.inCheck && C.inCheck(pos);
+OL.Sound(cap ? (check ? 'capture+check' : 'capture') : kingMove ? 'castle' : check ? 'check' : 'move');
 }
 this.state.legal = this.state.interactive ? C.legal(pos) : [];
 if (this.sel >= 0 && !this.isMine(this.sel)) this.sel = -1;
@@ -4942,30 +5036,163 @@ self.postMessage({ id: q.id, done: true, result: res });
 }
 return api;
 };
-OL.Engine = (function () {
-var worker = null, seq = 0, current = null;
-function ensure() {
-if (worker) return worker;
-var src = '(' + OL.engineMain.toString() + ')();';
-worker = new Worker(URL.createObjectURL(new Blob(['var window = self; var OL = {};' + src], { type: 'application/javascript' })));
-worker.onmessage = function (e) {
-var m = e.data;
-var c = current;
+OL.fen = function (pos) {
+var C = OL.Chess, rows = [];
+for (var r = 0; r < 8; r++) {
+var s = '', e = 0;
+for (var c = 0; c < 8; c++) { var p = pos.b[r * 8 + c]; if (p === '.') e++; else { if (e) s += e; e = 0; s += p; } }
+rows.push(s + (e ? e : ''));
+}
+return rows.join('/') + ' ' + pos.turn + ' ' + (pos.castle || '-') + ' ' + (pos.ep >= 0 ? C.name(pos.ep) : '-') + ' 0 1';
+};
+OL.SF_URL = OL.SF_URL || 'stockfish-19-lite-single.js';
+OL.SF_FULL_JS = OL.SF_FULL_JS || 'stockfish-19-single.js';
+OL.SF_FULL_PARTS = OL.SF_FULL_PARTS || ['sf19-full-0.bin', 'sf19-full-1.bin', 'sf19-full-2.bin', 'sf19-full-3.bin', 'sf19-full-4.bin'];
+OL.SF_FULL_SIZE = 99169054;
+OL.sfStatus = '';
+OL.loadFullStockfish = function () {
+if (OL._sfFull) return OL._sfFull;
+var conn = typeof navigator !== 'undefined' && navigator.connection;
+if (conn && conn.saveData) { OL.sfStatus = 'Data saver is on, so the lite build is used'; return (OL._sfFull = Promise.resolve(null)); }
+var got = 0;
+OL.sfStatus = 'Downloading full Stockfish: 0%';
+OL._sfFull = Promise.all(OL.SF_FULL_PARTS.map(function (u) {
+return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.arrayBuffer(); }).then(function (b) {
+got += b.byteLength; OL.sfStatus = 'Downloading full Stockfish: ' + Math.round(100 * got / OL.SF_FULL_SIZE) + '%'; return b;
+});
+})).then(function (bufs) {
+var blob = new Blob(bufs, { type: 'application/wasm' });
+if (blob.size !== OL.SF_FULL_SIZE) throw new Error('size');
+OL.sfStatus = '';
+return (OL.sfBlobUrl = URL.createObjectURL(blob));
+}).catch(function () { OL.sfStatus = 'The full build could not load, so the lite build is used'; return null; });
+return OL._sfFull;
+};
+OL.makeEngine = function () {
+var C = OL.Chess, MATE = 100000;
+var sf = null, state = 'new', job = null, cur = null, lines = null, bootTimer = null, tier = 'lite';
+var inner = null, innerCur = null, seq = 0;
+function innerAnalyse(pos, ms, onUpdate) {
+if (innerCur && inner) { inner.terminate(); inner = null; }
+if (!inner) {
+inner = new Worker(URL.createObjectURL(new Blob(['var window = self; var OL = {};(' + OL.engineMain.toString() + ')();'], { type: 'application/javascript' })));
+inner.onmessage = function (e) {
+var m = e.data, c = innerCur;
 if (!c || m.id !== c.id) return;
-if (m.done) current = null;
+if (m.done) innerCur = null;
 if (c.onUpdate) c.onUpdate(m.result, !!m.done);
 };
-return worker;
+}
+innerCur = { id: ++seq, onUpdate: onUpdate };
+inner.postMessage({ id: innerCur.id, pos: { b: pos.b, turn: pos.turn, castle: pos.castle, ep: pos.ep }, ms: ms });
+}
+function innerCancel() { if (innerCur && inner) { inner.terminate(); inner = null; } innerCur = null; }
+function fail() {
+clearTimeout(bootTimer);
+try { if (sf) sf.terminate(); } catch (e) {}
+sf = null; cur = null;
+if (tier === 'full') { OL.sfFullBroken = true; return boot('lite'); }
+state = 'failed'; OL.engineName = 'built-in';
+var j = job; job = null;
+if (j) innerAnalyse(j.pos, j.ms, j.onUpdate);
+}
+function boot(kind) {
+state = 'loading'; tier = kind || 'lite';
+if (tier === 'lite' && !OL.sfFullBroken) OL.loadFullStockfish();
+try { sf = new Worker(tier === 'full' ? OL.SF_FULL_JS + '#' + encodeURIComponent(OL.sfBlobUrl) : OL.SF_URL); } catch (e) { return fail(); }
+sf.onerror = function () { if (state !== 'ready') fail(); };
+sf.onmessage = function (e) { var t = typeof e.data === 'string' ? e.data : ''; t.split('\n').forEach(function (l) { if (l) line(l.trim()); }); };
+bootTimer = setTimeout(function () { if (state === 'loading') fail(); }, tier === 'full' ? 45000 : 15000);
+sf.postMessage('uci');
+}
+function upgrade() {
+if (tier !== 'lite' || !OL.sfBlobUrl || OL.sfFullBroken) return false;
+try { sf.terminate(); } catch (e) {}
+sf = null; boot('full');
+return true;
+}
+function toRow(pos, legal, L) {
+var mv = L.pv[0], from = C.sq(mv.slice(0, 2)), to = C.sq(mv.slice(2, 4));
+if (!legal.some(function (m) { return m.from === from && m.to === to; })) return null;
+var r2 = L.pv[1];
+return { from: from, to: to, score: L.score, reply: r2 ? { from: C.sq(r2.slice(0, 2)), to: C.sq(r2.slice(2, 4)) } : null, pv: L.pv.slice() };
+}
+function result(depth, c) {
+c = c || cur;
+var seen = {}, rows = [];
+Object.keys(lines).map(Number).sort(function (a, b) { return a - b; }).forEach(function (k) {
+var r = toRow(c.pos, c.legal, lines[k]);
+if (r && !seen[r.from + '-' + r.to]) { seen[r.from + '-' + r.to] = 1; rows.push(r); }
+});
+rows.sort(function (a, b) { return b.score - a.score; });
+return { depth: depth, engine: tier === 'full' ? 'Stockfish 19' : 'Stockfish 19 lite', moves: rows };
+}
+function line(l) {
+if (state === 'loading') {
+if (l === 'uciok') { sf.postMessage('setoption name Hash value ' + (tier === 'full' ? 32 : 16)); sf.postMessage('isready'); }
+else if (l === 'readyok') { clearTimeout(bootTimer); state = 'ready'; OL.engineName = tier === 'full' ? 'Stockfish 19' : 'Stockfish 19 lite'; next(); }
+return;
+}
+if (!cur) return;
+if (l.indexOf('info ') === 0 && l.indexOf(' pv ') > 0 && !cur.stale) {
+var t = l.split(' '), d = +t[t.indexOf('depth') + 1], k = t.indexOf('multipv') > 0 ? +t[t.indexOf('multipv') + 1] : 1;
+var si = t.indexOf('score'), kind = t[si + 1], v = +t[si + 2];
+if (t.indexOf('lowerbound') > 0 || t.indexOf('upperbound') > 0) return;
+var score = kind === 'mate' ? (v > 0 ? MATE - v : -MATE - v) : v;
+lines[k] = { depth: d, score: score, pv: t.slice(t.indexOf('pv') + 1) };
+if (k === cur.n && d > cur.depth) { cur.depth = d; cur.onUpdate(result(d), false); }
+return;
+}
+if (l.indexOf('bestmove') === 0) {
+var c = cur; cur = null;
+if (!c.stale && Object.keys(lines).length) c.onUpdate(result(c.depth, c), true);
+else if (!c.stale) c.onUpdate({ depth: 0, moves: [] }, true);
+next();
+}
+}
+function next() {
+if (state !== 'ready' || cur || !job) return;
+if (upgrade()) return;
+var j = job; job = null;
+var legal = C.legal(j.pos);
+if (!legal.length) { j.onUpdate({ depth: 0, moves: [] }, true); return next(); }
+var n = Math.min(legal.length, (j.opts && j.opts.multipv) || legal.length);
+cur = { pos: j.pos, legal: legal, n: n, depth: 0, onUpdate: j.onUpdate, stale: false };
+lines = {};
+sf.postMessage('setoption name MultiPV value ' + n);
+sf.postMessage('position fen ' + OL.fen(j.pos));
+sf.postMessage('go movetime ' + Math.max(100, j.ms | 0));
 }
 return {
-analyse: function (pos, ms, onUpdate) {
-if (current && worker) { worker.terminate(); worker = null; }
-current = { id: ++seq, onUpdate: onUpdate };
-ensure().postMessage({ id: current.id, pos: { b: pos.b, turn: pos.turn, castle: pos.castle, ep: pos.ep }, ms: ms });
+analyse: function (pos, ms, onUpdate, opts) {
+if (state === 'failed' || typeof Worker === 'undefined') return innerAnalyse(pos, ms, onUpdate);
+job = { pos: pos, ms: ms, onUpdate: onUpdate, opts: opts };
+if (state === 'new') return boot(OL.sfBlobUrl && !OL.sfFullBroken ? 'full' : 'lite');
+if (cur && !cur.stale) { cur.stale = true; sf.postMessage('stop'); }
+next();
 },
-cancel: function () { if (current && worker) { worker.terminate(); worker = null; } current = null; }
+cancel: function () {
+job = null;
+if (cur && !cur.stale) { cur.stale = true; sf.postMessage('stop'); }
+innerCancel();
+},
+terminate: function () {
+job = null; cur = null; state = 'failed';
+try { if (sf) sf.terminate(); } catch (e) {}
+sf = null; innerCancel();
+},
+run: (function () {
+var chain = Promise.resolve();
+return function (pos, ms, opts) {
+var self = this;
+var p = chain.then(function () { return new Promise(function (res) { self.analyse(pos, ms, function (r, done) { if (done) res(r); }, opts); }); });
+chain = p.catch(function () {});
+return p;
 };
-})();
+})()
+};
+};
+OL.Engine = OL.makeEngine();
 </script>
 <script>
 window.OL = window.OL || {};
@@ -5321,8 +5548,33 @@ goods: rows.filter(function (x) { return best && x.score >= best.score - 50; }).
 self.postMessage({ id: q.id, out: out });
 };
 }
+function sfPool(n) {
+var es = [], dead = false;
+for (var i = 0; i < n; i++) es.push(OL.makeEngine());
+return {
+size: n,
+run: function (list, ms) {
+if (!list.length) return Promise.resolve([]);
+var out = new Array(list.length), k = 0;
+function lane(e) {
+if (dead || k >= list.length) return Promise.resolve();
+var idx = k++, it = list[idx];
+return e.run(it.pos, ms).then(function (r) {
+var rows = r.moves || [], best = rows[0] || null;
+var pl = rows.filter(function (x) { return x.from === it.from && x.to === it.to; })[0] || null;
+out[idx] = { ply: it.ply, depth: r.depth, best: best && { from: best.from, to: best.to, score: best.score, reply: best.reply }, played: pl && { score: pl.score, reply: pl.reply },
+goods: rows.filter(function (x) { return best && x.score >= best.score - 50; }).slice(0, 4).map(function (x) { return { from: x.from, to: x.to }; }) };
+return lane(e);
+});
+}
+return Promise.all(es.map(lane)).then(function () { return out.filter(Boolean); });
+},
+stop: function () { dead = true; es.forEach(function (e) { e.terminate(); }); }
+};
+}
 var blobUrl = null;
 function pool(n) {
+if (OL.makeEngine && typeof Worker !== 'undefined') return sfPool(Math.min(2, n));
 if (!blobUrl) blobUrl = URL.createObjectURL(new Blob(['var window = self; var OL = {}; var E = (' + OL.engineMain.toString() + ')();\n(' + workerMain.toString() + ')(E);'], { type: 'application/javascript' }));
 var ws = [], idle = [], queue = [], seq = 0, cbs = {};
 for (var i = 0; i < n; i++) {
@@ -5373,7 +5625,7 @@ if (b == null || a == null || wc(b) - wc(a) < (deep ? 0.12 : 0.2)) return;
 }
 list.push({ ply: i, pos: plain(p.pos), from: p.mv.from, to: p.mv.to });
 });
-var ms = ev ? (deep ? 900 : 500) : (deep ? 450 : 160);
+var ms = ev ? (deep ? 900 : 500) : (deep ? 600 : 250);
 return eng.run(list, ms).then(function (res) {
 var mistakes = [], series = [];
 if (ev) ev.forEach(function (v, i) { if (i % 2 === user) series.push({ ply: i, v: v * sign }); });
@@ -5444,8 +5696,8 @@ decided: decided, mistakes: mistakes, checked: list.length
 }
 var job = null;
 function estimate(games, deep) {
-var n = Math.max(1, Math.min(4, (typeof navigator !== 'undefined' && navigator.hardwareConcurrency || 4) - 1));
-var secs = games.reduce(function (s, g) { var user = g.sans.length / 2; return s + (g.evals ? 3 * (deep ? 0.9 : 0.5) : Math.min(70, user) * 0.75 * (deep ? 0.45 : 0.16)); }, 0) / n;
+var n = Math.max(1, Math.min(2, (typeof navigator !== 'undefined' && navigator.hardwareConcurrency || 4) - 1));
+var secs = games.reduce(function (s, g) { var user = g.sans.length / 2; return s + (g.evals ? 3 * (deep ? 0.9 : 0.5) : Math.min(70, user) * 0.75 * (deep ? 0.6 : 0.25)); }, 0) / n;
 return Math.max(1, Math.round(secs / 60));
 }
 function start(meta, games, deep, engineOverride) {
@@ -5634,6 +5886,365 @@ fixes: fixes, fixAnswer: fixAnswer, planState: planState, planDone: planDone, MA
 })();
 </script>
 <script>
+window.OL = window.OL || {};
+OL.Coach = (function () {
+var C = OL.Chess;
+var sample = null, ready = false, ctx = null, board = null, demo = null, busy = false, abort = null;
+var history = [], E = null, els = {};
+var strip = function (s) { return String(s || '').replace(/[+#?!]/g, ''); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var moveLabel = function (ply, san) { var n = Math.floor(ply / 2) + 1; return ply % 2 === 0 ? n + '. ' + san : n + '… ' + san; };
+var NAMES = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
+function play(sans, from) {
+var pos = from || C.start(), out = [];
+for (var i = 0; i < sans.length; i++) {
+var legal = C.legal(pos), want = strip(sans[i]), m = null;
+for (var j = 0; j < legal.length; j++) if (strip(C.san(pos, legal[j])) === want) { m = legal[j]; break; }
+if (!m) return { pos: pos, moves: out, bad: sans[i], at: i, legal: legal.map(function (x) { return C.san(pos, x); }) };
+out.push({ m: m, san: C.san(pos, m), before: pos });
+pos = C.apply(pos, m);
+}
+return { pos: pos, moves: out };
+}
+function fen(pos) { return OL.fen(pos).replace(/ 0 1$/, ''); }
+function pieces(pos) {
+var w = [], b = [];
+pos.b.forEach(function (p, i) {
+if (p === '.') return;
+var t = (p.toUpperCase() === 'P' ? '' : p.toUpperCase()) + C.name(i);
+(p === p.toUpperCase() ? w : b).push(t);
+});
+return 'White: ' + w.join(' ') + '\nBlack: ' + b.join(' ');
+}
+function engine() { if (!E) E = OL.makeEngine(); return E; }
+function evalText(score, turn) {
+if (Math.abs(score) > 90000) return (score > 0 ? 'mate for ' : 'mate against ') + (turn === 'w' ? 'White' : 'Black');
+var v = (score / 100).toFixed(1);
+return (score >= 0 ? '+' : '') + v + ' for ' + (turn === 'w' ? 'White' : 'Black');
+}
+function topMoves(pos, ms, n) {
+n = n || 3;
+return engine().run(pos, ms, { multipv: n }).then(function (r) {
+var legal = C.legal(pos);
+return (r.moves || []).slice(0, n).map(function (x) {
+var m = legal.filter(function (l) { return l.from === x.from && l.to === x.to; })[0];
+var after = m ? C.apply(pos, m) : null, rep = null;
+if (after && x.reply) { var rl = C.legal(after).filter(function (l) { return l.from === x.reply.from && l.to === x.reply.to; })[0]; if (rl) rep = C.san(after, rl); }
+return { san: m ? C.san(pos, m) : '?', eval: evalText(x.score, pos.turn), reply: rep, depth: r.depth };
+});
+});
+}
+function context(o) {
+var changed = !ctx || ctx.board !== board || ctx.op !== o.op || ctx.mode !== o.mode;
+ctx = o; ctx.board = board;
+if (changed) { history = []; if (els.log) paintLog(); }
+if (els.chips) paintHead();
+visible();
+}
+function current() {
+if (!ctx) return null;
+var r = play(ctx.sans || []), op = ctx.op && OL.OPENINGS ? OL.OPENINGS.filter(function (x) { return x.id === ctx.op; })[0] : null;
+return { pos: r.pos, moves: r.moves, op: op, opName: ctx.openingName || (op ? op.name : 'this opening'),
+side: ctx.userColor || (op ? op.userSide : 'white') };
+}
+function describe(cur) {
+var c = ctx, pos = cur.pos, turn = pos.turn === 'w' ? 'White' : 'Black', legal = C.legal(pos);
+var line = cur.moves.map(function (m, i) { return moveLabel(i, m.san); }).join(' ');
+var t = 'Opening: ' + cur.opName + '. The student plays ' + (cur.side === 'black' ? 'Black' : 'White') + '.\n';
+t += 'Screen: ' + ({ lesson: 'a lesson that shows each move with its reason', quiz: 'a quiz: the student must find the move', explore: 'free exploring of every move', punish: 'punish-the-mistake practice', drill: 'a drill of positions the student got wrong before', play: 'playing on against the computer after the lesson', fix: 'training on a mistake from the student\'s own game' }[c.mode] || c.mode) + '.\n';
+t += 'Moves so far: ' + (line || '(start position)') + '\n';
+t += 'FEN: ' + fen(pos) + '\n' + pieces(pos) + '\n';
+t += turn + ' to move.' + (legal.length ? ' Legal moves: ' + legal.map(function (m) { return C.san(pos, m); }).join(' ') : ' No legal moves: the game is over.') + '\n';
+if (c.prev) t += 'Last move ' + c.prev.san + ', lesson reason: ' + c.prev.why + '\n';
+if (c.next) {
+if (c.hidden) t += 'The answer the student must find (do NOT reveal it unless they ask for it straight out; give hints about the idea instead): ' + c.next.san + '. Reason: ' + c.next.why + '\n';
+else t += 'Lesson move now' + (c.next.mine ? ' for the student' : ' for the opponent') + ': ' + c.next.san + '. Reason: ' + c.next.why + '\n';
+}
+if (c.played) t += 'In the student\'s real game they played ' + c.played + ' here, which was a mistake.\n';
+if (c.note) t += c.note + '\n';
+if (!legal.length) return Promise.resolve(t);
+return topMoves(pos, 1500, 3).then(function (top) {
+return t + (OL.engineName || 'Engine') + ' (side to move, depth ' + (top[0] ? top[0].depth : '?') + '): ' + top.map(function (x) { return x.san + ' (' + x.eval + (x.reply ? ', best reply ' + x.reply : '') + ')'; }).join('; ') + '\n';
+});
+}
+var RULES = 'You are the chess coach inside Opening Lab, a site where a student learns chess openings move by move. ' +
+'Teach like a kind, clear human coach. Use short, simple sentences: the student may not be a native English speaker. Answer in the language the student writes in. ' +
+'Keep answers short: 2 to 6 sentences, then offer to show more. No headings, lists only when they really help, **bold** for moves is fine. Write moves in normal chess notation (SAN) with move numbers, like 9…Bf5 or 10.exf5.\n' +
+'Be correct. Before you say a line wins or loses something, check it with the check_line tool (it runs Stockfish; its evaluation is from the side to move, +1.0 is about a pawn). Trust Stockfish over your own feeling about a position. Only use legal moves. ' +
+'When a line explains the point, play it on the student\'s board with show_line (moves from the current position, at most 8), and talk about what they will see. Use draw_arrows to point at a threat, a weak square or a plan. ' +
+'When the student asks "why not X?": check X, find the opponent\'s best answer, and explain what goes wrong (a piece is lost, the king gets unsafe, a key square or pawn is lost, time is wasted, the plan stops working). Show it on the board. If X is also good, say so honestly and say why the lesson prefers its move. ' +
+'The lesson reasons you are given are part of the site\'s repertoire: build on them. In a quiz or drill, do not give away the hidden answer unless the student asks for it directly.';
+function tools() {
+return [
+{ name: 'check_line', description: 'Play moves from the current position (SAN, may be empty) and run the site chess engine on the position that results. Returns the moves played, any capture, whether it is check or mate, and Stockfish\'s best moves with their evaluation (side to move) and best replies. Use it before claiming a line wins or loses material.',
+inputSchema: { type: 'object', properties: { moves: { type: 'array', items: { type: 'string' }, description: 'Moves in SAN from the current position, e.g. ["Bf5","exf5"]' } }, required: ['moves'] },
+execute: function (input) {
+var cur = current(); if (!cur) throw new Error('No board is open.');
+var r = play(input.moves || [], cur.pos);
+if (r.bad) return { error: 'Illegal move ' + r.bad + ' at step ' + (r.at + 1) + '.', legal_moves_there: r.legal.join(' ') };
+var start = (ctx.sans || []).length, legal = C.legal(r.pos);
+var out = {
+line: r.moves.map(function (m, i) { return moveLabel(start + i, m.san); }).join(' '),
+captures: r.moves.filter(function (m) { return m.before.b[m.m.to] !== '.'; }).map(function (m) { return m.san + ' takes a ' + NAMES[m.before.b[m.m.to].toLowerCase()]; }),
+side_to_move: r.pos.turn === 'w' ? 'White' : 'Black',
+game_over: legal.length ? null : (C.inCheck && C.inCheck(r.pos) ? 'checkmate' : 'stalemate'),
+engine: OL.engineName || 'engine',
+pieces: pieces(r.pos)
+};
+if (!legal.length) { out.best_moves = []; return out; }
+return topMoves(r.pos, 2000, 3).then(function (top) { out.best_moves = top; out.engine = OL.engineName || 'engine'; return out; });
+} },
+{ name: 'show_line', description: 'Play a line of moves on the student\'s board, one move at a time, starting from the current position. The student can step through it and then go back to their own position. Use it to show what happens.',
+inputSchema: { type: 'object', properties: { moves: { type: 'array', items: { type: 'string' }, description: 'Moves in SAN from the current position, at most 8.' }, title: { type: 'string', description: 'A short name for the line, e.g. "What happens after 9…Bf5"' } }, required: ['moves'] },
+execute: function (input) {
+var cur = current(); if (!cur) throw new Error('No board is open.');
+var r = play((input.moves || []).slice(0, 8), cur.pos);
+if (r.bad) return { error: 'Illegal move ' + r.bad + ' at step ' + (r.at + 1) + '. Nothing was shown.', legal_moves_there: r.legal.join(' ') };
+startDemo(cur.pos, r.moves, input.title || 'Coach line', (ctx.sans || []).length);
+return { shown: r.moves.map(function (m, i) { return moveLabel((ctx.sans || []).length + i, m.san); }).join(' ') };
+} },
+{ name: 'draw_arrows', description: 'Draw arrows on the board as it is shown now (the student\'s position, or the end of a line you showed). Colours: green for a good move or plan, red for a threat or mistake, blue for an idea.',
+inputSchema: { type: 'object', properties: { arrows: { type: 'array', items: { type: 'object', properties: { from: { type: 'string' }, to: { type: 'string' }, color: { type: 'string', enum: ['green', 'red', 'blue'] } }, required: ['from', 'to'] } } }, required: ['arrows'] },
+execute: function (input) {
+if (!board) throw new Error('No board is open.');
+var kind = { green: 'good', red: 'bad', blue: 'move' };
+var arrows = (input.arrows || []).slice(0, 6).filter(function (a) { return /^[a-h][1-8]$/.test(a.from) && /^[a-h][1-8]$/.test(a.to); }).map(function (a) { return { from: C.sq(a.from), to: C.sq(a.to), kind: kind[a.color] || 'move' }; });
+if (demo) { demo.arrows = arrows; paintDemo(); }
+else if (board._real) { var o = Object.assign({}, board._real.opts || {}); o.arrows = arrows; board._origSet(board._real.pos, o); }
+return { drawn: arrows.length };
+} }
+];
+}
+function startDemo(pos, moves, title, ply0) {
+stopDemo(true);
+demo = { frames: [{ pos: pos, last: null }].concat(moves.map(function (m) { return { pos: C.apply(m.before, m.m), last: m.m, san: m.san }; })), i: 0, title: title, ply0: ply0, arrows: [], timer: null };
+paintDemo();
+if (els.banner && narrow()) setTimeout(function () { if (demo && els.banner) els.banner.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+var step = function () { if (!demo) return; if (demo.i < demo.frames.length - 1) { demo.i++; paintDemo(); demo.timer = setTimeout(step, 1000); } };
+demo.timer = setTimeout(step, 700);
+}
+function stopDemo(silent) {
+if (!demo) return;
+clearTimeout(demo.timer); demo = null;
+if (board && board._real) board._origSet(board._real.pos, board._real.opts);
+paintEval();
+if (!silent) paintDemo(); else if (els.demo) { els.demo.hidden = true; if (els.banner) els.banner.hidden = true; }
+}
+function paintDemo() {
+if (!els.demo) return;
+if (!demo) { els.demo.hidden = true; els.banner.hidden = true; return; }
+var f = demo.frames[demo.i], n = demo.frames.length - 1;
+if (board) board._origSet(f.pos, { last: f.last, arrows: demo.i === n ? demo.arrows : [], interactive: false });
+var line = demo.frames.slice(1).map(function (x, j) { var on = j + 1 === demo.i; return '<button type="button" data-j="' + (j + 1) + '"' + (on ? ' class="on" aria-current="step"' : '') + '>' + esc(moveLabel(demo.ply0 + j, x.san)) + '</button>'; }).join('');
+els.demo.hidden = false;
+els.demo.innerHTML = '<div class="cc-demo-top"><strong>' + esc(demo.title) + '</strong><span>' + (demo.i ? 'Move ' + demo.i + ' of ' + n : 'Start') + '</span></div><div class="cc-demo-line">' + line + '</div>' +
+'<div class="cc-demo-btns"><button type="button" data-d="prev" aria-label="Previous move">‹</button><button type="button" data-d="next" aria-label="Next move">›</button><button type="button" data-d="replay">Replay</button></div>';
+els.banner.hidden = false;
+els.bannerText.textContent = 'The coach’s line, ' + (demo.i ? 'move ' + demo.i + ' of ' + n : 'start');
+}
+var EV = { e: null, pos: null, t: null, score: null, depth: 0 };
+function evalOff() { return !ctx || (!demo && (ctx.hidden || /^(quiz|drill|fix)$/.test(ctx.mode))); }
+function paintEval() {
+var bar = els.evalBar; if (!bar) return;
+bar.hidden = evalOff();
+bar.classList.toggle('flip', !!(board && board.flipped));
+var s = EV.score, w;
+if (s == null) { bar.setAttribute('aria-label', 'Evaluation: working it out'); return; }
+var mate = Math.abs(s) > 90000, pawns = s / 100;
+w = mate ? (s > 0 ? 100 : 0) : Math.round(100 / (1 + Math.exp(-pawns / 2.2)));
+w = Math.max(4, Math.min(96, w)); if (mate) w = s > 0 ? 100 : 0;
+var txt = mate ? 'M' : Math.abs(pawns).toFixed(1), whiteUp = s >= 0;
+bar.querySelector('i').style.height = w + '%';
+var b = bar.querySelector('b'), whiteEndLow = !bar.classList.contains('flip');
+b.textContent = txt;
+b.className = (whiteUp === whiteEndLow ? 'lo' : 'hi') + ' ' + (whiteUp ? 'w' : 'k');
+bar.title = (OL.engineName || 'Engine') + (EV.depth ? ', depth ' + EV.depth : '') + (OL.sfStatus ? '. ' + OL.sfStatus : '');
+bar.setAttribute('aria-label', 'Evaluation: ' + (mate ? (whiteUp ? 'White' : 'Black') + ' has a forced mate' : (Math.abs(pawns) < 0.15 ? 'equal' : (whiteUp ? 'White' : 'Black') + ' better by ' + txt)));
+}
+function evalPos(pos) {
+if (!els.evalBar || evalOff()) return;
+if (EV.pos && EV.pos.b.join('') === pos.b.join('') && EV.pos.turn === pos.turn) return;
+EV.pos = pos;
+clearTimeout(EV.t);
+EV.t = setTimeout(function () {
+if (!C.legal(pos).length) { EV.score = C.inCheck && C.inCheck(pos) ? (pos.turn === 'w' ? -100000 : 100000) : 0; paintEval(); return; }
+if (!EV.e) EV.e = OL.makeEngine();
+var sign = pos.turn === 'w' ? 1 : -1;
+EV.e.analyse(pos, 2500, function (r, done) {
+if (EV.pos !== pos) return;
+var mv = r && r.moves && r.moves[0];
+if (mv && (done || (r.depth || 0) >= 8)) { EV.score = sign * mv.score; EV.depth = r.depth; paintEval(); }
+}, { multipv: 1 });
+}, 120);
+}
+var AVA = '<span class="cc-ava" aria-hidden="true">♞︎</span>';
+function md(s) {
+return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>');
+}
+function aiMsg(html, live) { return '<div class="cc-row">' + AVA + '<div class="cc-msg ai' + (live ? ' live' : '') + '"><p>' + html + '</p></div></div>'; }
+function paintLog(streaming) {
+if (!els.log) return;
+var h = history.map(function (t) { return t.role === 'user' ? '<div class="cc-msg me"><p>' + esc(t.content) + '</p></div>' : aiMsg(md(t.content)); }).join('');
+if (streaming != null) h += aiMsg(streaming ? md(streaming) : '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> Thinking…', true);
+if (!history.length && streaming == null) h = aiMsg(ctx && ctx.hidden ? 'Take your time. I won’t give the answer away, but ask me for a hint whenever you like.' : 'Ask me about any move: why it is played, why another move is worse, or what the plan is. I can play lines on your board to show you.');
+els.log.innerHTML = h;
+els.clear.hidden = !history.length;
+if (history.length || streaming != null) scrollEnd();
+}
+function chips() {
+var c = ctx || {}, list = [];
+if (c.next && c.hidden) {
+var hinted = history.some(function (t) { return t.role === 'user' && /hint/i.test(t.content); });
+list.push(hinted ? 'Another hint' : 'Give me a hint', 'What is the idea here?');
+if (c.prev) list.push('Why did they play ' + c.prev.san + '?');
+list.push('Show the answer');
+return list;
+}
+if (c.next) list.push('Why is ' + c.next.san + ' the move here?');
+if (c.prev) list.push('Why did they play ' + c.prev.san + '?');
+list.push('Why not another move?', 'What is the plan now?', 'What are the threats?');
+return list.slice(0, 4);
+}
+function paintHead() {
+if (!els.chips) return;
+els.chips.innerHTML = chips().map(function (t) { return '<button type="button" class="cc-chip' + (t === 'Show the answer' ? ' quiet' : '') + '">' + esc(t) + '</button>'; }).join('');
+}
+function ask(text) {
+text = String(text || '').trim();
+if (!text || busy || !sample) return;
+if (/^why not another move\?$/i.test(text)) { els.input.value = 'Why not '; els.input.focus(); return; }
+if (/^another hint$/i.test(text)) text = 'Give me another hint, a bit more direct, but still not the answer.';
+if (/^show the answer$/i.test(text)) text = 'Show me the answer, please, and explain it.';
+var cur = current();
+if (!cur) { history.push({ role: 'user', content: text }, { role: 'assistant', content: 'Open a lesson, a quiz or any board first, and then ask me about the position.' }); paintLog(); return; }
+stopDemo();
+busy = true; els.send.disabled = true;
+history.push({ role: 'user', content: text, situation: '' });
+var me = history[history.length - 1];
+paintLog(''); paintHead();
+describe(cur).then(function (situation) { me.situation = situation; send(); }, function () { send(); });
+}
+function send() {
+var turns = history.slice(-12), input = turns.map(function (t, i) {
+if (t.role === 'assistant') return { role: 'assistant', content: t.content };
+var last = i === turns.length - 1;
+return { role: 'user', content: (i === 0 ? RULES + '\n\n' : '') + (last ? 'The board now:\n' + t.situation + '\nThe student asks: ' : '') + t.content };
+});
+while (input.length && input[0].role !== 'user') input.shift();
+if (input[0] && input[0].content.indexOf(RULES) !== 0) input[0].content = RULES + '\n\n' + input[0].content;
+abort = new AbortController();
+sample(input, { tools: tools(), modelTier: 'default', cache: false, signal: abort.signal, onText: function (x) { paintLog(x.text); } }).then(function (res) {
+history.push({ role: 'assistant', content: (res && res.text) || '…' });
+}).catch(function (e) {
+var msg = e && e.code === 'rate_limited' ? 'Claude is busy right now. Wait a minute and ask again.'
+: e && e.code === 'not_granted' ? 'The coach needs your permission to use Claude. Ask again and allow it.'
+: e && e.name === 'AbortError' ? 'Stopped.' : 'Something went wrong talking to Claude. Try again.';
+history.push({ role: 'assistant', content: (e && e.text ? e.text + '\n\n' : '') + msg });
+}).then(function () { busy = false; abort = null; if (els.send) els.send.disabled = false; paintLog(); paintHead(); });
+}
+function narrow() { return window.matchMedia('(max-width: 960px)').matches; }
+function scrollEnd() {
+if (!narrow()) { els.scroll.scrollTop = els.scroll.scrollHeight; return; }
+var last = els.log.lastElementChild;
+if (last) last.scrollIntoView({ block: 'nearest' });
+}
+function sizePanel() {
+if (!els.panel || !els.panel.isConnected) return;
+var pb = els.playBoard.getBoundingClientRect().height;
+els.panel.closest('.play').style.setProperty('--cc-dock-h', els.dock.offsetHeight + 'px');
+els.panel.style.height = narrow() ? '' : Math.max(520, Math.round(pb)) + 'px';
+}
+function dock() {
+var play = board.el.closest('.play'), panel = play && play.querySelector('.panel'), pb = play && play.querySelector('.play-board');
+if (!panel || !pb) return false;
+if (panel._cc) { els = panel._cc; return true; }
+play.classList.add('cc-docked');
+var scroll = document.createElement('div');
+scroll.className = 'cc-scroll';
+while (panel.firstChild) scroll.appendChild(panel.firstChild);
+var thread = document.createElement('section');
+thread.className = 'cc-thread'; thread.setAttribute('aria-label', 'Chat with the coach');
+thread.innerHTML = '<div class="cc-thread-head"><strong>Your coach</strong><button type="button" class="cc-new">Clear chat</button></div><div class="cc-log" aria-live="polite"></div>';
+scroll.appendChild(thread);
+var dk = document.createElement('div');
+dk.className = 'cc-dock';
+var uid = 'cc-in-' + Math.random().toString(36).slice(2, 7);
+dk.innerHTML = '<div class="cc-demo" hidden></div><div class="cc-chips" role="group" aria-label="Quick questions"></div>' +
+'<form class="cc-form"><label class="visually-hidden" for="' + uid + '">Ask the coach</label><textarea id="' + uid + '" rows="1" placeholder="Ask why about any move…"></textarea><button type="submit" class="btn btn-go cc-send">Ask</button></form>' +
+'<p class="cc-note">Answers come from Claude and the site engine. They can still be wrong now and then.</p>';
+panel.appendChild(scroll); panel.appendChild(dk);
+var banner = document.createElement('div');
+banner.className = 'cc-banner'; banner.hidden = true;
+banner.innerHTML = '<span></span><button type="button">Back to my position</button>';
+pb.insertBefore(banner, pb.firstChild);
+var frame = pb.querySelector('.board-frame'), bar = document.createElement('div');
+bar.className = 'cc-eval'; bar.setAttribute('role', 'img'); bar.hidden = true;
+bar.innerHTML = '<i></i><b></b>';
+if (frame) frame.appendChild(bar);
+els = { panel: panel, playBoard: pb, scroll: scroll, dock: dk, log: thread.querySelector('.cc-log'), clear: thread.querySelector('.cc-new'), chips: dk.querySelector('.cc-chips'), demo: dk.querySelector('.cc-demo'),
+input: dk.querySelector('textarea'), send: dk.querySelector('.cc-send'), banner: banner, bannerText: banner.querySelector('span'), evalBar: frame ? bar : null };
+panel._cc = els;
+var form = dk.querySelector('form');
+els.clear.onclick = function () { if (abort) abort.abort(); history = []; stopDemo(); paintLog(); paintHead(); };
+form.onsubmit = function (e) { e.preventDefault(); var v = els.input.value; els.input.value = ''; els.input.style.height = ''; ask(v); };
+els.input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+els.input.addEventListener('input', function () { var t = els.input; t.style.height = ''; t.style.height = Math.min(120, t.scrollHeight + 2) + 'px'; });
+els.chips.addEventListener('click', function (e) { var b = e.target.closest('.cc-chip'); if (b) ask(b.textContent); });
+banner.querySelector('button').onclick = function () { stopDemo(); };
+els.demo.addEventListener('click', function (e) {
+if (!demo) return;
+var j = e.target.closest('[data-j]'), b = e.target.closest('[data-d]');
+if (!j && !b) return;
+clearTimeout(demo.timer);
+if (j) { demo.i = +j.dataset.j; return paintDemo(); }
+var d = b.dataset.d;
+if (d === 'prev') demo.i = Math.max(0, demo.i - 1);
+if (d === 'next') demo.i = Math.min(demo.frames.length - 1, demo.i + 1);
+if (d === 'replay') { var fr = demo.frames, t = demo.title, p0 = demo.ply0, ar = demo.arrows; startDemo(fr[0].pos, fr.slice(1).map(function (f, k) { return { m: f.last, san: f.san, before: fr[k].pos }; }), t, p0); demo.arrows = ar; return; }
+paintDemo();
+});
+if (window.ResizeObserver) { var ro = new ResizeObserver(sizePanel); ro.observe(pb); ro.observe(dk); }
+sizePanel();
+paintLog(); paintHead();
+return true;
+}
+function visible() {
+var on = !!(ready && ctx && board && ctx.board === board && board.el && board.el.isConnected);
+if (!on) { stopDemo(true); return; }
+if (!dock()) return;
+paintEval();
+if (board._real) evalPos(demo ? demo.frames[demo.i].pos : board._real.pos);
+}
+function attach(b) {
+if (b._origSet) return;
+var orig = b.set.bind(b), flip = b.flip.bind(b);
+b._origSet = function (pos, opts) { orig(pos, opts); if (board === b && ready) evalPos(pos); };
+b.set = function (pos, opts) {
+var moved = !b._real || b._real.pos !== pos;
+b._real = { pos: pos, opts: opts };
+if (demo && board === b) return;
+b._origSet(pos, opts);
+if (moved && board === b && els.scroll && els.panel && els.panel.isConnected && !busy && !narrow() && document.activeElement !== els.input) els.scroll.scrollTop = 0;
+};
+b.flip = function (f) { flip(f); if (board === b) paintEval(); };
+if (board !== b) { stopDemo(true); board = b; ctx = null; EV.pos = null; EV.score = null; }
+setTimeout(visible, 0);
+}
+window.addEventListener('resize', function () { sizePanel(); });
+if (window.claude && typeof window.claude.use === 'function') {
+OL.inClaude = true;
+window.claude.use('sample').then(function (s) {
+if (!s) return;
+sample = s; ready = true;
+document.documentElement.classList.add('cc-ready');
+visible();
+}).catch(function () {});
+}
+return { attach: attach, context: context, ask: ask, _play: play, _fen: fen, _describe: function () { var c = current(); return c ? describe(c) : null; }, _tools: tools,
+_test: function (s) { sample = s; ready = true; visible(); } };
+})();
+</script>
+<script>
 (function (OL) {
 var C = OL.Chess, L = OL.Levels, U = OL.User;
 var app = document.getElementById('app');
@@ -5645,6 +6256,7 @@ var chip = function (r) { return '<span class="chip r-' + r + '">' + RATING[r] +
 var ICON = {
 back: '<path d="M15 18l-6-6 6-6"/>', next: '<path d="M9 18l6-6-6-6"/>',
 flip: '<path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/>',
+sound: '<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>', mute: '<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/>',
 restart: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
 lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
 check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -5740,7 +6352,7 @@ navLink('#openings', 'list', 'All openings', active === 'openings' || active ===
 navLink('#explore-' + lastOpening(), 'search', 'Explore', active === 'explore') +
 navLink('#punish-' + lastOpening(), 'bolt', 'Punish', active === 'punish') +
 navLink(OL.Analyze && OL.Analyze.latest() ? '#report' : '#games', 'games', 'My games', active === 'games') +
-'<a class="nav-gear" href="#settings" aria-label="Settings"' + (active === 'settings' ? ' aria-current="page"' : '') + '>' + icon('gear') + '<span class="nav-t">Settings</span></a>' +
+'<a class="nav-gear" href="#options" aria-label="Settings"' + (active === 'settings' ? ' aria-current="page"' : '') + '>' + icon('gear') + '<span class="nav-t">Settings</span></a>' +
 '</nav></div></header>';
 }
 function navLink(href, ic, text, on, extra) {
@@ -5754,7 +6366,19 @@ var rememberOpening = function (id) { try { localStorage.setItem('openingLab.las
 function mount(active, body) {
 app.innerHTML = header(active) + '<main id="main" tabindex="-1">' + body + '</main>';
 }
-function makeBoard(el, flipped) { var b = new OL.Board(el, { flipped: flipped }); return b; }
+function makeBoard(el, flipped) { var b = new OL.Board(el, { flipped: flipped }); if (OL.Coach) OL.Coach.attach(b); soundButton(el); return b; }
+function soundButton(el) {
+var tools = el.closest('.play-board') && el.closest('.play-board').querySelector('.board-tools');
+if (!tools || tools.querySelector('.sound-btn')) return;
+var btn = document.createElement('button');
+btn.type = 'button'; btn.className = 'btn btn-quiet sound-btn';
+var paint = function () { var on = U.settings().sound; btn.innerHTML = icon(on ? 'sound' : 'mute') + (on ? 'Sound on' : 'Sound off'); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+btn.onclick = function () { U.setSetting('sound', !U.settings().sound); paint(); if (U.settings().sound && OL.Sound) OL.Sound('move'); };
+paint();
+var flip = tools.querySelector('#flip');
+if (flip) tools.insertBefore(btn, flip); else tools.appendChild(btn);
+}
+function coachCtx(o) { if (OL.Coach) OL.Coach.context(o); }
 function shake(boardEl) { boardEl.classList.remove('shake'); void boardEl.offsetWidth; boardEl.classList.add('shake'); }
 function welcome() {
 var lvl = L.levels('italian')[0];
@@ -5867,13 +6491,150 @@ mount('levels', '<div class="wrap"><div class="page-head">' + pickerHtml('levels
 '<div class="title-row"><h1>' + esc(op.name) + '</h1>' + starBtn(op, true) + '<span class="meta side">' + SIDE_ICON(op.userSide === 'white') + 'You play ' + sideName(op) + ', ' + esc(op.moves) + '</span></div>' +
 '<div class="progress-line"><span class="meter" aria-hidden="true"><span style="width:' + Math.round(100 * passed / ls.length) + '%"></span></span>' + passed + ' of ' + ls.length + ' levels passed</div>' +
 review + '<a class="rep-jump" href="#levels-' + op.id + '" data-to="rep">See your answer to every move they can play</a></div><ol class="ladder" aria-label="Levels">' + rungs + '</ol>' + repertoireHtml(op) +
-'<div class="extra-drills"><a class="drill" href="#explore-' + op.id + '"><strong>Every possible move</strong><span>See every move ' + (op.userSide === 'white' ? 'Black' : 'White') + ' can play, your best answer to each, and why.</span></a>' +
+'<div class="extra-drills"><a class="drill drill-mix" href="#mix-' + op.id + '"><strong>Random opponent</strong><span>' + (op.userSide === 'white' ? 'Black' : 'White') + ' can play any move your repertoire covers, so you never know which line is coming. The best test that you really know it.</span></a>' +
+'<a class="drill" href="#explore-' + op.id + '"><strong>Every possible move</strong><span>See every move ' + (op.userSide === 'white' ? 'Black' : 'White') + ' can play, your best answer to each, and why.</span></a>' +
 '<a class="drill" href="#punish-' + op.id + '"><strong>Punish mistakes</strong><span>The computer plays a real mistake in this opening. Find the move that wins for you.</span></a>' +
 '<a class="drill" href="#progress-' + op.id + '"><strong>Progress and weak spots</strong><span>Which lines you know well, which are shaky, and the moves you miss most.</span></a>' +
 '<a class="drill" href="#mistakes-' + op.id + '"><strong>Mistake bank</strong><span>' + (U.mistakes(op.id).length ? U.mistakes(op.id).length + ' positions you got wrong, ready to drill.' : 'Positions you get wrong in quizzes collect here.') + '</span></a></div></div>');
 if (toTree) setTimeout(function () { var r = document.getElementById('rep'); if (r) r.scrollIntoView(); }, 0);
 bindPicker('levels');
 var jump = document.querySelector('.rep-jump'); if (jump) jump.onclick = function (e) { e.preventDefault(); document.getElementById('rep').scrollIntoView({ behavior: 'smooth' }); var d = document.querySelector('#rep details'); if (d) d.querySelector('summary').focus(); };
+}
+var MIX_KEY = 'openingLab.mix.v1';
+function mixLoad() { try { return JSON.parse(localStorage.getItem(MIX_KEY)) || {}; } catch (e) { return {}; } }
+function mixSave(d) { try { localStorage.setItem(MIX_KEY, JSON.stringify(d)); } catch (e) {} }
+function mixView(opId) {
+var op = L.opening(opId), user = userIdx(op), me = op.userSide === 'white' ? 'w' : 'b';
+rememberOpening(op.id);
+var all = mixLoad(), D = all[op.id] || (all[op.id] = { miss: {}, pick: {}, lines: {}, games: 0 });
+var good = function (n) { return n.rating === 'best' || n.rating === 'good' || n.rating === 'gambit'; };
+var leaves = 0; (function c(k) { k.forEach(function (n) { if (!n.replies.length) leaves++; c(n.replies); }); })(op.tree);
+function subMiss(n, path) { var key = path.concat(n.san).join(' '), m = D.miss[key] || 0; n.replies.forEach(function (r) { m += subMiss(r, path.concat(n.san)); }); return m; }
+function lines(n) { return n._lines || (n._lines = n.replies.length ? n.replies.reduce(function (a, r) { return a + lines(r); }, 0) : 1); }
+function choose(kids, path) {
+var key = path.join(' ');
+var w = kids.map(function (n) { return lines(n) * (1 + 2 * Math.min(5, subMiss(n, path))) / (1 + 0.5 * (D.pick[key + '>' + n.san] || 0)); });
+var t = w.reduce(function (a, b) { return a + b; }, 0) * Math.random();
+for (var i = 0; i < kids.length; i++) { t -= w[i]; if (t <= 0) return kids[i]; }
+return kids[kids.length - 1];
+}
+var G, timer = null, board, alive = true, session = { games: 0, right: 0, wrong: 0 };
+mount('levels', '<div class="wrap play"><div class="play-board"><div class="board-frame"><div id="b"></div></div>' +
+'<div class="board-tools"><span class="kbd">Drag a piece, or click it and then a square</span><button class="btn btn-quiet" id="flip" type="button">' + icon('flip') + 'Flip board</button></div></div>' +
+'<section class="panel" aria-label="Random opponent"><div class="crumb"><a href="#levels-' + op.id + '">' + icon('back') + esc(op.name) + '</a><span id="mcount"></span></div>' +
+'<h1>Random opponent</h1><div id="p" class="panel-body" aria-live="polite"></div></section></div>');
+board = makeBoard(document.getElementById('b'), user === 1);
+document.getElementById('flip').onclick = function () { board.flip(); };
+board.el.addEventListener('illegal', function () { shake(board.el); });
+board.onMove = onMove;
+function newGame() {
+clearTimeout(timer);
+G = { pos: C.start(), path: [], nodes: [], kids: op.tree, phase: 'play', fb: null, hint: false, last: null, misses: 0 };
+render(); next();
+}
+function mine() { return G.path.length % 2 === user; }
+function options() { return G.kids.filter(good); }
+function play(n) {
+var m = C.legal(G.pos).filter(function (x) { return C.name(x.from) === n.from && C.name(x.to) === n.to && C.san(G.pos, x) === n.san; })[0];
+G.pos = C.apply(G.pos, m); G.last = m; G.path.push(n.san); G.nodes.push(n); G.kids = n.replies;
+}
+function next() {
+clearTimeout(timer);
+var done = !G.kids.length || (mine() && !options().length);
+if (done) return finish();
+if (!mine()) timer = setTimeout(function () {
+if (!alive) return;
+var key = G.path.join(' '), n = choose(G.kids, G.path);
+D.pick[key + '>' + n.san] = (D.pick[key + '>' + n.san] || 0) + 1; mixSave(all);
+var ply = G.path.length; play(n);
+G.fb = { kind: 'theirs', n: n, ply: ply, prev: G.fb && (G.fb.kind === 'correct' || G.fb.kind === 'fixed') ? G.fb : null };
+render(); next();
+}, spd(G.path.length ? 800 : 400));
+}
+function finish() {
+var n = G.nodes[G.nodes.length - 1], name = n && n.line || '';
+G.phase = 'done';
+session.games++; D.games = (D.games || 0) + 1;
+if (name) D.lines[name] = (D.lines[name] || 0) + 1;
+mixSave(all); render();
+}
+function onMove(from, to) {
+if (G.phase === 'done' || !mine()) return;
+var opts = options(), key = G.path.join(' '), ply = G.path.length;
+var hit = opts.filter(function (n) { return C.sq(n.from) === from && C.sq(n.to) === to; })[0];
+if (hit) {
+if (G.phase === 'wrong') G.fb = { kind: 'fixed', n: hit, ply: ply };
+else { session.right++; G.fb = { kind: 'correct', n: hit, ply: ply }; }
+G.phase = 'play'; G.hint = false; play(hit); render(); next(); return;
+}
+var main = opts[0], bad = G.kids.filter(function (n) { return C.sq(n.from) === from && C.sq(n.to) === to; })[0];
+var san = C.san(G.pos, { from: from, to: to });
+var wrong = function (sf) {
+if (G.phase !== 'wrong') { session.wrong++; G.misses++; D.miss[key] = (D.miss[key] || 0) + 1; mixSave(all); }
+G.phase = 'wrong'; G.fb = { kind: 'wrong', san: san, ply: ply, main: main, bad: bad, sf: sf, played: { from: from, to: to } };
+shake(board.el); render();
+};
+if (bad) return wrong(null);
+G.fb = { kind: 'checking', san: san, ply: ply }; render();
+var at = G.path.join(' '), before = G.pos;
+sfJudge(before, from, to, { from: C.sq(main.from), to: C.sq(main.to) }, function (v) {
+if (!alive || G.path.join(' ') !== at) return;
+if (v && v.verdict === 'good') { G.fb = { kind: 'also', san: san, ply: ply, main: main, sf: v }; render(); return; }
+wrong(v);
+});
+}
+function render() {
+var mc = document.getElementById('mcount'); if (!mc) return;
+mc.textContent = session.games ? 'This session: ' + session.right + ' right, ' + session.wrong + ' wrong' : '';
+var opts = G.phase !== 'done' && mine() ? options() : [], main = opts[0], arrows = [], marks = {};
+if (G.phase === 'wrong' && main) { arrows.push({ from: C.sq(main.from), to: C.sq(main.to), kind: 'good' }); arrows.push({ from: G.fb.played.from, to: G.fb.played.to, kind: 'bad' }); }
+else if (G.last) arrows.push({ from: G.last.from, to: G.last.to });
+if (G.hint && main) marks[C.sq(main.from)] = 'hint';
+var prevNode = G.nodes[G.nodes.length - 1];
+coachCtx({ mode: 'quiz', op: op.id, sans: G.path.slice(), next: main ? { san: main.san, why: main.why, mine: true } : null,
+prev: prevNode && !mine() ? null : prevNode ? { san: prevNode.san, why: prevNode.why } : null, hidden: G.phase !== 'wrong' && !!main });
+board.set(G.pos, { last: G.last, arrows: arrows, marks: marks, interactive: G.phase !== 'done' && mine() });
+var moves = G.path.map(function (s, i) { return (i % 2 ? '' : (i / 2 + 1) + '.') + s; }).join(' ');
+var h = '<p class="sub">Your opponent can play <b>any</b> move your repertoire covers, so you never know which line is coming. Lines you miss come back more often.</p>';
+h += '<p class="mix-moves" aria-label="Moves so far">' + (moves ? esc(moves) : 'Starting position') + '</p>';
+var fb = G.fb;
+if (fb && fb.kind === 'theirs') {
+if (fb.prev) h += '<div class="coach is-correct"><span class="label">' + icon('check') + esc(label(fb.prev.ply, fb.prev.n.san)) + ' is right</span></div>';
+h += '<div class="coach' + (fb.n.rating === 'blunder' || fb.n.rating === 'dubious' ? ' is-wrong' : '') + '"><span class="label">' + icon('info') + 'They played ' + esc(label(fb.ply, fb.n.san)) +
+(fb.n.rating === 'blunder' || fb.n.rating === 'dubious' ? ', a ' + RATING[fb.n.rating].toLowerCase() + '. Punish it!' : '') + '</span><p class="coach-why">' + esc(fb.n.why || '') + '</p></div>';
+} else if (fb && (fb.kind === 'correct' || fb.kind === 'fixed')) {
+h += '<div class="coach is-correct"><span class="label">' + icon('check') + esc(label(fb.ply, fb.n.san)) + (fb.kind === 'correct' ? ' is right' : ', now you have it') + '</span><p class="coach-why">' + esc(fb.n.why || '') + '</p></div>';
+} else if (fb && fb.kind === 'checking') {
+h += '<div class="coach"><span class="label">' + icon('info') + 'Checking ' + esc(label(fb.ply, fb.san)) + ' with ' + (OL.engineName === 'built-in' ? 'the engine' : 'Stockfish') + '…</span></div>';
+} else if (fb && fb.kind === 'also') {
+h += '<div class="coach is-also"><span class="label">' + icon('info') + esc(sfTitle(label(fb.ply, fb.san), fb.sf)) + '</span><p class="coach-why">' + sfText(fb.san, fb.main.san, fb.sf) +
+'</p><p class="coach-why">No mistake counted. Your repertoire plays ' + esc(fb.main.san) + ', so play that to continue.</p></div>';
+} else if (fb && fb.kind === 'wrong') {
+h += '<div class="coach is-wrong"><span class="label">' + icon('x') + (fb.bad ? esc(label(fb.ply, fb.bad.san)) + ' is a ' + RATING[fb.bad.rating].toLowerCase() : fb.sf ? esc(sfTitle(label(fb.ply, fb.san), fb.sf)) : 'Not your repertoire move') + '</span>' +
+(fb.bad ? '<p class="coach-why">' + esc(fb.bad.why || '') + '</p>' : fb.sf ? '<p class="coach-why">' + sfText(fb.san, fb.main.san, fb.sf) + '</p>' : '') +
+'<p class="coach-why">Your move here is <b>' + esc(label(fb.ply, fb.main.san)) + '</b> (green arrow): ' + esc(fb.main.why || '') + ' Play it to continue.</p></div>';
+}
+if (G.phase === 'done') {
+var last = G.nodes[G.nodes.length - 1], name = last && last.line;
+var met = Object.keys(D.lines).length;
+h += '<div class="coach is-correct"><span class="label">' + icon('check') + 'End of the line' + (name ? ': ' + esc(name) : '') + '</span><p class="coach-why">' +
+(G.misses ? 'You made ' + G.misses + (G.misses === 1 ? ' mistake' : ' mistakes') + ' in this game; this line will come back more often.' : 'No mistakes in this game.') +
+' You have met ' + met + ' of the ' + leaves + ' lines in this repertoire.</p></div>' +
+'<div class="actionbar"><button class="btn btn-go" id="again" type="button">Next game</button><a class="btn btn-quiet" href="#levels-' + op.id + '">Back to the levels</a></div>';
+} else if (mine()) {
+if (!fb || fb.kind === 'theirs' || fb.kind === 'correct' || fb.kind === 'fixed') h += '<div class="coach coach-turn"><div class="coach-top"><span>Your move</span></div><p class="coach-why">What does your repertoire play here?</p></div>';
+h += '<div class="actionbar"><button class="btn btn-quiet" id="hint" type="button">Hint</button><button class="btn btn-quiet" id="restart" type="button">New game</button></div>';
+} else {
+h += '<p class="sub">Your opponent is choosing a move…</p>';
+}
+document.getElementById('p').innerHTML = h;
+var q = function (id) { return document.getElementById(id); };
+if (q('again')) q('again').onclick = newGame;
+if (q('restart')) q('restart').onclick = newGame;
+if (q('hint')) q('hint').onclick = function () { G.hint = true; render(); };
+}
+newGame();
+return function () { alive = false; clearTimeout(timer); };
 }
 function relDay(d) {
 var days = Math.round((d - Date.now()) / L.DAY);
@@ -5937,6 +6698,31 @@ function openingsView() {
 mount('openings', '<div class="wrap"><div class="page-head"><h1 class="page-title">Choose your opening</h1><p class="sub">' + OL.OPENINGS.length + ' openings, for White and for Black. Each variation is a level: the computer teaches it, then quizzes you.</p></div>' + catalogHtml() + '</div>');
 bindCatalog();
 }
+var judgeEngine = null;
+function sfJudge(pos, from, to, lesson, cb) {
+if (!OL.makeEngine) return cb(null);
+if (!judgeEngine) judgeEngine = OL.makeEngine();
+judgeEngine.analyse(pos, 1800, function (r, done) {
+if (!done) return;
+var rows = (r && r.moves) || [], best = rows[0];
+var pick = function (f, t) { return rows.filter(function (x) { return x.from === f && x.to === t; })[0]; };
+var mine = pick(from, to), les = pick(lesson.from, lesson.to) || best;
+if (!best || !mine) return cb(null);
+var after = C.apply(pos, { from: from, to: to }), rep = null;
+if (mine.reply) { var rl = C.legal(after).filter(function (l) { return l.from === mine.reply.from && l.to === mine.reply.to; })[0]; if (rl) rep = C.san(after, rl); }
+var vsLesson = les.score - mine.score, vsBest = best.score - mine.score;
+cb({ verdict: vsLesson <= 30 || vsBest <= 35 ? 'good' : vsBest < 120 ? 'inaccurate' : 'mistake', loss: Math.max(0, vsLesson), reply: rep,
+mine: mine.score, lesson: les.score, engine: r.engine || OL.engineName || 'The engine' });
+});
+}
+function sfPawns(cp) { return Math.abs(cp) > 90000 ? (cp > 0 ? 'mate' : 'getting mated') : (cp >= 0 ? '+' : '−') + (Math.abs(cp) / 100).toFixed(1); }
+function sfTitle(san, v) { return v.verdict === 'good' ? san + ' is also a good move' : v.verdict === 'inaccurate' ? san + ' is playable, but not the best' : san + ' is a mistake'; }
+function sfText(san, lessonSan, v) {
+var name = /Stockfish/.test(v.engine) ? esc(v.engine) : 'The engine';
+if (v.verdict === 'good') return name + ' rates ' + esc(san) + ' about the same as ' + esc(lessonSan) + ' (' + sfPawns(v.mine) + ' against ' + sfPawns(v.lesson) + ' for you). It is a fine move; this lesson just teaches a different one.';
+if (v.verdict === 'inaccurate') return name + ' prefers ' + esc(lessonSan) + '. After ' + esc(san) + (v.reply ? ' and ' + esc(v.reply) : '') + ' you give away about ' + (v.loss / 100).toFixed(1) + ' of a pawn (' + sfPawns(v.mine) + ' instead of ' + sfPawns(v.lesson) + ').';
+return name + ' answers ' + esc(san) + ' with ' + (v.reply ? '<b>' + esc(v.reply) + '</b>' : 'a strong reply') + ', and you are worse off by about ' + (v.loss / 100).toFixed(1) + ' pawns (' + sfPawns(v.mine) + ' instead of ' + sfPawns(v.lesson) + ').';
+}
 function learnView(opId, i) {
 var op = L.opening(opId), ls = L.levels(op.id), lvl = ls[i];
 if (!lvl) { location.hash = '#levels-' + op.id; return; }
@@ -5953,17 +6739,32 @@ board.el.addEventListener('illegal', function () { shake(board.el); });
 var p = document.getElementById('p'), stepsEl = document.getElementById('steps');
 stepsEl.innerHTML = lvl.steps.map(function () { return '<span></span>'; }).join('');
 function userTurn() { return k < len && k % 2 === user; }
+function waiting() { return k > 0 && k < len && !userTurn() && (k - 1) % 2 === user; }
 function auto() {
 clearTimeout(timer);
-if (k < len && !userTurn()) timer = setTimeout(function () { k++; render(); auto(); }, spd(k === 0 ? 700 : 1100));
+if (k < len && !userTurn() && !waiting()) timer = setTimeout(function () { k++; render(); auto(); }, spd(k === 0 ? 700 : 1100));
 }
+function goNext() { if (!waiting()) return; k++; note = null; render(); auto(); }
+var onKey = function (e) {
+if (!waiting() || e.altKey || e.ctrlKey || e.metaKey) return;
+var t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable || (t.closest && t.closest('.board')))) return;
+if (e.key === 'Enter' || e.key === 'ArrowRight' || e.key === ' ') { if (t && t.tagName === 'BUTTON' && e.key !== 'ArrowRight') return; e.preventDefault(); goNext(); }
+};
+document.addEventListener('keydown', onKey);
 board.onMove = function (from, to) {
 var st = lvl.steps[k];
 if (!userTurn()) return;
 if (from === st.from && to === st.to) { note = null; k++; render(); auto(); return; }
 var sib = st.siblings.filter(function (n) { return C.sq(n.from) === from && C.sq(n.to) === to; })[0];
-note = sib ? { kind: sib.rating === 'blunder' || sib.rating === 'dubious' ? 'wrong' : 'also', sib: sib } : { kind: 'wrong' };
-shake(board.el); render();
+if (sib) { note = { kind: sib.rating === 'blunder' || sib.rating === 'dubious' ? 'wrong' : 'also', sib: sib }; shake(board.el); render(); return; }
+var san = C.san(st.before, { from: from, to: to }), atK = k;
+note = { kind: 'checking', san: san }; render();
+sfJudge(st.before, from, to, st, function (v) {
+if (k !== atK || !note || note.san !== san) return;
+note = v ? { kind: 'sf', san: san, v: v } : { kind: 'wrong' };
+if (!v || v.verdict !== 'good') shake(board.el);
+render();
+});
 };
 function moveCard(ply, extra) {
 var s = lvl.steps[ply];
@@ -5972,7 +6773,8 @@ return '<div class="coach' + (extra || '') + '"><div class="coach-top"><span>' +
 }
 function render() {
 var st = lvl.steps[k], last = lastOf(lvl, k), yours = userTurn();
-var arrows = yours ? [{ from: st.from, to: st.to, kind: st.node.rating === 'blunder' ? 'bad' : 'move' }] : [];
+var arrows = yours ? [{ from: st.from, to: st.to, kind: st.node.rating === 'blunder' || st.node.rating === 'dubious' ? 'bad' : 'move' }] : [];
+coachCtx({ mode: 'lesson', op: op.id, sans: lvl.steps.slice(0, k).map(function (x) { return x.node.san; }), next: st ? { san: st.node.san, why: st.node.why, mine: yours } : null, prev: k ? { san: lvl.steps[k - 1].node.san, why: lvl.steps[k - 1].node.why } : null });
 board.set(posAfter(lvl, k), { last: last, arrows: arrows, interactive: yours });
 [].forEach.call(stepsEl.children, function (s, j) { s.className = j < k ? 'on' : ''; });
 var h = '';
@@ -5986,18 +6788,25 @@ alts.map(function (a) { return '<li><b>' + esc(label(k - 1, a.san)) + '</b>: you
 '<a class="btn" href="' + everyLink + '">' + icon('next') + 'See all ' + C.legal(lvl.steps[k - 1].before).length + ' possible moves and your best answer to each</a></div>';
 }
 if (yours) {
-if (note) {
+if (note && note.kind === 'checking') {
+h += '<div class="coach"><span class="label">' + icon('info') + 'Checking ' + esc(label(k, note.san)) + ' with ' + (OL.engineName === 'built-in' ? 'the engine' : 'Stockfish') + '…</span></div>';
+} else if (note && note.kind === 'sf') {
+h += '<div class="coach ' + (note.v.verdict === 'good' ? 'is-also' : 'is-wrong') + '"><span class="label">' + icon(note.v.verdict === 'good' ? 'info' : 'x') + esc(sfTitle(label(k, note.san), note.v)) + '</span>' +
+'<p class="coach-why">' + sfText(note.san, st.node.san, note.v) + '</p><p class="coach-why">In this level, play the move shown by the arrow.</p></div>';
+} else if (note) {
 h += note.kind === 'also'
 ? '<div class="coach is-also"><span class="label">' + icon('info') + esc(label(k, note.sib.san)) + ' is also playable</span><p class="coach-why">' + esc(note.sib.why) + ' In this level, play the move shown by the arrow.</p></div>'
 : '<div class="coach is-wrong"><span class="label">' + icon('x') + (note.sib ? esc(label(k, note.sib.san)) + ' is a mistake here' : 'That is not the move') + '</span>' +
 (note.sib ? '<p class="coach-why">' + esc(note.sib.why) + '</p>' : '') + '<p class="coach-why">Play the move shown by the arrow.</p></div>';
 }
-var bad = st.node.rating === 'blunder';
+var bad = st.node.rating === 'blunder' || st.node.rating === 'dubious';
 h += '<div class="coach coach-turn' + (bad ? ' is-wrong' : '') + '"><div class="coach-top"><span>' + (bad ? 'Play the mistake to see the trap' : 'Your move') + '</span>' + chip(st.node.rating) + '</div>' +
 '<div class="coach-move">' + esc(label(k, st.node.san)) + '</div><p class="coach-why">' + esc(st.node.why) + '</p>' +
 '<p class="coach-hint">' + icon('next') + 'Play it on the board, following the ' + (bad ? 'red' : 'blue') + ' arrow.</p></div>';
+} else if (waiting()) {
+h += moveCard(k - 1, ' is-correct');
+h += '<p class="next-hint">Read why, then press <b>Next</b> (or Enter) to see ' + who(k) + '’s reply.</p>';
 } else if (k < len && k > 0) {
-if ((k - 1) % 2 === user) h += moveCard(k - 1, ' is-correct');
 h += '<p class="thinking"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>' + who(k) + ' is replying…</p>';
 } else if (k >= len) {
 if ((k - 1) % 2 === user) h += moveCard(k - 1);
@@ -6013,6 +6822,7 @@ h += '<button class="btn" type="button" id="again">' + icon('restart') + 'Watch 
 } else {
 h += '<button class="btn" type="button" id="takeback"' + (k > (user ? 1 : 0) ? '' : ' disabled') + '>' + icon('back') + 'Take back</button>';
 if (yours) h += '<button class="btn btn-quiet grow" type="button" id="forme">Play it for me</button>';
+if (waiting()) h += '<button class="btn btn-go grow" type="button" id="nextmove">Next: ' + who(k) + '’s move' + icon('next') + '</button>';
 }
 h += '</div>';
 p.innerHTML = h;
@@ -6021,6 +6831,7 @@ speakFirst(p);
 if (q('done')) q('done').onclick = function () { L.markLearned(op.id, lvl); U.practised(); location.hash = lvl.watch ? '#levels-' + op.id : '#quiz-' + op.id + '-' + i; };
 if (q('again')) q('again').onclick = function () { k = 0; note = null; render(); auto(); };
 if (q('forme')) q('forme').onclick = function () { note = null; k++; render(); auto(); };
+if (q('nextmove')) { q('nextmove').onclick = goNext; }
 if (q('takeback')) q('takeback').onclick = function () {
 clearTimeout(timer); note = null;
 k = yours ? k - 2 : k - 1;           // back to your previous turn
@@ -6030,7 +6841,7 @@ render(); auto();
 };
 }
 render(); auto();
-return function () { clearTimeout(timer); };
+return function () { clearTimeout(timer); document.removeEventListener('keydown', onKey); };
 }
 function otherLines(ls, lvl, i, ply) {
 var seen = {}, out = [];
@@ -6099,13 +6910,28 @@ var where = otherLines(ls, lvl(), rounds[S.r].i, S.k).filter(function (a) { retu
 S.fb = { kind: 'also', san: sib.san, where: where };
 render(); return;
 }
+if (!sib && !S.checking) {
+var san = C.san(st.before, { from: from, to: to }), atR = S.r, atK = S.k;
+S.checking = true; S.fb = { kind: 'checking', san: san }; render();
+sfJudge(st.before, from, to, st, function (v) {
+S.checking = false;
+if (S.r !== atR || S.k !== atK) return;
+if (v && v.verdict === 'good') { S.fb = { kind: 'also', san: san, sf: v, lesson: st.node.san }; render(); return; }
+miss(st, posKey, info, from, to, null, v);
+});
+return;
+}
+if (S.checking) return;
+miss(st, posKey, info, from, to, sib, null);
+}
+function miss(st, posKey, info, from, to, sib, sf) {
 if (S.phase !== 'wrong') {
 S.mistakes[S.r]++; S.marks[S.k] = 'miss';
 U.answer(op.id, posKey, false, info);
 U.addMistake({ op: op.id, sans: posKey, wrong: C.san(st.before, { from: from, to: to }), right: st.node.san, why: st.node.why, ply: S.k, level: rounds[S.r].i });
 }
 S.phase = 'wrong';
-S.fb = { kind: 'wrong', step: st, played: { from: from, to: to }, sib: sib };
+S.fb = { kind: 'wrong', step: st, played: { from: from, to: to }, sib: sib, sf: sf, san: C.san(st.before, { from: from, to: to }) };
 shake(board.el);
 render();
 if (S.mistakes[S.r] >= 3 && !rounds[S.r].failedShown) { rounds[S.r].failedShown = true; }
@@ -6126,6 +6952,7 @@ var arrows = [], marks = {};
 if (S.phase === 'wrong' && st) { arrows.push({ from: st.from, to: st.to, kind: 'good' }); arrows.push({ from: S.fb.played.from, to: S.fb.played.to, kind: 'bad' }); }
 if (S.hint && st) marks[st.from] = 'hint';
 var interactive = S.phase !== 'between' && userTurn();
+coachCtx({ mode: 'quiz', op: op.id, sans: lv.steps.slice(0, k).map(function (x) { return x.node.san; }), next: st ? { san: st.node.san, why: st.node.why, mine: userTurn() } : null, hidden: S.phase !== 'wrong' && userTurn() });
 board.set(posAfter(lv, k), { last: lastOf(lv, k), arrows: arrows, marks: marks, interactive: interactive });
 var h = '';
 if (rd.review && S.phase !== 'between') h += '<p><span class="chip r-gambit">Review: do you still remember this line?</span></p>';
@@ -6136,14 +6963,16 @@ h += '<div class="coach is-done"><span class="label">' + icon('check') + 'Line c
 '<div class="actionbar sticky"><button class="btn btn-primary grow" id="cont" type="button">Continue' + icon('next') + '</button></div>';
 } else {
 var fb = S.fb;
-if (fb && fb.kind === 'wrong') {
-h += '<div class="coach is-wrong"><span class="label">' + icon('x') + (fb.sib ? 'That is ' + esc(label(k, fb.sib.san)) + ', a ' + RATING[fb.sib.rating].toLowerCase() : 'Not the move in this line') + '</span>' +
-(fb.sib ? '<p class="coach-why">' + esc(fb.sib.why) + '</p>' : '') +
+if (fb && fb.kind === 'checking') {
+h += '<div class="coach"><span class="label">' + icon('info') + 'Checking ' + esc(label(k, fb.san)) + ' with ' + (OL.engineName === 'built-in' ? 'the engine' : 'Stockfish') + '…</span></div>';
+} else if (fb && fb.kind === 'wrong') {
+h += '<div class="coach is-wrong"><span class="label">' + icon('x') + (fb.sib ? 'That is ' + esc(label(k, fb.sib.san)) + ', a ' + RATING[fb.sib.rating].toLowerCase() : fb.sf ? esc(sfTitle(label(k, fb.san), fb.sf)) : 'Not the move in this line') + '</span>' +
+(fb.sib ? '<p class="coach-why">' + esc(fb.sib.why) + '</p>' : fb.sf ? '<p class="coach-why">' + sfText(fb.san, fb.step.node.san, fb.sf) + '</p>' : '') +
 '<div class="coach-top">The move is ' + chip(fb.step.node.rating) + '</div><div class="coach-move">' + esc(label(k, fb.step.node.san)) + '</div>' +
 '<p class="coach-why">' + esc(fb.step.node.why) + '</p><p class="coach-top">Play it on the board to continue (green arrow).</p></div>';
 } else if (fb && fb.kind === 'also') {
 h += '<div class="coach is-also"><span class="label">' + icon('info') + esc(label(k, fb.san)) + ' is also a good move</span><p class="coach-why">' +
-(fb.where ? 'It is covered in Level ' + (fb.where.i + 1) + ', ' + esc(fb.where.name) + '. ' : '') + 'This level is about a different move. Try again, no mistake counted.</p></div>';
+(fb.sf ? sfText(fb.san, fb.lesson, fb.sf) + ' ' : '') + (fb.where ? 'It is covered in Level ' + (fb.where.i + 1) + ', ' + esc(fb.where.name) + '. ' : '') + 'This level is about a different move. Try again, no mistake counted.</p></div>';
 } else if (userTurn()) {
 var prev = k > 0 ? lv.steps[k - 1] : null;
 if (fb && (fb.kind === 'correct' || fb.kind === 'fixed') && fb.step) {
@@ -6265,6 +7094,7 @@ var an = over ? null : analysis(pos, mine ? 1800 : 2600);
 var rows = an && an.rows;
 var bookBest = w.kids && w.kids.length ? w.kids[0] : null;
 var bestMove = mine ? (bookBest ? { from: C.sq(bookBest.from), to: C.sq(bookBest.to) } : rows && rows[0] ? row(pos, rows[0]) : null) : null;
+coachCtx({ mode: 'explore', op: op.id, sans: w.line.map(function (x) { return x.san; }), next: bookBest ? { san: bookBest.san, why: bookBest.why, mine: mine } : null, prev: k && w.line[k - 1].node ? { san: w.line[k - 1].san, why: w.line[k - 1].node.why } : null });
 board.set(pos, { last: last && last.m, arrows: bestMove ? [{ from: bestMove.from, to: bestMove.to }] : [], interactive: !over });
 var h = '';
 if (!k) h += '<div class="coach"><div class="coach-top">You play ' + sideWord(user) + ', ' + esc(op.moves) + '</div><p class="coach-why">' + esc(op.intro) + '</p></div>';
@@ -6434,6 +7264,7 @@ h += '<div class="coach"><div class="coach-top">' + sideWord(them) + ' is thinki
 var mSan = san(start.pos, R.mistake), why = OL.Explain.aboutMove(start.pos, R.mistake, null), g = OL.Explain.grade(R.loss);
 var shownPos = R.state === 'solved' ? C.apply(R.after, R.played) : R.pending ? C.apply(R.after, R.pending) : R.after;
 var arrows = R.state === 'shown' ? [{ from: R.rows[0].from, to: R.rows[0].to }] : [];
+coachCtx({ mode: 'punish', op: op.id, sans: start.sans.concat([mSan]).concat(R.state === 'solved' ? [san(R.after, R.played)] : []), note: 'The opponent just played the mistake ' + mSan + '. ' + (why || '') + (R.state === 'shown' && R.rows ? ' The best punishment is ' + san(R.after, R.rows[0]) + '.' : ' The student must find how to punish it; hint, do not tell, unless asked.') });
 board.set(shownPos, { last: R.state === 'solved' ? R.played : R.pending || R.mistake, arrows: arrows, interactive: R.state === 'yourturn' && !R.pending });
 h += '<div class="coach"><div class="coach-top"><span>' + sideWord(them) + ' played</span><span class="chips"><span class="chip r-' + g.rating + '">' + g.label + '</span></span></div>' +
 '<div class="coach-move coach-move-s">' + esc(label(ply, mSan)) + '</div>' +
@@ -6563,6 +7394,7 @@ var it = cur(), o = L.opening(it.op), pos = playSans(it.sans ? it.sans.split(' '
 var right = C.legal(pos).filter(function (x) { return C.san(pos, x) === it.right; })[0];
 board.flip(o.userSide === 'black');
 var arrows = state && state.kind !== 'ok' && right ? [{ from: right.from, to: right.to, kind: 'good' }] : [];
+coachCtx({ mode: 'drill', op: it.op, sans: (it.sans ? it.sans.split(' ') : []).concat(state && state.kind === 'ok' ? [it.right] : []), next: state && state.kind === 'ok' ? null : { san: it.right, why: it.why, mine: true }, hidden: !state });
 board.set(state && state.kind === 'ok' ? C.apply(pos, right) : pos, { arrows: arrows, interactive: !state, last: state && state.kind === 'ok' ? right : null });
 document.getElementById('dtitle').textContent = o.name;
 document.getElementById('dcount').textContent = 'Position ' + (idx + 1) + ' of ' + items.length + (done ? ', ' + score + ' of ' + done + ' right' : '');
@@ -6685,6 +7517,7 @@ if (!over) timer = setTimeout(engineMove, spd(250));
 function render() {
 var p = pos(), lastM = moves.length ? moves[moves.length - 1] : bookMoves[bookMoves.length - 1];
 var arrows = pending ? [{ from: pending.m.from, to: pending.m.to, kind: 'bad' }, { from: pending.better.from, to: pending.better.to, kind: 'good' }] : [];
+coachCtx({ mode: 'play', op: op.id, sans: bookSans.concat(sans), note: 'The lesson plan for this position: ' + plan });
 board.set(p, { last: lastM, arrows: arrows, interactive: !over && !thinking && !pending && p.turn === me });
 document.getElementById('turn-note').textContent = over ? 'Game over' : (p.turn === 'w' ? 'White' : 'Black') + ' to move';
 var h = '';
@@ -6793,6 +7626,7 @@ return '<article class="mx-card">' + visual + '<div class="mx-card-body"><span c
 }
 function gamesView() {
 var st = U.settings(), site = st.gamesSite || 'lichess', period = st.gamesPeriod || '30', alive = true, J = AZ.job(), last = AZ.latest();
+if (OL.inClaude) site = 'file';
 var fileText = '', fileNames = [], lookT = null;
 var periods = function () { return (site === 'file' ? [['all', 'All games in the file']] : []).concat([['7', 'Last 7 days'], ['30', 'Last month'], ['90', 'Last 3 months'], ['365', 'Last year'], ['custom', 'Choose dates']]); };
 var h = '<div class="wrap mx"><div class="page-head"><h1 class="page-title">Find the mistakes you keep making</h1><p class="sub mx-lede">Give a username and a time period. Opening Lab checks every move of every game, finds the mistakes that come back again and again, and turns them into training made from your own positions.</p></div>';
@@ -6825,7 +7659,7 @@ q('mxdates').hidden = period !== 'custom';
 q('mxperiods').querySelectorAll('[data-period]').forEach(function (b) { b.onclick = function () { period = b.dataset.period; paintPeriods(); }; });
 }
 function paintSource() {
-document.querySelectorAll('[data-src]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.src === site); b.onclick = function () { var was = site; site = b.dataset.src; if (site === 'file' && was !== 'file') period = 'all'; if (site !== 'file' && period === 'all') period = '30'; err.textContent = ''; paintSource(); lookup(); }; });
+document.querySelectorAll('[data-src]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.src === site); b.onclick = function () { if (OL.inClaude && b.dataset.src !== 'file') { err.innerHTML = 'Inside Claude this page can’t reach ' + SITE_NAMES[b.dataset.src] + '. Download your games as a PGN file and upload them here, or use <a href="https://silver2er0.github.io/opening-lab/#games">the web version of Opening Lab</a>, which downloads them for you.'; return; } var was = site; site = b.dataset.src; if (site === 'file' && was !== 'file') period = 'all'; if (site !== 'file' && period === 'all') period = '30'; err.textContent = ''; paintSource(); lookup(); }; });
 q('mxu-wrap').hidden = site === 'file'; q('mxfile').hidden = site !== 'file';
 q('mxu-label').textContent = site === 'chesscom' ? 'Chess.com username' : 'Lichess username';
 q('mxgo').textContent = site === 'file' ? 'Read my games' : 'Find my games';
@@ -7196,6 +8030,7 @@ board.flip(g.color === 'black');
 var arrows = state && !state.ok && best ? [{ from: best.from, to: best.to, kind: 'good' }] : [];
 if (state && !state.ok && state.mv && !(best && state.mv.from === best.from && state.mv.to === best.to)) arrows.push({ from: state.mv.from, to: state.mv.to, kind: 'bad' });
 var waiting = slow && !state && left > 0;
+coachCtx({ mode: 'fix', op: g.book ? g.book.op : null, openingName: opName(g), userColor: g.color, sans: sans.concat(state && state.ok ? [state.san] : []), next: state && state.ok ? null : { san: mm.best, why: (mm.why || '') + (mm.goods && mm.goods.length > 1 ? ' Other good moves: ' + mm.goods.join(', ') + '.' : ''), mine: true }, hidden: !state, played: mm.played });
 board.set(state && state.ok ? C.apply(pos, state.mv) : pos, { arrows: arrows, interactive: !state && !waiting, last: state && state.ok ? state.mv : lastMv });
 document.getElementById('dtitle').textContent = opName(g) + ', move ' + mm.move;
 document.getElementById('dcount').textContent = 'Position ' + (idx + 1) + ' of ' + list.length + (answered ? ', ' + score + ' of ' + answered + ' right' : '');
@@ -7259,7 +8094,7 @@ tog('sound', 'Move and capture sounds') + tog('speak', 'Read the explanations al
 '<section class="box wide" aria-labelledby="sd-h"><div><h2 id="sd-h">Your progress</h2><p class="sub">Progress is saved in this browser. Save a backup file to move it to your phone or another computer.</p></div>' +
 '<div class="actionbar"><button class="btn btn-primary" id="bk" type="button">Save a backup</button><label class="btn" for="rs">Load a backup</label><input type="file" id="rs" accept="application/json,.json" class="visually-hidden">' +
 '<button class="btn btn-quiet" id="wipe" type="button">Reset all progress</button></div><p class="sub" id="sd-msg" role="status"></p></section></div></div>');
-document.querySelectorAll('[data-set]').forEach(function (c) { c.onchange = function () { U.setSetting(c.dataset.set, c.checked); applySettings(); if (c.dataset.set === 'sound' && c.checked && OL.Sound) OL.Sound(false); }; });
+document.querySelectorAll('[data-set]').forEach(function (c) { c.onchange = function () { U.setSetting(c.dataset.set, c.checked); applySettings(); if (c.dataset.set === 'sound' && c.checked && OL.Sound) OL.Sound('move'); }; });
 document.querySelectorAll('input[name=theme]').forEach(function (r) { r.onchange = function () { U.setSetting('theme', r.value); applySettings(); }; });
 document.querySelectorAll('[data-speed]').forEach(function (b) { b.onclick = function () { U.setSetting('speed', b.dataset.speed); document.querySelectorAll('[data-speed]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
 var msg = document.getElementById('sd-msg');
@@ -7291,12 +8126,12 @@ function bindInstall() {
 var b = document.getElementById('install-btn');
 if (b) b.onclick = function () { if (!installEvt) return; installEvt.prompt(); installEvt.userChoice.then(function () { installEvt = null; var x = document.getElementById('install'); if (x) x.hidden = true; }); };
 }
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+try { if (!OL.inClaude && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
 function route() {
 if (cleanup) { cleanup(); cleanup = null; }
 var h = location.hash.slice(1), view = h.split('-')[0], rest = h.slice(view.length + 1), a = rest, b = '';
 if (view === 'learn' || view === 'quiz' || view === 'play') { var cut = rest.lastIndexOf('-'); a = rest.slice(0, cut); b = rest.slice(cut + 1); }
-var titles = { home: 'My openings', openings: 'All openings', levels: 'Levels', tree: 'Whatever they play', learn: 'Learn', quiz: 'Quiz', review: 'Review', explore: 'Explore', punish: 'Punish', mistakes: 'Mistake bank', drill: 'Drill', progress: 'Progress', play: 'Play it out', games: 'My games', check: 'Checking your games', report: 'Your mistake report', habit: 'Your habit', plan: 'Training plan', fix: 'Fix your mistakes', settings: 'Settings' };
+var titles = { home: 'My openings', openings: 'All openings', levels: 'Levels', tree: 'Whatever they play', learn: 'Learn', quiz: 'Quiz', review: 'Review', explore: 'Explore', punish: 'Punish', mix: 'Random opponent', mistakes: 'Mistake bank', drill: 'Drill', progress: 'Progress', play: 'Play it out', games: 'My games', check: 'Checking your games', report: 'Your mistake report', habit: 'Your habit', plan: 'Training plan', fix: 'Fix your mistakes', settings: 'Settings', options: 'Settings' };
 document.title = (titles[view] ? titles[view] + ' · ' : '') + 'Opening Lab';
 if (view === 'levels') cleanup = levelsView(a);
 else if (view === 'learn') cleanup = learnView(a, +b);
@@ -7304,6 +8139,7 @@ else if (view === 'quiz') cleanup = quizView(a, b);
 else if (view === 'review') cleanup = quizView(a, 'review');
 else if (view === 'explore') { var mm = rest.split('-m-'); cleanup = exploreView(mm[0], mm[1]); }
 else if (view === 'punish') cleanup = punishView(a);
+else if (view === 'mix') cleanup = mixView(a);
 else if (view === 'tree') cleanup = levelsView(a, true);
 else if (view === 'mistakes') cleanup = mistakesView(a && exists(a) ? a : null);
 else if (view === 'drill') cleanup = drillView(rest);
@@ -7315,7 +8151,7 @@ else if (view === 'report') cleanup = reportView();
 else if (view === 'habit') cleanup = habitView(rest);
 else if (view === 'plan') cleanup = planView();
 else if (view === 'fix') cleanup = fixView(rest);
-else if (view === 'settings') cleanup = settingsView();
+else if (view === 'settings' || view === 'options') cleanup = settingsView();
 else if (view === 'openings') cleanup = openingsView();
 else cleanup = home();
 window.scrollTo(0, 0);
