@@ -55,13 +55,56 @@ window.OL = window.OL || {};
     var self = this, html = '';
     for (var d = 0; d < 64; d++) html += '<button type="button" class="sq" data-d="' + d + '" tabindex="-1"></button>';
     this.el.classList.add('board');
-    this.el.innerHTML = '<div class="sqs" role="grid" aria-label="Chess board">' + html + '</div><div class="pcs" aria-hidden="true"></div>' +
+    this.el.innerHTML = '<div class="sqs" role="grid" aria-label="Chess board">' + html + '</div><svg class="ann-sq" viewBox="0 0 800 800" aria-hidden="true"></svg><div class="pcs" aria-hidden="true"></div>' +
       '<svg class="arrows" viewBox="0 0 800 800" aria-hidden="true"><defs>' +
       ['move', 'good', 'bad'].map(function (k) { return '<marker id="ah-' + k + '-' + (self.uidBoard = (self.uidBoard || Math.random().toString(36).slice(2, 7))) + '" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" class="ah-' + k + '"/></marker>'; }).join('') +
-      '</defs><g class="arrow-g"></g></svg>';
+      '</defs><g class="arrow-g"></g></svg><svg class="ann-ar" viewBox="0 0 800 800" aria-hidden="true"></svg>';
     this.sqEls = [].slice.call(this.el.querySelectorAll('.sq'));
     this.pcsEl = this.el.querySelector('.pcs');
     this.arrowG = this.el.querySelector('.arrow-g');
+    this.annSqEl = this.el.querySelector('.ann-sq');
+    this.annArEl = this.el.querySelector('.ann-ar');
+    this.ann = { arrows: [], squares: {} };
+
+    // ---- your own arrows and highlights, like chess.com: right-click and drag for an arrow, right-click a square
+    // to highlight it. Shift = green, Option/Alt = blue, Shift+Option = red. A left click or the next move clears them.
+    var annDraw = null;
+    var annColor = function (e) { return e.shiftKey && e.altKey ? 'red' : e.shiftKey ? 'green' : e.altKey ? 'blue' : 'orange'; };
+    var isAnnStart = function (e) { return e.button === 2 || (e.button === 0 && e.ctrlKey && e.pointerType === 'mouse'); };
+    this.el.addEventListener('pointerdown', function (e) {
+      if (isAnnStart(e)) {
+        var i = self.idxAt(e); if (i < 0) return;
+        annDraw = { from: i, to: i, color: annColor(e), id: e.pointerId };
+        try { self.el.setPointerCapture(e.pointerId); } catch (x) {}
+        e.preventDefault(); e.stopImmediatePropagation();
+        return;
+      }
+      if (e.button === 0 && (self.ann.arrows.length || Object.keys(self.ann.squares).length)) self.clearAnnotations();
+    }, true);
+    this.el.addEventListener('pointermove', function (e) {
+      if (!annDraw || e.pointerId !== annDraw.id) return;
+      var i = self.idxAt(e);
+      if (i >= 0 && i !== annDraw.to) { annDraw.to = i; self.renderAnn(annDraw); }
+    });
+    var annEnd = function (e) {
+      if (!annDraw || e.pointerId !== annDraw.id) return;
+      var a = annDraw; annDraw = null;
+      try { self.el.releasePointerCapture(e.pointerId); } catch (x) {}
+      var to = self.idxAt(e); if (to < 0) to = a.to;
+      if (to === a.from) {
+        var sc = a.color === 'orange' ? 'red' : a.color;   // a plain right-click marks the square red, like chess.com
+        if (self.ann.squares[a.from] === sc) delete self.ann.squares[a.from]; else self.ann.squares[a.from] = sc;
+      } else {
+        var same = self.ann.arrows.filter(function (x) { return x.from === a.from && x.to === to; })[0];
+        self.ann.arrows = self.ann.arrows.filter(function (x) { return x !== same; });
+        if (!same || same.color !== a.color) self.ann.arrows.push({ from: a.from, to: to, color: a.color });
+      }
+      self.renderAnn();
+      e.stopImmediatePropagation();
+    };
+    this.el.addEventListener('pointerup', annEnd, true);
+    this.el.addEventListener('pointercancel', function (e) { if (annDraw && e.pointerId === annDraw.id) { annDraw = null; self.renderAnn(); } }, true);
+    this.el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
     var drag = null;
     // put a lifted piece back on its square and forget the drag (used whenever a drag ends without a move)
@@ -158,7 +201,7 @@ window.OL = window.OL || {};
   // Update the position. Pieces that persist slide to their new squares.
   Board.prototype.set = function (pos, st) {
     var prev = this.pos;
-    if (this.cancelDrag && prev && prev.b.join('') !== pos.b.join('')) this.cancelDrag();
+    if (this.cancelDrag && prev && prev.b.join('') !== pos.b.join('')) { this.cancelDrag(); this.clearAnnotations(); }
     this.pos = pos;
     this.state = Object.assign({ last: null, arrows: [], marks: {}, interactive: false }, st || {});
     // move sounds (Settings): only when the position really changed by one move
@@ -177,7 +220,7 @@ window.OL = window.OL || {};
       if (mp) { var n = mp.node; n.classList.remove('land'); void n.offsetWidth; n.classList.add('land'); clearTimeout(n._landT); n._landT = setTimeout(function () { n.classList.remove('land'); }, 800); }
     }
   };
-  Board.prototype.flip = function (f) { this.flipped = f === undefined ? !this.flipped : !!f; this.sync(true); };
+  Board.prototype.flip = function (f) { this.flipped = f === undefined ? !this.flipped : !!f; this.sync(true); if (this.renderAnn) this.renderAnn(); };
 
   Board.prototype.sync = function (instant) {
     var self = this, b = this.pos.b, keep = [], gone = this.pieces.slice(), add = [];
@@ -251,6 +294,44 @@ window.OL = window.OL || {};
     this.el.classList.toggle('is-interactive', !!st.interactive);
     // a picked-up piece lifts off the board
     this.pieces.forEach(function (p) { p.node.classList.toggle('lifted', p.sq === self.sel); });
+  };
+
+  var ANN = { orange: '#FFA800', green: '#2E9A3E', blue: '#2F7FE0', red: '#E2483A' };
+  Board.prototype.clearAnnotations = function () {
+    if (!this.ann) return;
+    this.ann = { arrows: [], squares: {} };
+    this.renderAnn();
+  };
+  // arrow shapes in an 800x800 box (a square is 100): a straight arrow, or an L for a knight's jump (long side first)
+  function arrowPolys(f, t) {
+    var W = 10.5, HW = 26, HL = 38, START = 34;
+    var dx = t[0] - f[0], dy = t[1] - f[1], knight = (Math.abs(dx) === 100 && Math.abs(dy) === 200) || (Math.abs(dx) === 200 && Math.abs(dy) === 100);
+    var seg = function (a, b, startOff, head) {
+      var vx = b[0] - a[0], vy = b[1] - a[1], L = Math.hypot(vx, vy), ux = vx / L, uy = vy / L, nx = -uy, ny = ux;
+      var sx = a[0] + ux * startOff, sy = a[1] + uy * startOff;
+      var ex = head ? b[0] - ux * HL : b[0] + ux * W, ey = head ? b[1] - uy * HL : b[1] + uy * W;
+      var p = [[sx + nx * W, sy + ny * W], [ex + nx * W, ey + ny * W]];
+      if (head) p.push([ex + nx * HW, ey + ny * HW], [b[0], b[1]], [ex - nx * HW, ey - ny * HW]);
+      p.push([ex - nx * W, ey - ny * W], [sx - nx * W, sy - ny * W]);
+      return '<polygon points="' + p.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') + '"/>';
+    };
+    if (!knight) return seg(f, t, START, true);
+    var c = Math.abs(dx) > Math.abs(dy) ? [t[0], f[1]] : [f[0], t[1]];
+    return seg(f, c, START, false) + seg(c, t, 0, true);
+  }
+  Board.prototype.renderAnn = function (draft) {
+    if (!this.annSqEl) return;
+    var self = this;
+    var center = function (i) { var d = self.real(i); return [(d & 7) * 100 + 50, (d >> 3) * 100 + 50]; };
+    var sq = '';
+    Object.keys(this.ann.squares).forEach(function (k) { var c = center(+k); sq += '<rect x="' + (c[0] - 50) + '" y="' + (c[1] - 50) + '" width="100" height="100" fill="' + ANN[self.ann.squares[k]] + '" opacity=".72"/>'; });
+    if (draft && draft.from === draft.to) { var c0 = center(draft.from); sq += '<rect x="' + (c0[0] - 50) + '" y="' + (c0[1] - 50) + '" width="100" height="100" fill="' + ANN[draft.color === 'orange' ? 'red' : draft.color] + '" opacity=".45"/>'; }
+    this.annSqEl.innerHTML = sq;
+    var list = this.ann.arrows.slice();
+    if (draft && draft.from !== draft.to) list.push({ from: draft.from, to: draft.to, color: draft.color, draft: true });
+    this.annArEl.innerHTML = list.map(function (a) {
+      return '<g fill="' + ANN[a.color] + '" opacity="' + (a.draft ? '.6' : '.82') + '">' + arrowPolys(center(a.from), center(a.to)) + '</g>';
+    }).join('');
   };
 
   OL.Board = Board;
