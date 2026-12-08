@@ -110,15 +110,15 @@ window.OL = window.OL || {};
   function settings() { return Object.assign({}, load().settings); }
   function setSetting(k, v) { load().settings[k] = v; save(); }
 
-  // backup: every Opening Lab key in one file
+  // backup: every Tempo key in one file
   function backup() {
-    var out = { app: 'Opening Lab', version: 1, saved: new Date().toISOString() };
+    var out = { app: 'Tempo', version: 1, saved: new Date().toISOString() };
     [KEY, PROGRESS].forEach(function (k) { try { out[k] = JSON.parse(localStorage.getItem(k)); } catch (e) { out[k] = null; } });
     return JSON.stringify(out, null, 1);
   }
   function restore(text) {
     var o = JSON.parse(text);
-    if (!o || o.app !== 'Opening Lab') throw new Error('This is not an Opening Lab backup file.');
+    if (!o || (o.app !== 'Tempo' && o.app !== 'Opening Lab')) throw new Error('This is not a Tempo backup file.');
     [KEY, PROGRESS].forEach(function (k) { if (o[k]) localStorage.setItem(k, JSON.stringify(o[k])); });
     data = null;
   }
@@ -138,7 +138,7 @@ window.OL = window.OL || {};
     return ctx;
   }
   // browsers only allow sound after the first tap or key press
-  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, function unlock() { if (load().settings.sound) audio(); window.removeEventListener(ev, unlock, true); }, true); });
+  if (typeof window !== 'undefined' && window.addEventListener) ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, function unlock() { if (load().settings.sound) audio(); window.removeEventListener(ev, unlock, true); }, true); });
   function env(g, t, peak, dur) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); }
   function click(t, peak, freq, q, dur) {
     var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();

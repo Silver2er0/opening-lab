@@ -1,4 +1,4 @@
-/* Opening Lab coach: a chess teacher you can talk to while you practise.
+/* Tempo coach: a chess teacher you can talk to while you practise.
    It runs on Claude through the page's "sample" capability (the claude.ai copy of the site uses the viewer's own
    Claude plan). Each board view tells the coach what is on the board; the coach can play lines on that board,
    check them with the site's engine and draw arrows. Where Claude is not available the coach stays hidden. */
@@ -88,7 +88,7 @@ OL.Coach = (function () {
       return t + (OL.engineName || 'Engine') + ' (side to move, depth ' + (top[0] ? top[0].depth : '?') + '): ' + top.map(function (x) { return x.san + ' (' + x.eval + (x.reply ? ', best reply ' + x.reply : '') + ')'; }).join('; ') + '\n';
     });
   }
-  var RULES = 'You are the chess coach inside Opening Lab, a site where a student learns chess openings move by move. ' +
+  var RULES = 'You are the chess coach inside Tempo, a site where a student learns chess openings move by move. ' +
     'Teach like a kind, clear human coach. Use short, simple sentences: the student may not be a native English speaker. Answer in the language the student writes in. ' +
     'Keep answers short: 2 to 6 sentences, then offer to show more. No headings, lists only when they really help, **bold** for moves is fine. Write moves in normal chess notation (SAN) with move numbers, like 9…Bf5 or 10.exf5.\n' +
     'Be correct. Before you say a line wins or loses something, check it with the check_line tool (it runs Stockfish; its evaluation is from the side to move, +1.0 is about a pawn). Trust Stockfish over your own feeling about a position. Only use legal moves. ' +

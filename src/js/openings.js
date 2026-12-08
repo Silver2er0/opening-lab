@@ -1,4 +1,4 @@
-/* Opening Lab openings. Each opening is a list of lines; the app merges them into a move tree.
+/* Tempo openings. Each opening is a list of lines; the app merges them into a move tree.
    A line: { name, after?, moves: [[san, rating, why], ...] }.
    - `after` lists moves already given by an earlier line (plain SAN, space separated).
    - rating: best | good | gambit | dubious | trap | blunder | only.

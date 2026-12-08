@@ -1,6 +1,6 @@
 {
-  "name": "Opening Lab",
-  "short_name": "Opening Lab",
+  "name": "Tempo: chess openings",
+  "short_name": "Tempo",
   "description": "Learn every line of your chess opening, why each move is played, and keep it in memory.",
   "start_url": "./#home",
   "scope": "./",

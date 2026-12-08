@@ -1,5 +1,5 @@
 # python3 tests/build_claude.py — makes dist/claude.html, the copy published on claude.ai (coach runs on the viewer's Claude plan).
-# Run tests/build.py first. Publish the result as the artifact "Opening Lab" with the capability {"sample": {}}.
+# Run tests/build.py first. Publish the result as the artifact "Tempo" with the capability {"sample": {}}.
 import pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 s = (root / 'dist' / 'index.min.html').read_text()

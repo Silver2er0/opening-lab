@@ -1,4 +1,4 @@
-/* Opening Lab offline support: the page is fetched fresh when online and served from cache when not. */
+/* Tempo offline support: the page is fetched fresh when online and served from cache when not. */
 var CACHE = 'opening-lab-v1';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {

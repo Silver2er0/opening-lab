@@ -1,4 +1,4 @@
-/* Opening Lab app: hash router + views (home, levels, learn, quiz, explore). */
+/* Tempo app: hash router + views (home, levels, learn, quiz, explore). */
 (function (OL) {
   var C = OL.Chess, L = OL.Levels, U = OL.User;
   var app = document.getElementById('app');
@@ -22,7 +22,9 @@
     star: '<path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/>',
     list: '<path d="M4 6h16M4 12h16M4 18h10"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
     bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', games: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
-    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+    gear: '<path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    moon: '<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/>',
     chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', upload: '<path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>', cpu: '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>'
   };
   var icon = function (n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>'; };
@@ -104,7 +106,7 @@
   function header(active) {
     var due = totalDue();
     return '<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap">' +
-      '<a class="brand" href="#home">' + brandMark() + 'Opening Lab</a>' +
+      '<a class="brand" href="#home">' + brandMark() + '<span>Tempo</span></a>' +
       '<nav class="nav" aria-label="Main">' +
       navLink('#home', 'star', 'My openings', active === 'home', due ? '<span class="due-pill" aria-label="' + due + ' due for review">' + due + '</span>' : '') +
       navLink('#openings', 'list', 'All openings', active === 'openings' || active === 'levels') +
@@ -112,13 +114,14 @@
       navLink('#punish-' + lastOpening(), 'bolt', 'Punish', active === 'punish') +
       navLink(OL.Analyze && OL.Analyze.latest() ? '#report' : '#games', 'games', 'My games', active === 'games') +
       '<a class="nav-gear" href="#options" aria-label="Settings"' + (active === 'settings' ? ' aria-current="page"' : '') + '>' + icon('gear') + '<span class="nav-t">Settings</span></a>' +
-      '</nav></div></header>';
+      '</nav><button class="mode-btn" type="button" aria-label="' + (isDark() ? 'Switch to light mode' : 'Switch to dark mode') + '" title="' + (isDark() ? 'Light mode' : 'Dark mode') + '">' + icon(isDark() ? 'sun' : 'moon') + '</button></div></header>';
   }
   function navLink(href, ic, text, on, extra) {
     return '<a href="' + href + '"' + (on ? ' aria-current="page"' : '') + '>' + icon(ic) + '<span class="nav-t">' + text + '</span>' + (extra || '') + '</a>';
   }
   function brandMark() {
-    return '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#172033"/><path d="M9 8h3v2.5h2.5V8h3v2.5H20V8h3v5l-2 2v8h-10v-8l-2-2z" fill="#E6CFA4"/><path d="M8.5 23.5h15V26h-15z" fill="#E6CFA4"/></svg>';
+    // Tempo: a chess-clock face, the hand caught mid-move
+    return '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#172033"/><rect x="13" y="4.5" width="6" height="3" rx="1.2" fill="#E6CFA4"/><circle cx="16" cy="18" r="9" fill="none" stroke="#E6CFA4" stroke-width="2.6"/><path d="M16 18V12.4" stroke="#E6CFA4" stroke-width="2.6" stroke-linecap="round"/><path d="M16 18l4.6 2.6" stroke="#3CC7A8" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="18" r="1.7" fill="#3CC7A8"/></svg>';
   }
   var lastOpening = function () { try { return localStorage.getItem('openingLab.lastOpening') || 'italian'; } catch (e) { return 'italian'; } };
   var rememberOpening = function (id) { try { localStorage.setItem('openingLab.lastOpening', id); } catch (e) {} };
@@ -158,7 +161,7 @@
       '<li><span class="node"></span><h3>Learn</h3><p>The computer plays your opponent and explains each reply. On your turn an arrow shows the move and why, and you play it.</p></li>' +
       '<li><span class="node"></span><h3>Quiz</h3><p>Now play the line from memory, no arrows. The computer replies. Make three mistakes and you replay the level until you have it.</p></li>' +
       '<li><span class="node"></span><h3>Review</h3><p>Lines you passed come back after 1, 3, 7, 16 and 35 days, and surprise questions from earlier levels appear mid-training.</p></li>' +
-      '</ol></div></section><footer class="foot"><div class="wrap">Opening Lab keeps your progress in this browser. Chess pieces by Colin M.L. Burnett, CC BY-SA 3.0.</div></footer>');
+      '</ol></div></section><footer class="foot"><div class="wrap">Tempo keeps your progress in this browser. Chess pieces by Colin M.L. Burnett, CC BY-SA 3.0.</div></footer>');
 
     bindCatalog();
     var board = makeBoard(document.getElementById('demo-board'), false);
@@ -244,8 +247,8 @@
       var num = st.passed ? icon('check') : st.locked ? icon('lock') : (i + 1);
       var acts;
       if (st.locked) acts = i === firstLocked ? '<span class="lock-note">Pass level ' + i + ' to unlock</span>' : '';
-      else if (lvl.watch) acts = '<a class="btn ' + (st.seen ? '' : 'btn-primary') + '" href="#learn-' + op.id + '-' + i + '">' + (st.seen ? 'Watch again' : 'Watch the trap') + '</a>';
-      else if (!st.learned) acts = '<a class="btn btn-primary" href="#learn-' + op.id + '-' + i + '">Learn</a>';
+      else if (lvl.watch) acts = '<a class="btn ' + (!st.seen && i === current ? 'btn-primary' : '') + '" href="#learn-' + op.id + '-' + i + '">' + (st.seen ? 'Watch again' : 'Watch the trap') + '</a>';
+      else if (!st.learned) acts = '<a class="btn ' + (i === current ? 'btn-primary' : '') + '" href="#learn-' + op.id + '-' + i + '">' + (i === current ? 'Start' + icon('next') : 'Learn') + '</a>';
       else if (!st.passed) acts = '<a class="btn btn-quiet" href="#learn-' + op.id + '-' + i + '">Learn again</a><a class="btn btn-primary" href="#quiz-' + op.id + '-' + i + '">Take the quiz</a>';
       else acts = '<a class="btn btn-quiet" href="#learn-' + op.id + '-' + i + '">Learn</a><a class="btn' + (st.due ? ' btn-primary' : '') + '" href="#quiz-' + op.id + '-' + i + '">' + (st.due ? 'Review now' : 'Practise') + '</a>';
       return '<li class="' + cls + '"><span class="num" aria-hidden="true">' + num + '</span>' +
@@ -438,6 +441,18 @@
   }
 
   // ---------- Opening catalogue ----------
+  // the position an opening is named after (its defining moves), for the card thumbnails
+  var opPosCache = {};
+  function openingPos(o) {
+    if (opPosCache[o.id]) return opPosCache[o.id];
+    var pos = C.start();
+    String(o.moves || '').split(/\s+/).map(function (t) { return t.replace(/^\d+\.+/, '').replace(/[+#!?]/g, ''); }).filter(Boolean).some(function (san) {
+      var m = C.legal(pos).filter(function (x) { return C.san(pos, x).replace(/[+#]/g, '') === san; })[0];
+      if (!m) return true;
+      pos = C.apply(pos, m); return false;
+    });
+    return (opPosCache[o.id] = pos);
+  }
   function catalogHtml() {
     return '<div class="cat-tools"><div class="seg" role="group" aria-label="Show openings for">' +
       ['all', 'mine', 'white', 'black'].map(function (f) { return '<button type="button" data-side="' + f + '" aria-pressed="' + (f === 'all') + '">' + { all: 'All', mine: 'My openings', white: 'I play White', black: 'I play Black' }[f] + '</button>'; }).join('') +
@@ -453,14 +468,16 @@
       });
       if (!shown.length) { list.innerHTML = side === 'mine' && !ql ? '<p class="cat-empty">No favourites yet. Tap the star next to an opening to add it to My openings.</p>' : '<p class="cat-empty">No opening matches “' + esc(q) + '”. Try a name like “Gambit” or a move like “c4”.</p>'; return; }
       list.innerHTML = groups(shown).map(function (g) {
-        return '<section class="cat-group"><h3>' + esc(g.name) + '</h3><table class="op-table"><tbody>' + g.items.map(function (o) {
+        return '<section class="cat-group"><h3>' + esc(g.name) + ' <span class="cat-n">' + g.items.length + '</span></h3><div class="op-cards">' + g.items.map(function (o) {
           var ls = L.levels(o.id), passed = ls.filter(function (_, i) { return L.status(o.id, i).passed; }).length;
-          return '<tr><td class="c-star">' + starBtn(o) + '</td><td><div class="op-name">' + esc(o.name) + '</div><div class="op-intro">' + esc(o.intro) + '</div></td>' +
-            '<td class="c-side"><span class="side">' + SIDE_ICON(o.userSide === 'white') + 'You play ' + sideName(o) + '</span></td>' +
-            '<td class="c-moves"><span class="op-moves">' + esc(o.moves) + '</span></td>' +
-            '<td class="c-prog"><span>' + passed + ' of ' + ls.length + ' levels</span><span class="meter"><span style="width:' + Math.round(100 * passed / ls.length) + '%"></span></span></td>' +
-            '<td class="c-go"><a class="btn ' + (passed ? '' : 'btn-primary') + '" href="#levels-' + o.id + '">' + (passed ? 'Continue' : 'Choose') + '</a></td></tr>';
-        }).join('') + '</tbody></table></section>';
+          return '<article class="op-card">' +
+            '<div class="op-thumb">' + miniBoard(openingPos(o), o.userSide === 'black', o.name + ' after ' + o.moves) + '</div>' +
+            '<div class="op-body"><div class="op-head"><h4 class="op-name"><a class="op-link" href="#levels-' + o.id + '">' + esc(o.name) + '</a></h4><span class="op-fav">' + starBtn(o) + '</span></div>' +
+            '<div class="op-meta"><span class="side">' + SIDE_ICON(o.userSide === 'white') + sideName(o) + '</span><span class="op-moves">' + esc(o.moves) + '</span></div>' +
+            '<p class="op-intro">' + esc(o.intro) + '</p>' +
+            '<div class="op-foot"><span class="op-prog"><span>' + (passed ? passed + ' of ' + ls.length + ' levels' : ls.length + ' levels') + '</span><span class="meter"><span style="width:' + Math.round(100 * passed / ls.length) + '%"></span></span></span>' +
+            '<span class="op-cta" aria-hidden="true">' + (passed ? 'Continue' : 'Start') + icon('next') + '</span></div></div></article>';
+        }).join('') + '</div></section>';
       }).join('');
     }
     list.addEventListener('click', function (e) { if (side === 'mine' && e.target.closest('[data-fav]')) setTimeout(draw, 0); });
@@ -1464,7 +1481,7 @@
     if (OL.inClaude) site = 'file';
     var fileText = '', fileNames = [], lookT = null;
     var periods = function () { return (site === 'file' ? [['all', 'All games in the file']] : []).concat([['7', 'Last 7 days'], ['30', 'Last month'], ['90', 'Last 3 months'], ['365', 'Last year'], ['custom', 'Choose dates']]); };
-    var h = '<div class="wrap mx"><div class="page-head"><h1 class="page-title">Find the mistakes you keep making</h1><p class="sub mx-lede">Give a username and a time period. Opening Lab checks every move of every game, finds the mistakes that come back again and again, and turns them into training made from your own positions.</p></div>';
+    var h = '<div class="wrap mx"><div class="page-head"><h1 class="page-title">Find the mistakes you keep making</h1><p class="sub mx-lede">Give a username and a time period. Tempo checks every move of every game, finds the mistakes that come back again and again, and turns them into training made from your own positions.</p></div>';
     if (J && J.state === 'running') h += '<div class="mx-banner"><div><strong>Checking ' + plural(J.total, 'game') + ' for ' + esc(J.meta.user) + '</strong><span>' + J.done + ' done so far.</span></div><a class="btn btn-primary" href="#check">See the progress</a></div>';
     else if (last) h += '<div class="mx-banner"><div><strong>Your last report: ' + esc(last.user) + ' on ' + SITE_NAMES[last.site] + '</strong><span>' + plural(last.games.length, 'game') + ', checked ' + ago(last.at).toLowerCase() + '.</span></div><a class="btn btn-primary" href="#report">Open the report</a></div>';
     h += '<div class="mx-cols"><form class="box mx-form" id="mxf" novalidate>' +
@@ -1480,7 +1497,7 @@
       '<fieldset><legend>Time period</legend><div class="mx-chips" id="mxperiods"></div>' +
       '<div class="mx-dates" id="mxdates" hidden><label class="field"><span>From</span><input type="date" id="mxfrom"></label><label class="field"><span>To</span><input type="date" id="mxto"></label></div></fieldset>' +
       '<p class="mx-err" id="mxerr" role="alert"></p>' +
-      '<div class="mx-go"><button class="btn btn-go mx-big" type="submit" id="mxgo">Find my games</button><span class="mx-note">Your games are checked here, in your browser. Nothing is sent to Opening Lab.</span></div></form>' +
+      '<div class="mx-go"><button class="btn btn-go mx-big" type="submit" id="mxgo">Find my games</button><span class="mx-note">Your games are checked here, in your browser. Nothing is sent to Tempo.</span></div></form>' +
       '<aside class="mx-aside"><section class="box"><h2>Games somewhere else?</h2><p class="sub">Download them as a PGN file, then choose Upload a file.</p><dl class="mx-how">' +
       '<div><dt>Lichess</dt><dd>Your profile, then Export games.</dd></div><div><dt>Chess.com</dt><dd>Archive, pick the month, then Download.</dd></div><div><dt>Over-the-board games</dt><dd>Export them from ChessBase or your tournament app, or type the moves into a PGN file.</dd></div></dl></section>' +
       '<section class="box"><h2>What you get</h2><ul class="mx-list"><li>The habits that cost you the most games, shown in your own positions</li><li>When in the game your mistakes happen</li><li>A 7-day training plan made from your mistakes</li></ul></section></aside></div>' +
@@ -1494,7 +1511,7 @@
       q('mxperiods').querySelectorAll('[data-period]').forEach(function (b) { b.onclick = function () { period = b.dataset.period; paintPeriods(); }; });
     }
     function paintSource() {
-      document.querySelectorAll('[data-src]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.src === site); b.onclick = function () { if (OL.inClaude && b.dataset.src !== 'file') { err.innerHTML = 'Inside Claude this page can’t reach ' + SITE_NAMES[b.dataset.src] + '. Download your games as a PGN file and upload them here, or use <a href="https://silver2er0.github.io/opening-lab/#games">the web version of Opening Lab</a>, which downloads them for you.'; return; } var was = site; site = b.dataset.src; if (site === 'file' && was !== 'file') period = 'all'; if (site !== 'file' && period === 'all') period = '30'; err.textContent = ''; paintSource(); lookup(); }; });
+      document.querySelectorAll('[data-src]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.src === site); b.onclick = function () { if (OL.inClaude && b.dataset.src !== 'file') { err.innerHTML = 'Inside Claude this page can’t reach ' + SITE_NAMES[b.dataset.src] + '. Download your games as a PGN file and upload them here, or use <a href="https://silver2er0.github.io/opening-lab/#games">the web version of Tempo</a>, which downloads them for you.'; return; } var was = site; site = b.dataset.src; if (site === 'file' && was !== 'file') period = 'all'; if (site !== 'file' && period === 'all') period = '30'; err.textContent = ''; paintSource(); lookup(); }; });
       q('mxu-wrap').hidden = site === 'file'; q('mxfile').hidden = site !== 'file';
       q('mxu-label').textContent = site === 'chesscom' ? 'Chess.com username' : 'Lichess username';
       q('mxgo').textContent = site === 'file' ? 'Read my games' : 'Find my games';
@@ -1917,9 +1934,22 @@
     var s = U.settings(), t = THEMES[s.theme] || THEMES.walnut, r = document.documentElement;
     r.style.setProperty('--maple', t[1]); r.style.setProperty('--walnut', t[2]); r.style.setProperty('--frame', t[3]);
     r.classList.toggle('no-coords', !s.coords); r.classList.toggle('no-last', !s.lastMove);
-    r.dataset.theme = s.dark ? 'dark' : 'light';
-    var meta = document.querySelector('meta[name=theme-color]'); if (meta) meta.content = s.dark ? '#12161F' : '#EEF0EC';
+    var dark = isDark();
+    if (r.dataset.theme && r.dataset.theme !== (dark ? 'dark' : 'light')) { r.classList.add('theme-fade'); setTimeout(function () { r.classList.remove('theme-fade'); }, 400); }
+    r.dataset.theme = dark ? 'dark' : 'light';
+    var meta = document.querySelector('meta[name=theme-color]'); if (meta) meta.content = dark ? '#12161F' : '#EEF0EC';
+    document.querySelectorAll('.mode-btn').forEach(function (mb) { mb.innerHTML = icon(dark ? 'sun' : 'moon'); mb.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); mb.title = dark ? 'Light mode' : 'Dark mode'; });
   }
+  // Appearance: 'auto' follows the computer's light or dark setting; the moon/sun button picks one
+  var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function themeMode() { var s = U.settings(); return s.mode || (s.dark ? 'dark' : 'auto'); }
+  function isDark() { var m = themeMode(); return m === 'dark' || (m === 'auto' && !!(darkQuery && darkQuery.matches)); }
+  if (darkQuery) { var onScheme = function () { if (themeMode() === 'auto') applySettings(); }; if (darkQuery.addEventListener) darkQuery.addEventListener('change', onScheme); else if (darkQuery.addListener) darkQuery.addListener(onScheme); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.mode-btn'); if (!b) return;
+    U.setSetting('mode', isDark() ? 'light' : 'dark'); applySettings();
+    document.querySelectorAll('[data-mode]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.mode === themeMode()); });
+  });
   function speakFirst(panel) {
     if (!U.settings().speak || !window.speechSynthesis) return;
     var t = [].map.call(panel.querySelectorAll('.coach-turn .coach-why, .coach:not(.coach-turn) .coach-why'), function (e) { return e.textContent; }).slice(0, 2).join(' ');
@@ -1936,18 +1966,21 @@
       '</fieldset>' + tog('coords', 'Show coordinates on the board') + tog('lastMove', 'Highlight the last move') + '</section>' +
       '<section class="box" aria-labelledby="sl-h"><h2 id="sl-h">Lessons and sound</h2><fieldset class="speed"><legend>How fast the opponent moves</legend><div class="seg">' +
       ['slow', 'normal', 'fast'].map(function (k) { return '<button type="button" data-speed="' + k + '" aria-pressed="' + (s.speed === k) + '">' + k.charAt(0).toUpperCase() + k.slice(1) + '</button>'; }).join('') + '</div></fieldset>' +
-      tog('sound', 'Move and capture sounds') + tog('speak', 'Read the explanations aloud') + tog('dark', 'Dark mode') + '</section>' +
+      tog('sound', 'Move and capture sounds') + tog('speak', 'Read the explanations aloud') + '</section>' +
+      '<section class="box" aria-labelledby="sa-h"><h2 id="sa-h">Appearance</h2><fieldset class="speed"><legend>Light or dark</legend><div class="seg">' +
+      [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(function (m) { return '<button type="button" data-mode="' + m[0] + '" aria-pressed="' + (themeMode() === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div></fieldset><p class="sub set-note">Auto follows your computer or phone: light by day, dark if your system is set to dark. The moon and sun button at the top switches straight away.</p></section>' +
       '<section class="box wide" aria-labelledby="sd-h"><div><h2 id="sd-h">Your progress</h2><p class="sub">Progress is saved in this browser. Save a backup file to move it to your phone or another computer.</p></div>' +
       '<div class="actionbar"><button class="btn btn-primary" id="bk" type="button">Save a backup</button><label class="btn" for="rs">Load a backup</label><input type="file" id="rs" accept="application/json,.json" class="visually-hidden">' +
       '<button class="btn btn-quiet" id="wipe" type="button">Reset all progress</button></div><p class="sub" id="sd-msg" role="status"></p></section></div></div>');
     document.querySelectorAll('[data-set]').forEach(function (c) { c.onchange = function () { U.setSetting(c.dataset.set, c.checked); applySettings(); if (c.dataset.set === 'sound' && c.checked && OL.Sound) OL.Sound('move'); }; });
     document.querySelectorAll('input[name=theme]').forEach(function (r) { r.onchange = function () { U.setSetting('theme', r.value); applySettings(); }; });
+    document.querySelectorAll('[data-mode]').forEach(function (b) { b.onclick = function () { U.setSetting('mode', b.dataset.mode); applySettings(); document.querySelectorAll('[data-mode]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
     document.querySelectorAll('[data-speed]').forEach(function (b) { b.onclick = function () { U.setSetting('speed', b.dataset.speed); document.querySelectorAll('[data-speed]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
     var msg = document.getElementById('sd-msg');
     document.getElementById('bk').onclick = function () {
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([U.backup()], { type: 'application/json' }));
-      a.download = 'opening-lab-backup-' + U.dayOf() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+      a.download = 'tempo-backup-' + U.dayOf() + '.json'; document.body.appendChild(a); a.click(); a.remove();
       msg.textContent = 'Backup saved to your downloads.';
     };
     document.getElementById('rs').onchange = function (e) {
@@ -1967,7 +2000,7 @@
   function installBanner() {
     if (window.matchMedia && matchMedia('(display-mode: standalone)').matches) return '';
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    return '<aside class="install" id="install"' + (installEvt || ios ? '' : ' hidden') + '><span><b>Add Opening Lab to your home screen.</b> It opens like an app and works without internet.' +
+    return '<aside class="install" id="install"' + (installEvt || ios ? '' : ' hidden') + '><span><b>Add Tempo to your home screen.</b> It opens like an app and works without internet.' +
       (ios ? ' In Safari, tap Share, then “Add to Home Screen”.' : '') + '</span>' + (ios ? '' : '<button class="btn btn-go" type="button" id="install-btn">Install</button>') + '</aside>';
   }
   function bindInstall() {
@@ -1982,7 +2015,7 @@
     var h = location.hash.slice(1), view = h.split('-')[0], rest = h.slice(view.length + 1), a = rest, b = '';
     if (view === 'learn' || view === 'quiz' || view === 'play') { var cut = rest.lastIndexOf('-'); a = rest.slice(0, cut); b = rest.slice(cut + 1); }
     var titles = { home: 'My openings', openings: 'All openings', levels: 'Levels', tree: 'Whatever they play', learn: 'Learn', quiz: 'Quiz', review: 'Review', explore: 'Explore', punish: 'Punish', mix: 'Random opponent', mistakes: 'Mistake bank', drill: 'Drill', progress: 'Progress', play: 'Play it out', games: 'My games', check: 'Checking your games', report: 'Your mistake report', habit: 'Your habit', plan: 'Training plan', fix: 'Fix your mistakes', settings: 'Settings', options: 'Settings' };
-    document.title = (titles[view] ? titles[view] + ' · ' : '') + 'Opening Lab';
+    document.title = (titles[view] ? titles[view] + ' · ' : '') + 'Tempo';
     if (view === 'levels') cleanup = levelsView(a);
     else if (view === 'learn') cleanup = learnView(a, +b);
     else if (view === 'quiz') cleanup = quizView(a, b);

@@ -1,4 +1,4 @@
-/* Opening Lab engine: alpha-beta search with quiescence and piece-square evaluation.
+/* Tempo engine: alpha-beta search with quiescence and piece-square evaluation.
    OL.engineMain() returns { analyse }. In the page it runs inside a Web Worker built from this
    function's source, so the board never freezes while it thinks.
    analyse(pos, ms, onDepth) scores EVERY legal move for the side to move, with each move's best reply.

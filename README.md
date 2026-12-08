@@ -1,6 +1,6 @@
-# Opening Lab
+# Tempo
 
-Learn chess openings move by move: 39 openings for White and Black, every move explained.
+Tempo teaches chess openings move by move: 39 openings for White and Black, every move explained and checked by Stockfish.
 
 **Live site:** https://silver2er0.github.io/opening-lab/
 
@@ -11,6 +11,8 @@ Learn chess openings move by move: 39 openings for White and Black, every move e
 - **Explore and Punish:** browse every line, and learn to punish common mistakes.
 - **Find my mistakes:** analyse your Lichess or Chess.com games and find the habits that cost you.
 - **Stockfish 19:** checks moves you play that are not in the lesson, powers the analysis, and verified every lesson line.
+- **Light and dark mode:** follows your computer or phone, or switch with the moon/sun button.
+- **Board feel:** pieces slide and settle, captures fade away, a king in check pulses, and every move has a wooden "clack" (sound can be turned off under the board).
 
 ## What is in this repository
 

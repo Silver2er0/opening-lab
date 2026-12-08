@@ -1,4 +1,4 @@
-/* Opening Lab: find the mistakes a player keeps making.
+/* Tempo: find the mistakes a player keeps making.
    Downloads games (Lichess, Chess.com) or reads a PGN file, checks every move with the built-in engine
    in a pool of Web Workers, sorts the big mistakes into habits and keeps the report in this browser.
    Nothing leaves the device except the requests to Lichess and Chess.com for the games themselves. */

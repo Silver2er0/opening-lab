@@ -171,6 +171,11 @@ window.OL = window.OL || {};
     this.state.legal = this.state.interactive ? C.legal(pos) : [];
     if (this.sel >= 0 && !this.isMine(this.sel)) this.sel = -1;
     this.sync(false);
+    // the piece that just moved settles onto its square
+    if (prev && this.state.last && prev.b.join('') !== pos.b.join('')) {
+      var mp = this.pieceAt(this.state.last.to);
+      if (mp) { var n = mp.node; n.classList.remove('land'); void n.offsetWidth; n.classList.add('land'); clearTimeout(n._landT); n._landT = setTimeout(function () { n.classList.remove('land'); }, 800); }
+    }
   };
   Board.prototype.flip = function (f) { this.flipped = f === undefined ? !this.flipped : !!f; this.sync(true); };
 
@@ -244,6 +249,8 @@ window.OL = window.OL || {};
       return '<line x1="' + f[0] + '" y1="' + f[1] + '" x2="' + ex + '" y2="' + ey + '" class="ar ar-' + (a.kind || 'move') + '" marker-end="url(#ah-' + (a.kind || 'move') + '-' + self.uidBoard + ')"/>';
     }).join('');
     this.el.classList.toggle('is-interactive', !!st.interactive);
+    // a picked-up piece lifts off the board
+    this.pieces.forEach(function (p) { p.node.classList.toggle('lifted', p.sq === self.sel); });
   };
 
   OL.Board = Board;
