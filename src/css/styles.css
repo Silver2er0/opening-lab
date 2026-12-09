@@ -926,3 +926,48 @@ html.theme-fade, html.theme-fade body, html.theme-fade .top, html.theme-fade .pa
 .board .ann-ar { z-index: 5; }
 .board .pcs { z-index: 2; }
 .board .arrows { z-index: 3; }
+
+/* ---------- Coach characters ---------- */
+[data-tint="blue"] { --tint: var(--blue-bg); }
+[data-tint="teal"] { --tint: var(--teal-bg); }
+[data-tint="verm"] { --tint: var(--verm-bg); }
+[data-tint="ochre"] { --tint: var(--ochre-bg); }
+[data-tint="violet"] { --tint: var(--violet-bg); }
+.buddy { display: flex; align-items: flex-end; gap: 12px; margin: 6px 0 16px; }
+.buddy-ava { position: relative; flex: none; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 50%; background: var(--tint, var(--blue-bg)); cursor: pointer; overflow: visible; }
+.buddy-face { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+.buddy-ava img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); transform-origin: 50% 24%; }
+.buddy-ava:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.buddy-swap { position: absolute; right: -2px; bottom: -2px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--rule-2); }
+.buddy-bubble { position: relative; flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px 16px 16px 4px; padding: 9px 14px 10px; box-shadow: var(--shadow); }
+.buddy-name { display: block; font-size: 13px; font-weight: 700; color: var(--teal); }
+.buddy-say { margin: 2px 0 0; font-size: 16px; line-height: 1.4; }
+.buddy.pop .buddy-ava { animation: buddy-pop .42s var(--ease); }
+.buddy.pop .buddy-say { animation: buddy-say .3s var(--ease); }
+@keyframes buddy-pop { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes buddy-say { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.cc-ava.has-img { padding: 0; overflow: hidden; background: var(--blue-bg); }
+.cc-ava.has-img img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.35); transform-origin: 50% 24%; }
+dialog.coach-pick { width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 32px); border: 0; border-radius: var(--r-l); padding: 22px 24px 24px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px -20px rgba(0,0,0,.45); }
+dialog.coach-pick::backdrop { background: rgba(18, 22, 31, .5); }
+.cp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cp-head h2 { margin: 0; font-size: 24px; }
+.cp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.cp-card { font: inherit; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 14px 10px 16px; border-radius: 14px; border: 2px solid var(--rule); background: var(--surface); cursor: pointer; transition: border-color .15s, transform .15s var(--ease); }
+.cp-card:hover { transform: translateY(-2px); border-color: var(--rule-2); }
+.cp-card[aria-pressed="true"] { border-color: var(--teal); box-shadow: 0 10px 24px -16px var(--teal); }
+.cp-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.cp-img { width: 112px; height: 112px; border-radius: 50%; background: var(--tint); overflow: hidden; margin-bottom: 6px; }
+.cp-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+.cp-card strong { font-size: 18px; }
+.cp-role { font-size: 14px; color: var(--ink-2); }
+.cp-line { font-size: 14px; line-height: 1.35; margin-top: 4px; }
+.set-coach { display: flex; align-items: center; gap: 14px; margin: 6px 0 14px; }
+.set-coach img { width: 72px; height: 72px; border-radius: 50%; background: var(--tint); object-fit: cover; object-position: 50% 18%; }
+.set-coach strong { display: block; font-size: 18px; }
+@media (max-width: 720px) {
+  .cp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .buddy-ava { width: 64px; height: 64px; }
+  .buddy-say { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .buddy.pop .buddy-ava, .buddy.pop .buddy-say { animation: none; } }

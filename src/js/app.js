@@ -131,7 +131,8 @@
   function mount(active, body) {
     app.innerHTML = header(active) + '<main id="main" tabindex="-1">' + body + '</main>';
   }
-  function makeBoard(el, flipped) { var b = new OL.Board(el, { flipped: flipped }); if (OL.Coach) OL.Coach.attach(b); soundButton(el); return b; }
+  function makeBoard(el, flipped) { var b = new OL.Board(el, { flipped: flipped }); if (OL.Buddy) OL.Buddy.mount(el.closest('.play')); if (OL.Coach) OL.Coach.attach(b); soundButton(el); return b; }
+  function react(kind, weak) { if (OL.Buddy) OL.Buddy.react(kind, weak); }
   // a sound on/off switch under every board
   function soundButton(el) {
     var tools = el.closest('.play-board') && el.closest('.play-board').querySelector('.board-tools');
@@ -488,6 +489,7 @@
       if (hit) {
         if (G.phase === 'wrong') G.fb = { kind: 'fixed', n: hit, ply: ply };
         else { session.right++; G.fb = { kind: 'correct', n: hit, ply: ply }; }
+        react('good');
         G.phase = 'play'; G.hint = false; play(hit); render(); next(); return;
       }
       var main = opts[0], bad = G.kids.filter(function (n) { return C.sq(n.from) === from && C.sq(n.to) === to; })[0];
@@ -497,7 +499,7 @@
         G.phase = 'wrong'; G.fb = { kind: 'wrong', san: san, ply: ply, main: main, bad: bad, sf: sf, played: { from: from, to: to } };
         shake(board.el); render();
       };
-      if (bad) return wrong(null);
+      if (bad) { react('mistake'); return wrong(null); }
       G.fb = { kind: 'checking', san: san, ply: ply }; render();
       var at = G.path.join(' '), before = G.pos;
       sfJudge(before, from, to, { from: C.sq(main.from), to: C.sq(main.to) }, function (v) {
@@ -647,6 +649,8 @@
   function sfJudge(pos, from, to, lesson, cb) {
     if (!OL.makeEngine) return cb(null);
     if (!judgeEngine) judgeEngine = OL.makeEngine();
+    react('checking');
+    var cb0 = cb; cb = function (v) { react(v ? (v.verdict === 'good' ? 'also' : v.verdict) : 'mistake'); cb0(v); };
     judgeEngine.analyse(pos, 1800, function (r, done) {
       if (!done) return;
       var rows = (r && r.moves) || [], best = rows[0];
@@ -676,7 +680,7 @@
     var op = L.opening(opId), ls = L.levels(op.id), lvl = ls[i];
     if (!lvl) { location.hash = '#levels-' + op.id; return; }
     rememberOpening(op.id); U.visit(op.id, { view: 'learn', i: i });
-    var k = 0, user = userIdx(op), timer = null, note = null, len = lvl.steps.length;
+    var k = 0, user = userIdx(op), timer = null, note = null, len = lvl.steps.length, doneSaid = false;
     var who = function (ply) { return ply % 2 === user ? 'You' : (ply % 2 === 0 ? 'White' : 'Black'); };
     mount('levels', '<div class="wrap play"><div class="play-board"><div class="board-frame"><div id="b"></div></div>' +
       '<div class="board-tools"><span class="kbd">Follow the arrow: drag the piece, or click it and then the square</span><button class="btn btn-quiet" id="flip" type="button">' + icon('flip') + 'Flip board</button></div></div>' +
@@ -705,9 +709,9 @@
     board.onMove = function (from, to) {
       var st = lvl.steps[k];
       if (!userTurn()) return;
-      if (from === st.from && to === st.to) { note = null; k++; render(); auto(); return; }
+      if (from === st.from && to === st.to) { note = null; k++; react('good'); render(); auto(); return; }
       var sib = st.siblings.filter(function (n) { return C.sq(n.from) === from && C.sq(n.to) === to; })[0];
-      if (sib) { note = { kind: sib.rating === 'blunder' || sib.rating === 'dubious' ? 'wrong' : 'also', sib: sib }; shake(board.el); render(); return; }
+      if (sib) { note = { kind: sib.rating === 'blunder' || sib.rating === 'dubious' ? 'wrong' : 'also', sib: sib }; react(note.kind === 'also' ? 'also' : 'mistake'); shake(board.el); render(); return; }
       var san = C.san(st.before, { from: from, to: to }), atK = k;
       note = { kind: 'checking', san: san }; render();
       sfJudge(st.before, from, to, st, function (v) {
@@ -761,6 +765,7 @@
       } else if (k < len && k > 0) {
         h += '<p class="thinking"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>' + who(k) + ' is replying…</p>';
       } else if (k >= len) {
+        if (!doneSaid) { doneSaid = true; react('done'); }
         if ((k - 1) % 2 === user) h += moveCard(k - 1);
         h += '<div class="coach is-done"><span class="label">' + icon('check') + 'You have seen the whole line</span><p class="coach-why">' +
           (lvl.watch ? 'Now you know the trap. Never play that mistake in your games.' : 'Next, play it from memory. The computer will play the other side, and no arrows will help you.') + '</p></div>';
@@ -781,7 +786,7 @@
       var q = function (id) { return document.getElementById(id); };
       speakFirst(p);
       if (q('done')) q('done').onclick = function () { L.markLearned(op.id, lvl); U.practised(); location.hash = lvl.watch ? '#levels-' + op.id : '#quiz-' + op.id + '-' + i; };
-      if (q('again')) q('again').onclick = function () { k = 0; note = null; render(); auto(); };
+      if (q('again')) q('again').onclick = function () { k = 0; note = null; doneSaid = false; render(); auto(); };
       if (q('forme')) q('forme').onclick = function () { note = null; k++; render(); auto(); };
       if (q('nextmove')) { q('nextmove').onclick = goNext; }
       if (q('takeback')) q('takeback').onclick = function () {
@@ -2102,10 +2107,14 @@
     speakFirst.last = t;
     speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(t));
   }
+  document.addEventListener('coachchange', function () { if (/^#(options|settings)$/.test(location.hash)) settingsView(); });
   function settingsView() {
     var s = U.settings();
     var tog = function (k, text) { return '<label class="check"><input type="checkbox" data-set="' + k + '"' + (s[k] ? ' checked' : '') + '>' + text + '</label>'; };
+    var cc = OL.Buddy ? OL.Buddy.coach() : null;
     mount('settings', '<div class="wrap"><div class="page-head"><h1 class="page-title">Settings</h1></div><div class="set-grid">' +
+      (cc ? '<section class="box" aria-labelledby="sc-h"><h2 id="sc-h">Your coach</h2><div class="set-coach" data-tint="' + cc.tint + '"><img alt="" width="72" height="72" src="' + OL.Buddy.img(cc.id, 'happy') + '"><div><strong>' + esc(cc.name) + '</strong><span class="sub">' + esc(cc.role) + '</span></div></div>' +
+        '<button class="btn" type="button" id="pickcoach">Change coach</button></section>' : '') +
       '<section class="box" aria-labelledby="sb-h"><h2 id="sb-h">Board</h2><fieldset class="themes"><legend>Colours</legend>' +
       Object.keys(THEMES).map(function (k) { var t = THEMES[k]; return '<label class="theme"><input type="radio" name="theme" value="' + k + '"' + (s.theme === k ? ' checked' : '') + '><span class="sw" style="--a:' + t[1] + ';--b:' + t[2] + '"><i></i><i></i><i></i><i></i></span>' + t[0] + '</label>'; }).join('') +
       '</fieldset>' + tog('coords', 'Show coordinates on the board') + tog('lastMove', 'Highlight the last move') + '</section>' +
@@ -2121,6 +2130,7 @@
     document.querySelectorAll('input[name=theme]').forEach(function (r) { r.onchange = function () { U.setSetting('theme', r.value); applySettings(); }; });
     document.querySelectorAll('[data-mode]').forEach(function (b) { b.onclick = function () { U.setSetting('mode', b.dataset.mode); applySettings(); document.querySelectorAll('[data-mode]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
     document.querySelectorAll('[data-speed]').forEach(function (b) { b.onclick = function () { U.setSetting('speed', b.dataset.speed); document.querySelectorAll('[data-speed]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
+    if (document.getElementById('pickcoach')) document.getElementById('pickcoach').onclick = function () { OL.Buddy.picker(); };
     var msg = document.getElementById('sd-msg');
     document.getElementById('bk').onclick = function () {
       var a = document.createElement('a');

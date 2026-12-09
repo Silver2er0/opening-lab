@@ -95,6 +95,7 @@ OL.Coach = (function () {
     'When a line explains the point, play it on the student\'s board with show_line (moves from the current position, at most 8), and talk about what they will see. Use draw_arrows to point at a threat, a weak square or a plan. ' +
     'When the student asks "why not X?": check X, find the opponent\'s best answer, and explain what goes wrong (a piece is lost, the king gets unsafe, a key square or pawn is lost, time is wasted, the plan stops working). Show it on the board. If X is also good, say so honestly and say why the lesson prefers its move. ' +
     'The lesson reasons you are given are part of the site\'s repertoire: build on them. In a quiz or drill, do not give away the hidden answer unless the student asks for it directly.';
+  function rules() { var p = me().persona; return RULES + (p ? '\nYour character: ' + p + ' Stay in character, but never let it make you less correct.' : ''); }
 
   // ---------- Tools Claude can use on the page ----------
   function tools() {
@@ -206,17 +207,20 @@ OL.Coach = (function () {
   }
 
   // ---------- The chat ----------
-  var AVA = '<span class="cc-ava" aria-hidden="true">♞︎</span>';
+  function me() { return OL.Buddy ? OL.Buddy.coach() : { id: '', name: 'Your coach', persona: '' }; }
+  function ava() { var c = me(), src = OL.Buddy && OL.Buddy.img(c.id, 'happy'); return src ? '<span class="cc-ava has-img" aria-hidden="true"><img alt="" src="' + src + '"></span>' : '<span class="cc-ava" aria-hidden="true">♞︎</span>'; }
   function md(s) {
     return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>');
   }
-  function aiMsg(html, live) { return '<div class="cc-row">' + AVA + '<div class="cc-msg ai' + (live ? ' live' : '') + '"><p>' + html + '</p></div></div>'; }
+  function aiMsg(html, live) { return '<div class="cc-row">' + ava() + '<div class="cc-msg ai' + (live ? ' live' : '') + '" dir="auto"><p>' + html + '</p></div></div>'; }
   function paintLog(streaming) {
     if (!els.log) return;
     var h = history.map(function (t) { return t.role === 'user' ? '<div class="cc-msg me"><p>' + esc(t.content) + '</p></div>' : aiMsg(md(t.content)); }).join('');
-    if (streaming != null) h += aiMsg(streaming ? md(streaming) : '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> Thinking…', true);
+    if (streaming != null) h += aiMsg(streaming ? md(streaming) : '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> ' + esc(me().name) + ' is thinking…', true);
     if (!history.length && streaming == null) h = aiMsg(ctx && ctx.hidden ? 'Take your time. I won’t give the answer away, but ask me for a hint whenever you like.' : 'Ask me about any move: why it is played, why another move is worse, or what the plan is. I can play lines on your board to show you.');
     els.log.innerHTML = h;
+    if (els.head) els.head.textContent = 'Ask ' + me().name;
+    if (els.input) els.input.placeholder = 'Ask ' + me().name + ' why about any move…';
     els.clear.hidden = !history.length;
     if (history.length || streaming != null) scrollEnd();
   }
@@ -257,13 +261,15 @@ OL.Coach = (function () {
     var turns = history.slice(-12), input = turns.map(function (t, i) {
       if (t.role === 'assistant') return { role: 'assistant', content: t.content };
       var last = i === turns.length - 1;
-      return { role: 'user', content: (i === 0 ? RULES + '\n\n' : '') + (last ? 'The board now:\n' + t.situation + '\nThe student asks: ' : '') + t.content };
+      return { role: 'user', content: (i === 0 ? rules() + '\n\n' : '') + (last ? 'The board now:\n' + t.situation + '\nThe student asks: ' : '') + t.content };
     });
     while (input.length && input[0].role !== 'user') input.shift();
-    if (input[0] && input[0].content.indexOf(RULES) !== 0) input[0].content = RULES + '\n\n' + input[0].content;
+    if (input[0] && input[0].content.indexOf(rules()) !== 0) input[0].content = rules() + '\n\n' + input[0].content;
+    if (OL.Buddy) OL.Buddy.mood('think');
     abort = new AbortController();
     sample(input, { tools: tools(), modelTier: 'default', cache: false, signal: abort.signal, onText: function (x) { paintLog(x.text); } }).then(function (res) {
       history.push({ role: 'assistant', content: (res && res.text) || '…' });
+      if (OL.Buddy) OL.Buddy.mood('happy');
     }).catch(function (e) {
       var msg = e && e.code === 'rate_limited' ? 'Claude is busy right now. Wait a minute and ask again.'
         : e && e.code === 'not_granted' ? 'The coach needs your permission to use Claude. Ask again and allow it.'
@@ -296,7 +302,7 @@ OL.Coach = (function () {
     while (panel.firstChild) scroll.appendChild(panel.firstChild);
     var thread = document.createElement('section');
     thread.className = 'cc-thread'; thread.setAttribute('aria-label', 'Chat with the coach');
-    thread.innerHTML = '<div class="cc-thread-head"><strong>Your coach</strong><button type="button" class="cc-new">Clear chat</button></div><div class="cc-log" aria-live="polite"></div>';
+    thread.innerHTML = '<div class="cc-thread-head"><strong class="cc-who">Your coach</strong><button type="button" class="cc-new">Clear chat</button></div><div class="cc-log" aria-live="polite"></div>';
     scroll.appendChild(thread);
     var dk = document.createElement('div');
     dk.className = 'cc-dock';
@@ -313,7 +319,7 @@ OL.Coach = (function () {
     bar.className = 'cc-eval'; bar.setAttribute('role', 'img'); bar.hidden = true;
     bar.innerHTML = '<i></i><b></b>';
     if (frame) frame.appendChild(bar);
-    els = { panel: panel, playBoard: pb, scroll: scroll, dock: dk, log: thread.querySelector('.cc-log'), clear: thread.querySelector('.cc-new'), chips: dk.querySelector('.cc-chips'), demo: dk.querySelector('.cc-demo'),
+    els = { head: thread.querySelector('.cc-who'), panel: panel, playBoard: pb, scroll: scroll, dock: dk, log: thread.querySelector('.cc-log'), clear: thread.querySelector('.cc-new'), chips: dk.querySelector('.cc-chips'), demo: dk.querySelector('.cc-demo'),
       input: dk.querySelector('textarea'), send: dk.querySelector('.cc-send'), banner: banner, bannerText: banner.querySelector('span'), evalBar: frame ? bar : null };
     panel._cc = els;
     var form = dk.querySelector('form');
@@ -364,6 +370,7 @@ OL.Coach = (function () {
     setTimeout(visible, 0);
   }
   window.addEventListener('resize', function () { sizePanel(); });
+  document.addEventListener('coachchange', function () { if (els.log && els.log.isConnected) paintLog(); });
 
   // Claude is only there in the claude.ai copy of the site.
   if (window.claude && typeof window.claude.use === 'function') {
