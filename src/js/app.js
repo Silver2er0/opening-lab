@@ -112,6 +112,7 @@
       '<nav class="nav" aria-label="Main">' +
       navLink('#home', 'star', 'My openings', active === 'home', due ? '<span class="due-pill" aria-label="' + due + ' due for review">' + due + '</span>' : '') +
       navLink('#openings', 'list', 'All openings', active === 'openings' || active === 'levels') +
+      navLink('#puzzles', 'target', 'Puzzles', active === 'puzzles') +
       navLink('#explore-' + lastOpening(), 'search', 'Explore', active === 'explore') +
       navLink('#punish-' + lastOpening(), 'bolt', 'Punish', active === 'punish') +
       navLink(OL.Analyze && OL.Analyze.latest() ? '#report' : '#games', 'games', 'My games', active === 'games') +
@@ -2164,12 +2165,188 @@
   }
   try { if (!OL.inClaude && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
 
+  // ---------- Puzzles: real positions from Lichess games (CC0), in three types and ten levels each ----------
+  var PZ_TYPES = {
+    tactics: { name: 'Tactics', tint: 'teal', task: 'Find the best move.', blurb: 'Win material or give mate. Find the move that hits hardest.', ideas: 'forks, pins, skewers, mates, discovered attacks' },
+    defend: { name: 'Defend', tint: 'blue', task: 'Find the move that saves you.', blurb: 'Your opponent threatens something. Spot the danger and find the only good move.', ideas: 'stopping mate, saving a piece, escaping a fork' },
+    endgame: { name: 'Endgame', tint: 'ochre', task: 'Find the winning move.', blurb: 'Few pieces left, every move counts. Learn the endings that win games.', ideas: 'king and pawn, rook endings, promotion races' }
+  };
+  var PZ_LEVELS = ['Beginner', 'Beginner', 'Easy', 'Easy', 'Medium', 'Medium', 'Hard', 'Hard', 'Expert', 'Expert'];
+  var PZ_THEME = { mateIn1: 'Mate in 1', mateIn2: 'Mate in 2', mateIn3: 'Mate in 3', mateIn4: 'Mate in 4', mateIn5: 'Long mate', backRankMate: 'Back-rank mate', smotheredMate: 'Smothered mate', fork: 'Fork', pin: 'Pin', skewer: 'Skewer', discoveredAttack: 'Discovered attack', doubleCheck: 'Double check', hangingPiece: 'Hanging piece', trappedPiece: 'Trapped piece', deflection: 'Deflection', attraction: 'Attraction', capturingDefender: 'Remove the defender', clearance: 'Clearance', interference: 'Interference', intermezzo: 'In-between move', xRayAttack: 'X-ray attack', sacrifice: 'Sacrifice', promotion: 'Promotion', advancedPawn: 'Advanced pawn', zugzwang: 'Zugzwang', quietMove: 'Quiet move', exposedKing: 'Exposed king', kingsideAttack: 'Kingside attack', queensideAttack: 'Queenside attack', rookEndgame: 'Rook ending', pawnEndgame: 'Pawn ending', queenEndgame: 'Queen ending', knightEndgame: 'Knight ending', bishopEndgame: 'Bishop ending', queenRookEndgame: 'Queen and rook ending', crushing: 'Winning blow', advantage: 'Gain the edge', equality: 'Hold the balance' };
+  var PZ_KEY = 'openingLab.puzzles.v1', PASS = 0.7;
+  var PZ = {
+    load: function () { try { return Object.assign({ rating: 1000, n: 0, res: {}, miss: [], days: [] }, JSON.parse(localStorage.getItem(PZ_KEY) || '{}')); } catch (e) { return { rating: 1000, n: 0, res: {}, miss: [], days: [] }; } },
+    save: function (s) { try { localStorage.setItem(PZ_KEY, JSON.stringify(s)); } catch (e) {} },
+    list: function (type, lv) { return (OL.PUZZLES && OL.PUZZLES[type] && OL.PUZZLES[type][lv]) || []; },
+    solvedIn: function (s, type, lv) { return PZ.list(type, lv).filter(function (p) { var r = s.res[p[0]]; return r === 'c' || r === 's'; }).length; },
+    passed: function (s, type, lv) { var n = PZ.list(type, lv).length; return n > 0 && PZ.solvedIn(s, type, lv) >= Math.ceil(n * PASS); },
+    current: function (s, type) { for (var k = 0; k < 10; k++) if (!PZ.passed(s, type, k)) return k; return 9; },
+    avg: function (type, lv) { var l = PZ.list(type, lv); return l.length ? Math.round(l.reduce(function (a, p) { return a + p[4]; }, 0) / l.length / 10) * 10 : 0; },
+    streak: function (s) { var d = new Date(), n = 0; for (;;) { var k = d.toISOString().slice(0, 10); if (s.days.indexOf(k) < 0) { if (n === 0 && d.toDateString() === new Date().toDateString()) { d.setDate(d.getDate() - 1); continue; } break; } n++; d.setDate(d.getDate() - 1); } return n; }
+  };
+  function pzPos(fen) {
+    var parts = fen.split(' '), b = [];
+    parts[0].split('/').forEach(function (row) { for (var i = 0; i < row.length; i++) { var ch = row[i]; if (/\d/.test(ch)) for (var k = 0; k < +ch; k++) b.push('.'); else b.push(ch); } });
+    return { b: b, turn: parts[1], castle: parts[2] === '-' ? '' : parts[2], ep: parts[3] && parts[3] !== '-' ? C.sq(parts[3]) : -1 };
+  }
+  var pzMove = function (u) { return { from: C.sq(u.slice(0, 2)), to: C.sq(u.slice(2, 4)) }; };
+  function pzTabs(active) {
+    return '<div class="seg pz-tabs" role="tablist" aria-label="Puzzle type">' + Object.keys(PZ_TYPES).map(function (t) {
+      return '<a role="tab" href="#puzzles-' + t + '" aria-selected="' + (t === active) + '" data-tint="' + PZ_TYPES[t].tint + '">' + PZ_TYPES[t].name + '</a>'; }).join('') + '</div>';
+  }
+  function puzzlesHome() {
+    var s = PZ.load(), streak = PZ.streak(s), misses = s.miss.length;
+    var cards = Object.keys(PZ_TYPES).map(function (t) {
+      var T = PZ_TYPES[t], lv = PZ.current(s, t), list = PZ.list(t, lv), done = 0, total = 0;
+      for (var k = 0; k < 10; k++) { done += PZ.solvedIn(s, t, k); total += PZ.list(t, k).length; }
+      var first = list.filter(function (p) { var r = s.res[p[0]]; return r !== 'c' && r !== 's'; })[0] || list[0];
+      var pos = first ? pzPos(first[1]) : C.start();
+      return '<article class="pz-card" data-tint="' + T.tint + '"><div class="pz-mini">' + miniBoard(pos, pos.turn === 'b', T.name + ' puzzle') + '</div>' +
+        '<div class="pz-card-head"><h2>' + T.name + '</h2><span class="pz-lv">Level ' + (lv + 1) + ' of 10</span></div>' +
+        '<p class="sub">' + T.blurb + '</p><p class="pz-ideas"><strong>Inside:</strong> ' + T.ideas + '</p>' +
+        '<div class="pz-bar"><span style="width:' + (total ? Math.round(done / total * 100) : 0) + '%"></span></div><p class="pz-count">' + done + ' of ' + total + ' puzzles solved</p>' +
+        '<div class="pz-actions"><a class="btn btn-primary" href="#puzzle-' + t + '-' + (lv + 1) + '">' + (done ? 'Continue level ' + (lv + 1) : 'Start level 1') + '</a><a class="btn" href="#puzzles-' + t + '">All 10 levels</a></div></article>';
+    }).join('');
+    mount('puzzles', '<div class="wrap"><div class="page-head"><h1 class="page-title">Puzzles</h1>' +
+      '<p class="sub">Real positions from real games, each one checked. Puzzle rating <strong>' + s.rating + '</strong>' + (s.n ? ' after ' + s.n + ' puzzles' : '') + (streak > 1 ? '. You have solved puzzles ' + streak + ' days in a row' : '') + '.</p></div>' +
+      '<div class="pz-grid">' + cards + '</div>' +
+      (misses ? '<p class="pz-more"><a class="btn" href="#puzzle-misses-1">' + icon('back') + 'Review my misses (' + misses + ')</a></p>' : '') +
+      '<p class="sub pz-credit">Puzzles from the Lichess puzzle database (free to use, CC0).</p></div>');
+  }
+  function puzzleLevels(type) {
+    if (!PZ_TYPES[type]) type = 'tactics';
+    var s = PZ.load(), T = PZ_TYPES[type], cur = PZ.current(s, type);
+    var cards = PZ_LEVELS.map(function (nm, k) {
+      var n = PZ.list(type, k).length, v = PZ.solvedIn(s, type, k), ok = PZ.passed(s, type, k);
+      return '<a class="pz-level' + (k === cur ? ' is-current' : '') + '" href="#puzzle-' + type + '-' + (k + 1) + '" data-tint="' + T.tint + '">' +
+        '<span class="pz-level-top"><span class="pz-num">' + (k + 1) + '</span><span class="pz-badge ' + (ok ? 'ok' : v ? 'go' : '') + '">' + (ok ? 'Passed' : v ? 'In progress' : 'New') + '</span></span>' +
+        '<strong>' + nm + '</strong><span class="sub">Rating about ' + PZ.avg(type, k) + '</span>' +
+        '<span class="pz-bar"><span style="width:' + (n ? Math.round(v / n * 100) : 0) + '%"></span></span><span class="sub">' + v + ' of ' + n + ' solved</span></a>';
+    }).join('');
+    mount('puzzles', '<div class="wrap"><div class="page-head"><nav class="crumb" aria-label="Breadcrumb"><a href="#puzzles">' + icon('back') + 'Puzzles</a></nav>' +
+      '<div class="pz-head"><h1 class="page-title">' + T.name + '</h1>' + pzTabs(type) + '</div>' +
+      '<p class="sub">' + T.blurb + ' Ten levels, about 100 puzzles each. Start any level you like; solve 70% of a level to pass it.</p></div>' +
+      '<div class="pz-levels">' + cards + '</div></div>');
+  }
+  function puzzleView(type, lvNo) {
+    var misses = type === 'misses', s0 = PZ.load();
+    if (!misses && !PZ_TYPES[type]) { location.hash = '#puzzles'; return; }
+    var lv = Math.max(0, Math.min(9, (+lvNo || 1) - 1));
+    var list = misses ? s0.miss.map(function (ref) { var r = ref.split(':'); return { t: r[0], p: PZ.list(r[0], +r[1]).filter(function (x) { return x[0] === r[2]; })[0] }; }).filter(function (x) { return x.p; })
+      : PZ.list(type, lv).map(function (p) { return { t: type, p: p }; });
+    var title = misses ? 'My missed puzzles' : PZ_TYPES[type].name + ', level ' + (lv + 1);
+    if (!list.length) { mount('puzzles', '<div class="wrap"><div class="page-head"><nav class="crumb"><a href="#puzzles">' + icon('back') + 'Puzzles</a></nav><h1 class="page-title">' + esc(title) + '</h1><p class="sub">' + (misses ? 'No missed puzzles. Nice work!' : 'No puzzles here yet.') + '</p></div></div>'); return; }
+    var i = misses ? 0 : Math.max(0, list.findIndex(function (x) { var r = s0.res[x.p[0]]; return r !== 'c' && r !== 's'; }));
+    var alive = true, timer = null, P = null;
+    mount('puzzles', '<div class="wrap"><div class="play" style="padding-top:8px"><div class="play-board"><div class="board-frame"><div id="b"></div></div>' +
+      '<div class="board-tools"><span class="kbd" id="pz-who"></span><button class="btn btn-quiet" id="flip" type="button">' + icon('flip') + 'Flip board</button></div></div>' +
+      '<section class="panel" aria-label="Puzzle"><nav class="crumb" aria-label="Breadcrumb"><a href="' + (misses ? '#puzzles' : '#puzzles-' + type) + '">' + icon('back') + (misses ? 'Puzzles' : PZ_TYPES[type].name + ' levels') + '</a></nav>' +
+      '<h1>' + esc(title) + '</h1><div id="p" class="panel-body" aria-live="polite"></div></section></div></div>');
+    var board = makeBoard(document.getElementById('b'), false);
+    react('puzzle');
+    document.getElementById('flip').onclick = function () { board.flip(); };
+    board.el.addEventListener('illegal', function () { shake(board.el); });
+    function load(k) {
+      i = k; var it = list[i], p = it.p, pos = pzPos(p[1]);
+      P = { it: it, rec: p, pos: pos, start: pos, sol: p[3].split(' '), step: 0, wrong: 0, hint: 0, phase: 'play', played: [], me: pos.turn, last: pzMove(p[2]) };
+      board.flip(pos.turn === 'b');
+      document.getElementById('pz-who').textContent = (pos.turn === 'w' ? 'White' : 'Black') + ' to move';
+      render();
+    }
+    function finish(kind) {
+      var s = PZ.load(), id = P.rec[0], ref = P.it.t + ':' + (misses ? PZ_LEVEL_OF(P.it) : lv) + ':' + id, before = s.res[id];
+      var res = kind === 'shown' ? 'x' : P.wrong || P.hint ? 's' : 'c';
+      if (!before) {
+        var exp = 1 / (1 + Math.pow(10, (P.rec[4] - s.rating) / 400)), score = res === 'c' ? 1 : res === 's' ? 0.5 : 0;
+        var d = 24 * (score - exp); if (res === 's') d = Math.max(0, d);   // a solve after a hint never costs rating
+        s.rating = Math.max(100, Math.round(s.rating + d)); s.n++;
+        P.delta = s.rating - PZ.load().rating;
+      }
+      if (before !== 'c') s.res[id] = res === 'x' && before === 's' ? 's' : res;
+      var at = s.miss.indexOf(ref);
+      if (res === 'c' && at >= 0) s.miss.splice(at, 1); else if (res !== 'c' && at < 0) s.miss.push(ref);
+      var today = new Date().toISOString().slice(0, 10); if (s.days.indexOf(today) < 0) s.days.push(today);
+      PZ.save(s);
+      P.phase = kind; P.res = res;
+      react(kind === 'shown' ? 'mistake' : res === 'c' ? 'done' : 'good');
+      render();
+    }
+    function PZ_LEVEL_OF(it) { var arr = OL.PUZZLES[it.t]; for (var k = 0; k < arr.length; k++) if (arr[k].indexOf(it.p) >= 0) return k; return 0; }
+    board.onMove = function (from, to) {
+      if (!P || P.phase !== 'play') return;
+      var want = pzMove(P.sol[P.step]), m = { from: from, to: to }, after = C.apply(P.pos, m);
+      var mates = C.inCheck(after) && !C.legal(after).length;
+      if ((from === want.from && to === want.to) || mates) {
+        P.played.push(C.san(P.pos, m)); P.pos = after; P.step++; P.lastMove = m;
+        if (P.step >= P.sol.length || mates) return finish('solved');
+        react('good'); render();
+        var reply = pzMove(P.sol[P.step]);
+        timer = setTimeout(function () {
+          if (!alive) return;
+          P.played.push(C.san(P.pos, reply)); P.pos = C.apply(P.pos, reply); P.step++; P.lastMove = reply; render();
+        }, 450);
+        return;
+      }
+      P.wrong++; P.tried = C.san(P.pos, m); shake(board.el); react('mistake'); render();
+    };
+    function render() {
+      var p = document.getElementById('p'); if (!p || !P) return;
+      var rec = P.rec, T = PZ_TYPES[P.it.t], mine = P.pos.turn === P.me, want = P.step < P.sol.length ? pzMove(P.sol[P.step]) : null;
+      var marks = {}, arrows = [];
+      if (P.phase === 'play' && mine && want) { if (P.hint >= 1) marks[want.from] = 'hint'; if (P.hint >= 2) arrows.push({ from: want.from, to: want.to }); }
+      if (P.phase === 'shown') { var q = P.pos, k; for (k = P.step; k < P.sol.length; k++) { var mm = pzMove(P.sol[k]); if (k === P.step) arrows.push(mm); } }
+      board.set(P.pos, { last: P.lastMove || P.last, interactive: P.phase === 'play' && mine, arrows: arrows, marks: marks });
+      coachCtx({ mode: 'puzzle', startPos: P.start, sans: P.played.slice(), userColor: P.me === 'w' ? 'white' : 'black', openingName: T.name + ' puzzle', hidden: P.phase === 'play',
+        note: 'Puzzle type: ' + T.name + ', rated ' + rec[4] + '. ' + (P.phase === 'play' ? 'The student is solving it. Give hints about the idea, not the move, unless they ask for the answer straight out.' : 'Solution: ' + solutionSans() + '.') });
+      var who = P.me === 'w' ? 'White' : 'Black', h = '';
+      h += '<div class="pz-meta"><span class="chip">' + (misses ? T.name : 'Puzzle ' + (i + 1) + ' of ' + list.length) + '</span><span class="chip">Rated ' + rec[4] + '</span>' + (P.phase !== 'play' && rec[5] ? '<span class="chip pz-theme">' + esc(PZ_THEME[rec[5]] || rec[5]) + '</span>' : '') + '</div>';
+      if (P.phase === 'play') {
+        h += '<div class="coach coach-turn"><div class="coach-top">' + who + ' to move</div><div class="coach-move coach-move-s">' + (P.step ? 'Keep going!' : T.task) + '</div>' +
+          (P.step ? '<p class="coach-why">Good: ' + esc(P.played.join(' ')) + '. Now the next move.</p>' : '<p class="coach-why">Your opponent just played the highlighted move. Look for checks, captures and threats.</p>') +
+          (P.wrong ? '<p class="coach-why pz-wrong">' + esc(P.tried) + ' is not it. Try again.</p>' : '') +
+          (P.hint === 1 ? '<p class="coach-hint">' + icon('next') + 'Hint: move the piece on the yellow square.</p>' : P.hint >= 2 ? '<p class="coach-hint">' + icon('next') + 'The arrow shows the move.</p>' : '') + '</div>' +
+          '<div class="actionbar"><button class="btn" id="pz-hint" type="button"' + (!mine || P.hint >= 2 ? ' disabled' : '') + '>' + (P.hint ? 'Show the move' : 'Hint') + '</button>' +
+          '<button class="btn btn-quiet" id="pz-show" type="button">Show the answer</button></div>';
+      } else {
+        var ok = P.phase === 'solved';
+        h += '<div class="coach ' + (ok ? 'is-done' : 'coach-turn') + '"><div class="coach-top"><span>' + (ok ? icon('check') + (P.res === 'c' ? 'Solved on the first try!' : 'Solved') : 'The answer') + '</span>' +
+          (P.delta ? '<span class="pz-delta ' + (P.delta >= 0 ? 'up' : 'down') + '">' + (P.delta >= 0 ? '+' : '') + P.delta + '</span>' : '') + '</div>' +
+          '<div class="coach-move coach-move-s">' + esc(solutionSans()) + '</div>' +
+          (rec[5] && PZ_THEME[rec[5]] ? '<p class="coach-why">The idea: ' + esc(PZ_THEME[rec[5]].toLowerCase()) + '.</p>' : '') + '</div>' +
+          '<div class="actionbar"><button class="btn btn-primary" id="pz-next" type="button">' + (i + 1 < list.length ? 'Next puzzle' : 'Back to levels') + '</button>' +
+          '<button class="btn" id="pz-again" type="button">Try it again</button></div>';
+      }
+      if (!misses) {
+        var s = PZ.load(), v = PZ.solvedIn(s, type, lv), need = Math.ceil(list.length * PASS);
+        h += '<p class="sub pz-progress">' + v + ' of ' + list.length + ' solved in this level' + (v >= need ? '. Level passed!' : '. Solve ' + need + ' to pass.') + '</p>';
+      }
+      p.innerHTML = h;
+      var q1 = document.getElementById('pz-hint'); if (q1) q1.onclick = function () { P.hint++; render(); };
+      var q2 = document.getElementById('pz-show'); if (q2) q2.onclick = function () { finish('shown'); };
+      var q3 = document.getElementById('pz-next'); if (q3) q3.onclick = goNext;
+      var q4 = document.getElementById('pz-again'); if (q4) q4.onclick = function () { load(i); };
+    }
+    function solutionSans() {
+      var pos = P.start, out = [];
+      P.sol.forEach(function (u, k) { var m = pzMove(u); var n = (pos.turn === 'w' ? Math.ceil((k + 1) / 2) + '. ' : (k === 0 ? '1... ' : '')) + C.san(pos, m); out.push(n); pos = C.apply(pos, m); });
+      return out.join(' ');
+    }
+    function goNext() {
+      if (misses) { var s = PZ.load(); list = list.filter(function (x) { return s.miss.indexOf(x.t + ':' + PZ_LEVEL_OF(x) + ':' + x.p[0]) >= 0; }); if (!list.length) { location.hash = '#puzzles'; return; } return load(0); }
+      if (i + 1 < list.length) load(i + 1); else location.hash = '#puzzles-' + type;
+    }
+    var onKey = function (e) { if (e.key === 'Enter' && P && P.phase !== 'play' && !/input|textarea/i.test(e.target.tagName)) { e.preventDefault(); goNext(); } };
+    document.addEventListener('keydown', onKey);
+    load(i);
+    return function () { alive = false; clearTimeout(timer); document.removeEventListener('keydown', onKey); };
+  }
+
   // ---------- Router ----------
   function route() {
     if (cleanup) { cleanup(); cleanup = null; }
     var h = location.hash.slice(1), view = h.split('-')[0], rest = h.slice(view.length + 1), a = rest, b = '';
-    if (view === 'learn' || view === 'quiz' || view === 'play') { var cut = rest.lastIndexOf('-'); a = rest.slice(0, cut); b = rest.slice(cut + 1); }
-    var titles = { home: 'My openings', openings: 'All openings', levels: 'Levels', tree: 'Whatever they play', learn: 'Learn', quiz: 'Quiz', review: 'Review', explore: 'Explore', punish: 'Punish', mix: 'Random full lines', positions: 'Random positions', mistakes: 'Mistake bank', drill: 'Drill', progress: 'Progress', play: 'Play it out', games: 'My games', check: 'Checking your games', report: 'Your mistake report', habit: 'Your habit', plan: 'Training plan', fix: 'Fix your mistakes', settings: 'Settings', options: 'Settings' };
+    if (view === 'learn' || view === 'quiz' || view === 'play' || view === 'puzzle') { var cut = rest.lastIndexOf('-'); a = rest.slice(0, cut); b = rest.slice(cut + 1); }
+    var titles = { home: 'My openings', openings: 'All openings', levels: 'Levels', tree: 'Whatever they play', learn: 'Learn', quiz: 'Quiz', review: 'Review', explore: 'Explore', punish: 'Punish', mix: 'Random full lines', positions: 'Random positions', mistakes: 'Mistake bank', drill: 'Drill', progress: 'Progress', play: 'Play it out', games: 'My games', check: 'Checking your games', report: 'Your mistake report', habit: 'Your habit', plan: 'Training plan', fix: 'Fix your mistakes', settings: 'Settings', options: 'Settings', puzzles: 'Puzzles', puzzle: 'Puzzle' };
     document.title = (titles[view] ? titles[view] + ' · ' : '') + 'Tempo';
     if (view === 'levels') cleanup = levelsView(a);
     else if (view === 'learn') cleanup = learnView(a, +b);
@@ -2192,6 +2369,8 @@
     else if (view === 'fix') cleanup = fixView(rest);
     else if (view === 'settings' || view === 'options') cleanup = settingsView();
     else if (view === 'openings') cleanup = openingsView();
+    else if (view === 'puzzles') cleanup = rest ? puzzleLevels(rest) : puzzlesHome();
+    else if (view === 'puzzle') cleanup = puzzleView(a, b);
     else cleanup = home();
     window.scrollTo(0, 0);
   }

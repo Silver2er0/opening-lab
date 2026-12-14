@@ -971,3 +971,52 @@ dialog.coach-pick::backdrop { background: rgba(18, 22, 31, .5); }
   .buddy-say { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .buddy.pop .buddy-ava, .buddy.pop .buddy-say { animation: none; } }
+
+/* ---------- Puzzles ---------- */
+.pz-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+.pz-card { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-l); padding: 18px 20px 20px; }
+.pz-mini { align-self: center; width: min(100%, 220px); padding: 6px; border-radius: 12px; background: var(--tint); }
+.pz-mini .mini-board { width: 100%; }
+.pz-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 4px; }
+.pz-card-head h2 { margin: 0; font-size: 24px; }
+.pz-lv { font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.pz-card .sub { margin: 0; }
+.pz-ideas { margin: 0; font-size: 14px; line-height: 1.45; }
+.pz-bar { display: block; height: 8px; border-radius: 4px; background: var(--rule); overflow: hidden; }
+.pz-bar > span { display: block; height: 100%; background: var(--teal); border-radius: 4px; transition: width .4s var(--ease); }
+.pz-count { margin: -4px 0 0; font-size: 13px; color: var(--ink-2); }
+.pz-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.pz-actions .btn-primary { flex: 1; justify-content: center; }
+.pz-more { margin: 18px 0 0; }
+.pz-credit { margin-top: 18px; font-size: 13px; }
+.pz-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.pz-tabs a { text-decoration: none; }
+.pz-tabs a[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.pz-levels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.pz-level { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 16px; border: 2px solid var(--rule); background: var(--surface); color: var(--ink); text-decoration: none; transition: transform .15s var(--ease), border-color .15s; }
+.pz-level:hover { transform: translateY(-2px); border-color: var(--rule-2); }
+.pz-level.is-current { border-color: var(--teal); box-shadow: 0 12px 24px -18px var(--teal); }
+.pz-level:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.pz-level strong { font-size: 16px; }
+.pz-level .sub { margin: 0; font-size: 13px; }
+.pz-level-top { display: flex; justify-content: space-between; align-items: center; }
+.pz-num { font-size: 30px; font-weight: 800; line-height: 1; }
+.pz-badge { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--paper); color: var(--ink-2); }
+.pz-badge.ok { background: var(--teal-bg); color: var(--teal); }
+.pz-badge.go { background: var(--ochre-bg); color: var(--ink); }
+.pz-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.pz-meta .chip { background: var(--paper); border: 1px solid var(--rule); color: var(--ink-2); }
+.pz-meta .chip.pz-theme { background: var(--teal-bg); border-color: transparent; color: var(--teal); }
+.pz-delta { font-weight: 800; }
+.pz-delta.up { color: var(--teal); }
+.pz-delta.down { color: var(--vermilion); }
+.pz-wrong { color: var(--vermilion); font-weight: 600; }
+.pz-progress { margin-top: 14px; font-size: 14px; }
+@media (max-width: 960px) { .pz-grid { grid-template-columns: 1fr; } .pz-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* phones: six tabs in the bottom bar; Settings moves up next to the light/dark button */
+@media (max-width: 720px) {
+  .nav .nav-gear { position: fixed; top: 9px; right: 64px; z-index: 31; width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; border: 1px solid var(--rule); background: var(--surface); box-shadow: none; }
+  .nav .nav-gear[aria-current="page"] { box-shadow: 0 0 0 2px var(--ink); }
+  .nav .nav-gear .nav-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .nav .nav-gear > svg { width: 20px; height: 20px; }
+}

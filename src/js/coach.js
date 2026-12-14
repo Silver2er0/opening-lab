@@ -64,7 +64,7 @@ OL.Coach = (function () {
   }
   function current() {
     if (!ctx) return null;
-    var r = play(ctx.sans || []), op = ctx.op && OL.OPENINGS ? OL.OPENINGS.filter(function (x) { return x.id === ctx.op; })[0] : null;
+    var r = play(ctx.sans || [], ctx.startPos), op = ctx.op && OL.OPENINGS ? OL.OPENINGS.filter(function (x) { return x.id === ctx.op; })[0] : null;
     return { pos: r.pos, moves: r.moves, op: op, opName: ctx.openingName || (op ? op.name : 'this opening'),
       side: ctx.userColor || (op ? op.userSide : 'white') };
   }
@@ -72,7 +72,7 @@ OL.Coach = (function () {
     var c = ctx, pos = cur.pos, turn = pos.turn === 'w' ? 'White' : 'Black', legal = C.legal(pos);
     var line = cur.moves.map(function (m, i) { return moveLabel(i, m.san); }).join(' ');
     var t = 'Opening: ' + cur.opName + '. The student plays ' + (cur.side === 'black' ? 'Black' : 'White') + '.\n';
-    t += 'Screen: ' + ({ lesson: 'a lesson that shows each move with its reason', quiz: 'a quiz: the student must find the move', explore: 'free exploring of every move', punish: 'punish-the-mistake practice', drill: 'a drill of positions the student got wrong before', play: 'playing on against the computer after the lesson', fix: 'training on a mistake from the student\'s own game' }[c.mode] || c.mode) + '.\n';
+    t += 'Screen: ' + ({ lesson: 'a lesson that shows each move with its reason', quiz: 'a quiz: the student must find the move', explore: 'free exploring of every move', punish: 'punish-the-mistake practice', drill: 'a drill of positions the student got wrong before', play: 'playing on against the computer after the lesson', fix: 'training on a mistake from the student\'s own game', puzzle: 'a puzzle (a real position from a Lichess game): the student must find the best move. The move list starts from the puzzle position, not the start of the game' }[c.mode] || c.mode) + '.\n';
     t += 'Moves so far: ' + (line || '(start position)') + '\n';
     t += 'FEN: ' + fen(pos) + '\n' + pieces(pos) + '\n';
     t += turn + ' to move.' + (legal.length ? ' Legal moves: ' + legal.map(function (m) { return C.san(pos, m); }).join(' ') : ' No legal moves: the game is over.') + '\n';

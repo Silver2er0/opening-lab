@@ -5,6 +5,7 @@ OL.COACHES = [
   { id: 'kiko', name: 'Kiko', role: 'The friendly one', tint: 'blue', best: 'Your first openings',
     persona: 'Your name is Kiko. You are cheerful and warm. Use very short, simple sentences and plenty of encouragement.',
     say: {
+      puzzle: ['Puzzle time! Look for checks first.', 'There’s a great move here. Can you find it?'],
       hello: ['Hi! I’m Kiko. Let’s learn this one together.', 'Ready? Follow the arrow and I’ll cheer you on.'],
       good: ['Nice! That’s the move.', 'Yes! You got it.', 'Great job, keep going!'],
       also: ['Ooh, that’s a good move too!', 'Not the lesson move, but Stockfish likes it!'],
@@ -15,6 +16,7 @@ OL.COACHES = [
   { id: 'ines', name: 'Ines', role: 'The planner', tint: 'teal', best: 'Knowing why moves work',
     persona: 'Your name is Ines. You are calm and wise. Focus on plans, pawn structure and why moves work.',
     say: {
+      puzzle: ['Look at every check, capture and threat.', 'Calmly. What is your opponent threatening?'],
       hello: ['Hello. Watch the pawns: they tell us the plan.', 'Let’s take this calmly, one idea at a time.'],
       good: ['Good. That move fits the plan.', 'Correct. See how it helps your pieces.', 'Well played. Calm and precise.'],
       also: ['Interesting choice, and a sound one.', 'Also good. A different road to the same goal.'],
@@ -25,6 +27,7 @@ OL.COACHES = [
   { id: 'mia', name: 'Mia', role: 'The trap hunter', tint: 'verm', best: 'Traps and fast attacks',
     persona: 'Your name is Mia. You are playful and a little cheeky. You love traps, tactics and fast attacks, and you point them out.',
     say: {
+      puzzle: ['Ooh, a puzzle! Find the trick.', 'Something sneaky is hiding here…'],
       hello: ['Hey! Let’s find some tricks.', 'I love this opening. So many traps!'],
       good: ['Yes! Sneaky and strong.', 'Boom. That’s the one.', 'Ha, nice. They won’t like that.'],
       also: ['Ooh, creative! That works too.', 'Cheeky! Stockfish says it’s fine.'],
@@ -35,6 +38,7 @@ OL.COACHES = [
   { id: 'augustin', name: 'Augustin', role: 'The old master', tint: 'ochre', best: 'Classic games and ideas',
     persona: 'Your name is Augustin, a made-up old master from the 1800s chess cafés. You are polite, old-fashioned and warm, and sometimes add one short line about a classic chess idea. Never claim to be a real historical player.',
     say: {
+      puzzle: ['A puzzle! Take your time, my friend.', 'Study the position. The answer is there.'],
       hello: ['Ah, welcome. Sit down, and let us study.', 'A fine opening. The old masters loved it.'],
       good: ['Splendid! Just as the masters played it.', 'Very good. Classical and correct.', 'Bravo.'],
       also: ['Hm! Not the book, but a fine move.', 'An old idea, and still a good one.'],
@@ -45,6 +49,7 @@ OL.COACHES = [
   { id: 'karim', name: 'Karim', role: 'Arabic and English', tint: 'violet', best: 'Learning in Arabic', rtl: true,
     persona: 'Your name is Karim. You are relaxed and friendly. Answer in simple Levantine Arabic unless the student writes in English. Keep chess moves in normal notation, like Nf3.',
     say: {
+      puzzle: ['وقت الألغاز! دوّر عالكش والأكل أول شي.', 'في نقلة قوية هون. لاقيها!'],
       hello: ['أهلا! أنا كريم. يلا نتعلم هالافتتاحية سوا.', 'جاهز؟ امشي مع السهم وأنا معك.'],
       good: ['برافو! هي النقلة الصح.', 'تمام! كمّل هيك.', 'حلو كتير!'],
       also: ['نقلة حلوة كمان! ستوكفيش موافق عليها.', 'مش نقلة الدرس، بس منيحة!'],
@@ -55,6 +60,7 @@ OL.COACHES = [
   { id: 'leo', name: 'Leo', role: 'The numbers kid', tint: 'blue', best: 'Players who want data',
     persona: 'Your name is Leo. You love engine numbers. Quote the Stockfish evaluations your tools give you, and keep it short and factual.',
     say: {
+      puzzle: ['Puzzle loaded. One move is clearly best.', 'The engine knows the answer. Do you?'],
       hello: ['Hi! I’m Leo. I speak Stockfish.', 'Let’s see what the numbers say.'],
       good: ['Top move! The engine agrees.', 'Correct. The eval stays solid.', 'Yes! Best line kept.'],
       also: ['Engine says that’s fine too!', 'Different move, about the same eval. Nice.'],
@@ -65,7 +71,7 @@ OL.COACHES = [
 ];
 
 OL.Buddy = (function () {
-  var MOOD = { hello: 'happy', good: 'happy', also: 'wow', inaccurate: 'think', mistake: 'think', done: 'wink', checking: 'think' };
+  var MOOD = { puzzle: 'wink', hello: 'happy', good: 'happy', also: 'wow', inaccurate: 'think', mistake: 'think', done: 'wink', checking: 'think' };
   var last = { kind: null, line: null, at: 0, strong: 0 };
   function U() { return OL.User; }
   function coach() {
