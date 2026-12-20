@@ -6410,20 +6410,47 @@ var RULES = 'You are the chess coach inside Tempo, a site where a student learns
 'Teach like a kind, clear human coach. Use short, simple sentences: the student may not be a native English speaker. Answer in the language the student writes in. ' +
 'Keep answers short: 2 to 6 sentences, then offer to show more. No headings, lists only when they really help, **bold** for moves is fine. Write moves in normal chess notation (SAN) with move numbers, like 9…Bf5 or 10.exf5.\n' +
 'Be correct. Before you say a line wins or loses something, check it with the check_line tool (it runs Stockfish; its evaluation is from the side to move, +1.0 is about a pawn). Trust Stockfish over your own feeling about a position. Only use legal moves. ' +
-'When a line explains the point, play it on the student\'s board with show_line (moves from the current position, at most 8), and talk about what they will see. Use draw_arrows to point at a threat, a weak square or a plan. ' +
+'When a line explains the point, play it on the student\'s board with show_line (at most 8 moves), and talk about what they will see. Both show_line and check_line can also start from an EARLIER move of the game: set instead_of to the move you want to replace, written as in the move list ("5. Nc3" for White\'s 5th move, "5… Nf6" for Black\'s), then give the other line from there. So for "what if he played 5.e5 instead of 5.Nc3?", use instead_of "5. Nc3" and moves ["e5", …]. Never say you cannot go back: you can. Use draw_arrows to point at a threat, a weak square or a plan. ' +
 'When the student asks "why not X?": check X, find the opponent\'s best answer, and explain what goes wrong (a piece is lost, the king gets unsafe, a key square or pawn is lost, time is wasted, the plan stops working). Show it on the board. If X is also good, say so honestly and say why the lesson prefers its move. ' +
 'The lesson reasons you are given are part of the site\'s repertoire: build on them. In a quiz or drill, do not give away the hidden answer unless the student asks for it directly.';
 function rules() { var p = me().persona; return RULES + (p ? '\nYour character: ' + p + ' Stay in character, but never let it make you less correct.' : ''); }
+function base(input) {
+var cur = current(); if (!cur) throw new Error('No board is open.');
+var sans = ctx.sans || [], ply = sans.length, note = null;
+if (input.instead_of != null && String(input.instead_of).trim()) {
+var t = String(input.instead_of).trim(), m = t.match(/^(\d+)\s*(\.\.\.|…|\.)?\s*(\S*)/);
+if (!m) return { error: 'Write instead_of like "5. Nc3" or "5… Nf6".' };
+var n = +m[1], black = m[2] === '...' || m[2] === '…';
+ply = (n - 1) * 2 + (black ? 1 : 0);
+if (!m[2] && m[3]) {   // "5 Nc3": work out the side from the move itself
+var w = strip(m[3]);
+if (sans[ply] && strip(sans[ply]) !== w && sans[ply + 1] && strip(sans[ply + 1]) === w) ply++;
+}
+if (m[3] && strip(sans[ply] || '') !== strip(m[3])) {   // wrong number but a real move: use the move with that name nearest to it
+var best = -1; sans.forEach(function (x, k) { if (strip(x) === strip(m[3]) && (best < 0 || Math.abs(k - ply) < Math.abs(best - ply))) best = k; });
+if (best >= 0) { note = 'Used ' + moveLabel(best, sans[best]) + ' (the move numbers were off).'; ply = best; }
+else if (sans[ply]) note = 'At that point the game has ' + moveLabel(ply, sans[ply]) + ', not ' + m[3] + '; the line starts before it.';
+}
+if (ply > sans.length) return { error: 'The game so far ends with ' + (sans.length ? moveLabel(sans.length - 1, sans[sans.length - 1]) : 'no moves') + ', so it cannot start at ' + t + '. Moves so far: ' + sans.map(function (x, k) { return moveLabel(k, x); }).join(' ') };
+} else if (input.from_ply != null) {
+ply = Math.max(0, Math.min(sans.length, Math.floor(+input.from_ply) || 0));
+}
+var b = ply === sans.length ? { pos: cur.pos } : play(sans.slice(0, ply), ctx.startPos);
+return { pos: b.pos, ply: ply, note: note, replaced: ply < sans.length ? moveLabel(ply, sans[ply]) : null };
+}
+var FROM = { instead_of: { type: 'string', description: 'Optional. Start from an earlier point: the game move to replace, written like "5. Nc3" (White\'s 5th move) or "5… Nf6" (Black\'s 5th). Leave it out to start from the current position.' } };
 function tools() {
 return [
-{ name: 'check_line', description: 'Play moves from the current position (SAN, may be empty) and run the site chess engine on the position that results. Returns the moves played, any capture, whether it is check or mate, and Stockfish\'s best moves with their evaluation (side to move) and best replies. Use it before claiming a line wins or loses material.',
-inputSchema: { type: 'object', properties: { moves: { type: 'array', items: { type: 'string' }, description: 'Moves in SAN from the current position, e.g. ["Bf5","exf5"]' } }, required: ['moves'] },
+{ name: 'check_line', description: 'Play moves from the current position, or from an earlier move with instead_of (SAN, may be empty) and run the site chess engine on the position that results. Returns the moves played, any capture, whether it is check or mate, and Stockfish\'s best moves with their evaluation (side to move) and best replies. Use it before claiming a line wins or loses material.',
+inputSchema: { type: 'object', properties: Object.assign({ moves: { type: 'array', items: { type: 'string' }, description: 'Moves in SAN from the start point, e.g. ["Bf5","exf5"]' } }, FROM), required: ['moves'] },
 execute: function (input) {
-var cur = current(); if (!cur) throw new Error('No board is open.');
-var r = play(input.moves || [], cur.pos);
+var bp = base(input); if (bp.error) return bp;
+var r = play(input.moves || [], bp.pos);
 if (r.bad) return { error: 'Illegal move ' + r.bad + ' at step ' + (r.at + 1) + '.', legal_moves_there: r.legal.join(' ') };
-var start = (ctx.sans || []).length, legal = C.legal(r.pos);
+var start = bp.ply, legal = C.legal(r.pos);
 var out = {
+starts: bp.replaced ? 'instead of ' + bp.replaced : 'from the current position',
+note: bp.note || undefined,
 line: r.moves.map(function (m, i) { return moveLabel(start + i, m.san); }).join(' '),
 captures: r.moves.filter(function (m) { return m.before.b[m.m.to] !== '.'; }).map(function (m) { return m.san + ' takes a ' + NAMES[m.before.b[m.m.to].toLowerCase()]; }),
 side_to_move: r.pos.turn === 'w' ? 'White' : 'Black',
@@ -6434,14 +6461,14 @@ pieces: pieces(r.pos)
 if (!legal.length) { out.best_moves = []; return out; }
 return topMoves(r.pos, 2000, 3).then(function (top) { out.best_moves = top; out.engine = OL.engineName || 'engine'; return out; });
 } },
-{ name: 'show_line', description: 'Play a line of moves on the student\'s board, one move at a time, starting from the current position. The student can step through it and then go back to their own position. Use it to show what happens.',
-inputSchema: { type: 'object', properties: { moves: { type: 'array', items: { type: 'string' }, description: 'Moves in SAN from the current position, at most 8.' }, title: { type: 'string', description: 'A short name for the line, e.g. "What happens after 9…Bf5"' } }, required: ['moves'] },
+{ name: 'show_line', description: 'Play a line of moves on the student\'s board, one move at a time, starting from the current position or, with instead_of, from an earlier move of the game (to show what happens if a different move is played there). The student can step through it and then go back to their own position. Use it to show what happens.',
+inputSchema: { type: 'object', properties: Object.assign({ moves: { type: 'array', items: { type: 'string' }, description: 'Moves in SAN from the start point, at most 8.' }, title: { type: 'string', description: 'A short name for the line, e.g. "What if 5.e5 instead of 5.Nc3"' } }, FROM), required: ['moves'] },
 execute: function (input) {
-var cur = current(); if (!cur) throw new Error('No board is open.');
-var r = play((input.moves || []).slice(0, 8), cur.pos);
+var bp = base(input); if (bp.error) return bp;
+var r = play((input.moves || []).slice(0, 8), bp.pos);
 if (r.bad) return { error: 'Illegal move ' + r.bad + ' at step ' + (r.at + 1) + '. Nothing was shown.', legal_moves_there: r.legal.join(' ') };
-startDemo(cur.pos, r.moves, input.title || 'Coach line', (ctx.sans || []).length);
-return { shown: r.moves.map(function (m, i) { return moveLabel((ctx.sans || []).length + i, m.san); }).join(' ') };
+startDemo(bp.pos, r.moves, input.title || (bp.replaced ? 'Instead of ' + bp.replaced : 'Coach line'), bp.ply);
+return { shown: r.moves.map(function (m, i) { return moveLabel(bp.ply + i, m.san); }).join(' '), starts: bp.replaced ? 'instead of ' + bp.replaced : 'from the current position', note: bp.note || undefined };
 } },
 { name: 'draw_arrows', description: 'Draw arrows on the board as it is shown now (the student\'s position, or the end of a line you showed). Colours: green for a good move or plan, red for a threat or mistake, blue for an idea.',
 inputSchema: { type: 'object', properties: { arrows: { type: 'array', items: { type: 'object', properties: { from: { type: 'string' }, to: { type: 'string' }, color: { type: 'string', enum: ['green', 'red', 'blue'] } }, required: ['from', 'to'] } } }, required: ['arrows'] },
