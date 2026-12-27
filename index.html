@@ -992,6 +992,32 @@ img.pc { -webkit-user-drag: none; user-select: none; pointer-events: none; objec
 .wrap:has(> .play) { width: min(1680px, 100% - 40px); }
 }
 @media (max-width: 960px) { .play-board { max-width: min(720px, calc(100vh - 120px)); } }
+.pz-solved { display: grid; gap: 14px; }
+.pz-solved-head { display: flex; align-items: center; gap: 16px; }
+.pz-solved-face { width: 88px; height: 88px; flex: none; border-radius: 50%; overflow: hidden; background: var(--tint); }
+.pz-solved-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pz-solved-title { font-size: clamp(28px, 2.6vw, 36px); font-weight: 800; line-height: 1.05; letter-spacing: -.01em; }
+.pz-solved.ok .pz-solved-title { color: var(--teal); }
+.pz-solved-sub { margin: 4px 0 0; font-size: 16px; color: var(--ink-2); }
+.pz-solved-sub b { color: var(--ink); }
+.pz-solved-sub .pz-delta { margin-left: 4px; }
+.pz-moves { display: flex; flex-wrap: wrap; gap: 8px; }
+.pz-mv { font-size: 19px; font-weight: 800; padding: 7px 12px; border-radius: 10px; background: var(--tint); }
+.pz-solved.ok .pz-mv.last { background: var(--teal-bg); color: var(--teal); }
+.pz-idea { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.pz-idea b { color: var(--ink); }
+.play.pz-is-done .panel .buddy { display: none; }
+.pz-foot { display: flex; gap: 10px; position: sticky; bottom: 0; z-index: 4; padding: 12px 0; background: var(--paper); }
+.pz-foot[hidden] { display: none; }
+.pz-foot .btn-go { flex: 1; justify-content: center; min-height: 52px; font-size: 17px; }
+.play.cc-docked .pz-foot { position: static; flex: none; padding: 12px 14px; border-top: 1px solid var(--rule); background: var(--surface); }
+[data-theme="dark"] .pz-solved.ok .pz-mv.last { background: #1E4A3F; color: #8FE0C6; }
+@media (max-width: 960px) {
+.pz-foot { bottom: var(--nav-safe, 0px); padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); }
+.play.cc-docked .pz-foot { position: sticky; bottom: var(--cc-dock-h, 0px); }
+}
+@media (max-width: 720px) { .play { --nav-safe: calc(65px + env(safe-area-inset-bottom)); } }
+@media (max-width: 960px) { .play.cc-docked .pz-foot { bottom: calc(var(--cc-dock-h, 0px) + var(--nav-safe, 0px)); } }
 </style>
 </head>
 <body>
@@ -9092,6 +9118,16 @@ defend: { name: 'Defend', tint: 'blue', task: 'Find the move that saves you.', b
 endgame: { name: 'Endgame', tint: 'ochre', task: 'Find the winning move.', blurb: 'Few pieces left, every move counts. Learn the endings that win games.', ideas: 'king and pawn, rook endings, promotion races' }
 };
 var PZ_LEVELS = ['Beginner', 'Beginner', 'Easy', 'Easy', 'Medium', 'Medium', 'Hard', 'Hard', 'Expert', 'Expert'];
+function pzFoot(p) {
+var f = document.getElementById('pz-foot'), panel = p.closest('.panel'), dk = panel && panel.querySelector(':scope > .cc-dock');
+if (!f) { f = document.createElement('div'); f.id = 'pz-foot'; f.className = 'pz-foot'; }
+if (dk) { if (f.parentNode !== panel || panel.lastElementChild !== f) panel.appendChild(f); }
+else if (p.nextElementSibling !== f) p.parentNode.insertBefore(f, p.nextSibling);
+return f;
+}
+var PZ_IDEAS = { mateIn1: 'One move and it is checkmate.', mateIn2: 'Two moves, checkmate. Every move is check, so your opponent never gets time.', mateIn3: 'A forced mate: each move leaves only one reply.', mateIn4: 'A long forced mate. Checks first, then the king runs out of squares.', mateIn5: 'A long forced mate. Checks first, then the king runs out of squares.',
+backRankMate: 'The king is stuck behind its own pawns, so a check on the back rank is mate.', smotheredMate: 'The king is boxed in by its own pieces, so a knight check is mate.', fork: 'One piece attacks two things at once, and only one can be saved.', pin: 'The pinned piece can’t move without losing something bigger behind it.', skewer: 'Attack the big piece first. When it moves, you take the one behind it.', discoveredAttack: 'Move one piece out of the way and the piece behind it attacks.', doubleCheck: 'Two checks at once: the king has to move.', sacrifice: 'Give material to open the king or win back more.', hangingPiece: 'A piece was left without a defender. Take it.', trappedPiece: 'The piece has no safe square left.', promotion: 'Push the pawn all the way and make a new queen.', advancedPawn: 'The far-advanced pawn decides the game.', deflection: 'Pull a defender away from the square it guards.', attraction: 'Lure the king or a piece onto a bad square.', clearance: 'Clear a square or a line for your other piece.', interference: 'Put a piece between the enemy piece and what it defends.', defensiveMove: 'Stop the threat first. The calm move saves the game.', equality: 'Find the move that holds the balance.', zugzwang: 'Any move your opponent makes now makes things worse.', quietMove: 'A quiet move with a big threat behind it.', intermezzo: 'Put in a stronger move first, before the obvious one.', xRayAttack: 'Your piece works through another piece on the same line.' };
+function PZ_IDEA(k) { return PZ_IDEAS[k] || (PZ_THEME[k] ? 'The idea: ' + PZ_THEME[k].toLowerCase() + '.' : ''); }
 var PZ_THEME = { mateIn1: 'Mate in 1', mateIn2: 'Mate in 2', mateIn3: 'Mate in 3', mateIn4: 'Mate in 4', mateIn5: 'Long mate', backRankMate: 'Back-rank mate', smotheredMate: 'Smothered mate', fork: 'Fork', pin: 'Pin', skewer: 'Skewer', discoveredAttack: 'Discovered attack', doubleCheck: 'Double check', hangingPiece: 'Hanging piece', trappedPiece: 'Trapped piece', deflection: 'Deflection', attraction: 'Attraction', capturingDefender: 'Remove the defender', clearance: 'Clearance', interference: 'Interference', intermezzo: 'In-between move', xRayAttack: 'X-ray attack', sacrifice: 'Sacrifice', promotion: 'Promotion', advancedPawn: 'Advanced pawn', zugzwang: 'Zugzwang', quietMove: 'Quiet move', exposedKing: 'Exposed king', kingsideAttack: 'Kingside attack', queensideAttack: 'Queenside attack', rookEndgame: 'Rook ending', pawnEndgame: 'Pawn ending', queenEndgame: 'Queen ending', knightEndgame: 'Knight ending', bishopEndgame: 'Bishop ending', queenRookEndgame: 'Queen and rook ending', crushing: 'Winning blow', advantage: 'Gain the edge', equality: 'Hold the balance' };
 var PZ_KEY = 'openingLab.puzzles.v1', PASS = 0.7;
 var PZ = {
@@ -9180,7 +9216,7 @@ if (!before) {
 var exp = 1 / (1 + Math.pow(10, (P.rec[4] - s.rating) / 400)), score = res === 'c' ? 1 : res === 's' ? 0.5 : 0;
 var d = 24 * (score - exp); if (res === 's') d = Math.max(0, d);   // a solve after a hint never costs rating
 s.rating = Math.max(100, Math.round(s.rating + d)); s.n++;
-P.delta = s.rating - PZ.load().rating;
+P.ratingBefore = PZ.load().rating; P.delta = s.rating - P.ratingBefore;
 }
 if (before !== 'c') s.res[id] = res === 'x' && before === 's' ? 's' : res;
 var at = s.miss.indexOf(ref);
@@ -9228,23 +9264,32 @@ h += '<div class="coach coach-turn"><div class="coach-top">' + who + ' to move</
 '<div class="actionbar"><button class="btn" id="pz-hint" type="button"' + (!mine || P.hint >= 2 ? ' disabled' : '') + '>' + (P.hint ? 'Show the move' : 'Hint') + '</button>' +
 '<button class="btn btn-quiet" id="pz-show" type="button">Show the answer</button></div>';
 } else {
-var ok = P.phase === 'solved';
-h += '<div class="coach ' + (ok ? 'is-done' : 'coach-turn') + '"><div class="coach-top"><span>' + (ok ? icon('check') + (P.res === 'c' ? 'Solved on the first try!' : 'Solved') : 'The answer') + '</span>' +
-(P.delta ? '<span class="pz-delta ' + (P.delta >= 0 ? 'up' : 'down') + '">' + (P.delta >= 0 ? '+' : '') + P.delta + '</span>' : '') + '</div>' +
-'<div class="coach-move coach-move-s">' + esc(solutionSans()) + '</div>' +
-(rec[5] && PZ_THEME[rec[5]] ? '<p class="coach-why">The idea: ' + esc(PZ_THEME[rec[5]].toLowerCase()) + '.</p>' : '') + '</div>' +
-'<div class="actionbar"><button class="btn btn-primary" id="pz-next" type="button">' + (i + 1 < list.length ? 'Next puzzle' : 'Back to levels') + '</button>' +
-'<button class="btn" id="pz-again" type="button">Try it again</button></div>';
+var ok = P.phase === 'solved', who2 = OL.Buddy ? OL.Buddy.coach() : null, th = rec[5];
+var face = who2 && OL.Buddy.img(who2.id, ok ? 'wow' : 'think');
+var sub = ok ? (P.res === 'c' ? 'First try.' : 'Solved after a retry.') + (P.ratingBefore ? ' Rating ' + P.ratingBefore + ' → <b>' + (P.ratingBefore + P.delta) + '</b> <span class="pz-delta ' + (P.delta >= 0 ? 'up' : 'down') + '">' + (P.delta >= 0 ? '+' : '') + P.delta + '</span>' : '') : 'Look at the moves, then try the next one.';
+h += '<div class="pz-solved' + (ok ? ' ok' : '') + '">' +
+'<div class="pz-solved-head">' + (face ? '<span class="pz-solved-face"><img src="' + face + '" alt=""></span>' : '') +
+'<div><div class="pz-solved-title">' + (ok ? 'Solved!' : 'The answer') + '</div><p class="pz-solved-sub">' + sub + '</p></div></div>' +
+'<div class="pz-moves" aria-label="Solution">' + solutionChips().map(function (t, k, a) { return '<span class="pz-mv' + (k === a.length - 1 ? ' last' : '') + '">' + esc(t) + '</span>'; }).join('') + '</div>' +
+(th && PZ_IDEA(th) ? '<p class="pz-idea">' + (who2 ? '<b>' + esc(who2.name) + ':</b> ' : '') + esc(PZ_IDEA(th)) + '</p>' : '') + '</div>';
 }
 if (!misses) {
 var s = PZ.load(), v = PZ.solvedIn(s, type, lv), need = Math.ceil(list.length * PASS);
 h += '<p class="sub pz-progress">' + v + ' of ' + list.length + ' solved in this level' + (v >= need ? '. Level passed!' : '. Solve ' + need + ' to pass.') + '</p>';
 }
 p.innerHTML = h;
+var ft = pzFoot(p), done = P.phase !== 'play';
+ft.hidden = !done; ft.closest('.play').classList.toggle('pz-is-done', done);
+ft.innerHTML = done ? '<button class="btn btn-go" id="pz-next" type="button">' + (i + 1 < list.length ? 'Next puzzle' : 'Back to levels') + '</button><button class="btn" id="pz-again" type="button">Try it again</button>' : '';
 var q1 = document.getElementById('pz-hint'); if (q1) q1.onclick = function () { P.hint++; render(); };
 var q2 = document.getElementById('pz-show'); if (q2) q2.onclick = function () { finish('shown'); };
 var q3 = document.getElementById('pz-next'); if (q3) q3.onclick = goNext;
 var q4 = document.getElementById('pz-again'); if (q4) q4.onclick = function () { load(i); };
+}
+function solutionChips() {   // '1. Qf8+', 'Rxf8', '2. Rxf8#'
+var pos = P.start, out = [];
+P.sol.forEach(function (u, k) { var m = pzMove(u); out.push((pos.turn === 'w' ? Math.ceil((k + 1) / 2) + '. ' : (k === 0 ? '1… ' : '')) + C.san(pos, m)); pos = C.apply(pos, m); });
+return out;
 }
 function solutionSans() {
 var pos = P.start, out = [];
