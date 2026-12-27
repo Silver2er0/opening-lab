@@ -1354,4 +1354,187 @@ OL.OPENINGS = [
       ] }
     ]
   },
+  {
+    id: "vs-kings-gambit", name: "Petrov player vs King's Gambit", userSide: "black", moves: "1. e4 e5 2. f4",
+    intro: "You play the Petrov, so you answer 1. e4 with 1…e5. Some players skip 2. Nf3 and throw in the King's Gambit, 2. f4. Your plan: take the pawn, then hit back in the centre with …d5 or …Nf6 and develop fast. Every line here was checked with Stockfish 19, and in each one you end up equal or better.",
+    lines: [
+      { name: "Modern: 5. Bc4 and 6. O-O", moves: [
+        ["e4", "good", "White opens with the king's pawn. As a Petrov player you answer …e5."],
+        ["e5", "best", "Your usual reply: a pawn in the centre, just like in the Petrov."],
+        ["f4", "gambit", "The King's Gambit. White offers a pawn to open the f-file and to build a big centre with d4."],
+        ["exf4", "best", "Take the pawn. Stockfish likes this best. The pawn on f4 also gets in the way of White's dark-squared bishop."],
+        ["Nf3", "best", "White's most common move (about 7 games in 10). It stops …Qh4+ and prepares d4."],
+        ["d5", "best", "The Modern Defence. Strike in the centre at once: you open lines for your pieces before White's centre can form."],
+        ["exd5", "best", "White takes the pawn."],
+        ["Nf6", "best", "Develop with tempo: the knight attacks d5. Soon …Nxd5 wins the pawn back."],
+        ["Bc4", "best", "White protects d5 with the bishop."],
+        ["Nxd5", "best", "Take anyway. The knight on d5 is protected by your queen, and you are a pawn up again because f4 is still yours."],
+        ["O-O", "best", "White castles and hopes to use the f-file."],
+        ["Be6", "best", "Protect the d5 knight a second time and develop a piece."],
+        ["Bb3", "best", "White keeps the bishop and keeps aiming at d5."],
+        ["Nc6", "best", "Develop your last minor piece. Your pieces come out fast and the f4 pawn is still yours."],
+        ["Kh1", "best", "Stockfish's choice for White: the king steps off the g1–a7 diagonal before anything happens."],
+        ["Qf6", "best", "The queen protects f4 and watches the long diagonal."],
+        ["c4", "best", "White kicks the d5 knight."],
+        ["Nde7", "best", "Retreat to e7. From there the knight can go to g6 to guard f4 again. You stay a pawn up with a solid position (Stockfish: about +0.6 for you)."]
+      ] },
+      { name: "Modern: 6. Bxd5", after: "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5", moves: [
+        ["Bxd5", "good", "White gives the bishop for your knight."],
+        ["Qxd5", "best", "Take back with the queen. She is strong in the centre, and White has given up the bishop that guarded the light squares."],
+        ["Nc3", "best", "White develops and attacks your queen."],
+        ["Qf5", "best", "Stockfish's top move: the queen stays active and protects the f4 pawn."],
+        ["d4", "best", "White takes the centre."],
+        ["Bd6", "best", "Develop and add a second defender to f4."],
+        ["Qe2+", "best", "White checks along the e-file."],
+        ["Qe6", "good", "Offer a queen trade. Without queens White has no attack, and your extra pawn counts for more."]
+      ] },
+      { name: "Modern: 5. Bb5+ and 8. O-O", after: "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6", moves: [
+        ["Bb5+", "good", "Check, so that White can hold on to the d5 pawn for now."],
+        ["c6", "best", "Block with a pawn. It attacks d5 at the same time."],
+        ["dxc6", "best", "White takes."],
+        ["Nxc6", "best", "Recapture with the knight: you develop a piece and keep your pawns healthy. Stockfish prefers it to …bxc6."],
+        ["d4", "best", "White builds a centre."],
+        ["Bd6", "best", "Develop and protect the f4 pawn."],
+        ["O-O", "best", "White castles."],
+        ["O-O", "best", "Castle too. Your king is safe and you keep the extra pawn on f4."],
+        ["Nbd2", "best", "White develops the last knight."],
+        ["Bc7", "best", "The bishop keeps guarding f4 from c7 and aims at h2. Next …Qd6 or …Bg4. Stockfish: about +0.9 for you."]
+      ] },
+      { name: "Modern: 5. Bb5+ and 8. Qe2+", after: "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 dxc6 Nxc6 d4 Bd6", moves: [
+        ["Qe2+", "good", "White checks on the e-file before castling."],
+        ["Be6", "best", "Block with the bishop. It develops at the same time."],
+        ["Ng5", "best", "White attacks your bishop on e6."],
+        ["O-O", "best", "Castle and let White take on e6. Stockfish shows that grabbing it costs White too much time: your pieces come out fast while White's king is still in the centre."]
+      ] },
+      { name: "Bishop's Gambit: 5. Bb3", after: "e4 e5 f4 exf4", moves: [
+        ["Bc4", "good", "The Bishop's Gambit (about 1 game in 4). The bishop aims at f7 and controls d5."],
+        ["Nf6", "best", "Develop and attack the e4 pawn at once."],
+        ["Nc3", "best", "White protects e4."],
+        ["c6", "best", "Prepare …d5 to shut out the c4 bishop."],
+        ["Bb3", "best", "White moves the bishop out of the way of …d5."],
+        ["d5", "best", "Now strike in the centre."],
+        ["exd5", "best", "White takes."],
+        ["cxd5", "best", "Recapture with the pawn: you get a strong pawn centre."],
+        ["d4", "best", "White fights for the centre."],
+        ["Bb4", "best", "Develop with a pin on the c3 knight. Next …O-O. You are still a pawn up thanks to f4 (Stockfish: about +0.5 for you)."]
+      ] },
+      { name: "Bishop's Gambit: 5. d4", after: "e4 e5 f4 exf4 Bc4 Nf6 Nc3 c6", moves: [
+        ["d4", "good", "White builds a centre at once instead of retreating the bishop."],
+        ["Bb4", "good", "Pin the c3 knight. Now the e4 pawn is weak, because the knight can't defend it."],
+        ["e5", "best", "White kicks your knight."],
+        ["Ne4", "best", "Jump forward. The knight attacks c3 and is hard to chase away."],
+        ["Qf3", "best", "White attacks the knight and the f4 pawn."],
+        ["Qh4+", "best", "Check first! White's king has to step aside and can no longer castle."],
+        ["Kf1", "best", "White's king moves."],
+        ["d5", "best", "Support the knight and open the way for your c8 bishop."],
+        ["exd6", "best", "White takes en passant."],
+        ["Nxc3", "best", "Take the knight. White's pawns get broken up and your pieces are more active (Stockfish: about +0.4 for you)."]
+      ] }
+    ]
+  },
+  {
+    id: "vs-caro-kann", name: "Ruy Lopez player vs Caro-Kann", userSide: "white", moves: "1. e4 c6",
+    intro: "You open 1. e4 and play the Ruy Lopez, but some opponents answer 1…c6, the Caro-Kann. Your plan is the Advance Variation: push e4-e5 to grab space, then develop calmly with Nf3, Be2 and O-O (the Short system). It is easy to learn and you keep a little extra space in every line. Every line here was checked with Stockfish 19.",
+    lines: [
+      { name: "Advance: 5…Nd7 6…Ne7", moves: [
+        ["e4", "best", "Your usual first move, the same as in the Ruy Lopez."],
+        ["c6", "good", "The Caro-Kann: Black prepares …d5 with a pawn behind it."],
+        ["d4", "best", "Take the whole centre with a second pawn."],
+        ["d5", "best", "Black attacks your e4 pawn."],
+        ["e5", "best", "The Advance Variation. Push past the d5 pawn to grab space. Your e5 pawn cramps Black's kingside and takes the f6 square from Black's knight."],
+        ["Bf5", "best", "Black develops the bishop before …e6 shuts it in (about 3 games in 4)."],
+        ["Nf3", "best", "Start the Short system: develop calmly, castle, then use your extra space."],
+        ["e6", "best", "Black builds a solid pawn chain."],
+        ["Be2", "best", "Develop and get ready to castle. Simple and safe."],
+        ["Nd7", "best", "Black prepares …c5 and watches your e5 pawn."],
+        ["O-O", "best", "Castle first. Your king is safe before the centre opens."],
+        ["Ne7", "best", "Black develops; the knight can go to g6 or f5."],
+        ["Nbd2", "best", "Head for b3. From there the knight controls c5 and makes …c5 hard to play."],
+        ["h6", "best", "Black makes a safe square on h7 for the f5 bishop."],
+        ["Nb3", "best", "The knight reaches b3 and stops …c5."],
+        ["g5", "best", "Black grabs space on the kingside, but it loosens Black's king."],
+        ["a4", "best", "Now take space on the other wing: a4-a5 is next (Stockfish: about +0.5 for you)."]
+      ] },
+      { name: "Advance: 5…Nd7 6…h6, then …a6", after: "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7 O-O", moves: [
+        ["h6", "good", "Black makes a retreat square on h7 for the bishop."],
+        ["a4", "best", "Take space on the queenside. With a5 next, …b6 and …c5 get harder for Black."],
+        ["Ne7", "best", "Black develops."],
+        ["a5", "best", "The a5 pawn stops …b6 and gives you space."],
+        ["a6", "best", "Black stops your pawn from going further."],
+        ["b4", "best", "Add b4: your queenside pawns keep …c5 out for good (Stockfish: about +0.9 for you)."]
+      ] },
+      { name: "Advance: 5…Nd7 6…h6, then …g5", after: "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7 O-O h6 a4 Ne7 a5", moves: [
+        ["g5", "good", "Black grabs space on the kingside instead."],
+        ["a6", "best", "Push on: a6 hits b7 and opens up Black's queenside (Stockfish: about +0.8 for you)."]
+      ] },
+      { name: "Advance: 5…c5 6. Be3 cxd4", after: "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2", moves: [
+        ["c5", "good", "Black attacks d4 at once."],
+        ["Be3", "best", "Protect d4 with the bishop. If Black takes, you take back with the knight."],
+        ["cxd4", "best", "Black releases the tension (6 games in 10)."],
+        ["Nxd4", "best", "Recapture with the knight. It stands well in the centre and eyes the f5 bishop."],
+        ["Ne7", "best", "Black develops."],
+        ["Nd2", "best", "Develop the other knight. It can go to f3 to protect d4 and e5."],
+        ["Nbc6", "best", "Black attacks your d4 knight."],
+        ["N2f3", "best", "The second knight comes to f3 and guards d4 and e5. Next O-O and c3 (Stockfish: about +0.4 for you)."]
+      ] },
+      { name: "Advance: 5…c5 6…Qb6 (pawn grab)", after: "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3", moves: [
+        ["Qb6", "good", "Very common at club level: Black attacks b2 and adds pressure on d4."],
+        ["Nc3", "best", "Develop and offer the b2 pawn. If Black's queen takes it, she gets into danger."],
+        ["Nc6", "best", "Black adds more pressure on d4."],
+        ["O-O", "best", "Castle and let b2 go."],
+        ["Qxb2", "best", "Black grabs the pawn."],
+        ["Qe1", "best", "Protect the c3 knight. Now Rb1 and Nb5 are threats against Black's queen, which is stuck far from home."],
+        ["cxd4", "best", "Black takes on d4."],
+        ["Bxd4", "best", "Take back with the bishop. You are a pawn down, but far ahead in development and Black's queen is in trouble (Stockfish: about +0.9 for you)."]
+      ] },
+      { name: "Advance: 5…Ne7", after: "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2", moves: [
+        ["Ne7", "good", "Black develops the knight first, heading for g6 or f5."],
+        ["O-O", "best", "Castle first, before the centre opens."],
+        ["c5", "best", "Black attacks d4."],
+        ["c4", "good", "Strike back at d5 and open the centre while your king is safe."],
+        ["Nbc6", "best", "Black develops and presses d4."],
+        ["dxc5", "best", "Take the pawn. Black now has to work to win it back."],
+        ["d4", "best", "Black pushes the pawn forward."],
+        ["Qb3", "best", "The queen hits b7 and supports your c4 pawn."],
+        ["Qd7", "best", "Black guards b7."],
+        ["Rd1", "best", "Put a rook on the d-file to attack the d4 pawn (Stockfish: about +0.5 for you)."]
+      ] },
+      { name: "Advance: 5…Ne7, 8…dxc4", after: "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Ne7 O-O c5 c4 Nbc6 dxc5", moves: [
+        ["dxc4", "good", "Black takes on c4 instead."],
+        ["Bxc4", "best", "Take back. Your bishop is active and you stay a pawn up (the c5 pawn)."],
+        ["Ng6", "best", "Black's knight hits your e5 pawn."],
+        ["Be3", "best", "Protect the c5 pawn and finish developing (Stockfish: about +0.5 for you)."]
+      ] },
+      { name: "Advance: 3…c5", after: "e4 c6 d4 d5 e5", moves: [
+        ["c5", "good", "Black hits d4 at once (about 1 game in 5)."],
+        ["Nf3", "best", "Develop and protect d4."],
+        ["cxd4", "best", "Black takes."],
+        ["Nxd4", "best", "Take back with the knight."],
+        ["Nc6", "best", "Black challenges your knight."],
+        ["Nxc6", "best", "Trade knights. Black's pawns get a weakness on c6."],
+        ["bxc6", "best", "Black recaptures."],
+        ["Bd3", "best", "Develop the bishop towards Black's king, then castle."],
+        ["e6", "best", "Black builds the pawn chain."],
+        ["O-O", "best", "Castle."],
+        ["Ne7", "best", "Black develops."],
+        ["Re1", "best", "The rook backs up your e5 pawn, the key to your position (Stockfish: about +0.4 for you)."]
+      ] },
+      { name: "Advance: 3…e6", after: "e4 c6 d4 d5 e5", moves: [
+        ["e6", "good", "Black plays like a French Defence. That means …c5 will take two moves instead of one."],
+        ["Nf3", "best", "Develop."],
+        ["c5", "best", "Black hits d4."],
+        ["c3", "best", "Support d4 with a pawn, as in the French Advance."],
+        ["Nc6", "best", "Black adds pressure on d4."],
+        ["Bd3", "best", "Develop the bishop."],
+        ["Nge7", "best", "The knight heads for f5 to attack d4."],
+        ["O-O", "best", "Castle."],
+        ["cxd4", "best", "Black trades pawns."],
+        ["cxd4", "best", "Take back with the pawn and keep your d4-e5 chain."],
+        ["Nf5", "best", "Black's knight attacks d4."],
+        ["Be3", "best", "Protect d4."],
+        ["Nxe3", "best", "Black takes your bishop."],
+        ["fxe3", "best", "Take back towards the centre: e3 protects d4 and your rook gets the open f-file (Stockfish: about +0.6 for you)."]
+      ] }
+    ]
+  }
 ];

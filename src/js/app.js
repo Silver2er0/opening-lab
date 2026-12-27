@@ -230,6 +230,13 @@
   }
 
   // ---------- Levels ----------
+  // courses that belong together: what to do when the opponent leaves your main line early
+  var ALSO = {
+    petrov: [['vs-kings-gambit', 'White plays 2. f4 instead of 2. Nf3? Learn your answer to the King’s Gambit']],
+    'vs-kings-gambit': [['petrov', 'White plays 2. Nf3? That is your Petrov']],
+    'ruy-lopez': [['vs-caro-kann', 'Black answers 1. e4 with 1…c6? Learn your answer to the Caro-Kann']],
+    'vs-caro-kann': [['ruy-lopez', 'Black plays 1…e5? That is your Ruy Lopez']]
+  };
   function levelsView(opId, toTree) {
     var op = L.opening(opId); rememberOpening(op.id); U.visit(op.id);
     var ls = L.levels(op.id), sts = ls.map(function (_, i) { return L.status(op.id, i); });
@@ -275,6 +282,7 @@
     mount('levels', '<div class="wrap"><div class="page-head">' + pickerHtml('levels', op.id) +
       '<div class="title-row"><h1>' + esc(op.name) + '</h1>' + starBtn(op, true) + '<span class="meta side">' + SIDE_ICON(op.userSide === 'white') + 'You play ' + sideName(op) + ', ' + esc(op.moves) + '</span></div>' +
       '<div class="progress-line"><span class="meter" aria-hidden="true"><span style="width:' + Math.round(100 * passed / ls.length) + '%"></span></span>' + passed + ' of ' + ls.length + ' levels passed</div>' +
+      (ALSO[op.id] || []).filter(function (x) { return L.opening(x[0]); }).map(function (x) { return '<a class="also-link" href="#levels-' + x[0] + '">' + icon('next') + '<span>' + esc(x[1]) + '</span></a>'; }).join('') +
       (done ? practice : '') + review + '<a class="rep-jump" href="#levels-' + op.id + '" data-to="rep">See your answer to every move they can play</a></div><ol class="ladder" aria-label="Levels">' + rungs + '</ol>' + (done ? '' : practice) + repertoireHtml(op) +
       '<div class="extra-drills">' +
       '<a class="drill" href="#explore-' + op.id + '"><strong>Every possible move</strong><span>See every move ' + (op.userSide === 'white' ? 'Black' : 'White') + ' can play, your best answer to each, and why.</span></a>' +

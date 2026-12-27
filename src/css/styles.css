@@ -1020,3 +1020,7 @@ dialog.coach-pick::backdrop { background: rgba(18, 22, 31, .5); }
   .nav .nav-gear .nav-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .nav .nav-gear > svg { width: 20px; height: 20px; }
 }
+.also-link { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; max-width: 640px; }
+.also-link:hover { border-color: var(--teal); }
+.also-link svg { color: var(--teal); flex: none; width: 18px; height: 18px; }
+.also-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
