@@ -2088,7 +2088,7 @@
   }
 
   // ---------- Settings ----------
-  var PIECE_SETS = [['fantasy', 'Fantasy'], ['celtic', 'Celtic'], ['classic', 'Classic']];
+  var PIECE_SETS = [['maestro', 'Maestro'], ['cardinal', 'Cardinal'], ['staunty', 'Staunty'], ['classic', 'Classic']];
   var THEMES = { ice: ['Ice', '#E2EBF1', '#8FADC4', '#4F6B85'], walnut: ['Walnut', '#E6CFA4', '#A9764B', '#5B3B22'], green: ['Green', '#EEEED2', '#769656', '#3F5230'], blue: ['Blue', '#DEE3E6', '#8CA2AD', '#46596A'], slate: ['Slate', '#D9DDE3', '#7A8597', '#383F4D'] };
   function applySettings() {
     var s = U.settings(), t = THEMES[s.theme] || THEMES.walnut, r = document.documentElement;
@@ -2129,7 +2129,7 @@
       '<section class="box" aria-labelledby="sb-h"><h2 id="sb-h">Board</h2><fieldset class="themes"><legend>Colours</legend>' +
       Object.keys(THEMES).map(function (k) { var t = THEMES[k]; return '<label class="theme"><input type="radio" name="theme" value="' + k + '"' + (s.theme === k ? ' checked' : '') + '><span class="sw" style="--a:' + t[1] + ';--b:' + t[2] + '"><i></i><i></i><i></i><i></i></span>' + t[0] + '</label>'; }).join('') +
       '</fieldset><fieldset class="themes pieces"><legend>Pieces</legend>' +
-      PIECE_SETS.map(function (x) { var cur = (s.pieces || 'fantasy') === x[0], pv = OL.pieceSvg('N', x[0]) + OL.pieceSvg('n', x[0]);
+      PIECE_SETS.map(function (x) { var cur = (s.pieces || 'maestro') === x[0], pv = OL.pieceSvg('N', x[0]) + OL.pieceSvg('n', x[0]);
         return '<label class="theme piece-opt"><input type="radio" name="pieces" value="' + x[0] + '"' + (cur ? ' checked' : '') + '><span class="pv">' + pv + '</span>' + x[1] + '</label>'; }).join('') +
       '</fieldset>' + tog('coords', 'Show coordinates on the board') + tog('lastMove', 'Highlight the last move') + '</section>' +
       '<section class="box" aria-labelledby="sl-h"><h2 id="sl-h">Lessons and sound</h2><fieldset class="speed"><legend>How fast the opponent moves</legend><div class="seg">' +

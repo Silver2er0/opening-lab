@@ -3,7 +3,7 @@
 window.OL = window.OL || {};
 (function (OL) {
   var KEY = 'openingLab.user.v1', PROGRESS = 'openingLab.progress.v1';
-  var DEFAULTS = { pieces: 'fantasy', theme: 'ice', coords: true, lastMove: true, speed: 'normal', sound: true, speak: false, dark: false, warn: true, strength: 'club' };
+  var DEFAULTS = { pieces: 'maestro', theme: 'ice', coords: true, lastMove: true, speed: 'normal', sound: true, speak: false, dark: false, warn: true, strength: 'club' };
   var data = null;
   function load() {
     if (data) return data;
@@ -17,7 +17,7 @@ window.OL = window.OL || {};
     data.settings = Object.assign({}, DEFAULTS, data.settings || {});
     // sound became on by default (Dec 2026): turn it on once for everyone; after that the setting is theirs
     if (!data.soundV2) { data.settings.sound = true; data.soundV2 = true; }
-    if (!data.lookV2) { data.settings.pieces = 'fantasy'; data.settings.theme = 'ice'; data.lookV2 = true; }   // the 3D pieces and the ice board, once
+    if (!data.lookV3) { data.settings.pieces = 'maestro'; data.settings.theme = 'ice'; data.lookV2 = data.lookV3 = true; }   // Maestro pieces and the ice board, once
     return data;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* private mode */ } }

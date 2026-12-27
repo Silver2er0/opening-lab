@@ -27,7 +27,7 @@ window.OL = window.OL || {};
          line: ['M12.5 30c5.5-3 14.5-3 20 0', 'M12.5 33.5c5.5-3 14.5-3 20 0', 'M12.5 37c5.5-3 14.5-3 20 0'] }
   };
   function pieceSvg(p, set) {
-    var name = set || (OL.User && OL.User.settings ? OL.User.settings().pieces || 'fantasy' : 'fantasy'), S = OL.PIECESETS && OL.PIECESETS[name];
+    var name = set || (OL.User && OL.User.settings ? OL.User.settings().pieces || 'maestro' : 'maestro'), S = OL.PIECESETS && OL.PIECESETS[name];
     if (S) return '<img class="pc" src="' + S[(p === p.toUpperCase() ? 'w' : 'b') + p.toUpperCase()] + '" alt="" draggable="false">';
     var w = p === p.toUpperCase(), d = SET[p.toLowerCase()];
     var fill = w ? '#ffffff' : '#000000', detail = w ? '#000000' : '#ececec';
