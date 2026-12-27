@@ -1429,6 +1429,72 @@ OL.OPENINGS = [
         ["d5", "best", "Support the knight and open the way for your c8 bishop."],
         ["exd6", "best", "White takes en passant."],
         ["Nxc3", "best", "Take the knight. White's pawns get broken up and your pieces are more active (Stockfish: about +0.4 for you)."]
+      ] },
+      { name: "Modern: 5. c4", after: "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6", moves: [
+        ["c4", "good", "White protects the d5 pawn with another pawn."],
+        ["c6", "best", "Hit d5 again. Stockfish likes this best: you open lines before White can sort out the centre."],
+        ["d4", "best", "White takes the centre and frees the c1 bishop."],
+        ["cxd5", "best", "Take back the pawn. The f4 pawn is still yours."],
+        ["c5", "best", "White grabs space on the queenside and stops …Bd6."],
+        ["b6", "best", "Attack the c5 pawn at once, so White's chain can't settle."],
+        ["b4", "best", "White protects c5 with another pawn."],
+        ["Be7", "best", "Calm development. Next you castle, then hit the pawns with …a5 or …bxc5."],
+        ["Bb5+", "best", "White checks to swap off pieces."],
+        ["Bd7", "best", "Block with the bishop. Your king stays safe and you are at least equal (Stockfish: about +0.2 for you)."]
+      ] },
+      { name: "Modern: 5. Nc3", after: "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6", moves: [
+        ["Nc3", "good", "White protects d5 with the knight."],
+        ["Nxd5", "best", "Take anyway. Your queen protects the knight."],
+        ["Bb5+", "best", "White checks first."],
+        ["c6", "best", "Block with the pawn. It also attacks the b5 bishop."],
+        ["Qe2+", "best", "White checks again, now on the e-file."],
+        ["Be6", "best", "Block with the bishop. It develops and protects the d5 knight."],
+        ["Nxd5", "best", "White swaps knights."],
+        ["Qxd5", "best", "Take back with the queen. She is strong in the centre and attacks the b5 bishop."],
+        ["Ba4", "best", "The bishop steps back."],
+        ["Na6", "best", "Develop the knight. It is going to c5 or b4. You keep the f4 pawn (Stockfish: about +0.35 for you)."]
+      ] },
+      { name: "Modern: 4. Nc3", after: "e4 e5 f4 exf4 Nf3 d5", moves: [
+        ["Nc3", "good", "White develops instead of taking on d5."],
+        ["d4", "best", "Push past and kick the knight. Stockfish's top move."],
+        ["Ne2", "best", "The knight goes to e2. From there it can win back f4."],
+        ["Nc6", "best", "Develop and protect your d4 pawn."],
+        ["c3", "best", "White attacks d4 to break up your centre."],
+        ["g5", "best", "Protect the f4 pawn with another pawn. You are clearly better (Stockfish: about +0.9 for you)."]
+      ] },
+      { name: "Mason: 3. Nc3", after: "e4 e5 f4 exf4", moves: [
+        ["Nc3", "good", "White develops before playing Nf3."],
+        ["Nc6", "best", "Develop your knight too."],
+        ["Nf3", "best", "Now White stops …Qh4+."],
+        ["g5", "best", "Protect the f4 pawn with the g-pawn. Stockfish likes this best."],
+        ["g3", "best", "White attacks f4 again."],
+        ["d6", "best", "Open the line for your c8 bishop and control e5."],
+        ["d4", "best", "White takes the centre."],
+        ["Bg7", "best", "The bishop goes to the long diagonal and puts pressure on d4."],
+        ["d5", "best", "White kicks your c6 knight."],
+        ["Ne5", "best", "Jump to the centre. The knight is strong on e5."],
+        ["gxf4", "best", "White wins back the f4 pawn."],
+        ["gxf4", "best", "Take back with the g-pawn. White's king has no safe home and you have good play (Stockfish: about +0.4 for you)."]
+      ] },
+      { name: "Lesser Bishop's Gambit: 3. Be2", after: "e4 e5 f4 exf4", moves: [
+        ["Be2", "good", "A quiet move. White plans Bh5+ against your king."],
+        ["f5", "best", "Stockfish's top move: attack the e4 pawn at once."],
+        ["e5", "best", "White pushes the pawn past."],
+        ["d6", "best", "Hit e5 at once and open the line for your c8 bishop."],
+        ["d4", "best", "White protects e5."],
+        ["dxe5", "best", "Take the pawn."],
+        ["dxe5", "best", "White takes back."],
+        ["Qxd1+", "best", "Swap queens with check. Now White can't attack your king."],
+        ["Bxd1", "best", "White takes back with the bishop."],
+        ["Nc6", "best", "Develop and attack e5. The weak e5 pawn makes your ending easier (Stockfish: about +1.3 for you)."]
+      ] },
+      { name: "3. d4", after: "e4 e5 f4 exf4", moves: [
+        ["d4", "good", "White takes the centre but leaves the e1–h4 diagonal open."],
+        ["Qh4+", "best", "Check! White's king has to move and can never castle."],
+        ["Ke2", "best", "The only good square for the king."],
+        ["d5", "best", "Strike the centre and open the c8 bishop."],
+        ["exd5", "best", "White takes."],
+        ["Bg4+", "best", "Another check. White's king is stuck in the middle and you are clearly better (Stockfish: about +1.0 for you)."]
       ] }
     ]
   },

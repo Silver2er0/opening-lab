@@ -18,6 +18,14 @@ window.OL = window.OL || {};
     // sound became on by default (Dec 2026): turn it on once for everyone; after that the setting is theirs
     if (!data.soundV2) { data.settings.sound = true; data.soundV2 = true; }
     if (!data.lookV3) { data.settings.pieces = 'maestro'; data.settings.theme = 'ice'; data.lookV2 = data.lookV3 = true; }   // Maestro pieces and the ice board, once
+    // the answer courses go to My openings next to the opening they belong to, once (Petrov → vs King's Gambit, Ruy Lopez → vs Caro-Kann)
+    if (!data.pairsV1) {
+      [['petrov', 'vs-kings-gambit'], ['ruy-lopez', 'vs-caro-kann']].forEach(function (p) {
+        var i = data.favs.indexOf(p[0]);
+        if (i >= 0 && data.favs.indexOf(p[1]) < 0) data.favs.splice(i + 1, 0, p[1]);
+      });
+      data.pairsV1 = true; save();
+    }
     return data;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* private mode */ } }
@@ -28,6 +36,8 @@ window.OL = window.OL || {};
   function toggleFav(id) {
     var d = load(), i = d.favs.indexOf(id);
     if (i >= 0) d.favs.splice(i, 1); else d.favs.push(id);
+    var pair = { petrov: 'vs-kings-gambit', 'ruy-lopez': 'vs-caro-kann' }[id];   // starring the opening also stars its answer course
+    if (i < 0 && pair && d.favs.indexOf(pair) < 0) d.favs.push(pair);
     save(); return i < 0;
   }
   function favs() { return load().favs.slice(); }
