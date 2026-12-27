@@ -1040,7 +1040,7 @@ img.pc { -webkit-user-drag: none; user-select: none; pointer-events: none; objec
 /* a bigger board on every play screen (side by side on wide screens; phones keep their own layout) */
 /* Big board: the board fills the height, the panel sits right next to it (no gap) */
 @media (min-width: 961px) {
-  .play { --bs: min(1100px, calc(100vh - 150px), calc(100vw - 500px)); grid-template-columns: var(--bs) minmax(330px, 470px); justify-content: center; gap: 28px; }
+  .play { --bs: min(1100px, calc(100vh - 118px), calc(100vw - 500px)); grid-template-columns: var(--bs) minmax(330px, 470px); justify-content: center; gap: 28px; }
   .play-board { max-width: none; width: var(--bs); box-sizing: content-box; }
   .play.cc-docked .play-board { box-sizing: border-box; width: calc(var(--bs) + 26px); }
   .play.cc-docked { grid-template-columns: calc(var(--bs) + 26px) minmax(330px, 470px); }
@@ -1075,3 +1075,55 @@ img.pc { -webkit-user-drag: none; user-select: none; pointer-events: none; objec
 }
 @media (max-width: 720px) { .play { --nav-safe: calc(65px + env(safe-area-inset-bottom)); } }
 @media (max-width: 960px) { .play.cc-docked .pz-foot { bottom: calc(var(--cc-dock-h, 0px) + var(--nav-safe, 0px)); } }
+/* docked coach: the view's buttons sit in a footer under the chat (same as the puzzle footer, design C) */
+.cc-foot { flex: none; padding: 12px 14px; border-top: 1px solid var(--rule); background: var(--surface); }
+.cc-foot[hidden] { display: none; }
+.cc-foot .actionbar.sticky { position: static; margin: 0; padding: 0; box-shadow: none; background: none; backdrop-filter: none; }
+@media (max-width: 960px) { .cc-foot { position: sticky; bottom: calc(var(--cc-dock-h, 0px) + var(--nav-safe, 0px)); z-index: 6; } }
+@media (max-width: 960px) {
+  .play.cc-docked .panel > .cc-scroll { order: 0; }
+  .play.cc-docked .panel > .cc-foot, .play.cc-docked .panel > .pz-foot { order: 1; }
+  .play.cc-docked .panel > .cc-dock { order: 2; bottom: var(--nav-safe, 0px); }
+}
+/* lessons: the Next button fills up while you read, then the lesson goes on by itself */
+#nextmove { position: relative; overflow: hidden; isolation: isolate; }
+#nextmove .read-t { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; }
+#nextmove .read-fill { position: absolute; inset: 0; z-index: 0; transform-origin: left; transform: scaleX(0); background: rgba(255, 255, 255, .28); pointer-events: none; }
+#nextmove.is-timed .read-fill { animation: readfill var(--read, 6s) linear forwards; }
+#nextmove.is-paused .read-fill { animation-play-state: paused; }
+[data-theme="dark"] #nextmove .read-fill { background: rgba(0, 0, 0, .18); }
+@keyframes readfill { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { #nextmove.is-timed .read-fill { animation: none; } }
+.read-pause { flex: none; width: 48px; padding: 0; justify-content: center; }
+.read-pause svg { width: 18px; height: 18px; }
+
+/* docked coach on the solved screen, as in sample C: a compact question area so the result is never cut off */
+.play.cc-docked .cc-dock { gap: 6px; padding: 8px 12px 10px; }
+.play.cc-docked .cc-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.play.cc-docked .cc-chips::-webkit-scrollbar { display: none; }
+.play.cc-docked .cc-chip { flex: none; white-space: nowrap; min-height: 32px; padding: 4px 11px; font-size: 13.5px; }
+.play.cc-docked .cc-form textarea { min-height: 40px; padding: 8px 12px; font-size: 15px; }
+.play.cc-docked .cc-form .cc-send { min-height: 40px; }
+.play.pz-is-done.cc-docked .cc-note { display: none; }
+.play.cc-docked .cc-scroll { padding: 16px 20px; gap: 12px; }
+.play.pz-is-done.cc-docked .panel h1 { font-size: clamp(20px, 1.8vw, 26px); }
+.play.pz-is-done .pz-solved-face { width: 72px; height: 72px; }
+.play.pz-is-done .pz-progress { display: none; }
+
+/* short windows (wide screens with zoom, laptops): give the board every pixel of height */
+@media (min-width: 961px) {
+  .play { padding-top: 10px; padding-bottom: 12px; }
+  .play-board { top: 74px; gap: 6px; }
+  .play-board .board-tools { min-height: 34px; }
+  .play-board .board-tools .btn { min-height: 34px; padding-block: 0; }
+  .play.cc-docked .panel, .play .panel { top: 74px; }
+}
+@media (min-width: 961px) and (max-height: 820px) {
+  .play.pz-is-done .panel h1, .play.pz-is-done .panel .crumb { display: none; }
+  .play.pz-is-done .pz-solved { gap: 10px; }
+  .play.pz-is-done .pz-solved-face { width: 60px; height: 60px; }
+  .play.pz-is-done .pz-solved-title { font-size: 30px; }
+}
+[data-theme="dark"] .btn-go:hover { background: #3FB394; border-color: #3FB394; }
+[data-theme="dark"] #nextmove .read-fill { background: rgba(255, 255, 255, .24); }
+@media (min-width: 961px) and (max-height: 820px) { .play.cc-docked .cc-note { display: none; } }

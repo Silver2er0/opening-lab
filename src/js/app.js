@@ -708,7 +708,36 @@
       clearTimeout(timer);
       if (k < len && !userTurn() && !waiting()) timer = setTimeout(function () { k++; render(); auto(); }, spd(k === 0 ? 700 : 1100));
     }
-    function goNext() { if (!waiting()) return; k++; note = null; render(); auto(); }
+    // reading timer: after your move the lesson goes on by itself once you had time to read why (Settings: "Next move by itself")
+    var readT = null, readEnd = 0, readLeft = 0, readPaused = false;
+    function readMs() {
+      var st = lvl.steps[k - 1], words = st ? (st.node.why || '').split(/\s+/).length : 0;
+      var f = { slow: 1.5, normal: 1, fast: 0.65 }[U.settings().speed] || 1;
+      return Math.round(Math.min(16000, Math.max(3500, 1600 + words * 330)) * f);
+    }
+    function autoNextOn() { return U.settings().autoNext !== false; }
+    function startRead(ms) {
+      clearTimeout(readT); readT = null;
+      var b = document.getElementById('nextmove');
+      if (!waiting() || !autoNextOn() || !b) return;
+      readLeft = ms; readEnd = Date.now() + ms;
+      b.classList.add('is-timed'); b.style.setProperty('--read', ms + 'ms'); b.classList.toggle('is-paused', readPaused);
+      if (readPaused) return;
+      readT = setTimeout(function tick() {
+        var a = document.activeElement;   // never jump while you type a question to the coach
+        if (a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT')) { readT = setTimeout(tick, 1000); return; }
+        goNext();
+      }, ms);
+    }
+    function togglePause() {
+      readPaused = !readPaused;
+      var b = document.getElementById('nextmove'), pb = document.getElementById('readpause');
+      if (readPaused) { clearTimeout(readT); readLeft = Math.max(0, readEnd - Date.now()); }
+      if (pb) { pb.innerHTML = icon(readPaused ? 'play' : 'pause') + '<span class="visually-hidden">' + (readPaused ? 'Go on by itself' : 'Pause') + '</span>'; pb.setAttribute('aria-pressed', readPaused ? 'true' : 'false'); pb.title = readPaused ? 'Go on by itself' : 'Pause, I am still reading'; }
+      if (b) b.classList.toggle('is-paused', readPaused);
+      if (!readPaused) { readEnd = Date.now() + readLeft; readT = setTimeout(goNext, readLeft); }
+    }
+    function goNext() { clearTimeout(readT); readT = null; if (!waiting()) return; k++; note = null; render(); auto(); }
     var onKey = function (e) {
       if (!waiting() || e.altKey || e.ctrlKey || e.metaKey) return;
       var t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable || (t.closest && t.closest('.board')))) return;
@@ -770,7 +799,7 @@
           '<p class="coach-hint">' + icon('next') + 'Play it on the board, following the ' + (bad ? 'red' : 'blue') + ' arrow.</p></div>';
       } else if (waiting()) {
         h += moveCard(k - 1, ' is-correct');
-        h += '<p class="next-hint">Read why, then press <b>Next</b> (or Enter) to see ' + who(k) + '’s reply.</p>';
+        h += '<p class="next-hint">' + (autoNextOn() ? who(k) + ' replies when you have had time to read. Press <b>Next</b> (or Enter) to go now, or pause.' : 'Read why, then press <b>Next</b> (or Enter) to see ' + who(k) + '’s reply.') + '</p>';
       } else if (k < len && k > 0) {
         h += '<p class="thinking"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>' + who(k) + ' is replying…</p>';
       } else if (k >= len) {
@@ -788,18 +817,22 @@
       } else {
         h += '<button class="btn" type="button" id="takeback"' + (k > (user ? 1 : 0) ? '' : ' disabled') + '>' + icon('back') + 'Take back</button>';
         if (yours) h += '<button class="btn btn-quiet grow" type="button" id="forme">Play it for me</button>';
-        if (waiting()) h += '<button class="btn btn-go grow" type="button" id="nextmove">Next: ' + who(k) + '’s move' + icon('next') + '</button>';
+        if (waiting()) h += '<button class="btn btn-go grow" type="button" id="nextmove"><span class="read-fill" aria-hidden="true"></span><span class="read-t">Next: ' + who(k) + '’s move' + icon('next') + '</span></button>' +
+          (autoNextOn() ? '<button class="btn read-pause" type="button" id="readpause" aria-pressed="' + readPaused + '" title="' + (readPaused ? 'Go on by itself' : 'Pause, I am still reading') + '">' + icon(readPaused ? 'play' : 'pause') + '<span class="visually-hidden">' + (readPaused ? 'Go on by itself' : 'Pause') + '</span></button>' : '');
       }
       h += '</div>';
       p.innerHTML = h;
+      showCard(p);
       var q = function (id) { return document.getElementById(id); };
       speakFirst(p);
       if (q('done')) q('done').onclick = function () { L.markLearned(op.id, lvl); U.practised(); location.hash = lvl.watch ? '#levels-' + op.id : '#quiz-' + op.id + '-' + i; };
       if (q('again')) q('again').onclick = function () { k = 0; note = null; doneSaid = false; render(); auto(); };
       if (q('forme')) q('forme').onclick = function () { note = null; k++; render(); auto(); };
       if (q('nextmove')) { q('nextmove').onclick = goNext; }
+      if (q('readpause')) q('readpause').onclick = togglePause;
+      clearTimeout(readT); readT = null; if (waiting()) startRead(readMs());
       if (q('takeback')) q('takeback').onclick = function () {
-        clearTimeout(timer); note = null;
+        clearTimeout(timer); clearTimeout(readT); note = null;
         k = yours ? k - 2 : k - 1;           // back to your previous turn
         if (k < user) k = user;
         if (k < 0) k = 0;
@@ -807,7 +840,7 @@
       };
     }
     render(); auto();
-    return function () { clearTimeout(timer); document.removeEventListener('keydown', onKey); };
+    return function () { clearTimeout(timer); clearTimeout(readT); document.removeEventListener('keydown', onKey); };
   }
 
   // Lines that leave this one at ply `ply` (one entry per different move).
@@ -2134,7 +2167,7 @@
       '</fieldset>' + tog('coords', 'Show coordinates on the board') + tog('lastMove', 'Highlight the last move') + '</section>' +
       '<section class="box" aria-labelledby="sl-h"><h2 id="sl-h">Lessons and sound</h2><fieldset class="speed"><legend>How fast the opponent moves</legend><div class="seg">' +
       ['slow', 'normal', 'fast'].map(function (k) { return '<button type="button" data-speed="' + k + '" aria-pressed="' + (s.speed === k) + '">' + k.charAt(0).toUpperCase() + k.slice(1) + '</button>'; }).join('') + '</div></fieldset>' +
-      tog('sound', 'Move and capture sounds') + tog('speak', 'Read the explanations aloud') + '</section>' +
+      tog('autoNext', 'In lessons, go to the next move by itself after time to read') + tog('sound', 'Move and capture sounds') + tog('speak', 'Read the explanations aloud') + '</section>' +
       '<section class="box" aria-labelledby="sa-h"><h2 id="sa-h">Appearance</h2><fieldset class="speed"><legend>Light or dark</legend><div class="seg">' +
       [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(function (m) { return '<button type="button" data-mode="' + m[0] + '" aria-pressed="' + (themeMode() === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div></fieldset><p class="sub set-note">Auto follows your computer or phone: light by day, dark if your system is set to dark. The moon and sun button at the top switches straight away.</p></section>' +
       '<section class="box wide" aria-labelledby="sd-h"><div><h2 id="sd-h">Your progress</h2><p class="sub">Progress is saved in this browser. Save a backup file to move it to your phone or another computer.</p></div>' +
@@ -2186,6 +2219,13 @@
     endgame: { name: 'Endgame', tint: 'ochre', task: 'Find the winning move.', blurb: 'Few pieces left, every move counts. Learn the endings that win games.', ideas: 'king and pawn, rook endings, promotion races' }
   };
   var PZ_LEVELS = ['Beginner', 'Beginner', 'Easy', 'Easy', 'Medium', 'Medium', 'Hard', 'Hard', 'Expert', 'Expert'];
+  // docked coach (short panel): keep the card you need to read in view instead of the title above it
+  function showCard(p) {
+    var box = p.closest('.cc-scroll'), card = p.querySelector('.coach');
+    if (!box || !card) return;
+    var cr = card.getBoundingClientRect(), br = box.getBoundingClientRect();
+    if (cr.top < br.top || cr.bottom > br.bottom) box.scrollTop += cr.top - br.top - 10;
+  }
   // the buttons after a puzzle live in a footer that is always at the bottom of the panel (below the coach chat when it is docked)
   function pzFoot(p) {
     var f = document.getElementById('pz-foot'), panel = p.closest('.panel'), dk = panel && panel.querySelector(':scope > .cc-dock');
@@ -2335,7 +2375,7 @@
       } else {
         var ok = P.phase === 'solved', who2 = OL.Buddy ? OL.Buddy.coach() : null, th = rec[5];
         var face = who2 && OL.Buddy.img(who2.id, ok ? 'wow' : 'think');
-        var sub = ok ? (P.res === 'c' ? 'First try.' : 'Solved after a retry.') + (P.ratingBefore ? ' Rating ' + P.ratingBefore + ' → <b>' + (P.ratingBefore + P.delta) + '</b> <span class="pz-delta ' + (P.delta >= 0 ? 'up' : 'down') + '">' + (P.delta >= 0 ? '+' : '') + P.delta + '</span>' : '') : 'Look at the moves, then try the next one.';
+        var sub = ok ? (P.res === 'c' ? 'First try.' : 'Solved after a retry.') + (P.ratingBefore ? (P.delta ? ' Rating ' + P.ratingBefore + ' → <b>' + (P.ratingBefore + P.delta) + '</b> <span class="pz-delta ' + (P.delta > 0 ? 'up' : 'down') + '">' + (P.delta > 0 ? '+' : '') + P.delta + '</span>' : ' Rating <b>' + P.ratingBefore + '</b>') : '') : 'Look at the moves, then try the next one.';
         h += '<div class="pz-solved' + (ok ? ' ok' : '') + '">' +
           '<div class="pz-solved-head">' + (face ? '<span class="pz-solved-face"><img src="' + face + '" alt=""></span>' : '') +
           '<div><div class="pz-solved-title">' + (ok ? 'Solved!' : 'The answer') + '</div><p class="pz-solved-sub">' + sub + '</p></div></div>' +

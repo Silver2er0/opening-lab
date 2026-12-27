@@ -337,7 +337,7 @@ OL.Coach = (function () {
     dk.className = 'cc-dock';
     var uid = 'cc-in-' + Math.random().toString(36).slice(2, 7);
     dk.innerHTML = '<div class="cc-demo" hidden></div><div class="cc-chips" role="group" aria-label="Quick questions"></div>' +
-      '<form class="cc-form"><label class="visually-hidden" for="' + uid + '">Ask the coach</label><textarea id="' + uid + '" rows="1" placeholder="Ask why about any move…"></textarea><button type="submit" class="btn btn-go cc-send">Ask</button></form>' +
+      '<form class="cc-form"><label class="visually-hidden" for="' + uid + '">Ask the coach</label><textarea id="' + uid + '" rows="1" placeholder="Ask why about any move…"></textarea><button type="submit" class="btn btn-go cc-send" title="Answers come from Claude and the site engine. They can still be wrong now and then.">Ask</button></form>' +
       '<p class="cc-note">Answers come from Claude and the site engine. They can still be wrong now and then.</p>';
     panel.appendChild(scroll); panel.appendChild(dk);
     var banner = document.createElement('div');
@@ -370,6 +370,18 @@ OL.Coach = (function () {
       if (d === 'replay') { var fr = demo.frames, t = demo.title, p0 = demo.ply0, ar = demo.arrows; startDemo(fr[0].pos, fr.slice(1).map(function (f, k) { return { m: f.last, san: f.san, before: fr[k].pos }; }), t, p0); demo.arrows = ar; return; }
       paintDemo();
     });
+    // the view's sticky buttons move to a footer at the very bottom of the panel, under the chat, so they never cover the text
+    var foot = document.createElement('div');
+    foot.className = 'cc-foot'; foot.hidden = true; panel.appendChild(foot);
+    var src = null;
+    function moveBars(recs) {
+      if (src && recs && recs.some(function (r) { return r.target === src || (r.target.contains && r.target.contains(src)) || !src.isConnected; })) { foot.replaceChildren(); src = null; }
+      var bar = scroll.querySelector('.actionbar.sticky');
+      if (bar) { src = bar.parentElement; foot.replaceChildren(bar); mo.takeRecords(); }   // our own move is not a re-render
+      foot.hidden = !foot.firstElementChild;
+    }
+    var mo = new MutationObserver(moveBars); mo.observe(scroll, { childList: true, subtree: true });
+    moveBars();
     if (window.ResizeObserver) { var ro = new ResizeObserver(sizePanel); ro.observe(pb); ro.observe(dk); }
     sizePanel();
     paintLog(); paintHead();

@@ -3,7 +3,7 @@
 window.OL = window.OL || {};
 (function (OL) {
   var KEY = 'openingLab.user.v1', PROGRESS = 'openingLab.progress.v1';
-  var DEFAULTS = { pieces: 'maestro', theme: 'ice', coords: true, lastMove: true, speed: 'normal', sound: true, speak: false, dark: false, warn: true, strength: 'club' };
+  var DEFAULTS = { pieces: 'maestro', theme: 'ice', coords: true, lastMove: true, speed: 'normal', autoNext: true, sound: true, speak: false, dark: false, warn: true, strength: 'club' };
   var data = null;
   function load() {
     if (data) return data;
