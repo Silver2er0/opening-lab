@@ -1024,3 +1024,25 @@ dialog.coach-pick::backdrop { background: rgba(18, 22, 31, .5); }
 .also-link:hover { border-color: var(--teal); }
 .also-link svg { color: var(--teal); flex: none; width: 18px; height: 18px; }
 .also-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Piece sets, ice board, bigger board ---------- */
+img.pc { -webkit-user-drag: none; user-select: none; pointer-events: none; object-fit: contain; }
+.mini-board img.pc { width: 100%; height: 100%; display: block; }
+.themes.pieces { margin-top: 14px; }
+.piece-opt .pv { display: flex; gap: 2px; padding: 4px 6px; border-radius: 8px; background: linear-gradient(90deg, #E2EBF1 50%, #8FADC4 50%); }
+.piece-opt .pv .pc { width: 34px; height: 34px; }
+/* ice: soft marble veins over the squares, under the pieces */
+.board-ice .board .sqs::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.02' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.2 -0.95'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  background-size: 100% 100%; }
+.board-ice .board .sq.l .cf, .board-ice .board .sq.l .cr { color: #5D7E9B; }
+.board-ice .board .sq.d .cf, .board-ice .board .sq.d .cr { color: #EEF4F8; }
+.board-ice .board .sq.last::before { background: rgba(110, 196, 232, .5); }
+/* a bigger board on every play screen (side by side on wide screens; phones keep their own layout) */
+@media (min-width: 961px) {
+  .play { grid-template-columns: minmax(0, 1.32fr) minmax(320px, .78fr); }
+  .play-board { max-width: min(860px, calc(100vh - 104px)); }
+  .wrap:has(> .play) { width: min(1440px, 100% - 40px); }
+}
+@media (min-width: 961px) and (max-width: 1080px) { .play { grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); } }
+@media (max-width: 960px) { .play-board { max-width: min(720px, calc(100vh - 120px)); } }

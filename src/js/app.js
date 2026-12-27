@@ -2088,10 +2088,12 @@
   }
 
   // ---------- Settings ----------
-  var THEMES = { walnut: ['Walnut', '#E6CFA4', '#A9764B', '#5B3B22'], green: ['Green', '#EEEED2', '#769656', '#3F5230'], blue: ['Blue', '#DEE3E6', '#8CA2AD', '#46596A'], slate: ['Slate', '#D9DDE3', '#7A8597', '#383F4D'] };
+  var PIECE_SETS = [['fantasy', 'Fantasy'], ['celtic', 'Celtic'], ['classic', 'Classic']];
+  var THEMES = { ice: ['Ice', '#E2EBF1', '#8FADC4', '#4F6B85'], walnut: ['Walnut', '#E6CFA4', '#A9764B', '#5B3B22'], green: ['Green', '#EEEED2', '#769656', '#3F5230'], blue: ['Blue', '#DEE3E6', '#8CA2AD', '#46596A'], slate: ['Slate', '#D9DDE3', '#7A8597', '#383F4D'] };
   function applySettings() {
     var s = U.settings(), t = THEMES[s.theme] || THEMES.walnut, r = document.documentElement;
     r.style.setProperty('--maple', t[1]); r.style.setProperty('--walnut', t[2]); r.style.setProperty('--frame', t[3]);
+    r.classList.toggle('board-ice', (s.theme || 'ice') === 'ice');
     r.classList.toggle('no-coords', !s.coords); r.classList.toggle('no-last', !s.lastMove);
     var dark = isDark();
     if (r.dataset.theme && r.dataset.theme !== (dark ? 'dark' : 'light')) { r.classList.add('theme-fade'); setTimeout(function () { r.classList.remove('theme-fade'); }, 400); }
@@ -2126,6 +2128,9 @@
         '<button class="btn" type="button" id="pickcoach">Change coach</button></section>' : '') +
       '<section class="box" aria-labelledby="sb-h"><h2 id="sb-h">Board</h2><fieldset class="themes"><legend>Colours</legend>' +
       Object.keys(THEMES).map(function (k) { var t = THEMES[k]; return '<label class="theme"><input type="radio" name="theme" value="' + k + '"' + (s.theme === k ? ' checked' : '') + '><span class="sw" style="--a:' + t[1] + ';--b:' + t[2] + '"><i></i><i></i><i></i><i></i></span>' + t[0] + '</label>'; }).join('') +
+      '</fieldset><fieldset class="themes pieces"><legend>Pieces</legend>' +
+      PIECE_SETS.map(function (x) { var cur = (s.pieces || 'fantasy') === x[0], pv = OL.pieceSvg('N', x[0]) + OL.pieceSvg('n', x[0]);
+        return '<label class="theme piece-opt"><input type="radio" name="pieces" value="' + x[0] + '"' + (cur ? ' checked' : '') + '><span class="pv">' + pv + '</span>' + x[1] + '</label>'; }).join('') +
       '</fieldset>' + tog('coords', 'Show coordinates on the board') + tog('lastMove', 'Highlight the last move') + '</section>' +
       '<section class="box" aria-labelledby="sl-h"><h2 id="sl-h">Lessons and sound</h2><fieldset class="speed"><legend>How fast the opponent moves</legend><div class="seg">' +
       ['slow', 'normal', 'fast'].map(function (k) { return '<button type="button" data-speed="' + k + '" aria-pressed="' + (s.speed === k) + '">' + k.charAt(0).toUpperCase() + k.slice(1) + '</button>'; }).join('') + '</div></fieldset>' +
@@ -2137,6 +2142,7 @@
       '<button class="btn btn-quiet" id="wipe" type="button">Reset all progress</button></div><p class="sub" id="sd-msg" role="status"></p></section></div></div>');
     document.querySelectorAll('[data-set]').forEach(function (c) { c.onchange = function () { U.setSetting(c.dataset.set, c.checked); applySettings(); if (c.dataset.set === 'sound' && c.checked && OL.Sound) OL.Sound('move'); }; });
     document.querySelectorAll('input[name=theme]').forEach(function (r) { r.onchange = function () { U.setSetting('theme', r.value); applySettings(); }; });
+    document.querySelectorAll('input[name=pieces]').forEach(function (r) { r.onchange = function () { U.setSetting('pieces', r.value); applySettings(); }; });
     document.querySelectorAll('[data-mode]').forEach(function (b) { b.onclick = function () { U.setSetting('mode', b.dataset.mode); applySettings(); document.querySelectorAll('[data-mode]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
     document.querySelectorAll('[data-speed]').forEach(function (b) { b.onclick = function () { U.setSetting('speed', b.dataset.speed); document.querySelectorAll('[data-speed]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
     if (document.getElementById('pickcoach')) document.getElementById('pickcoach').onclick = function () { OL.Buddy.picker(); };

@@ -26,7 +26,9 @@ window.OL = window.OL || {};
                'M12.5 37c5.5 3.5 14.5 3.5 20 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-2.5-7.5-12-10.5-16-4-3 6 6 10.5 6 10.5v7'],
          line: ['M12.5 30c5.5-3 14.5-3 20 0', 'M12.5 33.5c5.5-3 14.5-3 20 0', 'M12.5 37c5.5-3 14.5-3 20 0'] }
   };
-  function pieceSvg(p) {
+  function pieceSvg(p, set) {
+    var name = set || (OL.User && OL.User.settings ? OL.User.settings().pieces || 'fantasy' : 'fantasy'), S = OL.PIECESETS && OL.PIECESETS[name];
+    if (S) return '<img class="pc" src="' + S[(p === p.toUpperCase() ? 'w' : 'b') + p.toUpperCase()] + '" alt="" draggable="false">';
     var w = p === p.toUpperCase(), d = SET[p.toLowerCase()];
     var fill = w ? '#ffffff' : '#000000', detail = w ? '#000000' : '#ececec';
     var path = function (list, attrs) { return (list || []).map(function (x) { return '<path d="' + x + '" ' + attrs + '/>'; }).join(''); };
