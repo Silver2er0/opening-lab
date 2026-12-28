@@ -120,7 +120,7 @@
     return '<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap">' +
       '<a class="brand" href="#home">' + brandMark() + '<span>Tempo</span></a>' +
       '<nav class="nav" aria-label="Main">' +
-      navLink('#home', 'star', 'My openings', active === 'home' || mineNow, due ? '<span class="due-pill" aria-label="' + due + ' due for review">' + due + '</span>' : '') +
+      navLink('#home', 'star', 'My openings', active === 'home' || mineNow, due ? '<span class="due-pill" aria-label="' + due + ' due for review">' + (due > 99 ? '99+' : due) + '</span>' : '') +
       navLink('#openings', 'list', 'All openings', active === 'openings' || active === 'levels' && !mineNow) +
       navLink('#puzzles', 'target', 'Puzzles', active === 'puzzles') +
       navLink('#explore-' + lastOpening(), 'search', 'Explore', active === 'explore') +

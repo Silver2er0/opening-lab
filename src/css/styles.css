@@ -47,7 +47,7 @@ button { font: inherit; color: inherit; }
 .nav a { text-decoration: none; padding: 10px 14px; border-radius: var(--r-s); font-weight: 600; color: var(--ink-2); min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
 .nav a:hover { color: var(--ink); background: rgba(23, 32, 51, .05); }
 .nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); border-radius: 0; }
-.due-pill { background: var(--ochre); color: #fff; border-radius: 99px; font-size: 12px; font-weight: 700; padding: 1px 7px; min-width: 20px; text-align: center; }
+.due-pill { background: #F2C14E; color: #1d1606; border-radius: 99px; font-size: 12px; font-weight: 700; padding: 1px 7px; min-width: 20px; text-align: center; }
 
 /* ---------- Buttons & chips ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: var(--r-m); border: 1px solid var(--rule-2); background: var(--surface); font-weight: 650; text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s, transform .1s; white-space: nowrap; }
@@ -387,7 +387,7 @@ kbd { font: inherit; font-weight: 700; border: 1px solid var(--rule-2); border-b
   .nav a { flex-direction: column; gap: 2px; padding: 8px 2px; font-size: 11px; min-height: 64px; justify-content: center; border-radius: 0; position: relative; text-align: center; }
   .nav a[aria-current="page"] { box-shadow: inset 0 2px 0 var(--ink); }
   .nav .nav-gear .nav-t { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
-  .nav .due-pill { position: absolute; top: 4px; left: calc(50% + 6px); font-size: 10px; padding: 0 5px; }
+  .nav .due-pill { position: absolute; top: 4px; right: calc(50% - 22px); min-width: 17px; font-size: 10.5px; line-height: 16px; padding: 0 4px; box-shadow: 0 0 0 2px var(--surface); }
   .nav a > svg { width: 22px; height: 22px; }
 }
 
@@ -1240,7 +1240,10 @@ img.pc { -webkit-user-drag: none; user-select: none; pointer-events: none; objec
   .nav .nav-gear { margin-top: auto; }
   .nav .nav-gear .nav-t { display: inline; }
   .nav .nav-gear svg, .mode-btn svg { width: 23px; height: 23px; color: var(--ink-2); margin: 0 1px; }
-  .nav .due-pill { margin-left: auto; }
+  /* the number of due reviews sits on the corner of the icon; it grows to the left, so it never meets the name or the edge */
+  .nav a { position: relative; }
+  .nav .due-pill { position: absolute; top: 4px; right: calc(100% - 46px); min-width: 19px; height: 19px; padding: 0 5px; line-height: 19px; font-size: 12px; font-weight: 800; color: #1d1606; background: #F2C14E; box-shadow: 0 0 0 2px var(--menu); }
+  .nav a:hover .due-pill, .nav a[aria-current="page"] .due-pill { box-shadow: 0 0 0 2px var(--up); }
   .mode-btn { width: auto; height: 48px; margin: -16px 0 0; padding: 0 11px; display: flex; align-items: center; gap: 12px; border: 0; border-radius: 12px; background: none; font-size: 16.5px; font-weight: 700; justify-content: flex-start; }
   .mode-btn:hover { transform: none; background: var(--up); }
   .mode-btn .nav-t { display: inline; }
@@ -1250,7 +1253,7 @@ img.pc { -webkit-user-drag: none; user-select: none; pointer-events: none; objec
   .top .wrap { padding: 16px 6px 10px; }
   .brand { flex-direction: column; gap: 3px; padding: 0; } .brand span { font-size: 16px; }
   .nav a, .mode-btn { flex-direction: column; justify-content: center; gap: 4px; min-height: 58px; height: auto; padding: 6px 2px; font-size: 12.5px; text-align: center; white-space: normal; line-height: 1.15; }
-  .nav .due-pill { margin: 0; }
+  .nav .due-pill { top: 3px; right: auto; left: calc(50% + 4px); }
 }
 
 /* ---------- the panel ---------- */
@@ -1434,3 +1437,11 @@ img.pc { -webkit-user-drag: none; user-select: none; pointer-events: none; objec
 @container tkpanel (max-height: 600px) { .tk-line { display: none; } .tk-talk { padding-top: 12px; } }
 .lv-tools .picker .select { width: 100%; } .lv-tools .picker select { max-width: none; box-sizing: border-box; }
 @container tkpanel (max-height: 670px) { .play.tk .tk-empty .cc-chips { display: none; } }
+
+/* tablets: name and light/dark button on the first row, the menu on its own row under them */
+@media (min-width: 721px) and (max-width: 960px) {
+  .top .wrap { flex-wrap: wrap; row-gap: 0; }
+  .top .wrap > .mode-btn { order: 1; margin-left: auto; }
+  .top .wrap > .nav { order: 2; flex: 1 0 100%; margin: 0; flex-wrap: nowrap; justify-content: space-between; }
+  .nav a { white-space: nowrap; padding: 8px; }
+}
