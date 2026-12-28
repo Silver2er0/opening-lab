@@ -2447,6 +2447,35 @@
     else if (view === 'puzzle') cleanup = puzzleView(a, b);
     else cleanup = home();
     window.scrollTo(0, 0);
+    panelFoot(); fitPlay(); setTimeout(fitPlay, 400);
+  }
+  // design C on desktop: the board gets all the height under whatever sits above it on this page
+  function fitPlay() {
+    var pl = document.querySelector('.play');
+    if (!pl) return;
+    document.documentElement.style.setProperty('--play-top', Math.round(pl.getBoundingClientRect().top + window.scrollY) + 'px');
+  }
+  window.addEventListener('resize', fitPlay);
+  // design C on desktop: the view's buttons sit in a footer pinned to the bottom of the panel
+  // (the Claude version does the same under the coach chat, see coach.js)
+  function panelFoot() {
+    var panel = document.querySelector('.play .panel');
+    if (!panel || panel._pf) return;
+    panel._pf = true;
+    var foot = document.createElement('div'), src = null, mq = window.matchMedia('(min-width: 961px)');
+    foot.className = 'panel-foot'; foot.hidden = true;
+    function move(recs) {
+      if (!mq.matches || panel.closest('.cc-docked')) return;
+      if (src && recs && recs.some(function (r) { return r.target === src || (r.target.contains && r.target.contains(src)) || !src.isConnected; })) { foot.replaceChildren(); src = null; }
+      var bar = [].slice.call(panel.querySelectorAll('.actionbar.sticky')).filter(function (b) { return !foot.contains(b); })[0];
+      if (bar) { src = bar.parentElement; foot.replaceChildren(bar); }
+      if (panel.lastElementChild !== foot) panel.appendChild(foot);
+      foot.hidden = !foot.firstElementChild;
+      mo.takeRecords();
+    }
+    var mo = new MutationObserver(move);
+    mo.observe(panel, { childList: true, subtree: true });
+    move();
   }
   window.addEventListener('hashchange', route);
   applySettings();

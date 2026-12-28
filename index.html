@@ -1064,6 +1064,77 @@ img.pc { -webkit-user-drag: none; user-select: none; pointer-events: none; objec
 [data-theme="dark"] .btn-go:hover { background: #3FB394; border-color: #3FB394; }
 [data-theme="dark"] #nextmove .read-fill { background: rgba(255, 255, 255, .24); }
 @media (min-width: 961px) and (max-height: 820px) { .play.cc-docked .cc-note { display: none; } }
+@media (min-width: 961px) {
+.top .wrap { min-height: 52px; }
+.brand { font-size: 18px; }
+.brand svg { width: 26px; height: 26px; }
+.nav a { min-height: 40px; padding: 6px 12px; font-size: 15px; }
+.nav svg { width: 17px; height: 17px; }
+.wrap:has(> .play) { width: min(1720px, 100% - 32px); }
+.play { --pw: clamp(340px, 27vw, 460px); --tools: 28px; --ph: calc(var(--bs) + var(--tools) + 6px);
+--bs: min(1100px, calc(100vh - 52px - 26px - var(--tools) - 6px), calc(100vw - var(--pw) - 130px));
+grid-template-columns: var(--bs) var(--pw); justify-content: center; gap: 28px; padding: 12px 0 4px; }
+.play.cc-docked { grid-template-columns: calc(var(--bs) + 26px) var(--pw); }
+.play-board { top: 64px; width: var(--bs); max-width: none; gap: 6px; }
+.play-board .board-tools { min-height: var(--tools); }
+.play-board .board-tools, .play-board .board-tools .btn { font-size: 13.5px; }
+.play-board .board-tools .btn { min-height: var(--tools); padding: 0 8px; border: 0; background: none; color: var(--ink-2); }
+.play-board .board-tools .btn:hover { color: var(--ink); }
+.play-board .board-tools svg { width: 16px; height: 16px; }
+.play .panel { position: sticky; top: 64px; height: var(--ph); max-height: none; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain;
+align-content: start; gap: 12px; padding: 18px 20px 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 20px; box-shadow: none; scrollbar-width: thin; }
+.play.cc-docked .panel { height: var(--ph); max-height: none; padding: 0; overflow: hidden; border-radius: 20px; box-shadow: none; }
+.play .panel-body { gap: 12px; }
+.play .panel > :last-child:not(.actionbar):not(.pz-foot):not(.cc-foot) { margin-bottom: 18px; }
+.play .panel .actionbar.sticky, .play .panel .pz-foot { position: sticky; bottom: 0; z-index: 3; margin: 6px -20px 0; padding: 12px 20px 14px; background: var(--surface); border-top: 1px solid var(--rule); box-shadow: none; backdrop-filter: none; }
+.play.cc-docked .panel .cc-foot .actionbar.sticky { margin: 0; padding: 0; border: 0; }
+.play.cc-docked .panel > .pz-foot { margin: 0; padding: 12px 14px; }
+.play .actionbar .btn { min-height: 46px; }
+.play .crumb, .play .crumb a { font-size: 14px; min-height: 30px; }
+.play .panel h1, .play.cc-docked .panel h1 { font-size: clamp(20px, 1.6vw, 26px); line-height: 1.15; }
+.play .buddy { margin: 0; gap: 10px; }
+.play .buddy-ava { width: 60px; height: 60px; }
+.play .buddy-swap { width: 20px; height: 20px; }
+.play .buddy-name { font-size: 12px; }
+.play .buddy-say { font-size: 14.5px; }
+.play .buddy-bubble { padding: 7px 12px 8px; box-shadow: none; }
+.play .coach, .play.cc-docked .coach { padding: 14px 16px; gap: 6px; box-shadow: none; border-radius: 14px; }
+.play .coach-top { font-size: 13px; }
+.play .coach-move { font-size: clamp(24px, 2vw, 30px); }
+.play .coach-move-s { font-size: 20px; }
+.play .coach-why { font-size: 15px; line-height: 1.5; }
+.play .whatif { padding: 12px 14px; }
+.play .whatif h2 { font-size: 14px; }
+.play .next-hint { font-size: 13.5px; margin: 0; }
+.play .pz-meta span, .play .pz-pill { font-size: 13px; }
+.play .pz-solved-face { width: 64px; height: 64px; }
+.play .pz-solved-title { font-size: clamp(26px, 2.2vw, 32px); }
+.play .pz-solved-sub, .play .pz-idea { font-size: 14.5px; }
+.play .pz-mv { font-size: 16px; padding: 6px 10px; }
+.play.cc-docked .cc-scroll { padding: 16px 18px; gap: 12px; }
+}
+@media (min-width: 961px) {
+.play { --bs: min(1100px, calc(100vh - var(--play-top, 53px) - 34px - var(--tools)), calc(100vw - var(--pw) - 130px)); }
+.play-board, .play .panel { top: calc(var(--play-top, 53px) + 12px); }
+.play:not(.cc-docked) .panel { display: flex; flex-direction: column; }
+.play:not(.cc-docked) .panel > * { flex: none; min-width: 0; }
+.play .panel > .panel-foot, .play:not(.cc-docked) .panel > .pz-foot { margin-top: auto; position: sticky; bottom: 0; z-index: 3; margin-inline: -20px; padding: 12px 20px 14px; background: var(--surface); border-top: 1px solid var(--rule); }
+.play .panel > .panel-foot[hidden] { display: none; }
+.play:not(.cc-docked) .panel > .pz-foot { margin-bottom: 0; }
+.play .panel-foot .actionbar.sticky, .play .cc-foot .actionbar.sticky { position: static; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.play .panel-foot .actionbar, .play .cc-foot .actionbar { flex-wrap: nowrap; gap: 8px; }
+.play .panel-foot .actionbar .btn, .play .cc-foot .actionbar .btn { padding: 0 14px; font-size: 15px; white-space: nowrap; min-width: 0; }
+.play .panel-foot .actionbar .grow, .play .cc-foot .actionbar .grow { flex: 1 1 auto; justify-content: center; }
+.play .panel-foot .read-pause, .play .cc-foot .read-pause { flex: none; width: 46px; padding: 0; }
+.play .panel > :nth-last-child(2):not(.pz-foot) { margin-bottom: 14px; }
+}
+@media (min-width: 961px) {
+.wrap:has(> .play) > .page-head { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; padding: 10px 0 0; margin: 0; }
+.wrap:has(> .play) > .page-head .picker { margin: 0; gap: 10px; }
+.wrap:has(> .play) > .page-head .picker select { min-height: 38px; padding-block: 4px; }
+.wrap:has(> .play) > .page-head .btn { min-height: 38px; }
+.wrap:has(> .play) > .page-head .sub { margin: 0; font-size: 13.5px; color: var(--ink-2); flex: 1 1 360px; max-width: 70ch; }
+}
 </style>
 </head>
 <body>
@@ -9431,6 +9502,32 @@ else if (view === 'puzzles') cleanup = rest ? puzzleLevels(rest) : puzzlesHome()
 else if (view === 'puzzle') cleanup = puzzleView(a, b);
 else cleanup = home();
 window.scrollTo(0, 0);
+panelFoot(); fitPlay(); setTimeout(fitPlay, 400);
+}
+function fitPlay() {
+var pl = document.querySelector('.play');
+if (!pl) return;
+document.documentElement.style.setProperty('--play-top', Math.round(pl.getBoundingClientRect().top + window.scrollY) + 'px');
+}
+window.addEventListener('resize', fitPlay);
+function panelFoot() {
+var panel = document.querySelector('.play .panel');
+if (!panel || panel._pf) return;
+panel._pf = true;
+var foot = document.createElement('div'), src = null, mq = window.matchMedia('(min-width: 961px)');
+foot.className = 'panel-foot'; foot.hidden = true;
+function move(recs) {
+if (!mq.matches || panel.closest('.cc-docked')) return;
+if (src && recs && recs.some(function (r) { return r.target === src || (r.target.contains && r.target.contains(src)) || !src.isConnected; })) { foot.replaceChildren(); src = null; }
+var bar = [].slice.call(panel.querySelectorAll('.actionbar.sticky')).filter(function (b) { return !foot.contains(b); })[0];
+if (bar) { src = bar.parentElement; foot.replaceChildren(bar); }
+if (panel.lastElementChild !== foot) panel.appendChild(foot);
+foot.hidden = !foot.firstElementChild;
+mo.takeRecords();
+}
+var mo = new MutationObserver(move);
+mo.observe(panel, { childList: true, subtree: true });
+move();
 }
 window.addEventListener('hashchange', route);
 applySettings();
