@@ -105,22 +105,32 @@
     return '<div class="sheet"><h2>Scoresheet</h2><table><caption class="visually-hidden">Moves played</caption><tbody>' + rows + '</tbody></table></div>';
   }
 
+  // menu icons in color, one per page
+  var NAVI = {
+    star: ['#5FB4F2', '<path d="M3 5.5C6 4 9.5 4.2 12 6v14c-2.5-1.7-6-1.9-9-.5z"/><path d="M21 5.5C18 4 14.5 4.2 12 6v14c2.500-1.700 6-1.900 9-.5z" fill-opacity=".62"/>'],
+    list: ['#3FBF9B', '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2" fill-opacity=".55"/><rect x="3" y="13" width="8" height="8" rx="2" fill-opacity=".55"/>'],
+    target: ['#F0894F', '<path d="M9.6 5a2.4 2.4 0 0 1 4.8 0v1.5H19a1 1 0 0 1 1 1V12h-1.5a2.4 2.4 0 0 0 0 4.8H20V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7.500a1 1 0 0 1 1-1h4.600z"/>'],
+    search: ['#B79BF0', '<path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm4.800 4.700l-2.900 6.700-6.700 2.900 2.900-6.700z"/>'],
+    bolt: ['#F2C14E', '<path d="M13.5 2L4.5 13.5h6L9.5 22l9.500-12.500h-6.200z"/>'],
+    games: ['#E77C8E', '<path d="M12 2.5a3.7 3.7 0 0 0-2.300 6.600H8v2h2.200c-.2 3-1.200 5-3.200 6.900h10c-2-1.900-3-3.900-3.200-6.900H16v-2h-1.700A3.700 3.700 0 0 0 12 2.500zM5.500 19h13v2.500h-13z"/>']
+  };
+  function navIcon(n) { return NAVI[n] ? '<svg class="nav-c" viewBox="0 0 24 24" fill="' + NAVI[n][0] + '" aria-hidden="true">' + NAVI[n][1] + '</svg>' : icon(n); }
   function header(active) {
-    var due = totalDue();
+    var due = totalDue(), mineNow = active === 'levels' && U.isFav(lastOpening());
     return '<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap">' +
       '<a class="brand" href="#home">' + brandMark() + '<span>Tempo</span></a>' +
       '<nav class="nav" aria-label="Main">' +
-      navLink('#home', 'star', 'My openings', active === 'home', due ? '<span class="due-pill" aria-label="' + due + ' due for review">' + due + '</span>' : '') +
-      navLink('#openings', 'list', 'All openings', active === 'openings' || active === 'levels') +
+      navLink('#home', 'star', 'My openings', active === 'home' || mineNow, due ? '<span class="due-pill" aria-label="' + due + ' due for review">' + due + '</span>' : '') +
+      navLink('#openings', 'list', 'All openings', active === 'openings' || active === 'levels' && !mineNow) +
       navLink('#puzzles', 'target', 'Puzzles', active === 'puzzles') +
       navLink('#explore-' + lastOpening(), 'search', 'Explore', active === 'explore') +
       navLink('#punish-' + lastOpening(), 'bolt', 'Punish', active === 'punish') +
       navLink(OL.Analyze && OL.Analyze.latest() ? '#report' : '#games', 'games', 'My games', active === 'games') +
       '<a class="nav-gear" href="#options" aria-label="Settings"' + (active === 'settings' ? ' aria-current="page"' : '') + '>' + icon('gear') + '<span class="nav-t">Settings</span></a>' +
-      '</nav><button class="mode-btn" type="button" aria-label="' + (isDark() ? 'Switch to light mode' : 'Switch to dark mode') + '" title="' + (isDark() ? 'Light mode' : 'Dark mode') + '">' + icon(isDark() ? 'sun' : 'moon') + '</button></div></header>';
+      '</nav><button class="mode-btn" type="button" aria-label="' + (isDark() ? 'Switch to light mode' : 'Switch to dark mode') + '" title="' + (isDark() ? 'Light mode' : 'Dark mode') + '">' + icon(isDark() ? 'sun' : 'moon') + '<span class="nav-t">' + (isDark() ? 'Light mode' : 'Dark mode') + '</span></button></div></header>';
   }
   function navLink(href, ic, text, on, extra) {
-    return '<a href="' + href + '"' + (on ? ' aria-current="page"' : '') + '>' + icon(ic) + '<span class="nav-t">' + text + '</span>' + (extra || '') + '</a>';
+    return '<a href="' + href + '"' + (on ? ' aria-current="page"' : '') + '>' + navIcon(ic) + '<span class="nav-t">' + text + '</span>' + (extra || '') + '</a>';
   }
   function brandMark() {
     // Tempo: a chess-clock face, the hand caught mid-move
@@ -132,7 +142,8 @@
   function mount(active, body) {
     app.innerHTML = header(active) + '<main id="main" tabindex="-1">' + body + '</main>';
   }
-  function makeBoard(el, flipped) { var b = new OL.Board(el, { flipped: flipped }); if (OL.Buddy) OL.Buddy.mount(el.closest('.play')); if (OL.Coach) OL.Coach.attach(b); soundButton(el); return b; }
+  function makeBoard(el, flipped) { var b = new OL.Board(el, { flipped: flipped }); if (OL.Buddy) OL.Buddy.mount(el.closest('.play')); if (OL.Coach) OL.Coach.attach(b); if (!el.closest('.play.tk')) soundButton(el); return b; }
+  var Talk = OL.Talk;
   function react(kind, weak) { if (OL.Buddy) OL.Buddy.react(kind, weak); }
   // a sound on/off switch under every board
   function soundButton(el) {
@@ -237,6 +248,18 @@
     'ruy-lopez': [['vs-caro-kann', 'Black answers 1. e4 with 1…c6? Learn your answer to the Caro-Kann']],
     'vs-caro-kann': [['ruy-lopez', 'Black plays 1…e5? That is your Ruy Lopez']]
   };
+  // the list pages: press a row to see it on the right, press it again (or double click) to open it
+  function listPick(sel, preview) {
+    var list = document.querySelector('.lv-list'), box = document.getElementById('lv-prev');
+    var show = function (b, go) {
+      if (go) { var a = box.querySelector('.btn-go'); if (a) { location.hash = a.getAttribute('href'); return; } }
+      list.querySelectorAll('.lv-row').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      box.innerHTML = preview(+b.dataset.lv);
+      if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    };
+    list.addEventListener('click', function (e) { var b = e.target.closest('.lv-row'); if (b) show(b, b.getAttribute('aria-pressed') === 'true'); });
+    var on = list.querySelector('[aria-pressed="true"]'); if (on && on.offsetTop > list.clientHeight) list.scrollTop = on.offsetTop - list.clientHeight / 2;
+  }
   function levelsView(opId, toTree) {
     var op = L.opening(opId); rememberOpening(op.id); U.visit(op.id);
     var ls = L.levels(op.id), sts = ls.map(function (_, i) { return L.status(op.id, i); });
@@ -250,24 +273,26 @@
         (due ? 'A quick replay keeps them fresh. Each pass pushes the next review further out.' : 'Next review ' + relDay(next) + '. You can practise anyway.') + '</span></div>' +
         '<a class="btn ' + (due ? 'btn-primary' : '') + '" href="#review-' + op.id + '">' + (due ? 'Review now' : 'Practise passed lines') + '</a></div>'
       : '<div class="review"><div><strong>Reviews start after your first quiz</strong><span>Lines you pass come back here so they stick.</span></div></div>';
+    var actsOf = function (i) {
+      var lvl = ls[i], st = sts[i], u = op.id + '-' + i;
+      var A = function (view, text, go) { return '<a class="btn' + (go ? ' btn-go' : '') + '" href="#' + view + '-' + u + '">' + text + '</a>'; };
+      if (st.locked) return '<span class="lock-note">' + icon('lock') + 'Pass level ' + i + ' to unlock this one</span>';
+      if (lvl.watch) return A('learn', st.seen ? 'Watch again' : 'Watch the trap', true);
+      if (!st.learned) return A('learn', 'Learn this line', true);
+      if (!st.passed) return A('quiz', 'Take the quiz', true) + A('learn', 'Learn again');
+      return A('quiz', st.due ? 'Review now' : 'Test me', true) + A('learn', 'Learn again');
+    };
+    var lineOf = function (lvl) { return lvl.steps.map(function (s, j) { return j % 2 ? s.node.san : (j / 2 + 1) + '. ' + s.node.san; }).join(' '); };
+    var preview = function (i) {
+      var lvl = ls[i], st = sts[i], user = userIdx(op), count = lvl.steps.filter(function (_, j) { return j % 2 === user; }).length;
+      return miniBoard(lvl.finalPos, user === 1, 'The position at the end of ' + lvl.name) + '<div class="lv-info"><h2>' + esc(lvl.name) + '</h2><p class="sub">Level ' + (i + 1) + ', ' + (lvl.watch ? 'a trap to watch' : 'you learn ' + count + ' moves') + (st.due ? ', due for review' : '') + '</p>' +
+        '<p class="lv-line">' + esc(lineOf(lvl)) + '</p><div class="lv-acts">' + actsOf(i) + '</div></div>';
+    };
+    var sel = current >= 0 ? current : 0;
     var rungs = ls.map(function (lvl, i) {
-      var st = sts[i], user = userIdx(op);
-      var count = lvl.steps.filter(function (_, j) { return j % 2 === user; }).length;
-      var line = lvl.steps.slice(0, 12).map(function (s, j) { return j % 2 ? s.node.san : (j / 2 + 1) + '.' + s.node.san; }).join(' ') + (lvl.steps.length > 12 ? ' …' : '');
-      var cls = 'rung' + (st.passed ? ' is-passed' : '') + (st.locked ? ' is-locked' : '') + (i === current ? ' is-current' : '');
-      var num = st.passed ? icon('check') : st.locked ? icon('lock') : (i + 1);
-      var acts;
-      if (st.locked) acts = i === firstLocked ? '<span class="lock-note">Pass level ' + i + ' to unlock</span>' : '';
-      else if (lvl.watch) acts = '<a class="btn ' + (!st.seen && i === current ? 'btn-primary' : '') + '" href="#learn-' + op.id + '-' + i + '">' + (st.seen ? 'Watch again' : 'Watch the trap') + '</a>';
-      else if (!st.learned) acts = '<a class="btn ' + (i === current ? 'btn-primary' : '') + '" href="#learn-' + op.id + '-' + i + '">' + (i === current ? 'Start' + icon('next') : 'Learn') + '</a>';
-      else if (!st.passed) acts = '<a class="btn btn-quiet" href="#learn-' + op.id + '-' + i + '">Learn again</a><a class="btn btn-primary" href="#quiz-' + op.id + '-' + i + '">Take the quiz</a>';
-      else acts = '<a class="btn btn-quiet" href="#learn-' + op.id + '-' + i + '">Learn</a><a class="btn' + (st.due ? ' btn-primary' : '') + '" href="#quiz-' + op.id + '-' + i + '">' + (st.due ? 'Review now' : 'Practise') + '</a>';
-      return '<li class="' + cls + '"><span class="num" aria-hidden="true">' + num + '</span>' +
-        '<div><div class="rung-name"><span class="visually-hidden">Level ' + (i + 1) + ': </span>' + esc(lvl.name) + '</div><div class="rung-meta">' +
-        (lvl.watch ? 'Trap lesson, watch only' : count + ' moves to remember') + (st.due ? ', due for review' : '') + (st.locked ? ', locked' : '') + '</div></div>' +
-        '<div class="rung-line" aria-hidden="true">' + esc(line) + '</div>' +
-        (lvl.watch ? '<span class="chip r-trap">' + (st.seen ? 'Seen' : 'Trap') + '</span>' : stars(st.stars)) +
-        '<div class="rung-act">' + acts + '</div></li>';
+      var st = sts[i];
+      return '<li><button type="button" class="lv-row' + (st.locked ? ' is-locked' : '') + '" data-lv="' + i + '" aria-pressed="' + (i === sel) + '"><span class="lv-n">' + (i + 1) + '</span><span class="lv-name">' + esc(lvl.name) + '</span>' +
+        (st.locked ? '<span class="lv-ic" role="img" aria-label="Locked">' + icon('lock') + '</span>' : st.due ? '<span class="lv-tag due">Review</span>' : lvl.watch ? '<span class="lv-tag">' + (st.seen ? 'Trap, seen' : 'Trap') + '</span>' : st.passed ? stars(st.stars) : st.learned ? '<span class="lv-tag go">Quiz next</span>' : '') + '</button></li>';
     }).join('');
     var done = passed === ls.length, learnedAny = sts.some(function (s) { return s.learned; });
     var npos = positionPool(op, !done && learnedAny).length;
@@ -279,19 +304,20 @@
       '<span>Jump straight into a random position from your lines and find your move. ' + npos + ' positions; the ones you miss come back more often.</span></span></a>' +
       '<a class="practice-opt" href="#mix-' + op.id + '"><span class="po-ic" aria-hidden="true">' + icon('shuffle') + '</span><span><strong>Random full lines</strong>' +
       '<span>Play from move 1. ' + (op.userSide === 'white' ? 'Black' : 'White') + ' can pick any line your repertoire covers, so you never know which one is coming.</span></span></a></div></section>';
-    mount('levels', '<div class="wrap"><div class="page-head">' + pickerHtml('levels', op.id) +
-      '<div class="title-row"><h1>' + esc(op.name) + '</h1>' + starBtn(op, true) + '<span class="meta side">' + SIDE_ICON(op.userSide === 'white') + 'You play ' + sideName(op) + ', ' + esc(op.moves) + '</span></div>' +
-      '<div class="progress-line"><span class="meter" aria-hidden="true"><span style="width:' + Math.round(100 * passed / ls.length) + '%"></span></span>' + passed + ' of ' + ls.length + ' levels passed</div>' +
-      (ALSO[op.id] || []).filter(function (x) { return L.opening(x[0]); }).map(function (x) { return '<a class="also-link" href="#levels-' + x[0] + '">' + icon('next') + '<span>' + esc(x[1]) + '</span></a>'; }).join('') +
-      (done ? practice : '') + review + '<a class="rep-jump" href="#levels-' + op.id + '" data-to="rep">See your answer to every move they can play</a></div><ol class="ladder" aria-label="Levels">' + rungs + '</ol>' + (done ? '' : practice) + repertoireHtml(op) +
+    mount('levels', '<div class="wrap lv"><div class="lv-grid"><section class="lv-left" aria-label="Lines">' +
+      Talk.hello(op.name, ls.length + ' lines. You play ' + sideName(op) + '. ' + (passed ? '<b>' + passed + ' of ' + ls.length + '</b> passed.' : 'Pick one and I teach you.')) +
+      '<div class="lv-tools">' + pickerHtml('levels', op.id) + starBtn(op, true) + '</div><ol class="lv-list" aria-label="Levels">' + rungs + '</ol></section>' +
+      '<aside class="lv-prev" id="lv-prev" aria-live="polite">' + preview(sel) + '</aside></div>' +
+      '<div class="lv-more">' + (ALSO[op.id] || []).filter(function (x) { return L.opening(x[0]); }).map(function (x) { return '<a class="also-link" href="#levels-' + x[0] + '">' + icon('next') + '<span>' + esc(x[1]) + '</span></a>'; }).join('') +
+      (done ? practice : '') + review + '</div>' + (done ? '' : practice) + repertoireHtml(op) +
       '<div class="extra-drills">' +
       '<a class="drill" href="#explore-' + op.id + '"><strong>Every possible move</strong><span>See every move ' + (op.userSide === 'white' ? 'Black' : 'White') + ' can play, your best answer to each, and why.</span></a>' +
       '<a class="drill" href="#punish-' + op.id + '"><strong>Punish mistakes</strong><span>The computer plays a real mistake in this opening. Find the move that wins for you.</span></a>' +
       '<a class="drill" href="#progress-' + op.id + '"><strong>Progress and weak spots</strong><span>Which lines you know well, which are shaky, and the moves you miss most.</span></a>' +
       '<a class="drill" href="#mistakes-' + op.id + '"><strong>Mistake bank</strong><span>' + (U.mistakes(op.id).length ? U.mistakes(op.id).length + ' positions you got wrong, ready to drill.' : 'Positions you get wrong in quizzes collect here.') + '</span></a></div></div>');
+    listPick(sel, preview);
     if (toTree) setTimeout(function () { var r = document.getElementById('rep'); if (r) r.scrollIntoView(); }, 0);
     bindPicker('levels');
-    var jump = document.querySelector('.rep-jump'); if (jump) jump.onclick = function (e) { e.preventDefault(); document.getElementById('rep').scrollIntoView({ behavior: 'smooth' }); var d = document.querySelector('#rep details'); if (d) d.querySelector('summary').focus(); };
   }
   // ---------- Random positions: a quick-fire quiz from anywhere in the opening ----------
   // Every position where it is your move, from every line (only the lines you have learned until the course
@@ -380,7 +406,7 @@
     }
     function render() {
       var c = document.getElementById('pcount'); if (!c) return;
-      c.textContent = session.right + session.wrong ? session.right + ' right, ' + session.wrong + ' wrong' : '';
+      c.textContent = pool.length + ' positions';
       var p = P.p, st = p.step, k = p.ply, fb = P.fb;
       var arrows = [], marks = {};
       if (P.phase === 'wrong') { arrows.push({ from: st.from, to: st.to, kind: 'good' }); if (fb.played) arrows.push({ from: fb.played.from, to: fb.played.to, kind: 'bad' }); }
@@ -390,11 +416,13 @@
       coachCtx({ mode: 'quiz', op: op.id, sans: p.key ? p.key.split(' ') : [], next: { san: st.node.san, why: st.node.why, mine: true },
         prev: p.prev ? { san: p.prev.node.san, why: p.prev.node.why } : null, hidden: P.phase === 'ask' || P.phase === 'checking' });
       board.set(pos, { last: last, arrows: arrows, marks: marks, interactive: P.phase !== 'done' && P.phase !== 'checking' });
+      Talk.badge(P.phase === 'done' ? P.played.to : P.phase === 'wrong' && fb.played ? fb.played.to : null, P.phase === 'done');
+      Talk.score({ num: session.right, sub: 'right, ' + session.wrong + ' wrong', pct: session.right + session.wrong ? 100 * session.right / (session.right + session.wrong) : 0 });
       var moves = (p.key ? p.key.split(' ') : []).map(function (s, i) { return (i % 2 ? '' : (i / 2 + 1) + '.') + s; }).join(' ');
       var h = '<p class="mix-moves" aria-label="Moves so far">' + (moves ? esc(moves) : 'Starting position') + '</p>';
       if (p.prev) h += '<div class="coach"><span class="label">' + icon('info') + (user ? 'White' : 'Black') + ' just played ' + esc(label(k - 1, p.prev.node.san)) + '</span>' + (P.phase !== 'ask' ? '<p class="coach-why">' + esc(p.prev.node.why || '') + '</p>' : '') + '</div>';
       if (P.phase === 'ask' && (!fb || fb.kind !== 'also')) {
-        h += '<div class="coach coach-turn"><div class="coach-top"><span>Your move</span></div><p class="coach-why">What does your repertoire play here?</p></div>';
+        h += '<div class="coach coach-turn"><div class="coach-top"><span>Your move</span></div><p class="coach-why">' + (P.hint ? 'The orange square is the piece to move. Where does it go?' : 'What does your repertoire play here?') + '</p></div>';
       } else if (fb && fb.kind === 'checking') {
         h += '<div class="coach"><span class="label">' + icon('info') + 'Checking ' + esc(label(k, fb.san)) + ' with ' + (OL.engineName === 'built-in' ? 'the engine' : 'Stockfish') + '…</span></div>';
       } else if (fb && fb.kind === 'also') {
@@ -407,8 +435,8 @@
         h += '<div class="coach is-correct"><span class="label">' + icon('check') + esc(label(k, fb.n.san)) + (fb.kind === 'fixed' ? ', now you have it' : fb.kind === 'alt' ? ' is also in your repertoire' : ' is right') + '</span><p class="coach-why">' + esc(fb.n.why || '') + '</p>' +
           '<p class="coach-why sub">From ' + esc(p.lines.slice(0, 2).join(', ')) + (p.lines.length > 2 ? ' and ' + (p.lines.length - 2) + ' more' : '') + '.</p></div>';
       }
-      if (P.phase === 'done') h += '<div class="actionbar sticky"><button class="btn btn-go grow" id="pnext" type="button">Next position' + icon('next') + '</button><a class="btn btn-quiet" href="#mix-' + op.id + '">Play a full line</a></div>';
-      else h += '<div class="actionbar"><button class="btn btn-quiet" id="phint" type="button"' + (P.phase !== 'ask' ? ' disabled' : '') + '>Hint</button><button class="btn btn-quiet" id="pskip" type="button">Skip</button></div>';
+      if (P.phase === 'done') h += '<div class="actionbar sticky"><a class="btn" href="#mix-' + op.id + '">Play a full line</a><button class="btn btn-go grow" id="pnext" type="button">Next position' + icon('next') + '</button></div>';
+      else h += '<div class="actionbar sticky"><button class="btn" id="pskip" type="button">Skip</button><button class="btn btn-go grow" id="phint" type="button"' + (P.phase !== 'ask' ? ' disabled' : '') + '>Give me a hint</button></div>';
       h += '<p class="sub">' + pool.length + ' positions from ' + (!done && learnedAny ? 'the lines you have learned' : 'every line of this opening') + '. The ones you miss come back more often.</p>';
       document.getElementById('p').innerHTML = h;
       var q = function (id) { return document.getElementById(id); };
@@ -519,7 +547,7 @@
     }
     function render() {
       var mc = document.getElementById('mcount'); if (!mc) return;
-      mc.textContent = session.games ? 'This session: ' + session.right + ' right, ' + session.wrong + ' wrong' : '';
+      mc.textContent = session.games ? plural(session.games, 'game') + ' played' : '';
       var opts = G.phase !== 'done' && mine() ? options() : [], main = opts[0], arrows = [], marks = {};
       if (G.phase === 'wrong' && main) { arrows.push({ from: C.sq(main.from), to: C.sq(main.to), kind: 'good' }); arrows.push({ from: G.fb.played.from, to: G.fb.played.to, kind: 'bad' }); }
       else if (G.last) arrows.push({ from: G.last.from, to: G.last.to });
@@ -528,6 +556,8 @@
       coachCtx({ mode: 'quiz', op: op.id, sans: G.path.slice(), next: main ? { san: main.san, why: main.why, mine: true } : null,
         prev: prevNode && !mine() ? null : prevNode ? { san: prevNode.san, why: prevNode.why } : null, hidden: G.phase !== 'wrong' && !!main });
       board.set(G.pos, { last: G.last, arrows: arrows, marks: marks, interactive: G.phase !== 'done' && mine() });
+      var gk = G.fb && G.fb.kind; Talk.badge(G.phase === 'wrong' && G.fb.played ? G.fb.played.to : (gk === 'correct' || gk === 'fixed') && G.last ? G.last.to : null, G.phase !== 'wrong');
+      Talk.score({ num: session.right, sub: 'right, ' + session.wrong + ' wrong', pct: session.right + session.wrong ? 100 * session.right / (session.right + session.wrong) : 0 });
 
       var moves = G.path.map(function (s, i) { return (i % 2 ? '' : (i / 2 + 1) + '.') + s; }).join(' ');
       var h = '<p class="sub">Your opponent can play <b>any</b> move your repertoire covers, so you never know which line is coming. Lines you miss come back more often.</p>';
@@ -555,10 +585,10 @@
         h += '<div class="coach is-correct"><span class="label">' + icon('check') + 'End of the line' + (name ? ': ' + esc(name) : '') + '</span><p class="coach-why">' +
           (G.misses ? 'You made ' + G.misses + (G.misses === 1 ? ' mistake' : ' mistakes') + ' in this game; this line will come back more often.' : 'No mistakes in this game.') +
           ' You have met ' + met + ' of the ' + leaves + ' lines in this repertoire.</p></div>' +
-          '<div class="actionbar"><button class="btn btn-go" id="again" type="button">Next game</button><a class="btn btn-quiet" href="#levels-' + op.id + '">Back to the levels</a></div>';
+          '<div class="actionbar sticky"><a class="btn" href="#levels-' + op.id + '">All levels</a><button class="btn btn-go grow" id="again" type="button">Next game</button></div>';
       } else if (mine()) {
-        if (!fb || fb.kind === 'theirs' || fb.kind === 'correct' || fb.kind === 'fixed') h += '<div class="coach coach-turn"><div class="coach-top"><span>Your move</span></div><p class="coach-why">What does your repertoire play here?</p></div>';
-        h += '<div class="actionbar"><button class="btn btn-quiet" id="hint" type="button">Hint</button><button class="btn btn-quiet" id="restart" type="button">New game</button></div>';
+        if (!fb || fb.kind === 'theirs' || fb.kind === 'correct' || fb.kind === 'fixed') h += '<div class="coach coach-turn"><div class="coach-top"><span>Your move</span></div><p class="coach-why">' + (G.hint ? 'The orange square is the piece to move. Where does it go?' : 'What does your repertoire play here?') + '</p></div>';
+        h += '<div class="actionbar sticky"><button class="btn" id="restart" type="button">New game</button><button class="btn btn-go grow" id="hint" type="button">Give me a hint</button></div>';
       } else {
         h += '<p class="sub">Your opponent is choosing a move…</p>';
       }
@@ -648,7 +678,7 @@
     draw();
   }
   function openingsView() {
-    mount('openings', '<div class="wrap"><div class="page-head"><h1 class="page-title">Choose your opening</h1><p class="sub">' + OL.OPENINGS.length + ' openings, for White and for Black. Each variation is a level: the computer teaches it, then quizzes you.</p></div>' + catalogHtml() + '</div>');
+    mount('openings', '<div class="wrap"><div class="page-head">' + Talk.hello('Choose your opening', OL.OPENINGS.length + ' openings, for White and for Black. I teach you every line, then I quiz you.') + '</div>' + catalogHtml() + '</div>');
     bindCatalog();
   }
 
@@ -701,6 +731,7 @@
     var p = document.getElementById('p'), stepsEl = document.getElementById('steps');
     stepsEl.innerHTML = lvl.steps.map(function () { return '<span></span>'; }).join('');
 
+    function ownDone(n) { var c = 0; for (var j = 0; j < n; j++) if (j % 2 === user) c++; return c; }
     function userTurn() { return k < len && k % 2 === user; }
     // after your move the lesson waits, so you can read why it is good; the opponent replies when you press Next
     function waiting() { return k > 0 && k < len && !userTurn() && (k - 1) % 2 === user; }
@@ -769,6 +800,8 @@
       var arrows = yours ? [{ from: st.from, to: st.to, kind: st.node.rating === 'blunder' || st.node.rating === 'dubious' ? 'bad' : 'move' }] : [];
       coachCtx({ mode: 'lesson', op: op.id, sans: lvl.steps.slice(0, k).map(function (x) { return x.node.san; }), next: st ? { san: st.node.san, why: st.node.why, mine: yours } : null, prev: k ? { san: lvl.steps[k - 1].node.san, why: lvl.steps[k - 1].node.why } : null });
       board.set(posAfter(lvl, k), { last: last, arrows: arrows, interactive: yours });
+      Talk.badge(waiting() || (k >= len && k > 0 && (k - 1) % 2 === user) ? lvl.steps[k - 1].to : null, true);
+      Talk.score({ num: ownDone(k) + ' of ' + ownDone(len), sub: lvl.watch ? 'moves played' : 'moves learned', next: i + 1 < ls.length ? i + 2 : null });
       [].forEach.call(stepsEl.children, function (s, j) { s.className = j < k ? 'on' : ''; });
       var h = '';
       if (k === 0 && !yours) h += '<div class="coach"><div class="coach-top">You play ' + sideName(op) + '</div><p class="coach-why">White moves first. Watch the board: the computer plays White’s moves and explains them, and tells you what to play.</p></div>';
@@ -777,9 +810,9 @@
         h += moveCard(k - 1);
         var alts = otherLines(ls, lvl, i, k - 1);
         var everyLink = '#explore-' + op.id + '-m-' + lvl.steps.slice(0, k - 1).map(function (s) { return C.name(s.from) + C.name(s.to); }).join('-');
-        h += '<div class="whatif"><h2>If ' + who(k - 1).toLowerCase() + ' plays something else instead</h2>' + (alts.length ? '<ul>' +
+        h += '<details class="whatif"><summary><h2>If ' + who(k - 1) + ' plays something else instead</h2></summary>' + (alts.length ? '<ul>' +
           alts.map(function (a) { return '<li><b>' + esc(label(k - 1, a.san)) + '</b>: you learn the answer in Level ' + (a.i + 1) + ', ' + esc(a.name) + '</li>'; }).join('') + '</ul>' : '') +
-          '<a class="btn" href="' + everyLink + '">' + icon('next') + 'See all ' + C.legal(lvl.steps[k - 1].before).length + ' possible moves and your best answer to each</a></div>';
+          '<a class="btn" href="' + everyLink + '">' + icon('next') + 'See all ' + C.legal(lvl.steps[k - 1].before).length + ' possible moves and your best answer to each</a></details>';
       }
       if (yours) {
         if (note && note.kind === 'checking') {
@@ -799,7 +832,7 @@
           '<p class="coach-hint">' + icon('next') + 'Play it on the board, following the ' + (bad ? 'red' : 'blue') + ' arrow.</p></div>';
       } else if (waiting()) {
         h += moveCard(k - 1, ' is-correct');
-        h += '<p class="next-hint">' + (autoNextOn() ? who(k) + ' replies when you have had time to read. Press <b>Next</b> (or Enter) to go now, or pause.' : 'Read why, then press <b>Next</b> (or Enter) to see ' + who(k) + '’s reply.') + '</p>';
+        if (false) h += '<p class="next-hint">' + (autoNextOn() ? who(k) + ' replies when you have had time to read. Press <b>Next</b> (or Enter) to go now, or pause.' : 'Read why, then press <b>Next</b> (or Enter) to see ' + who(k) + '’s reply.') + '</p>';
       } else if (k < len && k > 0) {
         h += '<p class="thinking"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>' + who(k) + ' is replying…</p>';
       } else if (k >= len) {
@@ -816,13 +849,12 @@
           '<button class="btn btn-go grow" type="button" id="done">' + (lvl.watch ? 'Got it, mark as seen' : 'Start the quiz') + icon('next') + '</button>';
       } else {
         h += '<button class="btn" type="button" id="takeback"' + (k > (user ? 1 : 0) ? '' : ' disabled') + '>' + icon('back') + 'Take back</button>';
-        if (yours) h += '<button class="btn btn-quiet grow" type="button" id="forme">Play it for me</button>';
+        if (yours) h += '<button class="btn btn-go grow" type="button" id="forme">Play it for me</button>';
         if (waiting()) h += '<button class="btn btn-go grow" type="button" id="nextmove"><span class="read-fill" aria-hidden="true"></span><span class="read-t">Next: ' + who(k) + '’s move' + icon('next') + '</span></button>' +
           (autoNextOn() ? '<button class="btn read-pause" type="button" id="readpause" aria-pressed="' + readPaused + '" title="' + (readPaused ? 'Go on by itself' : 'Pause, I am still reading') + '">' + icon(readPaused ? 'play' : 'pause') + '<span class="visually-hidden">' + (readPaused ? 'Go on by itself' : 'Pause') + '</span></button>' : '');
       }
       h += '</div>';
       p.innerHTML = h;
-      showCard(p);
       var q = function (id) { return document.getElementById(id); };
       speakFirst(p);
       if (q('done')) q('done').onclick = function () { L.markLearned(op.id, lvl); U.practised(); location.hash = lvl.watch ? '#levels-' + op.id : '#quiz-' + op.id + '-' + i; };
@@ -950,7 +982,11 @@
     }
     function render() {
       var lv = lvl(), rd = rounds[S.r], k = S.k, st = lv.steps[k];
-      document.getElementById('qcount').textContent = (rounds.length > 1 ? 'Question ' + (S.r + 1) + ' of ' + rounds.length + ', ' : '') + 'Level ' + (rd.i + 1);
+      var tr = Math.max(0, 3 - S.mistakes[S.r]);
+      document.getElementById('qcount').innerHTML = (rounds.length > 1 ? 'Line ' + (S.r + 1) + ' of ' + rounds.length + ' ' : '') + '<span class="tk-tries" role="img" aria-label="' + tr + ' of 3 tries left">Tries ' + [0, 1, 2].map(function (j) { return '<i class="' + (j < tr ? 'on' : '') + '"></i>'; }).join('') + '</span>';
+      Talk.level(rd.i + 1);
+      var own = function (n) { var c = 0; for (var j = 0; j < n; j++) if (j % 2 === user) c++; return c; };
+      Talk.score({ num: own(k) + ' of ' + own(lv.steps.length), sub: 'moves in the quiz', next: rd.i + 1 < ls.length ? rd.i + 2 : null });
       document.getElementById('qtitle').textContent = lv.name;
       [].forEach.call(document.getElementById('steps').children, function (s, j) { s.className = S.marks[j] || (j < k ? 'on' : ''); });
       var arrows = [], marks = {};
@@ -959,6 +995,7 @@
       var interactive = S.phase !== 'between' && userTurn();
       coachCtx({ mode: 'quiz', op: op.id, sans: lv.steps.slice(0, k).map(function (x) { return x.node.san; }), next: st ? { san: st.node.san, why: st.node.why, mine: userTurn() } : null, hidden: S.phase !== 'wrong' && userTurn() });
       board.set(posAfter(lv, k), { last: lastOf(lv, k), arrows: arrows, marks: marks, interactive: interactive });
+      if (S.phase === 'wrong') Talk.badge(S.fb.played.to, false); else Talk.badge(k && S.fb && S.fb.step && S.fb.kind !== 'wrong' && (k - 1) % 2 === user ? lv.steps[k - 1].to : null, true);
 
       var h = '';
       if (rd.review && S.phase !== 'between') h += '<p><span class="chip r-gambit">Review: do you still remember this line?</span></p>';
@@ -974,8 +1011,7 @@
         } else if (fb && fb.kind === 'wrong') {
           h += '<div class="coach is-wrong"><span class="label">' + icon('x') + (fb.sib ? 'That is ' + esc(label(k, fb.sib.san)) + ', a ' + RATING[fb.sib.rating].toLowerCase() : fb.sf ? esc(sfTitle(label(k, fb.san), fb.sf)) : 'Not the move in this line') + '</span>' +
             (fb.sib ? '<p class="coach-why">' + esc(fb.sib.why) + '</p>' : fb.sf ? '<p class="coach-why">' + sfText(fb.san, fb.step.node.san, fb.sf) + '</p>' : '') +
-            '<div class="coach-top">The move is ' + chip(fb.step.node.rating) + '</div><div class="coach-move">' + esc(label(k, fb.step.node.san)) + '</div>' +
-            '<p class="coach-why">' + esc(fb.step.node.why) + '</p><p class="coach-top">Play it on the board to continue (green arrow).</p></div>';
+            '<p class="coach-why">The move is <b>' + esc(label(k, fb.step.node.san)) + '</b>. ' + esc(fb.step.node.why) + '</p><p class="coach-why">Play it to go on: follow the green arrow.</p></div>';
         } else if (fb && fb.kind === 'also') {
           h += '<div class="coach is-also"><span class="label">' + icon('info') + esc(label(k, fb.san)) + ' is also a good move</span><p class="coach-why">' +
             (fb.sf ? sfText(fb.san, fb.lesson, fb.sf) + ' ' : '') + (fb.where ? 'It is covered in Level ' + (fb.where.i + 1) + ', ' + esc(fb.where.name) + '. ' : '') + 'This level is about a different move. Try again, no mistake counted.</p></div>';
@@ -984,19 +1020,18 @@
           if (fb && (fb.kind === 'correct' || fb.kind === 'fixed') && fb.step) {
             h += '<div class="coach is-correct"><span class="label">' + icon('check') + (fb.kind === 'correct' ? 'Correct, ' : 'Now you have it, ') + esc(label(lv.steps.indexOf(fb.step), fb.step.node.san)) + '</span><p class="coach-why">' + esc(fb.step.node.why) + '</p></div>';
           }
-          h += '<div class="coach"><div class="coach-top"><span>' + (prev && (k - 1) % 2 !== user ? 'They played ' + esc(label(k - 1, prev.node.san)) : 'Your move') + '</span>' +
-            '<span class="mistakes" role="img" aria-label="' + S.mistakes[S.r] + ' of 3 mistakes">' + [0, 1, 2].map(function (j) { return '<i class="' + (j < S.mistakes[S.r] ? 'x' : '') + '"></i>'; }).join('') + '</span></div>' +
-            '<div class="coach-move">Your move</div><p class="coach-why">' + (S.hint ? 'The orange square is the piece to move.' : 'Play the move from this line on the board.') + '</p></div>';
+          h += '<div class="coach"><div class="coach-top"><span>' + (prev && (k - 1) % 2 !== user ? (user ? 'White' : 'Black') + ' played ' + esc(label(k - 1, prev.node.san)) : 'You start') + '</span></div>' +
+            '<p class="coach-why">' + (S.hint ? 'The orange square is the piece to move. Where does it go?' : 'What do you play here?') + '</p></div>';
         } else if (k < lv.steps.length) {
           if (fb && (fb.kind === 'correct' || fb.kind === 'fixed') && fb.step) {
             h += '<div class="coach is-correct"><span class="label">' + icon('check') + (fb.kind === 'correct' ? 'Correct, ' : 'Now you have it, ') + esc(label(lv.steps.indexOf(fb.step), fb.step.node.san)) + '</span><p class="coach-why">' + esc(fb.step.node.why) + '</p></div>';
           }
-          h += '<div class="coach"><div class="coach-top">Your opponent is moving…</div></div>';
+          else h += '<div class="coach"><div class="coach-top">Your opponent is moving…</div></div>';
         } else {
           h += '<div class="coach is-done"><span class="label">' + icon('check') + 'End of the line</span></div>';
         }
         h += sheetHtml(lv.steps.slice(0, k).map(function (s) { return s.node.san; }), k - 1, false);
-        if (userTurn() && S.phase !== 'wrong') h += '<div class="actionbar sticky"><button class="btn" type="button" id="hint"' + (S.hint ? ' disabled' : '') + '>' + icon('bulb') + 'Hint, counts as a mistake</button></div>';
+        if (userTurn() && S.phase !== 'wrong') h += '<div class="actionbar sticky"><a class="btn" href="#learn-' + op.id + '-' + rd.i + '">Learn it again</a><button class="btn btn-go grow" type="button" id="hint"' + (S.hint ? ' disabled' : '') + ' title="A hint counts as a mistake">' + icon('bulb') + 'Give me a hint</button></div>';
       }
       var p = document.getElementById('p');
       p.innerHTML = h;
@@ -1109,7 +1144,7 @@
       var bookBest = w.kids && w.kids.length ? w.kids[0] : null;
       var bestMove = mine ? (bookBest ? { from: C.sq(bookBest.from), to: C.sq(bookBest.to) } : rows && rows[0] ? row(pos, rows[0]) : null) : null;
       coachCtx({ mode: 'explore', op: op.id, sans: w.line.map(function (x) { return x.san; }), next: bookBest ? { san: bookBest.san, why: bookBest.why, mine: mine } : null, prev: k && w.line[k - 1].node ? { san: w.line[k - 1].san, why: w.line[k - 1].node.why } : null });
-      board.set(pos, { last: last && last.m, arrows: bestMove ? [{ from: bestMove.from, to: bestMove.to }] : [], interactive: !over });
+      board.set(pos, { last: last && last.m, arrows: bestMove ? [{ from: bestMove.from, to: bestMove.to }] : [], interactive: !over }); Talk.badge(null);
 
       var h = '';
       // 1. the move just played
@@ -1181,9 +1216,9 @@
       }
       h += sheetHtml(w.line.map(function (x) { return x.san; }), k - 1, true);
       h += '<div class="actionbar sticky"><button class="btn" id="back" type="button"' + (k ? '' : ' disabled') + '>' + icon('back') + 'Take back</button>' +
-        (mine && bestMove ? '<button class="btn btn-primary" id="forme" type="button">Play the best move</button>' : '') +
-        (!mine && !over ? '<button class="btn" id="likely" type="button">Play ' + (bookBest || (w.kids && w.kids[0]) ? 'the main line' : 'their best move') + '</button>' : '') +
-        '<button class="btn btn-quiet" id="reset" type="button"' + (k ? '' : ' disabled') + '>' + icon('restart') + 'Restart</button></div>';
+        (mine && bestMove ? '<button class="btn btn-go grow" id="forme" type="button">Play the best move</button>' : '') +
+        (!mine && !over ? '<button class="btn btn-go grow" id="likely" type="button">Play ' + (bookBest || (w.kids && w.kids[0]) ? 'the main line' : 'their best move') + '</button>' : '') +
+        '<button class="btn" id="reset" type="button"' + (k ? '' : ' disabled') + '>Restart</button></div>';
       var p = document.getElementById('p');
       if (!p) return;
       var scroll = window.scrollY;
@@ -1278,7 +1313,8 @@
 
     function render() {
       var p = document.getElementById('p'); if (!p) return;
-      document.getElementById('score').textContent = S.tried ? S.solved + ' of ' + S.tried + ' punished' + (S.streak > 1 ? ', streak ' + S.streak : '') : '';
+      document.getElementById('score').textContent = S.streak > 1 ? S.streak + ' in a row' : '';
+      Talk.score({ num: S.solved, sub: S.tried ? 'of ' + S.tried + ' punished' : 'punished so far', pct: S.tried ? 100 * S.solved / S.tried : 0 });
       var h = '';
       if (!R || R.state === 'empty') { p.innerHTML = '<p class="empty">This opening has no book positions to practise yet.</p>'; return; }
       var start = R.start, ply = start.sans.length;
@@ -1291,6 +1327,7 @@
         var arrows = R.state === 'shown' ? [{ from: R.rows[0].from, to: R.rows[0].to }] : [];
         coachCtx({ mode: 'punish', op: op.id, sans: start.sans.concat([mSan]).concat(R.state === 'solved' ? [san(R.after, R.played)] : []), note: 'The opponent just played the mistake ' + mSan + '. ' + (why || '') + (R.state === 'shown' && R.rows ? ' The best punishment is ' + san(R.after, R.rows[0]) + '.' : ' The student must find how to punish it; hint, do not tell, unless asked.') });
         board.set(shownPos, { last: R.state === 'solved' ? R.played : R.pending || R.mistake, arrows: arrows, interactive: R.state === 'yourturn' && !R.pending });
+        var lw = R.wrong[R.wrong.length - 1]; Talk.badge(R.state === 'solved' ? R.played.to : R.state === 'yourturn' && lw && !R.pending ? lw.m.to : null, R.state === 'solved');
         h += '<div class="coach"><div class="coach-top"><span>' + sideWord(them) + ' played</span><span class="chips"><span class="chip r-' + g.rating + '">' + g.label + '</span></span></div>' +
           '<div class="coach-move coach-move-s">' + esc(label(ply, mSan)) + '</div>' +
           (why.length ? why : ['It looks natural, but it gives you a chance.']).map(function (t) { return '<p class="coach-why">' + esc(t) + '</p>'; }).join('') +
@@ -1298,8 +1335,9 @@
         if (R.state === 'yourturn') {
           h += '<div class="coach coach-turn"><div class="coach-top">Your move</div><div class="coach-move coach-move-s">How do you punish it?</div>' +
             (R.wrong.length ? R.wrong.map(function (w) { return '<p class="coach-why">' + esc(san(R.after, w.m)) + ' is not it' + (w.loss > 150 ? ': it lets ' + sideWord(them) + ' off the hook.' : ': close, but there is something stronger.') + '</p>'; }).join('') : '') +
-            (R.tries === 2 && R.rows ? '<p class="coach-hint">' + icon('next') + 'Hint: look at your ' + NAMEOF(R.after.b[R.rows[0].from]) + '.</p>' : '') +
+            ((R.tries === 2 || R.hint) && R.rows ? '<p class="coach-hint">' + icon('next') + 'Hint: look at your ' + NAMEOF(R.after.b[R.rows[0].from]) + '.</p>' : '') +
             (R.pending ? '<p class="thinking"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Checking ' + esc(san(R.after, R.pending)) + '…</p>' : '<p class="coach-hint">' + (3 - R.tries) + (R.tries === 2 ? ' try' : ' tries') + ' left.</p>') + '</div>';
+          h += '<div class="actionbar sticky"><button class="btn" id="pu-show" type="button"' + (R.rows ? '' : ' disabled') + '>Show the answer</button><button class="btn btn-go grow" id="pu-hint" type="button"' + (R.rows && !R.hint ? '' : ' disabled') + '>Give me a hint</button></div>';
         }
         if (R.state === 'solved' || R.state === 'shown') {
           var best = R.rows[0], bm = { from: best.from, to: best.to }, bsan = san(R.after, bm);
@@ -1309,13 +1347,15 @@
             (R.state === 'solved' && !same(R.played, bm) ? '<p class="coach-why">Also strong: ' + esc(bsan) + '.</p>' : '') +
             reasons.map(function (t) { return '<p class="coach-why">' + esc(t) + '</p>'; }).join('') +
             (best.reply ? '<p class="coach-why">If ' + sideWord(them) + ' answers ' + esc(san(C.apply(R.after, bm), best.reply)) + ', you keep the advantage.</p>' : '') + '</div>';
-          h += '<div class="actionbar"><button class="btn btn-primary" id="next" type="button">Next mistake</button>' +
-            '<a class="btn" href="#explore-' + op.id + '-m-' + movesTo(start, R.mistake) + '">Explore this position</a></div>';
+          h += '<div class="actionbar sticky"><a class="btn" href="#explore-' + op.id + '-m-' + movesTo(start, R.mistake) + '">Explore it</a>' +
+            '<button class="btn btn-go grow" id="next" type="button">Next mistake</button></div>';
         }
       }
       h += sheetHtml(start.sans.concat(R.mistake ? [san(start.pos, R.mistake)] : []), ply, false);
       p.innerHTML = h;
       var n = document.getElementById('next'); if (n) n.onclick = next;
+      var ps = document.getElementById('pu-show'); if (ps) ps.onclick = function () { R.state = 'shown'; S.tried++; S.streak = 0; render(); };
+      var ph = document.getElementById('pu-hint'); if (ph) ph.onclick = function () { R.hint = true; render(); };
     }
     function movesTo(start, last) {
       // rebuild the move list from the start position for the Explore link
@@ -1368,7 +1408,7 @@
       return '<tr><th scope="row"><a href="#levels-' + o.id + '">' + esc(o.name) + '</a></th><td>' + sideName(o) + '</td><td>' + ago(t.at) + '</td><td class="tnum">' + passedOf(o) + ' of ' + L.levels(o.id).length + '</td><td class="tnum">' + (acc === null ? '–' : acc + '%') + '</td><td class="c-star">' + starBtn(o).replace('data-fav=', 'data-rerender="1" data-fav=') + '</td></tr>';
     }).join('');
     mount('home', '<div class="wrap dash">' +
-      '<section aria-labelledby="today-h"><div class="dash-head"><h1 id="today-h">Today</h1><span class="sub">' + (streakN > 1 ? streakN + ' days in a row. Keep it going with one short session.' : streakN ? 'You practised today. Come back tomorrow to start a streak.' : 'One short session a day is enough to remember your lines.') + '</span></div>' +
+      '<section aria-label="Today"><div class="dash-hello">' + Talk.hello('Today', streakN > 1 ? streakN + ' days in a row. Keep it going with one short session.' : streakN ? 'You practised today. Come back tomorrow to start a streak.' : 'One short session a day is enough to remember your lines.') + '</div>' +
       '<div class="today-grid">' + cards.join('') + '</div></section>' +
       '<section aria-labelledby="fav-h"><div class="dash-head"><h2 id="fav-h">My openings</h2><span class="sub">Tap the star on any opening to add it here.</span></div>' +
       '<div class="fav-grid">' + favCards + '<a class="fav-add" href="#openings"><span class="fav-plus" aria-hidden="true">+</span><strong>Add an opening</strong><span>Pick from all ' + OL.OPENINGS.length + '</span></a></div></section>' +
@@ -1394,7 +1434,7 @@
         '<details class="mk-ans"><summary>Show the answer</summary><p><b>' + esc(label(m.ply || 0, m.right)) + '</b>. ' + esc(m.why || '') + '</p></details>' +
         '<a class="btn" href="#drill-' + (opId ? 'op-' + opId : 'all') + '-' + j + '">Try it</a></div></article>';
     }).join('');
-    mount('home', '<div class="wrap"><div class="page-head mk-head"><div><h1 class="page-title">Mistake bank</h1><p class="sub">Every position where you played the wrong move in a quiz lands here. Get it right twice in a row and it leaves the bank.</p></div>' +
+    mount('home', '<div class="wrap"><div class="page-head mk-head"><div>' + Talk.hello('Mistake bank', 'Wrong moves from your quizzes land here. Play each one right twice in a row and it leaves.') + '</div>' +
       (list.length ? '<a class="btn btn-primary" href="#drill-' + (opId ? 'op-' + opId : 'all') + '-0">Drill all ' + list.length + '</a>' : '') + '</div>' +
       (all.length ? chips : '') + (list.length ? '<div class="mk-grid">' + cards + '</div>' : '<p class="cat-empty">The bank is empty. Wrong moves in quizzes are saved here so you can fix them.</p>') + '</div>');
   }
@@ -1428,12 +1468,14 @@
       var arrows = state && state.kind !== 'ok' && right ? [{ from: right.from, to: right.to, kind: 'good' }] : [];
       coachCtx({ mode: 'drill', op: it.op, sans: (it.sans ? it.sans.split(' ') : []).concat(state && state.kind === 'ok' ? [it.right] : []), next: state && state.kind === 'ok' ? null : { san: it.right, why: it.why, mine: true }, hidden: !state });
       board.set(state && state.kind === 'ok' ? C.apply(pos, right) : pos, { arrows: arrows, interactive: !state, last: state && state.kind === 'ok' ? right : null });
+      Talk.badge(state ? (state.kind === 'ok' ? right.to : state.to) : null, !!state && state.kind === 'ok');
+      Talk.score({ num: score, sub: 'of ' + done + ' right', pct: 100 * (idx + (state ? 1 : 0)) / items.length });
       document.getElementById('dtitle').textContent = o.name;
-      document.getElementById('dcount').textContent = 'Position ' + (idx + 1) + ' of ' + items.length + (done ? ', ' + score + ' of ' + done + ' right' : '');
+      document.getElementById('dcount').textContent = 'Position ' + (idx + 1) + ' of ' + items.length;
       var h = '';
       if (!state) h += '<div class="coach coach-turn"><div class="coach-top">Your move</div><div class="coach-move coach-move-s">' + (it.ply ? 'After ' + esc(label(it.ply - 1, it.sans.split(' ').pop())) : 'Opening move') + '</div><p class="coach-why">Play the move from your lessons.</p></div>';
       else if (state.kind === 'ok') h += '<div class="coach is-correct"><span class="label">' + icon('check') + (state.cleared ? 'Right twice in a row: cleared from the bank' : 'Correct') + '</span><div class="coach-move coach-move-s">' + esc(label(it.ply || 0, it.right)) + '</div><p class="coach-why">' + esc(it.why || '') + '</p></div>';
-      else h += '<div class="coach is-wrong"><span class="label">' + icon('x') + 'Not this time: you played ' + esc(state.played) + '</span><div class="coach-top">The move is</div><div class="coach-move coach-move-s">' + esc(label(it.ply || 0, it.right)) + '</div><p class="coach-why">' + esc(it.why || '') + '</p></div>';
+      else h += '<div class="coach is-wrong"><span class="label">' + icon('x') + 'Not this time: you played ' + esc(state.played) + '</span><p class="coach-why">The move is <b>' + esc(label(it.ply || 0, it.right)) + '</b>. ' + esc(it.why || '') + '</p></div>';
       h += sheetHtml(it.sans ? it.sans.split(' ') : [], (it.ply || 0) - 1, false);
       if (state) h += '<div class="actionbar sticky">' + (idx < items.length - 1 ? '<button class="btn btn-go grow" id="next" type="button">Next position' + icon('next') + '</button>' : '<a class="btn btn-go grow" href="' + back + '">Finish: ' + score + ' of ' + done + ' right</a>') + '</div>';
       var p = document.getElementById('p'); p.innerHTML = h;
@@ -1444,7 +1486,7 @@
         var r = it.key ? U.mistakeAnswer(it.key, ok) : null;
         U.answer(it.op, it.sans, ok, { right: it.right, why: it.why, ply: it.ply });
         done++; if (ok) score++;
-        state = ok ? { kind: 'ok', cleared: r && r.cleared } : { kind: 'bad', played: C.san(pos, mv) };
+        state = ok ? { kind: 'ok', cleared: r && r.cleared } : { kind: 'bad', played: C.san(pos, mv), to: to };
         if (!ok) shake(board.el);
         show();
       };
@@ -1560,8 +1602,7 @@
       if (pending) {
         var bs = C.san(p, pending.better), ps = C.san(p, pending.m);
         h += '<div class="coach is-wrong"><span class="label">' + icon('info') + 'Careful: ' + esc(ps) + ' loses about ' + (pending.loss / 100).toFixed(1) + ' pawns</span>' +
-          '<p class="coach-why">Better is <b>' + esc(bs) + '</b> (green arrow). ' + esc((OL.Explain.whyMove(p, pending.better, null)[0]) || '') + '</p>' +
-          '<div class="actionbar"><button class="btn btn-primary" id="redo" type="button">Choose another move</button><button class="btn" id="anyway" type="button">Play ' + esc(ps) + ' anyway</button></div></div>';
+          '<p class="coach-why">Better is <b>' + esc(bs) + '</b> (green arrow). ' + esc((OL.Explain.whyMove(p, pending.better, null)[0]) || '') + '</p></div>';
       } else if (over) {
         h += '<div class="coach is-done"><span class="label">' + icon('check') + esc(over) + '</span></div>';
       } else if (thinking) {
@@ -1572,9 +1613,10 @@
       var all = bookSans.concat(sans);
       h += sheetHtml(all, all.length - 1, false);
       var exp = '#explore-' + op.id + '-m-' + bookMoves.concat(moves).map(function (x) { return C.name(x.from) + C.name(x.to); }).join('-');
-      h += '<div class="actionbar sticky"><button class="btn" id="tb" type="button"' + (moves.length && !thinking ? '' : ' disabled') + '>' + icon('back') + 'Take back</button>' +
-        '<button class="btn" id="hint" type="button"' + (!over && !thinking && p.turn === me && warnRows ? '' : ' disabled') + '>' + icon('bulb') + 'Hint</button>' +
-        '<a class="btn btn-primary" href="' + exp + '">Review my game</a><button class="btn btn-quiet" id="restart" type="button">' + icon('restart') + 'Restart</button></div>';
+      if (pending) h += '<div class="actionbar sticky"><button class="btn" id="anyway" type="button">Play ' + esc(ps) + ' anyway</button><button class="btn btn-go grow" id="redo" type="button">Choose another move</button></div>';
+      else h += '<div class="actionbar sticky"><button class="btn" id="tb" type="button"' + (moves.length && !thinking ? '' : ' disabled') + '>' + icon('back') + 'Take back</button>' +
+        '<a class="btn" href="' + exp + '">Review</a><button class="btn" id="restart" type="button">Restart</button>' +
+        (over ? '' : '<button class="btn btn-go grow" id="hint" type="button"' + (!thinking && p.turn === me && warnRows ? '' : ' disabled') + '>' + icon('bulb') + 'Hint</button>') + '</div>';
       var el = document.getElementById('p'); if (!el) return; el.innerHTML = h;
       var q = function (id) { return document.getElementById(id); };
       if (q('redo')) q('redo').onclick = function () { pending = null; render(); };
@@ -1673,7 +1715,7 @@
     if (OL.inClaude) site = 'file';
     var fileText = '', fileNames = [], lookT = null;
     var periods = function () { return (site === 'file' ? [['all', 'All games in the file']] : []).concat([['7', 'Last 7 days'], ['30', 'Last month'], ['90', 'Last 3 months'], ['365', 'Last year'], ['custom', 'Choose dates']]); };
-    var h = '<div class="wrap mx"><div class="page-head"><h1 class="page-title">Find the mistakes you keep making</h1><p class="sub mx-lede">Give a username and a time period. Tempo checks every move of every game, finds the mistakes that come back again and again, and turns them into training made from your own positions.</p></div>';
+    var h = '<div class="wrap mx"><div class="page-head">' + Talk.hello('My games', 'Give me your username. I check your real games, find the mistakes you make again and again, and turn them into training.') + '<p class="visually-hidden"></p></div>';
     if (J && J.state === 'running') h += '<div class="mx-banner"><div><strong>Checking ' + plural(J.total, 'game') + ' for ' + esc(J.meta.user) + '</strong><span>' + J.done + ' done so far.</span></div><a class="btn btn-primary" href="#check">See the progress</a></div>';
     else if (last) h += '<div class="mx-banner"><div><strong>Your last report: ' + esc(last.user) + ' on ' + SITE_NAMES[last.site] + '</strong><span>' + plural(last.games.length, 'game') + ', checked ' + ago(last.at).toLowerCase() + '.</span></div><a class="btn btn-primary" href="#report">Open the report</a></div>';
     h += '<div class="mx-cols"><form class="box mx-form" id="mxf" novalidate>' +
@@ -2085,15 +2127,17 @@
       var waiting = slow && !state && left > 0;
       coachCtx({ mode: 'fix', op: g.book ? g.book.op : null, openingName: opName(g), userColor: g.color, sans: sans.concat(state && state.ok ? [state.san] : []), next: state && state.ok ? null : { san: mm.best, why: (mm.why || '') + (mm.goods && mm.goods.length > 1 ? ' Other good moves: ' + mm.goods.join(', ') + '.' : ''), mine: true }, hidden: !state, played: mm.played });
       board.set(state && state.ok ? C.apply(pos, state.mv) : pos, { arrows: arrows, interactive: !state && !waiting, last: state && state.ok ? state.mv : lastMv });
+      Talk.badge(state && state.mv ? state.mv.to : null, !!state && state.ok);
+      Talk.score({ num: score, sub: 'of ' + answered + ' right', pct: 100 * (idx + (state ? 1 : 0)) / list.length });
       document.getElementById('dtitle').textContent = opName(g) + ', move ' + mm.move;
-      document.getElementById('dcount').textContent = 'Position ' + (idx + 1) + ' of ' + list.length + (answered ? ', ' + score + ' of ' + answered + ' right' : '');
+      document.getElementById('dcount').textContent = 'Position ' + (idx + 1) + ' of ' + list.length;
       var w = document.getElementById('wait'); w.hidden = !waiting; if (waiting) document.getElementById('wait-n').textContent = left;
       var h = '', gameLine = 'In the game you played ' + label(mm.ply, mm.played) + (mm.cat === 'hang' && mm.reply ? ', and ' + mm.reply + ' took your ' + PIECE[mm.lost] + '.' : mm.cat === 'mate' ? ', which allowed checkmate.' : mm.reply ? ', and your opponent answered ' + mm.reply + '.' : '.');
       if (!state) h += '<div class="coach coach-turn"><div class="coach-top">' + (g.color === 'white' ? 'White' : 'Black') + ' to move, as in your game against ' + esc(g.opp) + '</div><div class="coach-move coach-move-s">' + esc(prompt) + '</div>' +
         (waiting ? '<p class="coach-why">Look first. What can be taken? What does your opponent threaten? You can move in ' + plural(left, 'second') + '.</p>' : '<p class="coach-why">' + (mm.cat === 'book' ? 'This is the position where you left your lesson.' : 'This is the position where you went wrong.') + '</p>') + '</div>';
       else if (state.ok) h += '<div class="coach is-correct"><span class="label">' + icon('check') + (state.cleared ? 'Right twice in a row: fixed' : 'Good move') + '</span><div class="coach-move coach-move-s">' + esc(label(mm.ply, state.san)) + '</div><p class="coach-why">' +
         esc((mm.best && stripSan(state.san) !== stripSan(mm.best) ? mm.best + ' is the top move, and yours works too. ' : '') + (mm.cat === 'book' ? (mm.why || 'That is your lesson move.') : gameLine)) + '</p></div>';
-      else h += '<div class="coach is-wrong"><span class="label">' + icon('x') + (state.mv && played && state.mv.from === played.from && state.mv.to === played.to ? 'That is the move from your game' : 'Not this one: ' + esc(state.san)) + '</span><div class="coach-top">The move here is</div><div class="coach-move coach-move-s">' + esc(label(mm.ply, mm.best || '')) + '</div><p class="coach-why">' +
+      else h += '<div class="coach is-wrong"><span class="label">' + icon('x') + (state.mv && played && state.mv.from === played.from && state.mv.to === played.to ? 'That is the move from your game' : 'Not this one: ' + esc(state.san)) + '</span><p class="coach-why">The move here is <b>' + esc(label(mm.ply, mm.best || '')) + '</b>. ' +
         esc(mm.cat === 'book' ? (mm.why || 'It is the move from your lesson.') : gameLine) + '</p><p class="coach-hint">' + icon('next') + 'It comes back until you get it right twice in a row.</p></div>';
       h += sheetHtml(sans, sans.length - 1, false);
       var link = gameLink(g, mm.ply);
@@ -2218,23 +2262,9 @@
     defend: { name: 'Defend', tint: 'blue', task: 'Find the move that saves you.', blurb: 'Your opponent threatens something. Spot the danger and find the only good move.', ideas: 'stopping mate, saving a piece, escaping a fork' },
     endgame: { name: 'Endgame', tint: 'ochre', task: 'Find the winning move.', blurb: 'Few pieces left, every move counts. Learn the endings that win games.', ideas: 'king and pawn, rook endings, promotion races' }
   };
+  var PZ_LOOK = { tactics: 'Look for checks and captures first. Then look for one move that attacks two things.', defend: 'Ask first: what does my opponent want to do? Then find the move that stops it.', endgame: 'Look at your king and your passed pawns. A pawn that becomes a queen usually wins.' };
   var PZ_LEVELS = ['Beginner', 'Beginner', 'Easy', 'Easy', 'Medium', 'Medium', 'Hard', 'Hard', 'Expert', 'Expert'];
-  // docked coach (short panel): keep the card you need to read in view instead of the title above it
-  function showCard(p) {
-    var box = p.closest('.cc-scroll'), card = p.querySelector('.coach');
-    if (!box || !card) return;
-    var cr = card.getBoundingClientRect(), br = box.getBoundingClientRect();
-    if (cr.top < br.top || cr.bottom > br.bottom) box.scrollTop += cr.top - br.top - 10;
-  }
-  // the buttons after a puzzle live in a footer that is always at the bottom of the panel (below the coach chat when it is docked)
-  function pzFoot(p) {
-    var f = document.getElementById('pz-foot'), panel = p.closest('.panel'), dk = panel && panel.querySelector(':scope > .cc-dock');
-    if (!f) { f = document.createElement('div'); f.id = 'pz-foot'; f.className = 'pz-foot'; }
-    if (dk) { if (f.parentNode !== panel || panel.lastElementChild !== f) panel.appendChild(f); }
-    else if (p.nextElementSibling !== f) p.parentNode.insertBefore(f, p.nextSibling);
-    return f;
-  }
-  var PZ_IDEAS = { mateIn1: 'One move and it is checkmate.', mateIn2: 'Two moves, checkmate. Every move is check, so your opponent never gets time.', mateIn3: 'A forced mate: each move leaves only one reply.', mateIn4: 'A long forced mate. Checks first, then the king runs out of squares.', mateIn5: 'A long forced mate. Checks first, then the king runs out of squares.',
+  var PZ_IDEAS = { mateIn1: 'One move and it is checkmate.', mateIn2: 'Two moves and it is checkmate.', mateIn3: 'A forced mate: each move leaves only one reply.', mateIn4: 'A long forced mate. Checks first, then the king runs out of squares.', mateIn5: 'A long forced mate. Checks first, then the king runs out of squares.',
     backRankMate: 'The king is stuck behind its own pawns, so a check on the back rank is mate.', smotheredMate: 'The king is boxed in by its own pieces, so a knight check is mate.', fork: 'One piece attacks two things at once, and only one can be saved.', pin: 'The pinned piece can’t move without losing something bigger behind it.', skewer: 'Attack the big piece first. When it moves, you take the one behind it.', discoveredAttack: 'Move one piece out of the way and the piece behind it attacks.', doubleCheck: 'Two checks at once: the king has to move.', sacrifice: 'Give material to open the king or win back more.', hangingPiece: 'A piece was left without a defender. Take it.', trappedPiece: 'The piece has no safe square left.', promotion: 'Push the pawn all the way and make a new queen.', advancedPawn: 'The far-advanced pawn decides the game.', deflection: 'Pull a defender away from the square it guards.', attraction: 'Lure the king or a piece onto a bad square.', clearance: 'Clear a square or a line for your other piece.', interference: 'Put a piece between the enemy piece and what it defends.', defensiveMove: 'Stop the threat first. The calm move saves the game.', equality: 'Find the move that holds the balance.', zugzwang: 'Any move your opponent makes now makes things worse.', quietMove: 'A quiet move with a big threat behind it.', intermezzo: 'Put in a stronger move first, before the obvious one.', xRayAttack: 'Your piece works through another piece on the same line.' };
   function PZ_IDEA(k) { return PZ_IDEAS[k] || (PZ_THEME[k] ? 'The idea: ' + PZ_THEME[k].toLowerCase() + '.' : ''); }
   var PZ_THEME = { mateIn1: 'Mate in 1', mateIn2: 'Mate in 2', mateIn3: 'Mate in 3', mateIn4: 'Mate in 4', mateIn5: 'Long mate', backRankMate: 'Back-rank mate', smotheredMate: 'Smothered mate', fork: 'Fork', pin: 'Pin', skewer: 'Skewer', discoveredAttack: 'Discovered attack', doubleCheck: 'Double check', hangingPiece: 'Hanging piece', trappedPiece: 'Trapped piece', deflection: 'Deflection', attraction: 'Attraction', capturingDefender: 'Remove the defender', clearance: 'Clearance', interference: 'Interference', intermezzo: 'In-between move', xRayAttack: 'X-ray attack', sacrifice: 'Sacrifice', promotion: 'Promotion', advancedPawn: 'Advanced pawn', zugzwang: 'Zugzwang', quietMove: 'Quiet move', exposedKing: 'Exposed king', kingsideAttack: 'Kingside attack', queensideAttack: 'Queenside attack', rookEndgame: 'Rook ending', pawnEndgame: 'Pawn ending', queenEndgame: 'Queen ending', knightEndgame: 'Knight ending', bishopEndgame: 'Bishop ending', queenRookEndgame: 'Queen and rook ending', crushing: 'Winning blow', advantage: 'Gain the edge', equality: 'Hold the balance' };
@@ -2272,8 +2302,7 @@
         '<div class="pz-bar"><span style="width:' + (total ? Math.round(done / total * 100) : 0) + '%"></span></div><p class="pz-count">' + done + ' of ' + total + ' puzzles solved</p>' +
         '<div class="pz-actions"><a class="btn btn-primary" href="#puzzle-' + t + '-' + (lv + 1) + '">' + (done ? 'Continue level ' + (lv + 1) : 'Start level 1') + '</a><a class="btn" href="#puzzles-' + t + '">All 10 levels</a></div></article>';
     }).join('');
-    mount('puzzles', '<div class="wrap"><div class="page-head"><h1 class="page-title">Puzzles</h1>' +
-      '<p class="sub">Real positions from real games, each one checked. Puzzle rating <strong>' + s.rating + '</strong>' + (s.n ? ' after ' + s.n + ' puzzles' : '') + (streak > 1 ? '. You have solved puzzles ' + streak + ' days in a row' : '') + '.</p></div>' +
+    mount('puzzles', '<div class="wrap"><div class="page-head">' + Talk.hello('Puzzles', 'Real positions from real games. Your rating is <b>' + s.rating + '</b>' + (s.n ? ' after ' + s.n + ' puzzles' : '') + (streak > 1 ? '. You solved puzzles ' + streak + ' days in a row' : '') + '.') + '</div>' +
       '<div class="pz-grid">' + cards + '</div>' +
       (misses ? '<p class="pz-more"><a class="btn" href="#puzzle-misses-1">' + icon('back') + 'Review my misses (' + misses + ')</a></p>' : '') +
       '<p class="sub pz-credit">Puzzles from the Lichess puzzle database (free to use, CC0).</p></div>');
@@ -2281,17 +2310,20 @@
   function puzzleLevels(type) {
     if (!PZ_TYPES[type]) type = 'tactics';
     var s = PZ.load(), T = PZ_TYPES[type], cur = PZ.current(s, type);
-    var cards = PZ_LEVELS.map(function (nm, k) {
-      var n = PZ.list(type, k).length, v = PZ.solvedIn(s, type, k), ok = PZ.passed(s, type, k);
-      return '<a class="pz-level' + (k === cur ? ' is-current' : '') + '" href="#puzzle-' + type + '-' + (k + 1) + '" data-tint="' + T.tint + '">' +
-        '<span class="pz-level-top"><span class="pz-num">' + (k + 1) + '</span><span class="pz-badge ' + (ok ? 'ok' : v ? 'go' : '') + '">' + (ok ? 'Passed' : v ? 'In progress' : 'New') + '</span></span>' +
-        '<strong>' + nm + '</strong><span class="sub">Rating about ' + PZ.avg(type, k) + '</span>' +
-        '<span class="pz-bar"><span style="width:' + (n ? Math.round(v / n * 100) : 0) + '%"></span></span><span class="sub">' + v + ' of ' + n + ' solved</span></a>';
+    var rows = PZ_LEVELS.map(function (nm, k) {
+      var v = PZ.solvedIn(s, type, k), ok = PZ.passed(s, type, k);
+      return '<li><button type="button" class="lv-row" data-lv="' + k + '" aria-pressed="' + (k === cur) + '"><span class="lv-n">' + (k + 1) + '</span><span class="lv-name">' + nm + '</span>' + (ok ? '<span class="lv-tag go">Passed</span>' : v ? '<span class="lv-tag">' + v + ' solved</span>' : '') +
+        '<span class="lv-rate">about ' + PZ.avg(type, k) + '</span></button></li>';
     }).join('');
-    mount('puzzles', '<div class="wrap"><div class="page-head"><nav class="crumb" aria-label="Breadcrumb"><a href="#puzzles">' + icon('back') + 'Puzzles</a></nav>' +
-      '<div class="pz-head"><h1 class="page-title">' + T.name + '</h1>' + pzTabs(type) + '</div>' +
-      '<p class="sub">' + T.blurb + ' Ten levels, about 100 puzzles each. Start any level you like; solve 70% of a level to pass it.</p></div>' +
-      '<div class="pz-levels">' + cards + '</div></div>');
+    var preview = function (k) {
+      var list = PZ.list(type, k), n = list.length, v = PZ.solvedIn(s, type, k), nx = list.filter(function (p) { var r = s.res[p[0]]; return r !== 'c' && r !== 's'; })[0] || list[0], pos = nx ? pzPos(nx[1]) : C.start();
+      return miniBoard(pos, pos.turn === 'b', 'The next puzzle in this level') + '<div class="lv-info"><h2>Level ' + (k + 1) + ', ' + PZ_LEVELS[k].toLowerCase() + '</h2><p class="sub">' + v + ' of ' + n + ' solved. Solve ' + Math.ceil(n * PASS) + ' to pass.</p>' +
+        '<span class="pz-bar"><span style="width:' + (n ? Math.round(v / n * 100) : 0) + '%"></span></span><p class="lv-line">' + (pos.turn === 'w' ? 'White' : 'Black') + ' to move in the next puzzle. ' + T.blurb + '</p>' +
+        '<div class="lv-acts"><a class="btn btn-go" href="#puzzle-' + type + '-' + (k + 1) + '">' + (v ? 'Continue level ' : 'Start level ') + (k + 1) + '</a></div></div>';
+    };
+    mount('puzzles', '<div class="wrap lv"><div class="lv-grid"><section class="lv-left" aria-label="Levels">' + Talk.hello(T.name, 'Your rating is <b>' + s.rating + '</b>. Pick a type and a level.') +
+      '<div class="lv-tools">' + pzTabs(type) + '</div><ol class="lv-list" aria-label="Levels">' + rows + '</ol></section><aside class="lv-prev" id="lv-prev" aria-live="polite">' + preview(cur) + '</aside></div></div>');
+    listPick(cur, preview);
   }
   function puzzleView(type, lvNo) {
     var misses = type === 'misses', s0 = PZ.load();
@@ -2306,7 +2338,7 @@
     mount('puzzles', '<div class="wrap"><div class="play" style="padding-top:8px"><div class="play-board"><div class="board-frame"><div id="b"></div></div>' +
       '<div class="board-tools"><span class="kbd" id="pz-who"></span><button class="btn btn-quiet" id="flip" type="button">' + icon('flip') + 'Flip board</button></div></div>' +
       '<section class="panel" aria-label="Puzzle"><nav class="crumb" aria-label="Breadcrumb"><a href="' + (misses ? '#puzzles' : '#puzzles-' + type) + '">' + icon('back') + (misses ? 'Puzzles' : PZ_TYPES[type].name + ' levels') + '</a></nav>' +
-      '<h1>' + esc(title) + '</h1><div id="p" class="panel-body" aria-live="polite"></div></section></div></div>');
+      '<h1>' + esc(misses ? title : PZ_TYPES[type].name) + '</h1><div id="p" class="panel-body" aria-live="polite"></div></section></div></div>');
     var board = makeBoard(document.getElementById('b'), false);
     react('puzzle');
     document.getElementById('flip').onclick = function () { board.flip(); };
@@ -2344,7 +2376,7 @@
       if ((from === want.from && to === want.to) || mates) {
         P.played.push(C.san(P.pos, m)); P.pos = after; P.step++; P.lastMove = m;
         if (P.step >= P.sol.length || mates) return finish('solved');
-        react('good'); render();
+        P.triedTo = null; react('good'); render();
         var reply = pzMove(P.sol[P.step]);
         timer = setTimeout(function () {
           if (!alive) return;
@@ -2352,7 +2384,7 @@
         }, 450);
         return;
       }
-      P.wrong++; P.tried = C.san(P.pos, m); shake(board.el); react('mistake'); render();
+      P.wrong++; P.tried = C.san(P.pos, m); P.triedTo = to; shake(board.el); react('mistake'); render();
     };
     function render() {
       var p = document.getElementById('p'); if (!p || !P) return;
@@ -2361,35 +2393,29 @@
       if (P.phase === 'play' && mine && want) { if (P.hint >= 1) marks[want.from] = 'hint'; if (P.hint >= 2) arrows.push({ from: want.from, to: want.to }); }
       if (P.phase === 'shown') { var q = P.pos, k; for (k = P.step; k < P.sol.length; k++) { var mm = pzMove(P.sol[k]); if (k === P.step) arrows.push(mm); } }
       board.set(P.pos, { last: P.lastMove || P.last, interactive: P.phase === 'play' && mine, arrows: arrows, marks: marks });
-      coachCtx({ mode: 'puzzle', startPos: P.start, sans: P.played.slice(), userColor: P.me === 'w' ? 'white' : 'black', openingName: T.name + ' puzzle', hidden: P.phase === 'play',
+      if (P.phase === 'solved') Talk.badge(P.lastMove.to, true); else if (P.phase === 'play' && P.triedTo != null) Talk.badge(P.triedTo, false); else Talk.badge(P.phase === 'play' && !mine && P.lastMove ? P.lastMove.to : null, true);
+      coachCtx({ mode: 'puzzle', startPos: P.start, sans: P.played.slice(), userColor: P.me === 'w' ? 'white' : 'black', openingName: T.name + ' puzzle', hidden: P.phase === 'play', look: PZ_LOOK[P.it.t], idea: rec[5] ? PZ_IDEA(rec[5]) : '',
+        next: P.phase === 'play' && mine && want ? { san: C.san(P.pos, want), why: rec[5] ? PZ_IDEA(rec[5]) : '', mine: true } : null,
         note: 'Puzzle type: ' + T.name + ', rated ' + rec[4] + '. ' + (P.phase === 'play' ? 'The student is solving it. Give hints about the idea, not the move, unless they ask for the answer straight out.' : 'Solution: ' + solutionSans() + '.') });
       var who = P.me === 'w' ? 'White' : 'Black', h = '';
-      h += '<div class="pz-meta"><span class="chip">' + (misses ? T.name : 'Puzzle ' + (i + 1) + ' of ' + list.length) + '</span><span class="chip">Rated ' + rec[4] + '</span>' + (P.phase !== 'play' && rec[5] ? '<span class="chip pz-theme">' + esc(PZ_THEME[rec[5]] || rec[5]) + '</span>' : '') + '</div>';
-      if (P.phase === 'play') {
-        h += '<div class="coach coach-turn"><div class="coach-top">' + who + ' to move</div><div class="coach-move coach-move-s">' + (P.step ? 'Keep going!' : T.task) + '</div>' +
-          (P.step ? '<p class="coach-why">Good: ' + esc(P.played.join(' ')) + '. Now the next move.</p>' : '<p class="coach-why">Your opponent just played the highlighted move. Look for checks, captures and threats.</p>') +
-          (P.wrong ? '<p class="coach-why pz-wrong">' + esc(P.tried) + ' is not it. Try again.</p>' : '') +
-          (P.hint === 1 ? '<p class="coach-hint">' + icon('next') + 'Hint: move the piece on the yellow square.</p>' : P.hint >= 2 ? '<p class="coach-hint">' + icon('next') + 'The arrow shows the move.</p>' : '') + '</div>' +
-          '<div class="actionbar"><button class="btn" id="pz-hint" type="button"' + (!mine || P.hint >= 2 ? ' disabled' : '') + '>' + (P.hint ? 'Show the move' : 'Hint') + '</button>' +
-          '<button class="btn btn-quiet" id="pz-show" type="button">Show the answer</button></div>';
+      var pzs = PZ.load(), v = misses ? 0 : PZ.solvedIn(pzs, type, lv), need = Math.ceil(list.length * PASS), done = P.phase !== 'play';
+      Talk.score({ num: pzs.rating.toLocaleString('en-US'), add: P.phase !== 'play' ? P.delta : 0, sub: 'your rating', pct: misses ? 100 * i / list.length : 100 * Math.min(1, v / need), next: !misses && lv < 9 ? lv + 2 : null });
+      if (!done) {
+        h += '<div class="coach coach-turn' + (P.wrong && P.triedTo != null ? ' pz-miss' : '') + '"><div class="coach-top">' + (P.wrong && P.triedTo != null ? esc(P.tried) + ' is not it' : P.step ? 'Good, keep going!' : who + ' to move') + '</div>' +
+          '<p class="coach-why">' + (P.wrong && P.triedTo != null ? 'There is a stronger move. Try again.' : P.step ? esc(P.played.join(' ')) + '. Now find the next move.' : T.task) + '</p>' +
+          (P.hint === 1 ? '<p class="coach-hint">Hint: move the piece on the yellow square.</p>' : P.hint >= 2 ? '<p class="coach-hint">The arrow shows the move.</p>' : '') + '</div>' +
+          '<div class="actionbar sticky"><button class="btn" id="pz-show" type="button">Show the answer</button><a class="btn" href="' + (misses ? '#puzzles' : '#puzzles-' + type) + '">' + (misses ? 'Stop' : 'All levels') + '</a>' +
+          '<button class="btn btn-go grow" id="pz-hint" type="button"' + (!mine || P.hint >= 2 ? ' disabled' : '') + '>' + (P.hint ? 'Show the move' : 'Give me a hint') + '</button></div>';
       } else {
-        var ok = P.phase === 'solved', who2 = OL.Buddy ? OL.Buddy.coach() : null, th = rec[5];
-        var face = who2 && OL.Buddy.img(who2.id, ok ? 'wow' : 'think');
-        var sub = ok ? (P.res === 'c' ? 'First try.' : 'Solved after a retry.') + (P.ratingBefore ? (P.delta ? ' Rating ' + P.ratingBefore + ' → <b>' + (P.ratingBefore + P.delta) + '</b> <span class="pz-delta ' + (P.delta > 0 ? 'up' : 'down') + '">' + (P.delta > 0 ? '+' : '') + P.delta + '</span>' : ' Rating <b>' + P.ratingBefore + '</b>') : '') : 'Look at the moves, then try the next one.';
-        h += '<div class="pz-solved' + (ok ? ' ok' : '') + '">' +
-          '<div class="pz-solved-head">' + (face ? '<span class="pz-solved-face"><img src="' + face + '" alt=""></span>' : '') +
-          '<div><div class="pz-solved-title">' + (ok ? 'Solved!' : 'The answer') + '</div><p class="pz-solved-sub">' + sub + '</p></div></div>' +
-          '<div class="pz-moves" aria-label="Solution">' + solutionChips().map(function (t, k, a) { return '<span class="pz-mv' + (k === a.length - 1 ? ' last' : '') + '">' + esc(t) + '</span>'; }).join('') + '</div>' +
-          (th && PZ_IDEA(th) ? '<p class="pz-idea">' + (who2 ? '<b>' + esc(who2.name) + ':</b> ' : '') + esc(PZ_IDEA(th)) + '</p>' : '') + '</div>';
+        var ok = P.phase === 'solved', th = rec[5];
+        h += '<div class="coach ' + (ok ? 'is-done' : 'is-tip') + '" data-tag="' + (ok ? (P.res === 'c' ? 'on the first try' : 'after a retry') : 'learn it for next time') + '"><span class="label">' + icon(ok ? 'check' : 'bulb') + (ok ? 'Solved!' : 'The answer') + '</span>' +
+          '<p class="coach-why"><b>' + esc(solutionChips().join(' ')) + '</b></p>' + (th && PZ_IDEA(th) ? '<p class="coach-why">' + esc(PZ_IDEA(th)) + '</p>' : '') + '</div>' +
+          '<div class="actionbar sticky"><button class="btn" id="pz-again" type="button">Try it again</button><a class="btn" href="' + (misses ? '#puzzles' : '#puzzles-' + type) + '">' + (misses ? 'Stop' : 'All levels') + '</a>' +
+          '<button class="btn btn-go grow" id="pz-next" type="button">' + (i + 1 < list.length ? 'Next puzzle' : 'Back to levels') + '</button></div>';
       }
-      if (!misses) {
-        var s = PZ.load(), v = PZ.solvedIn(s, type, lv), need = Math.ceil(list.length * PASS);
-        h += '<p class="sub pz-progress">' + v + ' of ' + list.length + ' solved in this level' + (v >= need ? '. Level passed!' : '. Solve ' + need + ' to pass.') + '</p>';
-      }
+      h += '<div class="pz-meta"><span class="chip">' + (misses ? T.name : 'Puzzle ' + (i + 1) + ' of ' + list.length) + '</span><span class="chip">Rated ' + rec[4] + '</span>' + (done && rec[5] ? '<span class="chip pz-theme">' + esc(PZ_THEME[rec[5]] || rec[5]) + '</span>' : '') +
+        (misses ? '' : '<span class="chip">' + (v >= need ? 'Level passed' : v + ' solved, ' + need + ' to pass') + '</span>') + '</div>';
       p.innerHTML = h;
-      var ft = pzFoot(p), done = P.phase !== 'play';
-      ft.hidden = !done; ft.closest('.play').classList.toggle('pz-is-done', done);
-      ft.innerHTML = done ? '<button class="btn btn-go" id="pz-next" type="button">' + (i + 1 < list.length ? 'Next puzzle' : 'Back to levels') + '</button><button class="btn" id="pz-again" type="button">Try it again</button>' : '';
       var q1 = document.getElementById('pz-hint'); if (q1) q1.onclick = function () { P.hint++; render(); };
       var q2 = document.getElementById('pz-show'); if (q2) q2.onclick = function () { finish('shown'); };
       var q3 = document.getElementById('pz-next'); if (q3) q3.onclick = goNext;
@@ -2447,7 +2473,7 @@
     else if (view === 'puzzle') cleanup = puzzleView(a, b);
     else cleanup = home();
     window.scrollTo(0, 0);
-    panelFoot(); fitPlay(); setTimeout(fitPlay, 400);
+    fitPlay(); setTimeout(fitPlay, 400);
   }
   // design C on desktop: the board gets all the height under whatever sits above it on this page
   function fitPlay() {
@@ -2456,27 +2482,6 @@
     document.documentElement.style.setProperty('--play-top', Math.round(pl.getBoundingClientRect().top + window.scrollY) + 'px');
   }
   window.addEventListener('resize', fitPlay);
-  // design C on desktop: the view's buttons sit in a footer pinned to the bottom of the panel
-  // (the Claude version does the same under the coach chat, see coach.js)
-  function panelFoot() {
-    var panel = document.querySelector('.play .panel');
-    if (!panel || panel._pf) return;
-    panel._pf = true;
-    var foot = document.createElement('div'), src = null, mq = window.matchMedia('(min-width: 961px)');
-    foot.className = 'panel-foot'; foot.hidden = true;
-    function move(recs) {
-      if (!mq.matches || panel.closest('.cc-docked')) return;
-      if (src && recs && recs.some(function (r) { return r.target === src || (r.target.contains && r.target.contains(src)) || !src.isConnected; })) { foot.replaceChildren(); src = null; }
-      var bar = [].slice.call(panel.querySelectorAll('.actionbar.sticky')).filter(function (b) { return !foot.contains(b); })[0];
-      if (bar) { src = bar.parentElement; foot.replaceChildren(bar); }
-      if (panel.lastElementChild !== foot) panel.appendChild(foot);
-      foot.hidden = !foot.firstElementChild;
-      mo.takeRecords();
-    }
-    var mo = new MutationObserver(move);
-    mo.observe(panel, { childList: true, subtree: true });
-    move();
-  }
   window.addEventListener('hashchange', route);
   applySettings();
   route();

@@ -1,12 +1,13 @@
 /* Tempo coach: a chess teacher you can talk to while you practise.
    It runs on Claude through the page's "sample" capability (the claude.ai copy of the site uses the viewer's own
    Claude plan). Each board view tells the coach what is on the board; the coach can play lines on that board,
-   check them with the site's engine and draw arrows. Where Claude is not available the coach stays hidden. */
+   check them with the site's engine and draw arrows. Where Claude is not available the coach still
+   answers: from the lesson's own notes and from Stockfish (see the local answers below). */
 window.OL = window.OL || {};
 OL.Coach = (function () {
   var C = OL.Chess;
-  var sample = null, ready = false, ctx = null, board = null, demo = null, busy = false, abort = null;
-  var history = [], E = null, els = {};
+  var sample = null, ready = true, ctx = null, board = null, demo = null, busy = false, abort = null;
+  var history = [], mark = 0, E = null, els = {};   // mark: where the questions about this position start
   var strip = function (s) { return String(s || '').replace(/[+#?!]/g, ''); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var moveLabel = function (ply, san) { var n = Math.floor(ply / 2) + 1; return ply % 2 === 0 ? n + '. ' + san : n + '… ' + san; };
@@ -35,7 +36,7 @@ OL.Coach = (function () {
     return 'White: ' + w.join(' ') + '\nBlack: ' + b.join(' ');
   }
   // The coach's own engine (Stockfish when it loads), so its checks never stop the board view's search.
-  function engine() { if (!E) E = OL.makeEngine(); return E; }
+  function engine() { if (!E) E = OL.makeEngine(sample ? null : { light: true }); return E; }
   function evalText(score, turn) {
     if (Math.abs(score) > 90000) return (score > 0 ? 'mate for ' : 'mate against ') + (turn === 'w' ? 'White' : 'Black');
     var v = (score / 100).toFixed(1);
@@ -58,7 +59,9 @@ OL.Coach = (function () {
   function context(o) {
     var changed = !ctx || ctx.board !== board || ctx.op !== o.op || ctx.mode !== o.mode;
     ctx = o; ctx.board = board;
-    if (changed) { history = []; if (els.log) paintLog(); }
+    var key = (o.sans || []).join(' ') + (o.startPos ? OL.fen(o.startPos) : '');
+    if (key !== context.key) { context.key = key; mark = history.length; }
+    if (changed) { history = []; mark = 0; if (els.log) paintLog(); }
     if (els.chips) paintHead();
     visible();
   }
@@ -225,7 +228,7 @@ OL.Coach = (function () {
     clearTimeout(EV.t);
     EV.t = setTimeout(function () {
       if (!C.legal(pos).length) { EV.score = C.inCheck && C.inCheck(pos) ? (pos.turn === 'w' ? -100000 : 100000) : 0; paintEval(); return; }
-      if (!EV.e) EV.e = OL.makeEngine();
+      if (!EV.e) EV.e = OL.makeEngine({ light: true });
       var sign = pos.turn === 'w' ? 1 : -1;
       EV.e.analyse(pos, 2500, function (r, done) {
         if (EV.pos !== pos) return;
@@ -246,38 +249,52 @@ OL.Coach = (function () {
     if (!els.log) return;
     var h = history.map(function (t) { return t.role === 'user' ? '<div class="cc-msg me"><p>' + esc(t.content) + '</p></div>' : aiMsg(md(t.content)); }).join('');
     if (streaming != null) h += aiMsg(streaming ? md(streaming) : '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> ' + esc(me().name) + ' is thinking…', true);
-    if (!history.length && streaming == null) h = aiMsg(ctx && ctx.hidden ? 'Take your time. I won’t give the answer away, but ask me for a hint whenever you like.' : 'Ask me about any move: why it is played, why another move is worse, or what the plan is. I can play lines on your board to show you.');
+    if (els.panel) els.panel.classList.toggle('tk-empty', !history.length && streaming == null);
     els.log.innerHTML = h;
     if (els.head) els.head.textContent = 'Ask ' + me().name;
-    if (els.input) els.input.placeholder = 'Ask ' + me().name + ' why about any move…';
+    if (els.input) els.input.placeholder = 'Ask ' + me().name + ' about any move';
     els.clear.hidden = !history.length;
     if (history.length || streaming != null) scrollEnd();
   }
   function chips() {
-    var c = ctx || {}, list = [];
+    var c = ctx || {}, list = [], asked = history.slice(mark).filter(function (t) { return t.role === 'user'; }).map(function (t) { return t.content; });
     if (c.next && c.hidden) {
-      var hinted = history.some(function (t) { return t.role === 'user' && /hint/i.test(t.content); });
-      list.push(hinted ? 'Another hint' : 'Give me a hint', 'What is the idea here?');
+      list.push(c.look ? 'What do I look for?' : 'What is the plan?');
       if (c.prev) list.push('Why did they play ' + c.prev.san + '?');
-      list.push('Show the answer');
-      return list;
+      if (sample) list.push(asked.some(function (t) { return /hint/i.test(t); }) ? 'Another hint' : 'Give me a hint', 'Show the answer');
+      return list.filter(function (t) { return asked.indexOf(t) < 0 || t === 'Another hint'; });
     }
-    if (c.next) list.push('Why is ' + c.next.san + ' the move here?');
-    if (c.prev) list.push('Why did they play ' + c.prev.san + '?');
-    list.push('Why not another move?', 'What is the plan now?', 'What are the threats?');
-    return list.slice(0, 4);
+    if (c.look) return ['Why does this work?', 'Who is better now?'].filter(function (t) { return asked.indexOf(t) < 0; });
+    if (c.next && c.next.mine) list.push('Why is ' + c.next.san + ' the move here?');
+    list.push('What is the plan?');
+    if (c.next && !c.next.mine) list.push('What comes next?');
+    if (!c.next) list.push('Who is better here?');
+    list.push('Why not another move?');
+    if (c.prev && sample) list.push('Why did they play ' + c.prev.san + '?');
+    if (sample) list.push('What are the threats?');
+    return list.filter(function (t) { return asked.indexOf(t) < 0 || /^Why not/.test(t); }).slice(0, 4);
   }
   function paintHead() {
     if (!els.chips) return;
-    els.chips.innerHTML = chips().map(function (t) { return '<button type="button" class="cc-chip' + (t === 'Show the answer' ? ' quiet' : '') + '">' + esc(t) + '</button>'; }).join('');
+    els.chips.innerHTML = chips().map(function (t) { return '<button type="button" class="cc-chip' + (t === 'Show the answer' ? ' quiet' : '') + '"><span>' + esc(t) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'; }).join('');
   }
   function ask(text) {
     text = String(text || '').trim();
-    if (!text || busy || !sample) return;
+    if (!text || busy) return;
     if (/^why not another move\?$/i.test(text)) { els.input.value = 'Why not '; els.input.focus(); return; }
-    if (/^another hint$/i.test(text)) text = 'Give me another hint, a bit more direct, but still not the answer.';
-    if (/^show the answer$/i.test(text)) text = 'Show me the answer, please, and explain it.';
+    if (sample && /^another hint$/i.test(text)) text = 'Give me another hint, a bit more direct, but still not the answer.';
+    if (sample && /^show the answer$/i.test(text)) text = 'Show me the answer, please, and explain it.';
     var cur = current();
+    if (cur && !sample) {
+      busy = true; els.send.disabled = true; history.push({ role: 'user', content: text }); paintLog(''); paintHead();
+      var here = ctx;
+      Promise.resolve().then(function () { return localAnswer(text); }).catch(function () { return 'I could not check that. Try again.'; }).then(function (a) {
+        busy = false; if (els.send) els.send.disabled = false;
+        if (history.length) history.push({ role: 'assistant', content: a });
+        paintLog(); paintHead();
+      });
+      return;
+    }
     if (!cur) { history.push({ role: 'user', content: text }, { role: 'assistant', content: 'Open a lesson, a quiz or any board first, and then ask me about the position.' }); paintLog(); return; }
     stopDemo();
     busy = true; els.send.disabled = true;
@@ -307,6 +324,71 @@ OL.Coach = (function () {
     }).then(function () { busy = false; abort = null; if (els.send) els.send.disabled = false; paintLog(); paintHead(); });
   }
 
+  // ---------- Answers without Claude: the lesson's own notes, and Stockfish for any other move ----------
+  function words(score) {   // from the student's side
+    if (score > 90000) return 'you have a forced mate';
+    if (score < -90000) return 'you get mated';
+    var p = Math.abs(score) / 100;
+    return p < 0.35 ? 'the game is about equal' : (score > 0 ? 'you are ' : 'your opponent is ') + (p < 1 ? 'a little better' : p < 2.5 ? 'clearly better' : 'winning');
+  }
+  // the first move written in the question that is legal in one of the positions we can look at
+  function findMove(text, spots) {
+    var toks = String(text).replace(/0-0-0/g, 'O-O-O').replace(/0-0/g, 'O-O').match(/O-O-O|O-O|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?/g) || [];
+    for (var i = 0; i < toks.length; i++) for (var j = 0; j < spots.length; j++) {
+      var hit = C.legal(spots[j].pos).filter(function (m) { return strip(C.san(spots[j].pos, m)).toLowerCase() === toks[i].toLowerCase(); })[0];
+      if (hit) return { m: hit, san: C.san(spots[j].pos, hit), pos: spots[j].pos, ply: spots[j].ply };
+    }
+    return null;
+  }
+  function judge(f, book) {
+    return engine().run(f.pos, 1500).then(function (r) {
+      var rows = r.moves || [], best = rows[0], me = rows.filter(function (x) { return x.from === f.m.from && x.to === f.m.to; })[0];
+      if (!best || !me) return 'I could not check that move. Try again.';
+      var san = moveLabel(f.ply, f.san), bestSan = C.san(f.pos, C.legal(f.pos).filter(function (l) { return l.from === best.from && l.to === best.to; })[0]), loss = best.score - me.score;
+      var after = C.apply(f.pos, f.m), rep = me.reply && C.legal(after).filter(function (l) { return l.from === me.reply.from && l.to === me.reply.to; })[0], why = OL.Explain.whyMove(f.pos, f.m, null)[0];
+      var t = loss <= 35 ? '**' + san + '** is a good move too. ' + (why ? why + ' ' : '') : loss < 120 ? '**' + san + '** is playable, but not the best. ' : '**' + san + '** is a mistake. ';
+      if (loss > 35 && rep) t += 'Your opponent answers **' + C.san(after, rep) + '**. ' + (OL.Explain.whyMove(after, rep, null)[0] || '') + ' ';
+      if (loss > 35) t += 'You lose about ' + (Math.min(loss, 2000) / 100).toFixed(1) + ' pawns. ';
+      var b = book && book.san ? book.san : bestSan;
+      if (strip(b) !== strip(f.san)) t += (book && book.san ? 'The lesson plays **' : 'Better is **') + b + '**' + (book && book.why ? ': ' + book.why.charAt(0).toLowerCase() + book.why.slice(1) : '.');
+      return t;
+    });
+  }
+  function localAnswer(text) {
+    var c = ctx, cur = current(), q = text.toLowerCase(), n = c.next, my = cur.side === 'black' ? 'b' : 'w', turn = cur.pos.turn;
+    var ply = cur.moves.length, spots = [{ pos: cur.pos, ply: ply }];
+    if (ply) spots.push({ pos: cur.moves[ply - 1].before, ply: ply - 1 });
+    if (/^another hint|hint|stuck|help/.test(q) && n && c.hidden) {
+      var from = cur.moves, legal = C.legal(cur.pos).filter(function (m) { return strip(C.san(cur.pos, m)) === strip(n.san); })[0];
+      var used = history.slice(mark).filter(function (t) { return t.role === 'user' && /hint/i.test(t.content); }).length;
+      if (!legal) return n.why || 'Look at checks, captures and threats.';
+      return used > 1 ? 'Move your ' + NAMES[cur.pos.b[legal.from].toLowerCase()] + ' to ' + C.name(legal.to) + '.' : 'Look at your ' + NAMES[cur.pos.b[legal.from].toLowerCase()] + ' on ' + C.name(legal.from) + '. Where does it go?';
+    }
+    if (/show (me )?the (answer|move)|what is the (answer|best move)|tell me the (answer|move)/.test(q) && n) return 'The move is **' + n.san + '**. ' + (n.why || '');
+    if (/look for/.test(q) && c.look) return c.look;
+    if (/why does (this|it) work/.test(q) && c.idea) return c.idea;
+    var f = findMove(text, spots);
+    if (f && c.hidden && n && strip(f.san) === strip(n.san)) return 'Try it on the board and see.';
+    if (f) {
+      var same = function (x) { return x && strip(x.san) === strip(f.san); };
+      if (!/why not|instead|what if|what about|can i|is .* (good|bad|ok)/.test(q)) { if (same(n)) return '**' + moveLabel(f.ply, f.san) + '**: ' + n.why; if (same(c.prev)) return '**' + moveLabel(f.ply, f.san) + '**: ' + c.prev.why; }
+      return judge(f, f.ply === ply ? (c.hidden ? null : n) : null).then(function (t) { return c.hidden ? t.replace(/ ?(The lesson plays|Better is) [\s\S]*$/, '') : t; });
+    }
+    if (/plan|idea|goal|what now/.test(q)) {
+      if (c.look && c.hidden) return c.look;
+      if (cur.op) return cur.op.intro + (n && !c.hidden && n.mine ? ' Your next step is **' + moveLabel(ply, n.san) + '**.' : '');
+      if (c.idea) return c.idea;
+    }
+    if (/next|answer me|will (he|they|she|white|black)|reply/.test(q) && n && !c.hidden) return (n.mine ? 'You play **' : (turn === 'w' ? 'White' : 'Black') + ' usually plays **') + moveLabel(ply, n.san) + '**. ' + (n.why || '');
+    if (/why/.test(q) && c.prev && !/not/.test(q)) return '**' + moveLabel(ply - 1, c.prev.san) + '**: ' + c.prev.why;
+    if (!C.legal(cur.pos).length) return C.inCheck(cur.pos) ? 'It is checkmate. The game is over.' : 'No legal moves: it is a draw.';
+    if (/better|winning|who|score|eval|good for|position|best/.test(q) && !c.hidden) return engine().run(cur.pos, 1200, { multipv: 1 }).then(function (r) {
+      var b = r.moves[0], m = C.legal(cur.pos).filter(function (l) { return l.from === b.from && l.to === b.to; })[0], sc = turn === my ? b.score : -b.score, w = words(sc);
+      return w.charAt(0).toUpperCase() + w.slice(1) + '. The best move now is **' + moveLabel(ply, C.san(cur.pos, m)) + '**. ' + (OL.Explain.whyMove(cur.pos, m, r.moves)[0] || '');
+    });
+    return 'I can answer questions about moves. Write a move, like “why not Nc3?”, and I check it with Stockfish. Or ask “what is the plan?”, “what comes next?” or “who is better?”.';
+  }
+
   // ---------- The docked panel: the coach lives in the view's own side panel, next to the board ----------
   function narrow() { return window.matchMedia('(max-width: 960px)').matches; }
   function scrollEnd() {
@@ -319,7 +401,7 @@ OL.Coach = (function () {
     var pb = els.playBoard.getBoundingClientRect().height;
     els.panel.closest('.play').style.setProperty('--cc-dock-h', els.dock.offsetHeight + 'px');
     // phones and tablets: the page scrolls and the question box stays pinned to the bottom of the screen
-    els.panel.style.height = narrow() ? '' : Math.max(520, Math.round(pb)) + 'px';
+    els.panel.style.height = '';
   }
   function dock() {
     var play = board.el.closest('.play'), panel = play && play.querySelector('.panel'), pb = play && play.querySelector('.play-board');
@@ -337,8 +419,8 @@ OL.Coach = (function () {
     dk.className = 'cc-dock';
     var uid = 'cc-in-' + Math.random().toString(36).slice(2, 7);
     dk.innerHTML = '<div class="cc-demo" hidden></div><div class="cc-chips" role="group" aria-label="Quick questions"></div>' +
-      '<form class="cc-form"><label class="visually-hidden" for="' + uid + '">Ask the coach</label><textarea id="' + uid + '" rows="1" placeholder="Ask why about any move…"></textarea><button type="submit" class="btn btn-go cc-send" title="Answers come from Claude and the site engine. They can still be wrong now and then.">Ask</button></form>' +
-      '<p class="cc-note">Answers come from Claude and the site engine. They can still be wrong now and then.</p>';
+      '<form class="cc-form"><label class="visually-hidden" for="' + uid + '">Ask the coach</label><textarea id="' + uid + '" rows="1" placeholder="Ask why about any move…"></textarea><button type="submit" class="cc-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>' +
+      '';
     panel.appendChild(scroll); panel.appendChild(dk);
     var banner = document.createElement('div');
     banner.className = 'cc-banner'; banner.hidden = true;
@@ -352,7 +434,7 @@ OL.Coach = (function () {
       input: dk.querySelector('textarea'), send: dk.querySelector('.cc-send'), banner: banner, bannerText: banner.querySelector('span'), evalBar: frame ? bar : null };
     panel._cc = els;
     var form = dk.querySelector('form');
-    els.clear.onclick = function () { if (abort) abort.abort(); history = []; stopDemo(); paintLog(); paintHead(); };
+    els.clear.onclick = function () { if (abort) abort.abort(); history = []; mark = 0; stopDemo(); paintLog(); paintHead(); };
     form.onsubmit = function (e) { e.preventDefault(); var v = els.input.value; els.input.value = ''; els.input.style.height = ''; ask(v); };
     els.input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
     els.input.addEventListener('input', function () { var t = els.input; t.style.height = ''; t.style.height = Math.min(120, t.scrollHeight + 2) + 'px'; });
@@ -375,12 +457,13 @@ OL.Coach = (function () {
     foot.className = 'cc-foot'; foot.hidden = true; panel.appendChild(foot);
     var src = null;
     function moveBars(recs) {
-      if (src && recs && recs.some(function (r) { return r.target === src || (r.target.contains && r.target.contains(src)) || !src.isConnected; })) { foot.replaceChildren(); src = null; }
+      if (src && recs && recs.some(function (r) { return r.target === src || !src.isConnected; })) { foot.replaceChildren(); src = null; }
       var bar = scroll.querySelector('.actionbar.sticky');
       if (bar) { src = bar.parentElement; foot.replaceChildren(bar); mo.takeRecords(); }   // our own move is not a re-render
       foot.hidden = !foot.firstElementChild;
     }
     var mo = new MutationObserver(moveBars); mo.observe(scroll, { childList: true, subtree: true });
+    if (OL.Talk) OL.Talk.dress(panel, scroll, board);
     moveBars();
     if (window.ResizeObserver) { var ro = new ResizeObserver(sizePanel); ro.observe(pb); ro.observe(dk); }
     sizePanel();
@@ -408,6 +491,7 @@ OL.Coach = (function () {
     };
     b.flip = function (f) { flip(f); if (board === b) paintEval(); };
     if (board !== b) { stopDemo(true); board = b; ctx = null; EV.pos = null; EV.score = null; }
+    dock();
     setTimeout(visible, 0);
   }
   window.addEventListener('resize', function () { sizePanel(); });
@@ -418,12 +502,13 @@ OL.Coach = (function () {
     OL.inClaude = true;
     window.claude.use('sample').then(function (s) {
       if (!s) return;
-      sample = s; ready = true;
+      sample = s; E = null;
       document.documentElement.classList.add('cc-ready');
+      if (els.chips) { paintLog(); paintHead(); }
       visible();
     }).catch(function () {});
   }
 
   return { attach: attach, context: context, ask: ask, _play: play, _fen: fen, _describe: function () { var c = current(); return c ? describe(c) : null; }, _tools: tools,
-    _test: function (s) { sample = s; ready = true; visible(); } };
+    _local: localAnswer, _test: function (s) { sample = s; ready = true; visible(); } };
 })();

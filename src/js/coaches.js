@@ -71,7 +71,7 @@ OL.COACHES = [
 ];
 
 OL.Buddy = (function () {
-  var MOOD = { puzzle: 'wink', hello: 'happy', good: 'happy', also: 'wow', inaccurate: 'think', mistake: 'think', done: 'wink', checking: 'think' };
+  var MOOD = { puzzle: 'wink', hello: 'happy', good: 'happy', also: 'wow', inaccurate: 'think', mistake: 'think', done: 'happy', checking: 'think' };
   var last = { kind: null, line: null, at: 0, strong: 0 };
   function U() { return OL.User; }
   function coach() {

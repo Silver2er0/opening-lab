@@ -339,7 +339,9 @@ OL.loadFullStockfish = function () {
 // result = { depth, moves: [{ from, to, score, reply: {from, to} | null, pv: ['e2e4', ...] }] }, best move first,
 // scores in centipawns for the side to move, mate as +-(100000 - moves to mate).
 // opts.multipv: how many moves to score (default: every legal move, which the views need).
-OL.makeEngine = function () {
+// own.light: stay on the 1.8 MB build (the evaluation bar and the coach's quick checks need no more).
+OL.makeEngine = function (own) {
+  var light = !!(own && own.light);
   var C = OL.Chess, MATE = 100000;
   var sf = null, state = 'new', job = null, cur = null, lines = null, bootTimer = null, tier = 'lite';
   var inner = null, innerCur = null, seq = 0;
@@ -373,7 +375,7 @@ OL.makeEngine = function () {
   }
   function boot(kind) {
     state = 'loading'; tier = kind || 'lite';
-    if (tier === 'lite' && !OL.sfFullBroken) OL.loadFullStockfish();
+    if (tier === 'lite' && !OL.sfFullBroken && !light) OL.loadFullStockfish();
     try { sf = new Worker(tier === 'full' ? OL.SF_FULL_JS + '#' + encodeURIComponent(OL.sfBlobUrl) : OL.SF_URL); } catch (e) { return fail(); }
     sf.onerror = function () { if (state !== 'ready') fail(); };
     sf.onmessage = function (e) { var t = typeof e.data === 'string' ? e.data : ''; t.split('\n').forEach(function (l) { if (l) line(l.trim()); }); };
@@ -382,7 +384,7 @@ OL.makeEngine = function () {
   }
   // between searches, move to the full build once it has downloaded
   function upgrade() {
-    if (tier !== 'lite' || !OL.sfBlobUrl || OL.sfFullBroken) return false;
+    if (light || tier !== 'lite' || !OL.sfBlobUrl || OL.sfFullBroken) return false;
     try { sf.terminate(); } catch (e) {}
     sf = null; boot('full');
     return true;
@@ -406,7 +408,7 @@ OL.makeEngine = function () {
   function line(l) {
     if (state === 'loading') {
       if (l === 'uciok') { sf.postMessage('setoption name Hash value ' + (tier === 'full' ? 32 : 16)); sf.postMessage('isready'); }
-      else if (l === 'readyok') { clearTimeout(bootTimer); state = 'ready'; OL.engineName = tier === 'full' ? 'Stockfish 19' : 'Stockfish 19 lite'; next(); }
+      else if (l === 'readyok') { clearTimeout(bootTimer); state = 'ready'; if (!(light && OL.engineName === 'Stockfish 19')) OL.engineName = tier === 'full' ? 'Stockfish 19' : 'Stockfish 19 lite'; next(); }
       return;
     }
     if (!cur) return;
@@ -446,7 +448,7 @@ OL.makeEngine = function () {
     analyse: function (pos, ms, onUpdate, opts) {
       if (state === 'failed' || typeof Worker === 'undefined') return innerAnalyse(pos, ms, onUpdate);
       job = { pos: pos, ms: ms, onUpdate: onUpdate, opts: opts };
-      if (state === 'new') return boot(OL.sfBlobUrl && !OL.sfFullBroken ? 'full' : 'lite');
+      if (state === 'new') return boot(OL.sfBlobUrl && !OL.sfFullBroken && !light ? 'full' : 'lite');
       if (cur && !cur.stale) { cur.stale = true; sf.postMessage('stop'); }
       next();
     },
