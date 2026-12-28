@@ -3,7 +3,7 @@ const fs = require('fs'), vm = require('vm'), path = require('path'), assert = r
 const store = {};
 const ctx = { localStorage: { getItem(k) { return k in store ? store[k] : null; }, setItem(k, v) { store[k] = String(v); } }, Date, Int8Array, Math, JSON, Promise, setTimeout };
 ctx.window = ctx; vm.createContext(ctx);
-['chess.js', 'openings.js', 'lines.js', 'why.js', 'levels.js', 'user.js', 'engine.js', 'analyze.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', f), 'utf8'), ctx));
+['chess.js', 'openings.js', 'lines.js', 'mainlines.js', 'why.js', 'levels.js', 'user.js', 'engine.js', 'analyze.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', f), 'utf8'), ctx));
 const A = ctx.OL.Analyze, fx = n => fs.readFileSync(path.join(__dirname, 'fixtures', n), 'utf8');
 
 // Lichess

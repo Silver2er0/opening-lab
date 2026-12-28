@@ -2,7 +2,7 @@
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const ctx = { localStorage: { getItem() { return null; }, setItem() {} }, Date, Int8Array, Math };
 ctx.window = ctx; vm.createContext(ctx);
-['chess.js', 'openings.js', 'lines.js', 'why.js', 'levels.js', 'engine.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', f), 'utf8'), ctx));
+['chess.js', 'openings.js', 'lines.js', 'mainlines.js', 'why.js', 'levels.js', 'engine.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', f), 'utf8'), ctx));
 const { Chess: C, OPENINGS } = ctx.OL, E = ctx.OL.engineMain();
 const ms = +(process.env.MS || 300), limit = +(process.env.LIMIT || 120);
 for (const id of process.argv.slice(2)) {

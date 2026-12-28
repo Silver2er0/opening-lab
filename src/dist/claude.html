@@ -4212,6 +4212,3671 @@ modern: [
 </script>
 <script>
 window.OL = window.OL || {};
+(function (OL) {
+var MAIN = {
+"sicilian": [
+["Najdorf: 6.Bg5 main line", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6", [
+["f4", "best", "White grabs space and prepares e5. This is the sharpest way to play against the Najdorf."],
+["Be7", "best", "Break the pin on your f6 knight and get ready to castle."],
+["Qf3", "good", "White clears the way to castle queenside and keeps an eye on the f-file."],
+["Qc7", "best", "The queen guards e5, so White cannot simply push the pawn. She also looks down the c-file."],
+["O-O-O", "best", "White castles on the other side from you. Both sides will attack the enemy king."],
+["Nbd7", "best", "Back up the f6 knight. If White takes it, you can recapture with a piece."],
+["g4", "best", "White starts the pawn storm."],
+["b5", "best", "Your own storm. The pawn wants to go to b4 and kick the c3 knight."],
+["Bxf6", "best", "White trades so that g5 comes with speed."],
+["Nxf6", "best", "Recapture with the knight and keep your pawns healthy."],
+["g5", "best", "White hits the knight."],
+["Nd7", "best", "Step back. From d7 the knight can go to c5 and attack e4."]
+]],
+["Najdorf: 6.Bc4 Fischer Attack", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6", [
+["Bc4", "good", "White points the bishop at f7 and e6. It was Bobby Fischer’s favourite."],
+["e6", "best", "Shut the bishop’s diagonal with a solid pawn chain."],
+["Bb3", "best", "White moves the bishop to safety before you can hit it with …b5."],
+["b5", "best", "Take space and make room for your bishop on b7."],
+["O-O", "best", "White castles."],
+["Be7", "best", "Develop and prepare to castle. Do not hurry to grab the e4 pawn."],
+["Qf3", "best", "White puts the queen on the long diagonal and eyes f7."],
+["Qc7", "best", "The queen steps off the danger diagonal and guards your queenside."],
+["Qg3", "best", "White attacks the g7 pawn."],
+["O-O", "best", "Castle. Now your king protects g7."]
+]],
+["Najdorf: 6.f3", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6", [
+["f3", "good", "White supports e4 and wants Be3, Qd2 and g4."],
+["e5", "best", "The Najdorf move. You kick the knight and take the centre."],
+["Nb3", "best", "White retreats the knight."],
+["Be6", "best", "Develop and fight for the d5 square."],
+["Be3", "best", "White develops the bishop."],
+["Be7", "best", "Get ready to castle."],
+["Qd2", "best", "White prepares to castle queenside."],
+["O-O", "best", "Your king is safe."],
+["O-O-O", "best", "White castles long, so a race begins."],
+["Nbd7", "best", "The knight supports …b5 and can jump to b6 and c4."],
+["g4", "best", "White starts the attack."],
+["b5", "best", "You attack too. Next comes …b4 or …Nb6."]
+]],
+["Najdorf: 6.f4", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6", [
+["f4", "good", "White takes space and wants a quick attack on the king."],
+["e5", "best", "Hit the centre at once and chase the knight."],
+["Nf3", "best", "White keeps the knight near your king."],
+["Nbd7", "best", "Develop and guard e5 again."],
+["a4", "best", "White stops …b5."],
+["Be7", "best", "Develop and prepare to castle."],
+["Bd3", "best", "White develops and protects e4."],
+["O-O", "best", "Castle. You are solid and the d5 square is well covered."]
+]],
+["Najdorf: 6.h3", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6", [
+["h3", "good", "A modern move. White prepares g4 to take space on the kingside."],
+["e5", "best", "Answer in the centre, as in the English Attack."],
+["Nde2", "best", "White keeps the knight flexible. It can go to g3."],
+["h5", "best", "Stop g4 before it happens. A key idea for you in this line."],
+["g3", "best", "White prepares Bg2 instead."],
+["Be6", "best", "Develop and fight for d5."],
+["Bg2", "best", "White’s bishop looks at d5."],
+["Nbd7", "best", "Keep the knight ready for c5 or b6."]
+]],
+["Najdorf: 6.g3", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6", [
+["g3", "good", "White plays quietly and puts the bishop on g2."],
+["e5", "best", "Take the centre and push the knight back."],
+["Nde2", "best", "White keeps an eye on d5."],
+["Be7", "best", "Simple development."],
+["Bg2", "best", "The bishop looks at d5."],
+["O-O", "best", "Castle first, then expand."],
+["O-O", "best", "White castles."],
+["Nbd7", "best", "Connect everything. Your plan is …b5 and …Bb7."],
+["a4", "best", "White stops …b5."],
+["b6", "best", "Prepare …Bb7, where the bishop hits the e4 pawn."]
+]],
+["Najdorf: 6.Be2 main line", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5", [
+["Nb3", "best", "White’s knight steps back."],
+["Be7", "best", "Develop and get ready to castle."],
+["O-O", "best", "White castles."],
+["O-O", "best", "You castle too."],
+["Be3", "best", "White develops and controls d5 and c5."],
+["Be6", "best", "Fight for d5. If you can play …d5 one day, you stand well."],
+["Nd5", "best", "White jumps into the hole."],
+["Nbd7", "best", "Do not rush to take. Develop, and choose the right moment to trade on d5."]
+]],
+["Chekhover: 4.Qxd4", "e4 c5 Nf3 d6 d4 cxd4", [
+["Qxd4", "good", "White takes back with the queen and wants to castle long quickly."],
+["Nc6", "best", "Attack the queen and gain time."],
+["Bb5", "best", "White pins the knight so the queen can stay."],
+["Bd7", "best", "Break the pin."],
+["Bxc6", "best", "White gives up the bishop to keep the queen in the centre."],
+["Bxc6", "best", "Now you have the two bishops."],
+["Nc3", "best", "White develops."],
+["Nf6", "best", "Develop and hit e4."],
+["Bg5", "best", "White wants to damage your pawns."],
+["e6", "best", "Solid. Your bishop pair will be strong later."]
+]],
+["Moscow: 3.Bb5+ with c4", "e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7", [
+["c4", "good", "White takes a grip on d5."],
+["Nf6", "best", "Develop and attack e4."],
+["Nc3", "best", "White protects the pawn."],
+["g6", "best", "The bishop belongs on g7, where it presses on d4."],
+["d4", "best", "White opens the centre."],
+["cxd4", "best", "Take the pawn."],
+["Nxd4", "best", "White recaptures."],
+["Bg7", "best", "Your bishop is now the best piece on the board."],
+["O-O", "best", "White castles."],
+["O-O", "best", "Castle too. You have a solid position with easy moves."]
+]],
+["Alapin: 2.c3 main line", "e4 c5 c3 Nf6 e5 Nd5", [
+["d4", "best", "White builds the centre."],
+["cxd4", "best", "Take it before White gets everything."],
+["Nf3", "best", "White develops first."],
+["Nc6", "best", "Develop and press on d4 and e5."],
+["Bc4", "good", "White hits your knight."],
+["Nb6", "best", "Step away and hit the bishop."],
+["Bb3", "best", "White keeps the bishop on the good diagonal."],
+["d5", "best", "Strike in the centre and free your bishop."],
+["exd6", "best", "White takes en passant."],
+["Qxd6", "best", "Recapture. Your pieces are free and the d4 pawn holds White back."],
+["O-O", "best", "White castles."],
+["Be6", "best", "Offer to trade White’s best bishop."]
+]],
+["Alapin: quiet 4.Nf3", "e4 c5 c3 Nf6 e5 Nd5", [
+["Nf3", "good", "White develops before pushing d4."],
+["Nc6", "best", "Develop and attack e5."],
+["Bc4", "best", "White attacks your knight."],
+["Nb6", "best", "Move it with a gain of time."],
+["Bb3", "best", "White steps back."],
+["c4", "best", "A strong idea: chase the bishop and take space."],
+["Bc2", "best", "White keeps the bishop."],
+["Qc7", "best", "Attack the e5 pawn. White has trouble holding it."]
+]],
+["Closed Sicilian: 3.g3", "e4 c5 Nc3 Nc6", [
+["g3", "best", "White plays a slow game with the bishop on g2."],
+["g6", "best", "Do the same. Your bishop will rule the dark squares."],
+["Bg2", "best", "White completes the fianchetto."],
+["Bg7", "best", "Your bishop looks all the way to a1."],
+["d3", "best", "White keeps the centre closed."],
+["d6", "best", "Keep it solid and flexible."],
+["Be3", "best", "White plans Qd2 and Bh6."],
+["e5", "best", "Stop d4 for good and take your share of the centre."],
+["Qd2", "best", "White prepares Bh6."],
+["Nge7", "best", "From here the knight does not block your g7 bishop."]
+]],
+["Grand Prix Attack", "e4 c5 Nc3 Nc6", [
+["f4", "good", "The Grand Prix Attack. White wants a fast attack on your king."],
+["g6", "best", "Put the bishop on g7. It fights the attack and controls d4."],
+["Nf3", "best", "White develops."],
+["Bg7", "best", "Now White cannot easily play d4."],
+["Bc4", "best", "White aims at f7."],
+["e6", "best", "Shut the bishop out and prepare …d5."],
+["f5", "gambit", "White sacrifices a pawn to open lines."],
+["gxf5", "best", "Take the pawn."],
+["exf5", "best", "White recaptures."],
+["d5", "best", "Chase the bishop and take the centre with time."],
+["Bb3", "best", "White retreats."],
+["Nge7", "best", "Develop and attack f5. Do not rush to take."],
+["fxe6", "best", "White opens the position."],
+["Bxe6", "best", "Recapture and offer to trade White’s best bishop. You are fine."]
+]],
+["Smith–Morra Gambit accepted", "e4 c5 d4 cxd4 c3", [
+["dxc3", "good", "Take the pawn. It is safe if you know the setup."],
+["Nxc3", "best", "White has quick development for the pawn."],
+["Nc6", "best", "Develop."],
+["Nf3", "best", "White develops."],
+["d6", "best", "Stop e5."],
+["Bc4", "best", "White points at f7."],
+["e6", "best", "Shut the bishop’s line. This is the most important move."],
+["O-O", "best", "White castles."],
+["Nf6", "best", "Develop. White’s e5 no longer works well."],
+["Qe2", "best", "White prepares Rd1."],
+["Be7", "best", "Finish development."],
+["Rd1", "best", "White presses on d6."],
+["e5", "best", "Block everything. You keep the extra pawn and a solid position."]
+]],
+["Smith–Morra declined: 3…Nf6", "e4 c5 d4 cxd4 c3 Nf6", [
+["e5", "best", "White pushes at once."],
+["Nd5", "best", "A strong square for the knight."],
+["cxd4", "best", "White takes back."],
+["d6", "best", "Attack the centre right away."],
+["Nf3", "best", "White develops."],
+["Nc6", "best", "Develop and press e5."],
+["Bc4", "best", "White hits the knight."],
+["Nb6", "best", "Step back and gain time on the bishop."],
+["Bb5", "best", "White pins."],
+["dxe5", "best", "Take and open the centre."],
+["Nxe5", "best", "White recaptures."],
+["Bd7", "best", "Break the pin. The position is equal and White has a weak d4 pawn."]
+]],
+["2.Bc4 with …d5", "e4 c5 Bc4 e6", [
+["Nc3", "best", "White develops."],
+["Nc6", "best", "Develop."],
+["Nf3", "best", "White develops."],
+["Nf6", "best", "Now …d5 is coming, and the bishop on c4 will be hit."],
+["d3", "best", "White protects e4."],
+["d5", "best", "Take the centre with a gain of time."],
+["exd5", "best", "White trades."],
+["exd5", "best", "Recapture with the pawn. You have a free game."],
+["Bb3", "best", "White steps back."],
+["Be7", "best", "Simple development. You are at least equal."]
+]],
+["Wing Gambit: 2.b4", "e4 c5", [
+["b4", "gambit", "White offers a pawn to pull yours away from the centre."],
+["cxb4", "best", "Take it."],
+["a3", "best", "White wants open lines."],
+["d5", "best", "Do not grab more. Hit the centre at once."],
+["exd5", "best", "White takes."],
+["Qxd5", "best", "Recapture. White has no good way to chase the queen, because axb4 is met by …Qe5+."],
+["Nf3", "best", "White stops the check on e5."],
+["e5", "best", "Take the whole centre. You are better."]
+]],
+["2.b3 sideline", "e4 c5", [
+["b3", "good", "White puts the bishop on b2."],
+["Nc6", "best", "Develop and control d4 and e5."],
+["Bb2", "best", "White looks down the long diagonal."],
+["e5", "best", "Close the diagonal and take space."],
+["Bb5", "best", "White attacks the defender of e5."],
+["d6", "best", "Hold e5 firmly."],
+["Nf3", "best", "White attacks e5 again."],
+["Nf6", "best", "Develop and hit e4. You have no problems."]
+]]
+],
+"french": [
+["Advance: main line 6.a3", "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6", [
+["a3", "good", "White wants b4 to take space on the queenside."],
+["c4", "best", "Close the queenside and stop b4 for good. The b3 square is now a hole for you."],
+["Nbd2", "best", "White gets ready to play b3."],
+["Na5", "best", "Guard b3 and c4."],
+["Be2", "best", "White develops."],
+["Bd7", "best", "Develop. Later you castle queenside."],
+["O-O", "best", "White castles."],
+["Ne7", "best", "The knight goes to c8, c6 or f5. You have a safe, closed position."]
+]],
+["Advance: 6.Be2", "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6", [
+["Be2", "good", "White develops and protects f3 and castles soon."],
+["cxd4", "best", "Fix the target on d4."],
+["cxd4", "best", "White recaptures."],
+["Nh6", "best", "The knight goes to f5 to attack d4 again."],
+["Nc3", "best", "White develops."],
+["Nf5", "best", "Now d4 is attacked three times."],
+["Na4", "best", "White chases the queen."],
+["Qa5+", "best", "Check first, so White must answer."],
+["Bd2", "best", "White blocks."],
+["Bb4", "best", "Trade the pieces that defend d4. You are fine."]
+]],
+["Advance: 6.Bd3 Milner-Barry Gambit", "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6", [
+["Bd3", "gambit", "White offers the d4 pawn for quick play."],
+["cxd4", "best", "Take it."],
+["cxd4", "best", "White recaptures."],
+["Bd7", "best", "Important! If you take on d4 at once, Bb5+ wins your queen."],
+["O-O", "best", "White castles."],
+["Nxd4", "best", "Now it is safe to take."],
+["Nxd4", "best", "White trades."],
+["Qxd4", "best", "You are a pawn up."],
+["Nc3", "best", "White develops with ideas like Nb5."],
+["a6", "best", "Stop Nb5. Now your extra pawn counts."]
+]],
+["Exchange: 4.Nf3", "e4 e6 d4 d5 exd5 exd5", [
+["Nf3", "good", "White develops the knight first."],
+["Nf6", "best", "Develop the same way."],
+["Bd3", "best", "White aims at h7."],
+["Bd6", "best", "Your bishop aims at h2."],
+["O-O", "best", "White castles."],
+["O-O", "best", "You castle."],
+["Bg5", "best", "White pins the knight."],
+["Bg4", "best", "You pin too. The position is equal and easy to play."]
+]],
+["Winawer: 7.Qg4 Poisoned Pawn", "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7", [
+["Qg4", "best", "White attacks g7. This is the critical move."],
+["Qc7", "best", "Give up the g7 pawn for a strong counterattack in the centre."],
+["Qxg7", "best", "White takes."],
+["Rg8", "best", "Attack the queen."],
+["Qxh7", "best", "White takes another pawn."],
+["cxd4", "best", "Break the centre open. White’s king is still in the middle."],
+["Ne2", "best", "White protects c3 and d4."],
+["Nbc6", "best", "Develop and attack e5."],
+["f4", "best", "White holds e5."],
+["dxc3", "best", "You win a pawn back and White’s king has no safe home."]
+]],
+["Winawer: 7.Nf3", "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7", [
+["Nf3", "good", "A calm move. White develops."],
+["b6", "best", "Prepare …Ba6 to trade your bad bishop."],
+["Bb5+", "best", "White wants to stop that."],
+["Bd7", "best", "Block with the bishop."],
+["Bd3", "best", "White keeps the good bishop."],
+["Ba4", "best", "Your bishop is active and presses on c2."],
+["O-O", "best", "White castles."],
+["c4", "best", "Close the queenside. Your king can go there later."]
+]],
+["Winawer: 4.exd5", "e4 e6 d4 d5 Nc3 Bb4", [
+["exd5", "good", "White takes the tension away."],
+["exd5", "best", "Recapture and free your bishop."],
+["Bd3", "best", "White develops."],
+["Nc6", "best", "Attack the d4 pawn."],
+["a3", "best", "White asks your bishop what it wants."],
+["Bxc3+", "best", "Trade and damage White’s pawns."],
+["bxc3", "best", "White recaptures."],
+["Nge7", "best", "Develop. Next …Bf5 trades the good bishop on d3."],
+["Qh5", "best", "White makes a small threat."],
+["Be6", "best", "Develop and guard f7. You are fine."]
+]],
+["Winawer: 4.a3", "e4 e6 d4 d5 Nc3 Bb4", [
+["a3", "good", "White asks the bishop at once."],
+["Bxc3+", "best", "Take. White gets doubled pawns."],
+["bxc3", "best", "White recaptures."],
+["dxe4", "best", "Grab the e4 pawn."],
+["Qg4", "best", "White wins it back by hitting g7."],
+["Nf6", "best", "Develop with an attack on the queen."],
+["Qxg7", "best", "White takes."],
+["Rg8", "best", "Attack the queen again."],
+["Qh6", "best", "White retreats."],
+["c5", "best", "Hit the centre at once."],
+["Ne2", "best", "White develops."],
+["cxd4", "best", "Open the centre."],
+["cxd4", "best", "White recaptures."],
+["Nc6", "best", "Develop with an attack on d4. You have fast, active play."]
+]],
+["Tarrasch: main line", "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6", [
+["O-O", "best", "White castles."],
+["Nf6", "best", "Develop."],
+["Nb3", "best", "White attacks the d4 pawn."],
+["Nc6", "best", "Protect it and develop."],
+["Nbxd4", "best", "White wins the pawn back."],
+["Nxd4", "best", "Trade a pair of knights."],
+["Nxd4", "best", "White recaptures."],
+["a6", "best", "Stop Nb5 and prepare …b5 with …Bb7."]
+]],
+["Tarrasch: 4.Ngf3", "e4 e6 d4 d5 Nd2 c5", [
+["Ngf3", "good", "White develops and keeps the tension."],
+["cxd4", "best", "Take now."],
+["Nxd4", "best", "White recaptures."],
+["Nf6", "best", "Attack e4."],
+["exd5", "best", "White trades."],
+["Nxd5", "best", "Recapture with the knight. No weak pawns for you."],
+["N2f3", "best", "White develops."],
+["Be7", "best", "Get ready to castle. You are equal."]
+]],
+["King’s Indian Attack: 2.d3", "e4 e6", [
+["d3", "good", "White avoids the main lines and plays a slow setup."],
+["d5", "best", "Take the centre."],
+["Nd2", "best", "White protects e4."],
+["Nf6", "best", "Develop."],
+["Ngf3", "best", "White develops."],
+["c5", "best", "Take more space."],
+["g3", "best", "White prepares Bg2."],
+["Nc6", "best", "Develop."],
+["Bg2", "best", "White finishes the fianchetto."],
+["Be7", "best", "Get ready to castle. Later you expand with …b5 on the queenside."]
+]],
+["Two Knights: 2.Nf3 d5 3.Nc3", "e4 e6", [
+["Nf3", "good", "White develops first."],
+["d5", "best", "Hit the centre as always."],
+["Nc3", "best", "White protects e4."],
+["Nf6", "best", "Attack e4 again."],
+["e5", "best", "White pushes."],
+["Nfd7", "best", "Step back. You will hit the centre with …c5."],
+["d4", "best", "White supports e5."],
+["c5", "best", "Attack the base of White’s chain."],
+["dxc5", "best", "White takes."],
+["Nc6", "best", "Develop first. You win the pawn back later with a good game."]
+]]
+],
+"caro-kann": [
+["Classical: main line with 7.Nf3", "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6", [
+["Nf3", "best", "White wants Ne5 to hit your bishop."],
+["Nd7", "best", "Guard e5 so the knight cannot jump in."],
+["h5", "best", "White takes space."],
+["Bh7", "best", "The bishop is safe here."],
+["Bd3", "best", "White trades your good bishop."],
+["Bxd3", "best", "Trade."],
+["Qxd3", "best", "White recaptures."],
+["e6", "best", "Open the way for your dark bishop."],
+["Bd2", "best", "White prepares to castle long."],
+["Ngf6", "best", "Develop. Your position has no weak points."],
+["O-O-O", "best", "White castles."],
+["Be7", "best", "Get ready to castle."]
+]],
+["Classical: 6.Bc4 and 6.N1e2", "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6", [
+["Bc4", "good", "White aims at f7."],
+["e6", "best", "Shut the diagonal."],
+["N1e2", "best", "White wants Nf4 to take your bishop."],
+["Nf6", "best", "Develop."],
+["Nf4", "best", "White attacks the g6 bishop."],
+["Bd6", "best", "Develop and hit the f4 knight. If White takes on g6, …hxg6 opens the h-file for you."]
+]],
+["Classical: 5.Nc5", "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5", [
+["Nc5", "good", "White attacks b7 and annoys you a little."],
+["b6", "best", "Kick the knight away."],
+["Nb3", "best", "White retreats."],
+["e6", "best", "Open the way for your bishop."],
+["Nf3", "best", "White develops."],
+["Nf6", "best", "Develop."],
+["g3", "best", "White prepares Bg2."],
+["Bd6", "best", "Take a good diagonal and prepare to castle. White has lost time."]
+]],
+["Tartakower: 4…Nf6", "e4 c6 d4 d5 Nc3 dxe4 Nxe4", [
+["Nf6", "best", "A solid second choice. You allow White to double your pawns to get easy development."],
+["Nxf6+", "best", "White takes."],
+["exf6", "best", "Take with the e-pawn. Your king will be very safe and your bishops are free."],
+["c3", "best", "White supports d4."],
+["Bd6", "best", "Put the bishop on its best square."],
+["Bd3", "best", "White develops."],
+["O-O", "best", "Castle."],
+["Qc2", "best", "White attacks h7."],
+["Re8+", "best", "Check and gain time."],
+["Ne2", "best", "White blocks."],
+["h5", "best", "A modern plan: the pawn runs to h4 and disturbs White’s kingside."]
+]],
+["Advance: 4.Nc3 Shirov Attack", "e4 c6 d4 d5 e5 Bf5", [
+["Nc3", "good", "The sharp line. White wants g4."],
+["e6", "best", "Support d5 and prepare …c5."],
+["g4", "best", "White chases your bishop."],
+["Bg6", "best", "Step back."],
+["Nge2", "best", "White wants Nf4 and h4."],
+["Ne7", "best", "The knight helps defend g6 and f5."],
+["Nf4", "best", "White attacks."],
+["c5", "best", "Hit the centre. An attack on the side is best met by a blow in the middle."]
+]],
+["Advance: 4.h4", "e4 c6 d4 d5 e5 Bf5", [
+["h4", "good", "White wants to trap your bishop with g4 and h5."],
+["h5", "best", "Stop it with the same pawn."],
+["c4", "best", "White opens the centre."],
+["e6", "best", "Support d5."],
+["Nc3", "best", "White develops."],
+["Ne7", "best", "Develop. The knight can go to f5 or c6."],
+["Nge2", "best", "White wants Ng3."],
+["Nd7", "best", "Develop calmly. You are solid."]
+]],
+["Advance: 4.Bd3", "e4 c6 d4 d5 e5 Bf5", [
+["Bd3", "good", "White trades the bishops."],
+["Bxd3", "best", "Good for you. Your light bishop is usually the bad one."],
+["Qxd3", "best", "White recaptures."],
+["e6", "best", "Now your pawns are perfect on the light squares."],
+["Nf3", "best", "White develops."],
+["Qa5+", "best", "A useful check. You want …Qa6 to trade queens."],
+["c3", "best", "White blocks."],
+["Qa6", "best", "Offer the trade. The endgame is very comfortable for you."]
+]],
+["Panov Attack", "e4 c6 d4 d5 exd5 cxd5", [
+["c4", "good", "The Panov Attack. White opens the centre."],
+["Nf6", "best", "Develop and hold d5."],
+["Nc3", "best", "White adds pressure."],
+["e6", "best", "Protect d5 firmly."],
+["Nf3", "best", "White develops."],
+["Bb4", "best", "Pin the knight and take pressure off d5."],
+["cxd5", "best", "White trades."],
+["Nxd5", "best", "Recapture with the knight. White has a lonely d4 pawn to attack."],
+["Bd2", "best", "White protects c3."],
+["Nc6", "best", "Develop and look at d4."]
+]],
+["Two Knights: 2.Nc3 and 3.Nf3", "e4 c6", [
+["Nc3", "good", "White develops the knight first."],
+["d5", "best", "Take the centre."],
+["Nf3", "best", "White develops both knights."],
+["Bg4", "best", "Pin the knight. This is the safest answer."],
+["h3", "best", "White asks the bishop."],
+["Bxf3", "best", "Trade. Your pawns will go on light squares anyway."],
+["Qxf3", "best", "White recaptures."],
+["e6", "best", "Solid centre."],
+["d4", "best", "White takes space."],
+["Nf6", "best", "Develop and attack e4."],
+["Bd3", "best", "White protects it."],
+["dxe4", "best", "Take and simplify."],
+["Nxe4", "best", "White recaptures."],
+["Nxe4", "best", "Trade again. You are solid with no weak points."]
+]],
+["Fantasy Variation: 3.f3", "e4 c6 d4 d5", [
+["f3", "good", "White holds the big centre with a pawn."],
+["e6", "best", "A calm answer. You keep everything protected."],
+["Nc3", "best", "White develops."],
+["Bb4", "best", "Pin the knight and press on e4."],
+["Bf4", "best", "White develops."],
+["Ne7", "best", "Develop without blocking your pawns."],
+["Qd3", "best", "White protects e4 again."],
+["b6", "best", "Prepare …Ba6 to trade your bad bishop."]
+]],
+["Exchange: 5…Nc6 with Bf4", "e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6", [
+["Bf4", "best", "White stops …Bf5 ideas from being easy and takes a good diagonal."],
+["Bg4", "best", "Develop outside your pawns."],
+["Qb3", "best", "White attacks b7 and d5."],
+["Qd7", "best", "Protect everything with the queen."],
+["Nd2", "best", "White develops."],
+["e6", "best", "Close the centre and open your dark bishop."],
+["Ngf3", "best", "White develops."],
+["Bxf3", "best", "Trade a piece that could be hit."],
+["Nxf3", "best", "White recaptures."],
+["Bd6", "best", "Trade White’s best bishop. You are equal, and …b5–b4 is your plan."]
+]],
+["Accelerated Panov: 2.c4", "e4 c6", [
+["c4", "good", "White prepares to take the centre with pawns."],
+["d5", "best", "Hit it at once."],
+["exd5", "best", "White takes."],
+["cxd5", "best", "Recapture."],
+["cxd5", "best", "White takes again."],
+["Nf6", "best", "Develop and win the pawn back with the knight."],
+["Nc3", "best", "White holds it for a moment."],
+["Nxd5", "best", "You have it back with a free position."]
+]]
+],
+"scandinavian": [
+["Main line: 5.Bc4 with Bd2", "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5", [
+["Bd2", "best", "White prepares a discovered attack on your queen."],
+["e6", "best", "Open your bishop and give the king room."],
+["Nd5", "best", "White jumps with an attack on the queen."],
+["Qd8", "best", "Step back. The queen is safe here."],
+["Nxf6+", "best", "White trades."],
+["Qxf6", "best", "Take with the queen and keep your pawns whole."],
+["Qe2", "best", "White wants to castle long."],
+["Nd7", "best", "Develop. You will castle queenside."]
+]],
+["Main line: 4.Nf3 and Bd2 without d4", "e4 d5 exd5 Qxd5 Nc3 Qa5", [
+["Nf3", "good", "White develops first."],
+["Nf6", "best", "Develop."],
+["Bc4", "best", "White aims at f7."],
+["c6", "best", "Make a safe square for the queen on c7."],
+["O-O", "best", "White castles."],
+["Bg4", "best", "Develop with a pin."],
+["h3", "best", "White asks the bishop."],
+["Bh5", "best", "Keep the pin."],
+["d3", "best", "White opens the bishop’s way."],
+["e6", "best", "Solid. Next …Nbd7 and …Be7."]
+]],
+["3…Qa5 4.b4 gambit", "e4 d5 exd5 Qxd5 Nc3 Qa5", [
+["b4", "gambit", "A gambit. White offers a pawn for quick play."],
+["Qxb4", "best", "Take it. It is a good pawn."],
+["Rb1", "best", "White attacks the queen."],
+["Qd6", "best", "Bring the queen back to a safe square."],
+["Nf3", "best", "White develops."],
+["Nf6", "best", "Develop."],
+["d4", "best", "White takes the centre."],
+["a6", "best", "Stop Nb5. You have an extra pawn and no weak points."]
+]],
+["3…Qa5 4.g3", "e4 d5 exd5 Qxd5 Nc3 Qa5", [
+["g3", "good", "White puts the bishop on g2."],
+["Nf6", "best", "Develop."],
+["Bg2", "best", "The bishop looks at b7."],
+["c6", "best", "Close the diagonal."],
+["Nf3", "best", "White develops."],
+["Bf5", "best", "Bring the bishop out before …e6."],
+["O-O", "best", "White castles."],
+["e6", "best", "Now your position is solid."]
+]],
+["3.Nf3", "e4 d5 exd5 Qxd5", [
+["Nf3", "good", "White develops without hitting the queen."],
+["Bg4", "best", "Develop with a pin."],
+["Be2", "best", "White breaks the pin."],
+["Nc6", "best", "Develop and prepare to castle long."],
+["d4", "best", "White takes the centre."],
+["O-O-O", "best", "Your rook now hits d4. You have active play."],
+["c4", "best", "White chases the queen."],
+["Qf5", "best", "The queen is active here."],
+["Be3", "best", "White protects d4."],
+["Bxf3", "best", "Take the defender of d4."],
+["Bxf3", "best", "White recaptures."],
+["Nxd4", "best", "You win a pawn. White gets some play, but you are active."]
+]],
+["3.d4", "e4 d5 exd5 Qxd5", [
+["d4", "good", "White takes the centre at once."],
+["Nc6", "best", "Attack the d4 pawn."],
+["Nf3", "best", "White protects it."],
+["Bg4", "best", "Pin the defender."],
+["Be2", "best", "White breaks the pin."],
+["O-O-O", "best", "Castle with pressure on d4."],
+["Be3", "best", "White protects it again."],
+["e5", "best", "Break the centre open while White’s king waits."],
+["dxe5", "best", "White takes."],
+["Qxd1+", "best", "Trade queens."],
+["Bxd1", "best", "White recaptures."],
+["Nxe5", "best", "You have the pawn back and very active pieces."]
+]],
+["Icelandic-style 2…Nf6 3.c4", "e4 d5 exd5 Nf6", [
+["c4", "good", "White tries to keep the extra pawn."],
+["c6", "best", "Offer a pawn for fast development."],
+["d4", "best", "The best answer. White gives it back."],
+["cxd5", "best", "Recapture. This is now a comfortable Panov Attack."],
+["Nc3", "best", "White presses on d5."],
+["e6", "best", "Hold the centre."],
+["Nf3", "best", "White develops."],
+["Bb4", "best", "Pin the knight. You are equal."]
+]],
+["2…Nf6 3.Bb5+", "e4 d5 exd5 Nf6", [
+["Bb5+", "good", "White checks first."],
+["Bd7", "best", "Block and offer a trade."],
+["Bc4", "best", "White protects d5."],
+["Bg4", "best", "Develop with an attack on the queen."],
+["f3", "best", "White blocks."],
+["Bf5", "best", "Step back. White’s f3 pawn is in the way of the knight."],
+["Nc3", "best", "White develops."],
+["Nbd7", "best", "You win d5 back soon, with good play."]
+]],
+["Refusing: 2.e5", "e4 d5", [
+["e5", "good", "White pushes past."],
+["Bf5", "best", "You get a good French: your bishop is already outside."],
+["d4", "best", "White supports e5."],
+["e6", "best", "A solid chain."],
+["Nf3", "best", "White develops."],
+["c5", "best", "Attack the base of the chain."],
+["Be2", "best", "White develops."],
+["Nc6", "best", "Develop with pressure on d4. You are fine."]
+]],
+["2.Nc3", "e4 d5", [
+["Nc3", "good", "White protects e4 with a knight."],
+["d4", "best", "Push and gain time on the knight."],
+["Nce2", "best", "White retreats."],
+["e5", "best", "Take the whole centre."],
+["Ng3", "best", "White moves the knight again."],
+["Be6", "best", "Develop and stop Bc4. You have more space."]
+]]
+],
+"pirc": [
+["Austrian Attack: 5…O-O 6.Bd3", "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O", [
+["Bd3", "best", "White protects e4 and looks at your king."],
+["Na6", "best", "A clever square. The knight supports …c5."],
+["O-O", "best", "White castles."],
+["c5", "best", "Hit the centre before White attacks."],
+["d5", "best", "White closes it."],
+["Bg4", "best", "Develop and pin the knight that White needs for the attack."]
+]],
+["Austrian Attack: 6.e5", "e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O", [
+["e5", "good", "White attacks at once."],
+["dxe5", "best", "Open the centre at once."],
+["fxe5", "best", "White recaptures."],
+["Nd5", "best", "A strong square in the middle."],
+["Bc4", "best", "White attacks the knight."],
+["Be6", "best", "Protect it and develop. White’s e5 pawn will be a target."]
+]],
+["150 Attack: Bh6", "e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 c6", [
+["Bh6", "best", "White trades your good bishop."],
+["Bxh6", "best", "Trade, and pull the queen away from the centre."],
+["Qxh6", "best", "White recaptures."],
+["Qa5", "best", "Pin the c3 knight and stop White from castling easily."],
+["Bd3", "best", "White develops."],
+["c5", "best", "Hit the centre while the queen is far away."]
+]],
+["150 Attack: Nf3 and quiet play", "e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 c6", [
+["Nf3", "good", "White develops first."],
+["b5", "best", "Take space on the queenside."],
+["Bd3", "best", "White protects e4."],
+["Nbd7", "best", "Develop and support …e5."],
+["O-O", "best", "White castles."],
+["O-O", "best", "Now it is safe to castle."],
+["Bh6", "best", "White wants to trade bishops."],
+["e5", "best", "Take your share of the centre at the right moment."]
+]],
+["Classical: h3 and Be3", "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7", [
+["h3", "good", "White stops …Bg4."],
+["O-O", "best", "Castle."],
+["Be3", "best", "White supports d4."],
+["a6", "best", "Prepare …b5."],
+["a4", "best", "White stops it."],
+["b6", "best", "Prepare …Bb7 to attack e4."],
+["Bd3", "best", "White protects e4."],
+["Bb7", "best", "Your bishops look at the centre from both sides."]
+]],
+["Classical: 6…Bg4", "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O", [
+["Bg4", "best", "Pin the knight that protects d4."],
+["Be3", "best", "White supports d4."],
+["Nc6", "best", "Press on d4 again."],
+["Qd2", "best", "White connects the pieces."],
+["e5", "best", "Strike in the centre."],
+["d5", "best", "White closes it."],
+["Ne7", "best", "The knight goes to the kingside, where you will play …f5."]
+]],
+["Fianchetto: 4.g3", "e4 d6 d4 Nf6 Nc3 g6", [
+["g3", "good", "White plays a quiet setup."],
+["Bg7", "best", "Develop your best piece."],
+["Bg2", "best", "White does the same."],
+["O-O", "best", "Castle."],
+["Nge2", "best", "White keeps the f-pawn free."],
+["e5", "best", "Take space in the centre."],
+["h3", "best", "White stops …Ng4."],
+["Nc6", "best", "Press on d4."]
+]],
+["Bg5 system", "e4 d6 d4 Nf6 Nc3 g6", [
+["Bg5", "good", "White develops the bishop and wants Qd2."],
+["Bg7", "best", "Develop."],
+["Qd2", "best", "White prepares Bh6 and castling long."],
+["h6", "best", "Ask the bishop now."],
+["Bh4", "best", "White keeps the pin."],
+["g5", "best", "Chase it."],
+["Bg3", "best", "White retreats."],
+["Nh5", "best", "Take the bishop next. You get the two bishops."]
+]],
+["3.f3", "e4 d6 d4 Nf6", [
+["f3", "good", "White protects e4 with a pawn and keeps c4 possible."],
+["e5", "best", "Hit the centre at once."],
+["dxe5", "best", "White trades."],
+["dxe5", "best", "Recapture."],
+["Qxd8+", "best", "White trades queens."],
+["Kxd8", "best", "No danger. The f3 pawn is in White’s own way, and the endgame is equal."]
+]],
+["3.Bd3", "e4 d6 d4 Nf6", [
+["Bd3", "good", "White protects e4 with the bishop."],
+["e5", "best", "Hit d4 at once. The bishop blocks the queen’s protection."],
+["c3", "best", "White supports d4."],
+["d5", "best", "A second hit. The centre opens and you are equal."],
+["dxe5", "best", "White takes."],
+["Nxe4", "best", "Take the pawn back with an active knight."]
+]]
+],
+"alekhine": [
+["Modern: 5.Be2 e6 main line", "e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6", [
+["O-O", "best", "White castles."],
+["Be7", "best", "Develop."],
+["c4", "best", "White chases the knight."],
+["Nb6", "best", "Step to b6, where it looks at c4."],
+["Nc3", "best", "White develops."],
+["O-O", "best", "Castle."],
+["Be3", "best", "White supports d4."],
+["Nc6", "best", "Press on d4 and e5."],
+["exd6", "best", "White trades."],
+["cxd6", "best", "Recapture. The c-file is yours, and …d5 comes next."]
+]],
+["Modern: 4…dxe5", "e4 Nf6 e5 Nd5 d4 d6 Nf3", [
+["dxe5", "best", "A modern choice. You take and then ask the knight."],
+["Nxe5", "best", "White recaptures."],
+["c6", "best", "Very solid. The knight on d5 is well protected."],
+["Be2", "best", "White develops."],
+["Bf5", "best", "Bring the bishop out before …e6."],
+["O-O", "best", "White castles."],
+["Nd7", "best", "Offer to trade the strong e5 knight."],
+["Nf3", "best", "White avoids the trade."],
+["e6", "best", "Finish the setup. You have no weak points."]
+]],
+["Four Pawns Attack", "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6", [
+["f4", "good", "White takes everything. The centre is big but it can be attacked."],
+["dxe5", "best", "Open it."],
+["fxe5", "best", "White recaptures."],
+["Nc6", "best", "Press on d4 and e5."],
+["Be3", "best", "White protects d4."],
+["Bf5", "best", "Develop outside the pawns."],
+["Nc3", "best", "White develops."],
+["e6", "best", "Open your dark bishop."],
+["Nf3", "best", "White develops."],
+["Be7", "best", "Get ready to castle and hit back with …f6."]
+]],
+["Exchange: 5…exd6", "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6", [
+["exd6", "best", "A simple recapture. The position is even and easy to play."],
+["Nc3", "best", "White develops."],
+["Be7", "best", "Develop."],
+["Nf3", "best", "White develops."],
+["O-O", "best", "Castle."],
+["Be2", "best", "White prepares to castle."],
+["Bg4", "best", "Develop with pressure on d4."],
+["O-O", "best", "White castles."],
+["Nc6", "best", "Press on d4. You are comfortable."]
+]],
+["Exchange: main line", "e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 cxd6", [
+["Nc3", "best", "White develops."],
+["g6", "best", "The bishop belongs on g7, where it hits d4."],
+["Be3", "best", "White supports d4."],
+["Bg7", "best", "Develop."],
+["Rc1", "best", "A tricky move. White prepares b3 and stops your knight ideas."],
+["O-O", "best", "Castle."],
+["b3", "best", "White supports c4."],
+["e5", "best", "Hit the centre."],
+["dxe5", "best", "White takes."],
+["dxe5", "best", "Recapture."],
+["Qxd8", "best", "White trades queens."],
+["Rxd8", "best", "You have an active rook and an equal endgame."]
+]],
+["Chase: 3.c4 Nb6 4.c5", "e4 Nf6 e5 Nd5", [
+["c4", "good", "White chases the knight."],
+["Nb6", "best", "Step away."],
+["c5", "good", "White chases again and gives up the d5 square."],
+["Nd5", "best", "Back to the centre. White has lost control of d5."],
+["Bc4", "best", "White attacks the knight."],
+["e6", "best", "Protect it and hit c5."],
+["Nc3", "best", "White attacks d5 again."],
+["Nxc3", "best", "Trade."],
+["dxc3", "best", "White recaptures."],
+["Nc6", "best", "Develop and attack e5. White’s pawns are weak."]
+]],
+["3.Nc3", "e4 Nf6 e5 Nd5", [
+["Nc3", "good", "White offers a trade."],
+["Nxc3", "best", "Take."],
+["dxc3", "best", "White takes towards development."],
+["d6", "best", "Hit the e5 pawn."],
+["Nf3", "best", "White protects it."],
+["Nc6", "best", "Press on e5 again."],
+["Bb5", "best", "White pins."],
+["Bd7", "best", "Break the pin. You are equal."]
+]],
+["2.Nc3", "e4 Nf6", [
+["Nc3", "good", "White protects e4."],
+["d5", "best", "Hit the centre at once."],
+["exd5", "best", "White takes."],
+["Nxd5", "best", "Recapture."],
+["Bc4", "best", "White attacks the knight."],
+["Nb6", "best", "Step back and hit the bishop."],
+["Bb3", "best", "White retreats."],
+["Nc6", "best", "Develop. Next …Bf5 or …Na5 to trade the bishop."],
+["Nf3", "best", "White develops."],
+["Bf5", "best", "A free, easy game for you."]
+]]
+],
+"nimzowitsch": [
+["3.e5: main line with …f6", "e4 Nc6 d4 d5 e5 Bf5 Nf3 e6", [
+["Be2", "best", "White develops."],
+["Nge7", "best", "The knight supports f5 and c6."],
+["O-O", "best", "White castles."],
+["f6", "best", "Hit White’s centre before it grows."],
+["exf6", "best", "White takes."],
+["gxf6", "best", "Recapture and keep control of e5."],
+["c3", "best", "White supports d4."],
+["Qd7", "best", "Prepare to castle long."]
+]],
+["2.d4 d5 3.Nc3", "e4 Nc6 d4 d5", [
+["Nc3", "good", "White protects e4."],
+["dxe4", "best", "Take the pawn."],
+["d5", "best", "White chases your knight."],
+["Ne5", "best", "Jump to the centre."],
+["Qd4", "best", "White attacks the knight and e4."],
+["Ng6", "best", "Step to safety."],
+["Qxe4", "best", "White wins the pawn back."],
+["Nf6", "best", "Hit the queen and develop fast."],
+["Qa4+", "best", "White checks."],
+["Bd7", "best", "Block with a developing move. You are active."]
+]],
+["2.d4 d5 3.exd5", "e4 Nc6 d4 d5", [
+["exd5", "good", "White takes."],
+["Qxd5", "best", "Recapture and attack d4."],
+["Nf3", "best", "White protects it."],
+["Bg4", "best", "Pin the defender."],
+["Be2", "best", "White breaks the pin."],
+["O-O-O", "best", "Castle with pressure on d4."],
+["Nc3", "best", "White hits the queen."],
+["Qa5", "best", "A safe and active square."],
+["Be3", "best", "White protects d4."],
+["Nf6", "best", "Finish development. You have active pieces."]
+]],
+["2.Nf3 d6 with Nc3", "e4 Nc6 Nf3 d6 d4 Nf6", [
+["Nc3", "best", "White protects e4."],
+["Bg4", "best", "Pin the knight and press on d4."],
+["Be3", "best", "White supports d4."],
+["e6", "best", "Solid. Your bishop will go to e7."],
+["h3", "best", "White asks the bishop."],
+["Bxf3", "best", "Trade. Now White’s d4 pawn has lost its defender."],
+["Qxf3", "best", "White recaptures."],
+["d5", "best", "Hit the centre."],
+["e5", "best", "White pushes."],
+["Nd7", "best", "Step back. You will play …Nb6 and …Be7 with a solid game."]
+]],
+["2.Nf3 d6 with d5", "e4 Nc6 Nf3 d6 d4 Nf6 Nc3 Bg4", [
+["Be2", "good", "White develops and breaks the pin."],
+["e5", "best", "Take your share of the centre at once."],
+["d5", "best", "White closes it."],
+["Bxf3", "best", "Trade before you move the knight."],
+["Bxf3", "best", "White recaptures."],
+["Nd4", "best", "Jump into the centre. The knight stands well and hits the f3 bishop."]
+]],
+["2.Nc3", "e4 Nc6", [
+["Nc3", "good", "White develops quietly."],
+["e5", "best", "Take your share of the centre."],
+["Bc4", "best", "White looks at f7."],
+["Nf6", "best", "Develop."],
+["d3", "best", "White protects e4."],
+["Bb4", "best", "Pin the knight and prepare …d5."],
+["Ne2", "best", "White supports it."],
+["d5", "best", "Hit the centre."],
+["exd5", "best", "White takes."],
+["Nxd5", "best", "Recapture. You have an easy, open game."]
+]],
+["2.Bb5", "e4 Nc6", [
+["Bb5", "good", "White attacks the knight early."],
+["Nf6", "best", "Hit e4 at once."],
+["Nc3", "best", "White protects."],
+["Nd4", "best", "Attack the bishop."],
+["Bc4", "best", "White saves it."],
+["e6", "best", "Solid, and …d5 is coming."],
+["d3", "best", "White protects e4."],
+["d5", "best", "Take the centre with time."]
+]]
+],
+"philidor": [
+["Lion: main line with O-O and Re1", "e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7", [
+["O-O", "best", "White castles."],
+["O-O", "best", "You castle too."],
+["Re1", "best", "White supports e4."],
+["c6", "best", "Make room for the queen and prepare …b5."],
+["a4", "best", "White stops …b5."],
+["b6", "best", "Prepare …Bb7 to press on e4."],
+["b3", "best", "White does the same."],
+["a6", "best", "You still want …b5 later. Your position is hard to break."]
+]],
+["Lion: the 7.Bxf7+ sacrifice", "e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7", [
+["dxe5", "good", "White opens the centre and hopes for a trick on f7."],
+["dxe5", "best", "Recapture with the pawn."],
+["Bxf7+", "dubious", "White gives a bishop for an attack."],
+["Kxf7", "best", "Take it."],
+["Ng5+", "best", "White checks."],
+["Kg8", "best", "Go back. You are safe with exact moves."],
+["Ne6", "best", "White attacks the queen."],
+["Qe8", "best", "The queen protects what she needs to."],
+["Nxc7", "best", "White hits the queen and rook."],
+["Qg6", "best", "Attack g2. You have more pieces and White’s attack is over."]
+]],
+["Lion: 4.dxe5", "e4 e5 Nf3 d6 d4 Nf6", [
+["dxe5", "good", "White trades at once."],
+["Nxe4", "best", "Jump into the centre."],
+["Qd5", "best", "White attacks the knight."],
+["Nc5", "best", "Step back to a good square."],
+["Bg5", "best", "White hits the queen."],
+["Qd7", "best", "Step away. From here you castle quickly."],
+["exd6", "best", "White takes."],
+["Bxd6", "best", "Recapture with development."],
+["Nc3", "best", "White develops."],
+["O-O", "best", "Castle. You have open lines and no weak pawns."]
+]],
+["Exchange line: 5…Be7 main line", "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7", [
+["Be2", "best", "White develops."],
+["O-O", "best", "Castle."],
+["O-O", "best", "White castles."],
+["Re8", "best", "Press on e4."],
+["f4", "best", "White takes space."],
+["Bf8", "best", "The rook now looks at e4, and your king is safe."],
+["Bf3", "best", "White protects e4."],
+["c5", "best", "Chase the knight and gain space."]
+]],
+["Exchange line: 6.Bf4 and long castling", "e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7", [
+["Bf4", "good", "White prepares Qd2 and O-O-O."],
+["O-O", "best", "Castle first."],
+["Qd2", "best", "White connects."],
+["d5", "best", "Hit the centre before White castles."],
+["exd5", "best", "White takes."],
+["Nxd5", "best", "Recapture."],
+["Nxd5", "best", "White trades."],
+["Qxd5", "best", "The queen is strong in the centre. You are equal."]
+]],
+["4.Qxd4", "e4 e5 Nf3 d6 d4 exd4", [
+["Qxd4", "good", "White puts the queen in the centre."],
+["Nc6", "best", "Develop with an attack on the queen."],
+["Bb5", "best", "White pins."],
+["Bd7", "best", "Break the pin."],
+["Bxc6", "best", "White trades."],
+["Bxc6", "best", "You have the two bishops."],
+["Nc3", "best", "White develops."],
+["Nf6", "best", "Develop and hit e4."],
+["Bg5", "best", "White pins."],
+["Be7", "best", "Break it. Next you castle."],
+["O-O-O", "best", "White castles long."],
+["O-O", "best", "You are safe and solid."]
+]],
+["3.Bc4", "e4 e5 Nf3 d6", [
+["Bc4", "good", "White aims at f7."],
+["Be7", "best", "Stop Ng5 ideas first."],
+["d4", "best", "White takes the centre."],
+["exd4", "best", "Trade."],
+["Nxd4", "best", "White recaptures."],
+["Nf6", "best", "Hit e4."],
+["Nc3", "best", "White protects."],
+["O-O", "best", "Castle."],
+["O-O", "best", "White castles."],
+["Nxe4", "best", "A useful trick. You give a knight for a moment."],
+["Nxe4", "best", "White takes."],
+["d5", "best", "The fork wins the piece back with an equal game."]
+]]
+],
+"two-knights": [
+["Polerio main line: 8.Be2 h6 9.Nf3", "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6", [
+["Nf3", "best", "White retreats."],
+["e4", "best", "Chase the knight again."],
+["Ne5", "best", "White goes to the centre."],
+["Bd6", "best", "Develop with an attack on it."],
+["d4", "best", "White protects the knight."],
+["exd3", "best", "Take en passant and open lines."],
+["Nxd3", "best", "White recaptures."],
+["Qc7", "best", "Look at h2. You have fast development for the pawn."]
+]],
+["8.Bd3", "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6", [
+["Bd3", "good", "A modern move. White looks at f5 and e4."],
+["Nd5", "best", "The knight goes to f4, where it hits the bishop."],
+["Nf3", "best", "White retreats."],
+["Bd6", "best", "Protect e5 and develop."],
+["O-O", "best", "White castles."],
+["Nf4", "best", "A strong square. You have good play for the pawn."]
+]],
+["8.Qf3", "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6", [
+["Qf3", "good", "White pins the c6 pawn."],
+["Rb8", "best", "Attack the bishop. The rook gets an open file."],
+["Bxc6+", "best", "White takes a second pawn."],
+["Nxc6", "best", "Trade."],
+["Qxc6+", "best", "White recaptures."],
+["Nd7", "best", "Block and prepare …Be7 or …Rb6. White’s king is slow and your pieces come out fast."]
+]],
+["6.d3", "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5", [
+["d3", "good", "White protects the bishop."],
+["h6", "best", "Chase the knight."],
+["Nf3", "best", "White retreats."],
+["e4", "best", "Gain more time."],
+["Qe2", "best", "White pins the pawn."],
+["Nxc4", "best", "Take the bishop."],
+["dxc4", "best", "White recaptures."],
+["Bc5", "best", "Develop. You have the two bishops and the initiative for a pawn."]
+]],
+["4.d4: main line", "e4 e5 Nf3 Nc6 Bc4 Nf6", [
+["d4", "good", "White opens the centre."],
+["exd4", "best", "Take."],
+["O-O", "best", "White castles and gives up e4."],
+["Nxe4", "best", "Take that too."],
+["Re1", "best", "White pins the knight."],
+["d5", "best", "Protect it and hit the bishop."],
+["Bxd5", "best", "White uses the pin."],
+["Qxd5", "best", "Take."],
+["Nc3", "best", "White forks two pieces, but both your queen and knight have an answer."],
+["Qa5", "best", "Step away and keep an eye on c3."],
+["Nxe4", "best", "White wins the piece back."],
+["Be6", "best", "Block the e-file. You will castle long with an equal game."]
+]],
+["4.d4: 5.e5", "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4", [
+["e5", "good", "White attacks your knight."],
+["d5", "best", "Counter-attack the bishop. This is the move to remember."],
+["Bb5", "best", "White saves the bishop and pins."],
+["Ne4", "best", "Your knight goes to a great square."],
+["Nxd4", "best", "White takes back."],
+["Bc5", "best", "Attack d4 and f2."],
+["Be3", "best", "White protects."],
+["O-O", "best", "Give a pawn if White wants it. Your pieces are very active."]
+]],
+["4.d4: 5.Ng5", "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4", [
+["Ng5", "good", "White goes for f7."],
+["d5", "best", "Block the bishop."],
+["exd5", "best", "White takes."],
+["Qe7+", "best", "A strong check that spoils White’s plan."],
+["Kf1", "best", "White cannot block well."],
+["Ne5", "best", "Attack the bishop. White’s king is badly placed."]
+]],
+["4.Nc3 fork trick", "e4 e5 Nf3 Nc6 Bc4 Nf6", [
+["Nc3", "good", "White protects e4."],
+["Nxe4", "best", "The fork trick. You give a knight for a moment."],
+["Nxe4", "best", "White takes it."],
+["d5", "best", "Fork the bishop and the knight."],
+["Bd3", "best", "White saves what is possible."],
+["dxe4", "best", "Win the piece back."],
+["Bxe4", "best", "White recaptures."],
+["Bd6", "best", "Develop and protect e5. You have an easy game."],
+["d4", "best", "White opens the centre."],
+["exd4", "best", "Take. You are at least equal."]
+]],
+["Quiet 4.d3 with c3", "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5", [
+["c3", "best", "White prepares d4."],
+["d6", "best", "Hold e5."],
+["O-O", "best", "White castles."],
+["O-O", "best", "You castle."],
+["Re1", "best", "White supports e4."],
+["a6", "best", "Give your bishop a safe place on a7."],
+["Bb3", "best", "White does the same."],
+["Ba7", "best", "Your bishop stays on the strong diagonal."],
+["h3", "best", "White stops …Bg4."],
+["h6", "best", "You stop Bg5. The game is even."]
+]]
+],
+"sicilian-dragon": [
+["Yugoslav: 9.Bc4 main line with …Rc8", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7", [
+["O-O-O", "best", "White castles long and prepares the h-pawn."],
+["Rc8", "best", "Your rook takes the c-file, right in front of White’s king."],
+["Bb3", "best", "White hides the bishop."],
+["Ne5", "best", "The knight wants c4."],
+["h4", "best", "White attacks."],
+["h5", "best", "Stop the h-pawn. This is the safest way today."],
+["Bg5", "best", "White pins the knight."],
+["Rc5", "best", "A famous defending move. The rook looks along the fifth rank and at c3."]
+]],
+["Yugoslav: 9.O-O-O", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6", [
+["O-O-O", "good", "White castles first and allows …d5."],
+["d5", "best", "Break at once! This is why White usually plays Bc4."],
+["exd5", "best", "White takes."],
+["Nxd5", "best", "Recapture."],
+["Nxc6", "best", "White takes the knight."],
+["bxc6", "best", "Now you have the open b-file against White’s king."],
+["Bd4", "best", "White trades your strong bishop."],
+["Bxd4", "best", "Trade."],
+["Qxd4", "best", "White recaptures."],
+["Qb6", "best", "Offer queens. The endgame is good for you."]
+]],
+["Yugoslav: 9.g4", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6", [
+["g4", "good", "White starts the storm early."],
+["Be6", "best", "Offer a trade and look at c4."],
+["Nxe6", "best", "White takes."],
+["fxe6", "best", "The f-file opens for your rook."],
+["O-O-O", "best", "White castles."],
+["Ne5", "best", "Hit f3 and jump toward c4."],
+["Be2", "best", "White protects."],
+["Rc8", "best", "Take the c-file, right in front of White’s king. You have active play."]
+]],
+["Classical: 8.O-O Nc6 9.Nb3", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Be3 Nc6", [
+["Nb3", "best", "White avoids …d5 tricks."],
+["Be6", "best", "Develop and look at c4."],
+["f4", "best", "White wants f5."],
+["Na5", "best", "Trade the b3 knight or jump to c4."],
+["f5", "best", "White attacks the bishop."],
+["Bc4", "best", "Trade the bishops and keep the c-file."],
+["Nxa5", "best", "White takes."],
+["Bxe2", "best", "Take in the middle."],
+["Qxe2", "best", "White recaptures."],
+["Qxa5", "best", "All square. You are active on the queenside."]
+]],
+["Levenfish: 6.f4", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6", [
+["f4", "good", "White wants a quick e5."],
+["Nc6", "best", "The safest answer. It stops e5 tricks."],
+["Nxc6", "best", "White trades."],
+["bxc6", "best", "Your centre is stronger now."],
+["e5", "best", "White pushes."],
+["Nd7", "best", "Step back and attack e5."],
+["exd6", "best", "White takes."],
+["exd6", "best", "Recapture."],
+["Be3", "best", "White develops."],
+["Nf6", "best", "Head for d5 or g4. You are fine."]
+]],
+["Fianchetto: 6.g3", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6", [
+["g3", "good", "White plays the quiet system."],
+["Nc6", "best", "Develop and hit d4."],
+["Nde2", "best", "White keeps pieces on."],
+["Bg7", "best", "Develop your best piece."],
+["Bg2", "best", "White does the same."],
+["O-O", "best", "Castle."],
+["O-O", "best", "White castles."],
+["Rb8", "best", "Prepare …b5–b4 on the queenside."],
+["a4", "best", "White slows it down."],
+["a6", "best", "Keep going. …b5 is coming."]
+]],
+["6.Bg5", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6", [
+["Bg5", "good", "White wants to take on f6."],
+["Bg7", "best", "Develop. Now the capture is not a problem."],
+["Qd2", "best", "White prepares to castle long."],
+["Nc6", "best", "Hit d4."],
+["O-O-O", "best", "White castles."],
+["Nxd4", "best", "Trade before you castle."],
+["Qxd4", "best", "White recaptures."],
+["O-O", "best", "Castle. Your bishop now looks at White’s queen, so the f6 knight will move with a gain of time."]
+]],
+["6.Bc4", "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6", [
+["Bc4", "good", "White aims at f7."],
+["Bg7", "best", "Develop."],
+["h3", "best", "White stops …Ng4."],
+["O-O", "best", "Castle."],
+["Be3", "best", "White develops."],
+["Nc6", "best", "Hit d4."],
+["O-O", "best", "White castles short this time."],
+["Bd7", "best", "Develop. Your plan is …Rc8 and …Na5."],
+["Bb3", "best", "White retreats."],
+["Nxd4", "best", "Trade."],
+["Bxd4", "best", "White recaptures."],
+["b5", "best", "Take space with …b4 next. A good Dragon for you."]
+]]
+],
+"nimzo-indian": [
+["Rubinstein: main line with …c5", "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5", [
+["Nf3", "best", "White develops."],
+["c5", "best", "Hit d4. All your pieces now work on the centre."],
+["O-O", "best", "White castles."],
+["Nc6", "best", "Develop with more pressure on d4."],
+["a3", "best", "White asks the bishop."],
+["Bxc3", "best", "Take and give White doubled pawns."],
+["bxc3", "best", "White recaptures."],
+["dxc4", "best", "Take the pawn with a gain of time."],
+["Bxc4", "best", "White recaptures."],
+["Qc7", "best", "Prepare …e5. This is the classic plan."]
+]],
+["Rubinstein: 5.Ne2", "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O", [
+["Ne2", "good", "White avoids doubled pawns."],
+["d5", "best", "Take the centre."],
+["a3", "best", "White asks the bishop."],
+["Be7", "best", "Step back. White’s knight on e2 blocks the f1 bishop."],
+["cxd5", "best", "White trades."],
+["Nxd5", "best", "Recapture with a piece and trade more."],
+["Bd2", "best", "White develops."],
+["Nd7", "best", "Develop. Next comes …b6 or …c5."]
+]],
+["Rubinstein: 5.Nf3", "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O", [
+["Nf3", "good", "White develops the knight first."],
+["b6", "best", "Prepare …Bb7 to control e4."],
+["Bd3", "best", "White does the same from the other side."],
+["Bb7", "best", "Your bishop fights for e4."],
+["O-O", "best", "White castles."],
+["d5", "best", "Take the centre. You have a healthy position."],
+["cxd5", "best", "White trades."],
+["exd5", "best", "Recapture and keep e4 under control."]
+]],
+["Classical: 5.e4", "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O", [
+["e4", "good", "White takes the whole centre."],
+["d5", "best", "Hit it at once."],
+["e5", "best", "White pushes."],
+["Ne4", "best", "Jump into the centre."],
+["Bd3", "best", "White attacks the knight."],
+["c5", "best", "Break the centre from the other side. White’s king is not safe yet."],
+["Nf3", "best", "White develops."],
+["cxd4", "best", "Open the game."],
+["Nxd4", "best", "White recaptures."],
+["Nd7", "best", "Attack e5. Your pieces come out fast."]
+]],
+["Classical: 5.a3 main line", "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 b6", [
+["Bg5", "best", "White pins the knight."],
+["Bb7", "best", "Develop and control e4."],
+["e3", "best", "White opens the f1 bishop."],
+["d6", "best", "Prepare …Nbd7 and …c5."],
+["f3", "best", "White fights for e4."],
+["Nbd7", "best", "Protect the f6 knight."],
+["Bd3", "best", "White develops."],
+["c5", "best", "Hit the centre. You are ahead in development against the bishop pair."]
+]],
+["Kasparov Variation: 4.Nf3", "d4 Nf6 c4 e6 Nc3 Bb4", [
+["Nf3", "good", "White develops."],
+["c5", "best", "Hit d4 at once."],
+["g3", "best", "White prepares Bg2."],
+["cxd4", "best", "Open the centre."],
+["Nxd4", "best", "White recaptures."],
+["O-O", "best", "Castle."],
+["Bg2", "best", "White develops."],
+["d5", "best", "Take your share of the centre."],
+["cxd5", "best", "White trades."],
+["Nxd5", "best", "Recapture with an attack on c3."]
+]],
+["Leningrad: 4.Bg5", "d4 Nf6 c4 e6 Nc3 Bb4", [
+["Bg5", "good", "White pins the knight."],
+["h6", "best", "Ask the bishop at once."],
+["Bh4", "best", "White keeps the pin."],
+["c5", "best", "Hit the centre."],
+["d5", "best", "White gains space."],
+["d6", "best", "Hold e5 and open your bishop."],
+["e3", "best", "White develops."],
+["Bxc3+", "best", "Give White doubled pawns."],
+["bxc3", "best", "White recaptures."],
+["e5", "best", "Close the centre. Knights are strong in such positions, and you have two."]
+]],
+["Sämisch: 4.a3", "d4 Nf6 c4 e6 Nc3 Bb4", [
+["a3", "good", "White asks the bishop at once."],
+["Bxc3+", "best", "Take. White’s c-pawns are now weak for the whole game."],
+["bxc3", "best", "White recaptures."],
+["c5", "best", "Fix the weak pawns in place."],
+["e3", "best", "White develops."],
+["Nc6", "best", "Develop."],
+["Bd3", "best", "White develops."],
+["O-O", "best", "Castle."],
+["Ne2", "best", "White supports e4."],
+["b6", "best", "Now …Ba6 and …Na5 will attack c4."]
+]],
+["4.f3", "d4 Nf6 c4 e6 Nc3 Bb4", [
+["f3", "good", "White wants e4."],
+["d5", "best", "Stop it."],
+["a3", "best", "White asks the bishop."],
+["Bxc3+", "best", "Take."],
+["bxc3", "best", "White recaptures."],
+["c5", "best", "Hit the centre."],
+["cxd5", "best", "White trades."],
+["Nxd5", "best", "Attack c3."],
+["dxc5", "best", "White takes a pawn."],
+["Qa5", "best", "Win it back with an attack on c3."]
+]],
+["4.Qb3", "d4 Nf6 c4 e6 Nc3 Bb4", [
+["Qb3", "good", "White attacks the bishop."],
+["c5", "best", "Protect it by hitting the centre."],
+["dxc5", "best", "White takes."],
+["Nc6", "best", "Develop first."],
+["Nf3", "best", "White develops."],
+["Ne4", "best", "Jump in and press on c3 and c5."],
+["Bd2", "best", "White breaks the pin."],
+["Nxc5", "best", "Take the pawn back with an attack on the queen."]
+]]
+],
+"slav": [
+["Main line: 5…Bf5 6.e3", "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5", [
+["e3", "best", "White wins the pawn back."],
+["e6", "best", "Open your dark bishop."],
+["Bxc4", "best", "White recaptures."],
+["Bb4", "best", "Pin the knight and use the hole on b4."],
+["O-O", "best", "White castles."],
+["O-O", "best", "You castle."],
+["Qe2", "best", "White prepares e4."],
+["Nbd7", "best", "Develop. You are ready for …e5 or …c5."]
+]],
+["Main line: 5…Bf5 6.Ne5", "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5", [
+["Ne5", "good", "White wins the pawn back with the knight and wants f3 and e4."],
+["Nbd7", "best", "Trade the strong knight."],
+["Nxc4", "best", "White takes."],
+["Qc7", "best", "Prepare …e5."],
+["g3", "best", "White wants Bf4."],
+["e5", "best", "Hit the centre before White is ready."],
+["dxe5", "best", "White takes."],
+["Nxe5", "best", "Recapture."],
+["Bf4", "best", "White pins your knight."],
+["Nfd7", "best", "Protect it. You have active pieces."]
+]],
+["Geller Gambit: 5.e4", "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4", [
+["e4", "gambit", "White takes the centre and gives up the pawn."],
+["b5", "best", "Keep the pawn."],
+["e5", "best", "White pushes."],
+["Nd5", "best", "A strong square."],
+["a4", "best", "White attacks your chain."],
+["e6", "best", "Protect d5 and b5 calmly."],
+["axb5", "best", "White takes."],
+["Nxc3", "best", "Trade first."],
+["bxc3", "best", "White recaptures."],
+["cxb5", "best", "Your pawns are connected and you are a pawn up."]
+]],
+["5.e3 b5", "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4", [
+["e3", "good", "White wants the pawn back slowly."],
+["b5", "best", "Keep it for a while and gain space."],
+["a4", "best", "White attacks b5."],
+["b4", "best", "Chase the knight."],
+["Nb1", "best", "White retreats."],
+["Ba6", "best", "Hold the pawn and trade the f1 bishop."],
+["Be2", "best", "White develops."],
+["e6", "best", "Finish development with …Be7 and …O-O."]
+]],
+["Quiet 4.e3: 5.Nc3", "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5", [
+["Nc3", "best", "White develops."],
+["e6", "best", "Solid. Your bishop is already outside."],
+["Nh4", "best", "White hunts your bishop."],
+["Bg6", "best", "Let White take it. You get the open h-file."],
+["Nxg6", "best", "White takes."],
+["hxg6", "best", "Recapture towards the centre."],
+["Bd3", "best", "White develops."],
+["Nbd7", "best", "Develop. You are very solid."]
+]],
+["Quiet 4.e3: 5.Bd3", "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5", [
+["Bd3", "best", "White trades the bishops."],
+["Bxd3", "best", "Trade."],
+["Qxd3", "best", "White recaptures."],
+["e6", "best", "Your pawns are on the right squares now."],
+["O-O", "best", "White castles."],
+["Nbd7", "best", "Develop."],
+["Nc3", "best", "White develops."],
+["Be7", "best", "Get ready to castle. The game is even."]
+]],
+["Quiet 4.e3: 5.cxd5 and Qb3", "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5", [
+["cxd5", "good", "White opens the c-file to attack b7."],
+["cxd5", "best", "Recapture."],
+["Qb3", "best", "White attacks b7."],
+["Qc7", "best", "Protect it with a useful move."],
+["Nc3", "best", "White develops."],
+["e6", "best", "Solid."],
+["Bd2", "best", "White prepares Rc1."],
+["Nc6", "best", "Develop. White has no real attack."]
+]],
+["4.Qc2", "d4 d5 c4 c6 Nf3 Nf6", [
+["Qc2", "good", "White protects c4 with the queen."],
+["dxc4", "best", "Take, so the queen must come back."],
+["Qxc4", "best", "White recaptures."],
+["Bf5", "best", "Develop outside the pawns."],
+["g3", "best", "White prepares Bg2."],
+["e6", "best", "Solid."],
+["Bg2", "best", "White develops."],
+["Nbd7", "best", "Develop. You have no weak points."]
+]],
+["3.Nc3 with 4.e3 a6", "d4 d5 c4 c6", [
+["Nc3", "good", "White develops this knight first."],
+["Nf6", "best", "Develop."],
+["e3", "best", "White protects c4."],
+["a6", "best", "A useful waiting move. It prepares …b5."],
+["Nf3", "best", "White develops."],
+["b5", "best", "Take space on the queenside."],
+["b3", "best", "White supports c4."],
+["Bg4", "best", "Pin the knight. Your bishop is outside the pawns."]
+]],
+["Exchange: 6.Nf3 main line", "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6", [
+["e3", "best", "White develops."],
+["Bf5", "best", "Do the same."],
+["Nf3", "best", "White develops."],
+["e6", "best", "Solid."],
+["Bb5", "best", "White pins."],
+["Nd7", "best", "Break the pressure."],
+["O-O", "best", "White castles."],
+["Be7", "best", "Get ready to castle. The position is equal."]
+]]
+],
+"qgd-black": [
+["Orthodox: Tartakower with …b6", "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6", [
+["Bh4", "best", "White keeps the pin."],
+["b6", "best", "The Tartakower. Your light bishop goes to b7."],
+["cxd5", "best", "White trades."],
+["Nxd5", "best", "Recapture with the knight and trade pieces."],
+["Bxe7", "best", "White trades."],
+["Qxe7", "best", "Recapture."],
+["Nxd5", "best", "White trades again."],
+["exd5", "best", "Now your bishop has an open diagonal on c8–h3."],
+["Rc1", "best", "White takes the c-file."],
+["Be6", "best", "Protect d5. Next comes …c5."]
+]],
+["Orthodox: 7.Bxf6", "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6", [
+["Bxf6", "good", "White gives up the bishop pair."],
+["Bxf6", "best", "Recapture. The bishop is strong here."],
+["Rc1", "best", "White prepares pressure on the c-file."],
+["c6", "best", "Protect d5."],
+["Bd3", "best", "White develops."],
+["Nd7", "best", "Develop."],
+["O-O", "best", "White castles."],
+["dxc4", "best", "Take at the right moment."],
+["Bxc4", "best", "White recaptures."],
+["e5", "best", "Free your game. This is the plan."]
+]],
+["5.Bf4", "d4 d5 c4 e6 Nc3 Nf6", [
+["Nf3", "good", "White develops first."],
+["Be7", "best", "Develop."],
+["Bf4", "best", "White puts the bishop outside the pawns."],
+["O-O", "best", "Castle."],
+["e3", "best", "White develops."],
+["c5", "best", "Hit the centre at once."],
+["dxc5", "best", "White takes."],
+["Bxc5", "best", "Recapture with development."],
+["Qc2", "best", "White prepares Rd1."],
+["Nc6", "best", "Develop."],
+["a3", "best", "White stops …Nb4."],
+["Qa5", "best", "An active square. You press on c3."]
+]],
+["Exchange: main line", "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6", [
+["e3", "best", "White develops."],
+["Be7", "best", "Break the pin."],
+["Bd3", "best", "White develops."],
+["O-O", "best", "Castle."],
+["Qc2", "best", "White looks at h7."],
+["Nbd7", "best", "Develop and protect f6."],
+["Nf3", "best", "White develops."],
+["Re8", "best", "Take the e-file. The knight can go to f8 to guard h7."],
+["O-O", "best", "White castles."],
+["Nf8", "best", "Now your king is very safe. Next …Ne4 or …g6 and …Ne6."]
+]],
+["Exchange: 5.Nf3 with Bf5", "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5", [
+["Nf3", "good", "White develops."],
+["c6", "best", "Protect d5."],
+["Bg5", "best", "White pins."],
+["Be7", "best", "Break it."],
+["Qc2", "best", "White stops …Bf5."],
+["g6", "best", "Prepare …Bf5 anyway."],
+["e3", "best", "White develops."],
+["Bf5", "best", "Offer to trade White’s best bishop. You are equal."]
+]],
+["Catalan: 3.Nf3 and 4.g3", "d4 d5 c4 e6", [
+["Nf3", "good", "White keeps the knight flexible."],
+["Nf6", "best", "Develop."],
+["g3", "best", "The Catalan. White’s bishop will press on d5."],
+["Be7", "best", "Develop."],
+["Bg2", "best", "White finishes the fianchetto."],
+["O-O", "best", "Castle."],
+["O-O", "best", "White castles."],
+["dxc4", "best", "Take the pawn and make White work for it."],
+["Qc2", "best", "White wants it back."],
+["a6", "best", "Prepare …b5."],
+["Qxc4", "best", "White takes."],
+["b5", "best", "Gain time on the queen."],
+["Qc2", "best", "White retreats."],
+["Bb7", "best", "Your bishop fights the Catalan bishop. You are fine."]
+]],
+["Lasker Defence", "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7", [
+["Bg5", "good", "White pins."],
+["h6", "best", "Ask the bishop."],
+["Bh4", "best", "White keeps it."],
+["O-O", "best", "Castle."],
+["e3", "best", "White develops."],
+["Ne4", "best", "Lasker’s idea. Trade pieces to free your game."],
+["Bxe7", "best", "White trades."],
+["Qxe7", "best", "Recapture."],
+["Rc1", "best", "White protects c3."],
+["c6", "best", "Hold d5."],
+["Bd3", "best", "White attacks the knight."],
+["Nxc3", "best", "Trade again."],
+["Rxc3", "best", "White recaptures."],
+["dxc4", "best", "Then …Nd7 and …e5 give you full equality."]
+]],
+["4.e3 quiet", "d4 d5 c4 e6 Nc3 Nf6", [
+["e3", "good", "White plays quietly."],
+["c5", "best", "Take your share of the centre at once."],
+["Nf3", "best", "White develops."],
+["Nc6", "best", "Develop."],
+["a3", "best", "White prepares b4."],
+["a6", "best", "You want the same."],
+["dxc5", "best", "White takes."],
+["Bxc5", "best", "Recapture with development."],
+["b4", "best", "White gains space."],
+["Ba7", "best", "A safe diagonal. The game is equal."]
+]]
+],
+"qga-black": [
+["Main line: 7.O-O a6", "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5", [
+["O-O", "best", "White castles."],
+["a6", "best", "Prepare …b5 with a gain of time."],
+["Bb3", "best", "White steps away early."],
+["Nc6", "best", "Develop."],
+["Nc3", "best", "White develops."],
+["Be7", "best", "Get ready to castle."],
+["dxc5", "best", "White trades."],
+["Qxd1", "best", "Trade queens. The endgame is equal."],
+["Rxd1", "best", "White recaptures."],
+["Bxc5", "best", "You have a healthy position."]
+]],
+["Main line: 7.Qe2", "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5", [
+["Qe2", "good", "White prepares Rd1 and e4."],
+["a6", "best", "Prepare …b5."],
+["dxc5", "best", "White takes."],
+["Bxc5", "best", "Recapture."],
+["O-O", "best", "White castles."],
+["Nc6", "best", "Develop."],
+["e4", "best", "White wants e5."],
+["b5", "best", "Gain time on the bishop."],
+["Bb3", "best", "White retreats."],
+["Nd4", "best", "Trade the f3 knight and free your game."]
+]],
+["3.e4 e5: 5…Nc6 main line", "d4 d5 c4 dxc4 e4 e5 Nf3 exd4 Bxc4 Nc6", [
+["O-O", "best", "White castles and gives the d4 pawn for time."],
+["Be6", "best", "Offer to trade the strong bishop."],
+["Bxe6", "best", "White trades."],
+["fxe6", "best", "Your d4 pawn is protected and the f-file is open."],
+["Qb3", "best", "White attacks b7 and e6."],
+["Qd7", "best", "Protect both."],
+["Qxb7", "best", "White takes."],
+["Rb8", "best", "Hit the queen."],
+["Qa6", "best", "White retreats."],
+["Nf6", "best", "Develop with an attack on e4. You have good play."]
+]],
+["3.e4 e5 4.Bxc4", "d4 d5 c4 dxc4 e4 e5", [
+["Bxc4", "good", "White lets you take d4."],
+["Qxd4", "best", "Take the pawn and offer the queens."],
+["Qxd4", "best", "White trades."],
+["exd4", "best", "You are a pawn up for now."],
+["Nf3", "best", "White wins time."],
+["Bc5", "best", "Hold the pawn."],
+["O-O", "best", "White castles."],
+["Nc6", "best", "Develop. You are fine."]
+]],
+["3.e3", "d4 d5 c4 dxc4", [
+["e3", "good", "White wants the pawn back simply."],
+["e5", "best", "Hit the centre at once. This frees your game."],
+["Bxc4", "best", "White recaptures."],
+["exd4", "best", "Open the e-file."],
+["exd4", "best", "White gets a lonely d-pawn."],
+["Nf6", "best", "Develop."],
+["Nf3", "best", "White develops."],
+["Bd6", "best", "Get ready to castle."],
+["O-O", "best", "White castles."],
+["O-O", "best", "You castle. Your plan is to block and attack the d4 pawn."]
+]],
+["3.Nc3", "d4 d5 c4 dxc4", [
+["Nc3", "good", "White prepares e4."],
+["e5", "best", "Hit d4 before White is ready."],
+["e3", "best", "White supports it."],
+["exd4", "best", "Trade."],
+["exd4", "best", "White recaptures."],
+["Nf6", "best", "Develop."],
+["Bxc4", "best", "White takes the pawn back."],
+["Bd6", "best", "Develop and castle next. White’s d-pawn is alone."]
+]],
+["4.Nc3 and 5.e4", "d4 d5 c4 dxc4 Nf3 Nf6", [
+["Nc3", "good", "White prepares e4."],
+["a6", "best", "Prepare …b5 to hold the pawn."],
+["e4", "gambit", "White takes the centre."],
+["b5", "best", "Hold the pawn."],
+["e5", "best", "White chases the knight."],
+["Nd5", "best", "A strong square."],
+["a4", "best", "White attacks your pawns."],
+["e6", "best", "Solid. You are a pawn up, but play carefully."]
+]],
+["4.Qa4+", "d4 d5 c4 dxc4 Nf3 Nf6", [
+["Qa4+", "good", "White wins the pawn back with the queen."],
+["Nc6", "best", "Develop and block. The queen is not well placed."],
+["Nc3", "best", "White develops."],
+["Nd5", "best", "Trade or hit the knight."],
+["Qxc4", "best", "White takes."],
+["Ndb4", "best", "Go for c2 and a2."],
+["Qb3", "best", "White stops it."],
+["e5", "best", "Hit the centre while White’s queen is in trouble."],
+["dxe5", "best", "White takes."],
+["Be6", "best", "Gain time on the queen. Your pieces come out fast."]
+]]
+],
+"grunfeld": [
+["Exchange: 7.Nf3 c5 8.Rb1", "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5", [
+["Rb1", "best", "White puts the rook on b1 to press b7."],
+["O-O", "best", "Castle."],
+["Be2", "best", "White develops."],
+["cxd4", "best", "Open the centre."],
+["cxd4", "best", "White recaptures."],
+["Qa5+", "best", "Check and win a pawn."],
+["Bd2", "best", "White blocks and gives a2."],
+["Qxa2", "best", "Take it."],
+["O-O", "best", "White castles with a strong centre."],
+["Bg4", "best", "Develop with pressure on d4. This is sharp and fully playable."]
+]],
+["Exchange: 7.Bc4", "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7", [
+["Bc4", "good", "White puts the bishop on its best diagonal."],
+["c5", "best", "Hit d4 at once."],
+["Ne2", "best", "The knight goes to e2 so you cannot pin it."],
+["Nc6", "best", "Press on d4."],
+["Be3", "best", "White supports it."],
+["O-O", "best", "Castle."],
+["O-O", "best", "White castles."],
+["Bg4", "best", "Provoke a weakness."],
+["f3", "best", "White blocks."],
+["Na5", "best", "Hit the bishop and play on the c-file."]
+]],
+["Exchange: 7.Be3", "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7", [
+["Be3", "good", "White supports d4 early."],
+["c5", "best", "Hit it."],
+["Qd2", "best", "White supports it again."],
+["Qa5", "best", "Pin the c3 pawn."],
+["Nf3", "best", "White develops."],
+["O-O", "best", "Castle."],
+["Rc1", "best", "White protects c3."],
+["cxd4", "best", "Trade."],
+["cxd4", "best", "White recaptures."],
+["Qxd2+", "best", "Trade queens. The endgame is fine for you."]
+]],
+["Russian System: 5.Qb3", "d4 Nf6 c4 g6 Nc3 d5", [
+["Nf3", "good", "White develops."],
+["Bg7", "best", "Develop."],
+["Qb3", "best", "White attacks d5."],
+["dxc4", "best", "Take, and the queen comes out early."],
+["Qxc4", "best", "White recaptures."],
+["O-O", "best", "Castle."],
+["e4", "best", "White has a big centre."],
+["a6", "best", "The Hungarian idea. …b5 comes with a gain of time."],
+["Be2", "best", "White develops."],
+["b5", "best", "Chase the queen."],
+["Qb3", "best", "White retreats."],
+["c5", "best", "Hit the centre again. You have active play."]
+]],
+["4.Bf4: main line with …c5", "d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 O-O", [
+["Nf3", "best", "White develops."],
+["c5", "best", "Hit d4."],
+["dxc5", "best", "White takes."],
+["Qa5", "best", "Pin c3 and win the pawn back."],
+["Rc1", "best", "White protects."],
+["dxc4", "best", "Take the c-pawn too."],
+["Bxc4", "best", "White recaptures."],
+["Qxc5", "best", "All square. Your pieces are active."]
+]],
+["4.Bg5", "d4 Nf6 c4 g6 Nc3 d5", [
+["Bg5", "good", "White wants to take on f6."],
+["Ne4", "best", "Jump away and hit the bishop."],
+["Bh4", "best", "White retreats."],
+["Nxc3", "best", "Trade."],
+["bxc3", "best", "White recaptures."],
+["dxc4", "best", "Take a pawn. White must spend time to win it back."],
+["e3", "best", "White prepares Bxc4."],
+["Be6", "best", "Hold it for now and develop."]
+]],
+["4.cxd5 Nxd5 5.Bd2", "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5", [
+["Bd2", "good", "White wants to recapture on c3 with the bishop."],
+["Bg7", "best", "Develop."],
+["e4", "best", "White takes the centre."],
+["Nb6", "best", "Step back and hit d4."],
+["Be3", "best", "White supports it."],
+["O-O", "best", "Castle."],
+["f4", "best", "White takes everything."],
+["Nc6", "best", "Press on d4 again."],
+["d5", "best", "White pushes."],
+["Na5", "best", "Go for c4. White’s big centre can be attacked with …c6 or …e6."]
+]],
+["Fianchetto: 3.g3", "d4 Nf6 c4 g6", [
+["g3", "good", "White plays the quiet system."],
+["Bg7", "best", "Develop."],
+["Bg2", "best", "White does the same."],
+["d5", "best", "Your Grünfeld move."],
+["cxd5", "best", "White takes."],
+["Nxd5", "best", "Recapture."],
+["Nf3", "best", "White develops."],
+["O-O", "best", "Castle."],
+["O-O", "best", "White castles."],
+["Nb6", "best", "Step off the long diagonal and prepare …Nc6 to press d4."]
+]],
+["4.e3 quiet", "d4 Nf6 c4 g6 Nc3 d5", [
+["Nf3", "good", "White develops."],
+["Bg7", "best", "Develop."],
+["e3", "best", "White plays it safe."],
+["O-O", "best", "Castle."],
+["Be2", "best", "White develops."],
+["c5", "best", "Hit the centre."],
+["dxc5", "best", "White takes."],
+["dxc4", "best", "You take too."],
+["Qxd8", "best", "White trades queens."],
+["Rxd8", "best", "An equal endgame with an active rook."]
+]]
+],
+"queens-indian": [
+["Fianchetto: 7.Nc3 Ne4", "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O", [
+["Nc3", "best", "White wants e4."],
+["Ne4", "best", "Stop it. This is the key move of the opening."],
+["Qc2", "best", "White attacks the knight."],
+["Nxc3", "best", "Trade."],
+["Qxc3", "best", "White recaptures."],
+["f5", "best", "Keep control of e4."],
+["b3", "best", "White develops the other bishop."],
+["Bf6", "best", "Press on d4. Your pieces work well together."]
+]],
+["Fianchetto: 6.Nc3 Ne4 7.Bd2", "d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7", [
+["Nc3", "good", "White develops before castling."],
+["Ne4", "best", "Take control of e4."],
+["Bd2", "best", "White is ready to recapture with the bishop."],
+["Bf6", "best", "Press on d4."],
+["O-O", "best", "White castles."],
+["O-O", "best", "You castle."],
+["Rc1", "best", "White prepares."],
+["d5", "best", "Hold the e4 square for good."]
+]],
+["…Ba6: 5.b3 main line", "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7", [
+["Bg2", "best", "White develops."],
+["c6", "best", "Prepare …d5."],
+["O-O", "best", "White castles."],
+["d5", "best", "Take the centre."],
+["Qc2", "best", "White protects c4."],
+["Nbd7", "best", "Develop."],
+["Rd1", "best", "White supports d4."],
+["O-O", "best", "Castle. You are solid and every piece has a job."]
+]],
+["…Ba6: 5.Qa4", "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6", [
+["Qa4", "good", "White protects c4 with the queen."],
+["Bb7", "best", "Go back. White’s queen stands a little strangely."],
+["Bg2", "best", "White develops."],
+["c5", "best", "Hit the centre."],
+["dxc5", "best", "White takes."],
+["bxc5", "best", "Take with the b-pawn for a strong centre."],
+["O-O", "best", "White castles."],
+["Be7", "best", "Develop and castle next."]
+]],
+["…Ba6: 5.Qc2", "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6", [
+["Qc2", "good", "White wants e4."],
+["Bb7", "best", "Fight for e4."],
+["Bg2", "best", "White develops."],
+["c5", "best", "Hit d4 now that the queen left it."],
+["d5", "gambit", "White offers a pawn."],
+["exd5", "best", "Take it."],
+["cxd5", "best", "White recaptures."],
+["Nxd5", "best", "Take again. White gets play, but you have the pawn."],
+["O-O", "best", "White castles."],
+["Nc6", "best", "Develop and return the pawn if you need to."]
+]],
+["…Ba6: 5.Nbd2", "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6", [
+["Nbd2", "good", "White protects c4 with a knight."],
+["Bb4", "best", "Pin it."],
+["Qc2", "best", "White wants e4."],
+["O-O", "best", "Castle."],
+["Bg2", "best", "White develops."],
+["d5", "best", "Stop e4 and press on c4."],
+["O-O", "best", "White castles."],
+["c5", "best", "Hit d4. You are active and equal."]
+]],
+["Petrosian: 4.a3", "d4 Nf6 c4 e6 Nf3 b6", [
+["a3", "good", "White stops …Bb4."],
+["Bb7", "best", "Control e4."],
+["Nc3", "best", "White develops."],
+["d5", "best", "Take the centre before White plays e4."],
+["cxd5", "best", "White trades."],
+["Nxd5", "best", "Recapture with the knight."],
+["Qc2", "best", "White wants e4."],
+["Nxc3", "best", "Trade."],
+["bxc3", "best", "White recaptures."],
+["Be7", "best", "Develop. Next …O-O and …c5."]
+]],
+["4.e3", "d4 Nf6 c4 e6 Nf3 b6", [
+["e3", "good", "White plays quietly."],
+["Bb7", "best", "Control e4."],
+["Bd3", "best", "White does the same."],
+["d5", "best", "Take the centre."],
+["O-O", "best", "White castles."],
+["Bd6", "best", "A strong square for the bishop."],
+["Nc3", "best", "White develops."],
+["O-O", "best", "Castle."],
+["cxd5", "best", "White trades."],
+["exd5", "best", "You are active and equal."]
+]],
+["4.Nc3 Bb4", "d4 Nf6 c4 e6 Nf3 b6", [
+["Nc3", "good", "White develops."],
+["Bb4", "best", "Pin the knight. Now it is like a Nimzo-Indian."],
+["Bg5", "best", "White pins you too."],
+["Bb7", "best", "Control e4."],
+["e3", "best", "White develops."],
+["h6", "best", "Ask the bishop."],
+["Bh4", "best", "White keeps it."],
+["Bxc3+", "best", "Give White doubled pawns."],
+["bxc3", "best", "White recaptures."],
+["d6", "best", "Prepare …Nbd7 and …e5. A good game for you."]
+]],
+["4.Bf4", "d4 Nf6 c4 e6 Nf3 b6", [
+["Bf4", "good", "White develops the bishop first."],
+["Bb7", "best", "Control e4."],
+["e3", "best", "White supports d4."],
+["Be7", "best", "Develop."],
+["h3", "best", "White saves the bishop from …Nh5."],
+["O-O", "best", "Castle."],
+["Nc3", "best", "White develops."],
+["d5", "best", "Take the centre. You are equal."]
+]]
+],
+"bogo-indian": [
+["4.Bd2 Qe7: main line", "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6", [
+["Bg2", "best", "White develops."],
+["Bxd2+", "best", "Trade at the right moment."],
+["Nbxd2", "best", "White recaptures."],
+["d6", "best", "Prepare …e5."],
+["O-O", "best", "White castles."],
+["a5", "best", "Stop b4 and gain space."],
+["e4", "best", "White takes the centre."],
+["e5", "best", "You take your share."],
+["d5", "best", "White closes it."],
+["Nb8", "best", "Go to d7 and c5. The position is closed and solid."]
+]],
+["4.Bd2 Bxd2+", "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2", [
+["Bxd2+", "good", "The simplest way: trade and play …d6 and …e5."],
+["Qxd2", "best", "White recaptures."],
+["O-O", "best", "Castle."],
+["Nc3", "best", "White develops."],
+["d5", "best", "Take the centre."],
+["e3", "best", "White supports."],
+["Qe7", "best", "Prepare …Rd8 and …c5."],
+["Rc1", "best", "White prepares."],
+["Rd8", "best", "Very solid. You traded your bad bishop."]
+]],
+["4.Bd2 Qe7 5.Nc3", "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7", [
+["Nc3", "good", "White wants e4."],
+["Bxc3", "best", "Take the knight that controls e4."],
+["Bxc3", "best", "White recaptures."],
+["Ne4", "best", "Jump in and hit the bishop."],
+["Rc1", "best", "White protects c3."],
+["O-O", "best", "Castle."],
+["e3", "best", "White develops."],
+["d6", "best", "Solid. Next …b6 and …Bb7."]
+]],
+["4.Bd2 Qe7 5.e3", "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7", [
+["e3", "good", "White plays quietly."],
+["b6", "best", "Bring the other bishop to b7."],
+["Bd3", "best", "White develops."],
+["Bb7", "best", "Control e4."],
+["O-O", "best", "White castles."],
+["Bxd2", "best", "Trade."],
+["Nbxd2", "best", "White recaptures."],
+["d6", "best", "Prepare …Nbd7 and …e5."]
+]],
+["4.Nbd2 O-O", "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2", [
+["b6", "good", "Aim the bishop at e4."],
+["e3", "best", "White plays quietly."],
+["Bb7", "best", "Develop."],
+["Bd3", "best", "White develops."],
+["O-O", "best", "Castle."],
+["O-O", "best", "White castles."],
+["d5", "best", "Take the centre."],
+["a3", "best", "White asks the bishop."],
+["Be7", "best", "Step back with a solid game. White’s knight on d2 is passive."]
+]],
+["4.Nbd2 with g3", "d4 Nf6 c4 e6 Nf3 Bb4+ Nbd2 b6", [
+["g3", "good", "White prepares Bg2."],
+["Bb7", "best", "Fight for the long diagonal."],
+["Bg2", "best", "White develops."],
+["O-O", "best", "Castle."],
+["O-O", "best", "White castles."],
+["Be7", "best", "Step back. White’s knight on d2 is a little passive."],
+["b3", "best", "White develops the other bishop."],
+["c5", "best", "Now hit the centre. You are equal."]
+]],
+["4.Nc3", "d4 Nf6 c4 e6 Nf3 Bb4+", [
+["Nc3", "good", "White blocks with the knight. This is now a Nimzo-Indian."],
+["b6", "best", "Control e4."],
+["Bg5", "best", "White pins."],
+["Bb7", "best", "Develop."],
+["e3", "best", "White develops."],
+["h6", "best", "Ask the bishop."],
+["Bh4", "best", "White keeps it."],
+["Bxc3+", "best", "Double White’s pawns."],
+["bxc3", "best", "White recaptures."],
+["d6", "best", "A solid setup with …Nbd7 next."]
+]],
+["4.Bd2 Qe7 5.g3 with Nc3", "d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6", [
+["Nc3", "good", "White develops the knight."],
+["Bxc3", "best", "Take it."],
+["Bxc3", "best", "White recaptures."],
+["Ne4", "best", "Hit the bishop."],
+["Rc1", "best", "White protects."],
+["O-O", "best", "Castle."],
+["Bg2", "best", "White develops."],
+["d6", "best", "Prepare …Nxc3 and …e5."]
+]]
+],
+"benoni": [
+["Main line: Classical 7.Nf3 and 8.Be2", "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6", [
+["Nf3", "best", "White develops."],
+["Bg7", "best", "Your bishop will rule the long diagonal."],
+["Be2", "best", "White develops."],
+["O-O", "best", "Castle."],
+["O-O", "best", "White castles."],
+["Re8", "best", "Press on e4."],
+["Nd2", "best", "The knight goes to c4 to attack d6."],
+["Nbd7", "best", "Develop. The knight can go to e5."],
+["a4", "best", "White stops …b5."],
+["Ne5", "best", "A strong post. You have active play."]
+]],
+["Modern Main Line: h3 and Bd3", "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6", [
+["h3", "good", "White stops …Bg4."],
+["Bg7", "best", "Develop."],
+["Nf3", "best", "White develops."],
+["O-O", "best", "Castle."],
+["Bd3", "best", "White protects e4."],
+["b5", "best", "A tactical break."],
+["Nxb5", "best", "White takes."],
+["Re8", "best", "Now e4 is under fire."],
+["O-O", "best", "White castles."],
+["Nxe4", "best", "You win the pawn back."],
+["Re1", "best", "White pins."],
+["a6", "best", "Chase the knight. The game is balanced."]
+]],
+["Taimanov Attack: 8.Bb5+", "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6", [
+["f4", "good", "White takes a lot of space."],
+["Bg7", "best", "Develop."],
+["Bb5+", "best", "The Taimanov Attack. White checks before you castle."],
+["Nfd7", "best", "The safest block. The other squares run into e5."],
+["a4", "best", "White stops …a6 and …b5."],
+["O-O", "best", "Castle."],
+["Nf3", "best", "White develops."],
+["Na6", "best", "Go to b4 or c7."],
+["O-O", "best", "White castles."],
+["Nb4", "best", "A great square for the knight."]
+]],
+["Four Pawns style: 8.Nf3", "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 f4 Bg7", [
+["Nf3", "good", "White skips the check."],
+["O-O", "best", "Castle."],
+["Be2", "best", "White develops."],
+["Re8", "best", "Press on e4."],
+["Nd2", "best", "White protects it."],
+["Na6", "best", "Go to c7 to help …b5."],
+["O-O", "best", "White castles."],
+["Nc7", "best", "Prepare …b5 and …Rb8."]
+]],
+["Sämisch: f3", "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6", [
+["f3", "good", "White holds e4 with a pawn."],
+["Bg7", "best", "Develop."],
+["Be3", "best", "White develops."],
+["O-O", "best", "Castle."],
+["Qd2", "best", "White connects."],
+["Re8", "best", "Press on the e-file."],
+["Nge2", "best", "White develops."],
+["Nbd7", "best", "Head for e5."],
+["Ng3", "best", "White continues."],
+["h5", "best", "Gain space and chase the knight with …h4."]
+]],
+["Bf4 system", "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6", [
+["Nf3", "good", "White develops."],
+["g6", "best", "Prepare …Bg7."],
+["Bf4", "best", "White attacks d6."],
+["Bg7", "best", "Develop and ignore it for a moment."],
+["Qa4+", "best", "White checks."],
+["Bd7", "best", "Block with a developing move."],
+["Qb3", "best", "White hits b7 and d6."],
+["Qc7", "best", "Protect both."],
+["e4", "best", "White takes the centre."],
+["O-O", "best", "Castle. You are ready for …Re8 and …b5."]
+]],
+["Fianchetto: main line", "d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 Nf3 g6 g3 Bg7 Bg2 O-O", [
+["O-O", "best", "White castles."],
+["Re8", "best", "Take the open file."],
+["Nd2", "best", "White heads for c4."],
+["a6", "best", "Prepare …b5."],
+["a4", "best", "White stops it."],
+["Nbd7", "best", "Head for e5."],
+["Nc4", "best", "White presses d6."],
+["Ne5", "best", "Offer a trade of White’s best knight."]
+]],
+["3.Nf3 instead of 3.d5", "d4 Nf6 c4 c5", [
+["Nf3", "good", "White does not push."],
+["cxd4", "best", "Trade."],
+["Nxd4", "best", "White recaptures."],
+["e6", "best", "Prepare …d5 or …Bb4."],
+["Nc3", "best", "White develops."],
+["Bb4", "best", "Pin the knight."],
+["g3", "best", "White prepares Bg2."],
+["O-O", "best", "Castle."],
+["Bg2", "best", "White develops."],
+["d5", "best", "Free your game. You are equal."]
+]],
+["3.e3", "d4 Nf6 c4 c5", [
+["e3", "good", "White supports d4."],
+["g6", "best", "Put the bishop on g7."],
+["Nc3", "best", "White develops."],
+["Bg7", "best", "Develop."],
+["Nf3", "best", "White develops."],
+["O-O", "best", "Castle."],
+["Be2", "best", "White develops."],
+["cxd4", "best", "Trade."],
+["exd4", "best", "White recaptures."],
+["d5", "best", "Hit the centre. White will have a lonely d-pawn."]
+]]
+],
+"benko": [
+["Accepted: main line with g3", "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6", [
+["Nc3", "best", "White develops."],
+["d6", "best", "Hold the centre."],
+["g3", "best", "White wants Bg2."],
+["g6", "best", "You put your bishop on g7."],
+["Bg2", "best", "White develops."],
+["Bg7", "best", "The bishop looks at b2."],
+["Nf3", "best", "White develops."],
+["Nbd7", "best", "The knight goes to b6 or e5."],
+["O-O", "best", "White castles."],
+["O-O", "best", "You castle. The a- and b-files are yours for the whole game."]
+]],
+["Accepted: 6.Nc3 and 7.e4", "d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6", [
+["Nc3", "best", "White develops."],
+["d6", "best", "Hold the centre."],
+["e4", "good", "White takes the centre and loses the right to castle."],
+["Bxf1", "best", "Take the bishop."],
+["Kxf1", "best", "White’s king walks."],
+["g6", "best", "Develop the other bishop."],
+["g3", "best", "White makes room for the king on g2."],
+["Bg7", "best", "Develop."],
+["Kg2", "best", "White’s king is safe."],
+["O-O", "best", "Castle."],
+["Nf3", "best", "White develops."],
+["Nbd7", "best", "Then …Qa5 and …Rfb8 with long pressure."]
+]],
+["Accepted: 5.b6", "d4 Nf6 c4 c5 d5 b5 cxb5 a6", [
+["b6", "good", "White gives the pawn back to keep files closed."],
+["Qxb6", "best", "Take it."],
+["Nc3", "best", "White develops."],
+["d6", "best", "Hold the centre."],
+["e4", "best", "White takes space."],
+["g6", "best", "Prepare …Bg7."],
+["Nf3", "best", "White develops."],
+["Bg7", "best", "Develop."],
+["Be2", "best", "White develops."],
+["O-O", "best", "You have your pawn back and a good game."]
+]],
+["Accepted: 5.e3", "d4 Nf6 c4 c5 d5 b5 cxb5 a6", [
+["e3", "good", "White holds b5."],
+["g6", "best", "Develop first."],
+["Nc3", "best", "White develops."],
+["Bg7", "best", "Your best piece."],
+["Nf3", "best", "White develops."],
+["O-O", "best", "Castle."],
+["a4", "best", "White holds b5 again."],
+["Bb7", "best", "Attack d5."],
+["Be2", "best", "White develops."],
+["axb5", "best", "Open the a-file now."],
+["Bxb5", "best", "White recaptures."],
+["e6", "best", "Hit d5. You have active play."]
+]],
+["Accepted: 5.f3", "d4 Nf6 c4 c5 d5 b5 cxb5 a6", [
+["f3", "good", "White wants e4."],
+["e6", "best", "Hit the centre at once."],
+["e4", "best", "White takes space."],
+["exd5", "best", "Open the e-file."],
+["e5", "best", "White pushes."],
+["Qe7", "best", "Pin the pawn."],
+["Qe2", "best", "White protects it."],
+["Ng8", "best", "Step back. White’s king and queen stand badly, and your centre is strong."]
+]],
+["Declined: 4.Nf3 b4 5.a3", "d4 Nf6 c4 c5 d5 b5 Nf3 b4", [
+["a3", "best", "White attacks b4."],
+["g6", "best", "Let White take. Develop your bishop."],
+["axb4", "best", "White takes."],
+["cxb4", "best", "Your b-pawn gains space."],
+["Nbd2", "best", "White develops."],
+["Bg7", "best", "Develop."],
+["e4", "best", "White takes the centre."],
+["d6", "best", "Stop e5 first."],
+["Bd3", "best", "White develops."],
+["O-O", "best", "Castle. Next …a5 and …e6 to hit the centre."]
+]],
+["Declined: 4.Nd2", "d4 Nf6 c4 c5 d5 b5", [
+["Nd2", "good", "White wants e4 and does not take."],
+["bxc4", "best", "Take the pawn."],
+["e4", "best", "White takes the centre."],
+["c3", "best", "Give it back to spoil White’s pawns."],
+["bxc3", "best", "White recaptures."],
+["g6", "best", "Develop the bishop."],
+["c4", "best", "White supports d5."],
+["d6", "best", "Hold the centre."],
+["Bb2", "best", "White develops."],
+["Bg7", "best", "Your bishop works well. You are equal."]
+]],
+["Declined: 4.a4", "d4 Nf6 c4 c5 d5 b5", [
+["a4", "good", "White attacks b5."],
+["b4", "best", "Push past and gain space."],
+["Nd2", "best", "White wants e4."],
+["g6", "best", "Prepare …Bg7."],
+["e4", "best", "White takes the centre."],
+["d6", "best", "Hold it."],
+["Ngf3", "best", "White develops."],
+["Bg7", "best", "Develop."],
+["Bd3", "best", "White develops."],
+["O-O", "best", "Castle, then hit the centre with …e6 or …e5."]
+]],
+["3.Nf3 without d5", "d4 Nf6 c4 c5", [
+["Nf3", "good", "White does not let you play the Benko."],
+["cxd4", "best", "Trade."],
+["Nxd4", "best", "White recaptures."],
+["e5", "best", "Chase the knight at once."],
+["Nb5", "best", "White looks at d6."],
+["d5", "best", "Offer a pawn for quick play."],
+["cxd5", "best", "White takes."],
+["Bc5", "best", "Hit f2 and develop. You get strong active play for the pawn."]
+]]
+],
+"budapest": [
+["Main line: 6.Nbd2", "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+", [
+["Nbd2", "best", "White blocks with the knight."],
+["Qe7", "best", "Attack e5 for the third time."],
+["e3", "best", "White develops."],
+["Ngxe5", "best", "You win the pawn back."],
+["Nxe5", "best", "White trades."],
+["Nxe5", "best", "Recapture."],
+["Be2", "best", "White develops."],
+["O-O", "best", "Castle."],
+["O-O", "best", "White castles."],
+["Bxd2", "best", "Trade to make a simple game."],
+["Qxd2", "best", "White recaptures."],
+["d6", "best", "Solid and equal."]
+]],
+["Main line: 6.Nc3", "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+", [
+["Nc3", "good", "White holds e5 for now."],
+["Qe7", "best", "Attack it again."],
+["Qd5", "best", "White protects it."],
+["Bxc3+", "best", "Break White’s pawns."],
+["bxc3", "best", "White recaptures."],
+["f6", "best", "Open lines for your pieces. White has an extra pawn, but the c-pawns are broken and weak."]
+]],
+["4.Nf3", "d4 Nf6 c4 e5 dxe5 Ng4", [
+["Nf3", "good", "White develops and protects e5."],
+["Bc5", "best", "Attack f2 at once."],
+["e3", "best", "White blocks."],
+["Nc6", "best", "Attack e5."],
+["Be2", "best", "White develops."],
+["Ncxe5", "best", "Win the pawn back now."],
+["Nxe5", "best", "White trades."],
+["Nxe5", "best", "Recapture. Your knight and bishop are active, and the game is easy to play."]
+]],
+["4.e3", "d4 Nf6 c4 e5 dxe5 Ng4", [
+["e3", "good", "White gives the pawn back calmly."],
+["Nxe5", "best", "Take it."],
+["Nc3", "best", "White develops."],
+["Bb4", "best", "Pin the knight."],
+["Bd2", "best", "White breaks the pin."],
+["d6", "best", "Hold the centre."],
+["a3", "best", "White asks the bishop."],
+["Bxc3", "best", "Trade."],
+["Bxc3", "best", "White recaptures."],
+["O-O", "best", "Castle. Next …Nbc6 and …a5. Your knights are well placed."]
+]],
+["4.e4: 5…Nec6 with …Bc5", "d4 Nf6 c4 e5 dxe5 Ng4 e4 Nxe5 f4 Nec6", [
+["Be3", "best", "White stops …Bc5."],
+["Bb4+", "best", "Check first."],
+["Nc3", "best", "White blocks."],
+["Qh4+", "best", "Another check to weaken White’s king."],
+["g3", "best", "White blocks."],
+["Bxc3+", "best", "Take the knight."],
+["bxc3", "best", "White recaptures."],
+["Qe7", "best", "Attack e4. White’s pawns are weak."]
+]],
+["4.e6", "d4 Nf6 c4 e5 dxe5 Ng4", [
+["e6", "good", "White gives the pawn back to spoil your pawns."],
+["Bb4+", "best", "Check first."],
+["Nc3", "best", "White blocks."],
+["Bxc3+", "best", "Double White’s pawns."],
+["bxc3", "best", "White recaptures."],
+["dxe6", "best", "Take the pawn. You have the better structure."]
+]],
+["4.Qd4", "d4 Nf6 c4 e5 dxe5 Ng4", [
+["Qd4", "good", "White attacks your knight."],
+["d6", "best", "Offer a pawn for fast play."],
+["exd6", "best", "White takes."],
+["Bxd6", "best", "Your pieces come out quickly."],
+["Qe4+", "best", "White checks."],
+["Be6", "best", "Block with development."],
+["Nc3", "best", "White develops."],
+["O-O", "best", "Castle. White’s queen will lose time."]
+]],
+["3.d5", "d4 Nf6 c4 e5", [
+["d5", "good", "White refuses the pawn."],
+["Bc5", "best", "An active bishop."],
+["Nc3", "best", "White develops."],
+["d6", "best", "Hold e5."],
+["e4", "best", "White takes space."],
+["O-O", "best", "Castle."],
+["Bd3", "best", "White develops."],
+["c6", "best", "Hit the centre. You have an easy game."]
+]],
+["3.e3", "d4 Nf6 c4 e5", [
+["e3", "good", "White supports d4."],
+["exd4", "best", "Trade."],
+["exd4", "best", "White recaptures."],
+["d5", "best", "Hit the centre."],
+["Nc3", "best", "White develops."],
+["Bb4", "best", "Pin the knight."],
+["Nf3", "best", "White develops."],
+["O-O", "best", "Castle. You are ahead in development."]
+]]
+],
+"dutch": [
+["Stonewall: 7.b3 plan", "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6", [
+["c4", "best", "White presses on d5."],
+["c6", "best", "Finish the stone wall."],
+["b3", "best", "White wants Ba3 to trade your good bishop."],
+["Qe7", "best", "Stop Ba3."],
+["Bb2", "best", "White develops."],
+["O-O", "best", "Castle."],
+["Ne5", "best", "White takes the strong square."],
+["Nbd7", "best", "Challenge it."],
+["Nd2", "best", "White supports."],
+["a5", "best", "Gain space. Your plan is …Ne4 and an attack on the king."]
+]],
+["Stonewall: 7.Bf4", "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6", [
+["Bf4", "good", "White trades your good bishop."],
+["Bxf4", "best", "Take."],
+["gxf4", "best", "White’s pawns are changed."],
+["O-O", "best", "Castle."],
+["e3", "best", "White supports f4."],
+["Nbd7", "best", "Develop."],
+["Nc3", "best", "White develops."],
+["Ne4", "best", "Take the best square on the board."]
+]],
+["Leningrad: main line", "d4 f5 g3 Nf6 Bg2", [
+["g6", "good", "The Leningrad Dutch. Your bishop goes to g7."],
+["Nf3", "best", "White develops."],
+["Bg7", "best", "Develop."],
+["O-O", "best", "White castles."],
+["O-O", "best", "You castle."],
+["c4", "best", "White takes space."],
+["d6", "best", "Prepare …e5."],
+["Nc3", "best", "White develops."],
+["Qe8", "best", "Support …e5 and look at h5."],
+["d5", "best", "White stops …e5 for now."],
+["Na6", "best", "The knight goes to c5."]
+]],
+["Classical: …Be7 and …d6", "d4 f5", [
+["c4", "good", "White takes space."],
+["Nf6", "best", "Develop."],
+["g3", "best", "White prepares Bg2."],
+["e6", "best", "Open your bishop."],
+["Bg2", "best", "White develops."],
+["Be7", "best", "A flexible square."],
+["Nf3", "best", "White develops."],
+["O-O", "best", "Castle."],
+["O-O", "best", "White castles."],
+["d6", "best", "Prepare …e5."],
+["Nc3", "best", "White develops."],
+["Ne4", "best", "Trade or hold the centre."],
+["Qc2", "best", "White attacks it."],
+["Nxc3", "best", "Trade."]
+]],
+["2.Nc3", "d4 f5", [
+["Nc3", "good", "White prepares e4."],
+["d5", "best", "Stop it."],
+["Bg5", "best", "White develops."],
+["g6", "best", "Prepare …Bg7 and …Nf6."],
+["e3", "best", "White develops."],
+["Bg7", "best", "Develop."],
+["h4", "best", "White attacks."],
+["c6", "best", "Protect d5 and make room for the queen."],
+["h5", "best", "White goes on."],
+["h6", "best", "Ask the bishop to leave. Your kingside stays closed."]
+]],
+["2.Bg5", "d4 f5", [
+["Bg5", "good", "White makes …Nf6 harder."],
+["g6", "best", "Simple and good. Prepare …Bg7."],
+["Nc3", "best", "White develops."],
+["Bg7", "best", "Develop."],
+["e3", "best", "White develops."],
+["Nf6", "best", "Develop."],
+["Bd3", "best", "White develops."],
+["d5", "best", "Take the centre."],
+["Nf3", "best", "White develops."],
+["c5", "best", "Hit d4. You are active."]
+]],
+["Staunton Gambit: 5.d5", "d4 f5 e4 fxe4 Nc3 Nf6", [
+["Bg5", "good", "White presses on f6."],
+["Nc6", "best", "The best answer. Develop and hit d4."],
+["d5", "best", "White chases the knight."],
+["Ne5", "best", "Jump to the centre."],
+["Qd4", "best", "White attacks it."],
+["Nf7", "best", "Step back and hit the bishop."],
+["Bxf6", "best", "White takes."],
+["exf6", "best", "Recapture. Your king will be safe and you keep a good game."],
+["Nxe4", "best", "White has the pawn back."],
+["f5", "best", "Gain time on the knight. Next …Be7 and …Bf6."]
+]],
+["2.g4", "d4 f5", [
+["g4", "gambit", "White gives a pawn to attack."],
+["fxg4", "best", "Take it."],
+["h3", "best", "White wants open lines."],
+["d5", "best", "Take the centre instead of more pawns."],
+["hxg4", "best", "White recaptures."],
+["Bxg4", "best", "Take another pawn. White does not have enough for it."]
+]],
+["2.Nf3 with Bf4 London style", "d4 f5", [
+["Nf3", "good", "White develops."],
+["Nf6", "best", "Develop."],
+["Bf4", "best", "White plays the London way."],
+["e6", "best", "Open your bishop."],
+["e3", "best", "White supports d4."],
+["Be7", "best", "Develop."],
+["h3", "best", "White saves the bishop."],
+["O-O", "best", "Castle."],
+["Be2", "best", "White develops."],
+["d6", "best", "Prepare …Nc6 and …e5."]
+]]
+],
+"queens-gambit": [
+["QGD: main line with …h6 and …b6", "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3", [
+["h6", "good", "Black asks your bishop."],
+["Bh4", "best", "Keep the pin."],
+["b6", "good", "Black wants …Bb7."],
+["cxd5", "best", "Trade now, so Black’s bishop will be blocked by the d5 pawn."],
+["Nxd5", "best", "Black trades pieces."],
+["Bxe7", "best", "Trade the bishops."],
+["Qxe7", "best", "Black recaptures."],
+["Nxd5", "best", "Trade again."],
+["exd5", "best", "Black recaptures."],
+["Rc1", "best", "Take the open file. Black’s c-pawn is your target."]
+]],
+["QGD: main line with …Nbd7", "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3", [
+["Nbd7", "good", "Black develops solidly."],
+["Rc1", "best", "Put the rook on the c-file before it opens."],
+["c6", "best", "Black protects d5."],
+["Bd3", "best", "Develop and look at h7."],
+["dxc4", "best", "Black takes when you have moved the bishop."],
+["Bxc4", "best", "Recapture."],
+["Nd5", "best", "Black trades pieces."],
+["Bxe7", "best", "Trade."],
+["Qxe7", "best", "Black recaptures."],
+["O-O", "best", "Castle. You have more space and an easy game."]
+]],
+["QGD: Exchange with …c6", "d4 d5 c4 e6 Nc3 Nf6", [
+["Bg5", "best", "Pin the knight."],
+["c6", "good", "Black protects d5 early."],
+["Nf3", "best", "Develop."],
+["Nbd7", "best", "Black develops."],
+["e3", "best", "Open your bishop."],
+["Qa5", "best", "The Cambridge Springs. Black attacks c3 and g5."],
+["Nd2", "best", "The safe answer. It protects c3 and stops all the tricks."],
+["Bb4", "best", "Black adds pressure."],
+["Qc2", "best", "Protect c3 again."],
+["O-O", "best", "Black castles."],
+["Be2", "best", "Develop and castle next. You keep a small edge."]
+]],
+["Tarrasch Defence: 3…c5", "d4 d5 c4 e6 Nc3", [
+["c5", "good", "Black takes the centre and accepts a lonely d-pawn."],
+["cxd5", "best", "Take."],
+["exd5", "best", "Black recaptures."],
+["Nf3", "best", "Develop and look at d4."],
+["Nc6", "best", "Black develops."],
+["g3", "best", "Your bishop will attack d5 from g2."],
+["Nf6", "best", "Black develops."],
+["Bg2", "best", "Aim at d5."],
+["Be7", "best", "Black develops."],
+["O-O", "best", "Castle."],
+["O-O", "best", "Black castles."],
+["dxc5", "best", "Now the d5 pawn is alone, and you play against it."]
+]],
+["Semi-Slav: 5.e3", "d4 d5 c4 c6 Nf3 Nf6 Nc3", [
+["e6", "good", "Black builds a strong triangle."],
+["e3", "best", "Develop calmly."],
+["Nbd7", "best", "Black develops."],
+["Bd3", "best", "Aim at h7 and prepare e4."],
+["dxc4", "best", "Black takes."],
+["Bxc4", "best", "Recapture."],
+["b5", "best", "Black gains space."],
+["Bd3", "best", "Step back. You still want e4."],
+["Bb7", "best", "Black develops."],
+["O-O", "best", "Castle."],
+["a6", "best", "Black prepares …c5."],
+["e4", "best", "Take the centre."]
+]],
+["Slav: main line 6.e3", "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5", [
+["e3", "best", "Win the pawn back with the bishop."],
+["e6", "best", "Black opens the other bishop."],
+["Bxc4", "best", "Recapture."],
+["Bb4", "best", "Black pins."],
+["O-O", "best", "Castle."],
+["O-O", "best", "Black castles."],
+["Qe2", "best", "Prepare e4."],
+["Nbd7", "best", "Black develops."],
+["e4", "best", "You have a strong centre."],
+["Bg6", "best", "Black retreats."],
+["Bd3", "best", "Protect e4. You have more space."]
+]],
+["Slav: 4…a6", "d4 d5 c4 c6 Nf3 Nf6 Nc3", [
+["a6", "good", "Black prepares …b5."],
+["e3", "best", "Protect c4."],
+["b5", "best", "Black gains space."],
+["c5", "best", "Close the queenside and take space. Later you play Ne5."],
+["Nbd7", "best", "Black prepares …e5."],
+["Bd3", "best", "Develop."],
+["g6", "best", "Black develops the bishop."],
+["O-O", "best", "Castle."],
+["Bg7", "best", "Black develops."],
+["h3", "best", "Stop …Bg4. You have more space."]
+]],
+["Slav: 3…dxc4", "d4 d5 c4 c6 Nf3", [
+["dxc4", "good", "Black takes early."],
+["e3", "best", "Win the pawn back."],
+["b5", "best", "Black tries to keep it."],
+["a4", "best", "Attack the chain at once."],
+["e6", "best", "Black protects."],
+["axb5", "best", "Open the file."],
+["cxb5", "best", "Black recaptures."],
+["b3", "best", "Break the pawns up."],
+["cxb3", "best", "Black takes."],
+["Bxb5+", "best", "You win a pawn back with check."],
+["Bd7", "best", "Black blocks."],
+["Qxb3", "best", "Your pieces are better and your centre is strong."]
+]],
+["QGA: 3.e3 with …c5", "d4 d5 c4 dxc4 e3 Nf6 Bxc4 e6 Nf3", [
+["c5", "good", "Black hits your centre."],
+["O-O", "best", "Castle."],
+["a6", "best", "Black prepares …b5."],
+["Bb3", "best", "Step away before …b5 comes with time."],
+["Nc6", "best", "Black develops."],
+["Nc3", "best", "Develop."],
+["Be7", "best", "Black develops."],
+["Qe2", "best", "Make room for the rook on d1."],
+["cxd4", "best", "Black opens the centre."],
+["Rd1", "best", "Win the pawn back with a strong rook."]
+]],
+["QGA: 3…e5", "d4 d5 c4 dxc4 e3", [
+["e5", "good", "Black hits the centre."],
+["Bxc4", "best", "Take the pawn back."],
+["exd4", "best", "Black trades."],
+["exd4", "best", "You have open lines and quick play."],
+["Nf6", "best", "Black develops."],
+["Nf3", "best", "Develop. Watch out for tricks on f7."],
+["Be7", "best", "Black develops."],
+["O-O", "best", "Castle."],
+["O-O", "best", "Black castles."],
+["Nc3", "best", "Your pieces are very free."]
+]],
+["Albin: main line 5.g3", "d4 d5 c4 e5 dxe5 d4 Nf3 Nc6", [
+["g3", "best", "Your bishop on g2 will fight the d4 pawn."],
+["Be6", "best", "Black attacks c4."],
+["Nbd2", "best", "Protect c4 and head for b3."],
+["Qd7", "best", "Black prepares to castle long."],
+["Bg2", "best", "Look at the long diagonal."],
+["O-O-O", "best", "Black castles long."],
+["O-O", "best", "Castle. You attack faster with a3 and b4."]
+]],
+["Chigorin: 2…Nc6", "d4 d5 c4", [
+["Nc6", "good", "Black attacks d4 with a piece."],
+["Nf3", "best", "Develop and protect d4."],
+["Bg4", "best", "Black pins."],
+["cxd5", "best", "Take when the bishop has to answer."],
+["Bxf3", "best", "Black trades."],
+["gxf3", "best", "Recapture and keep the pawn attack going."],
+["Qxd5", "best", "Black recaptures."],
+["e3", "best", "Protect d4. You have the two bishops and the centre."]
+]],
+["Baltic: 2…Bf5", "d4 d5 c4", [
+["Bf5", "good", "Black brings the bishop out early."],
+["cxd5", "best", "Take. Black must lose time."],
+["Bxb1", "best", "Black trades to win the pawn back."],
+["Rxb1", "best", "Recapture."],
+["Qxd5", "best", "Black takes."],
+["Nf3", "best", "Develop."],
+["Nc6", "best", "Black develops."],
+["e3", "best", "Protect d4."],
+["e5", "best", "Black hits the centre."],
+["dxe5", "best", "Take. You have the two bishops and an open game."]
+]]
+],
+"scotch": [
+["Classical: 7.Bc4", "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7", [
+["Bc4", "best", "Put the bishop on its best diagonal."],
+["Ne5", "best", "Black attacks it."],
+["Be2", "best", "Step back. The knight on e5 can be chased with f4."],
+["Qg6", "best", "Black attacks e4 and g2."],
+["O-O", "best", "Castle and let Black take a risk."],
+["d6", "best", "Black develops."],
+["f3", "best", "Protect e4. You have a solid centre and a good game."]
+]],
+["Classical: 5…Bb6", "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5", [
+["Be3", "best", "Protect your knight and prepare tricks."],
+["Bb6", "good", "Black steps back."],
+["Nc3", "best", "Develop."],
+["Nf6", "best", "Black develops."],
+["Nxc6", "best", "Trade to open the way for e5."],
+["bxc6", "best", "Black recaptures."],
+["e5", "best", "Chase the knight."],
+["Nd5", "best", "Black jumps to the centre."],
+["Nxd5", "best", "Trade."],
+["cxd5", "best", "Black recaptures."],
+["Qxd5", "best", "You win a pawn. Look out for …Rb8."]
+]],
+["Mieses main line: 8…Ba6", "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4", [
+["Ba6", "best", "Black pins the c4 pawn."],
+["b3", "best", "Protect it. This is the main line."],
+["g6", "best", "Black prepares …Bg7 to attack e5."],
+["f4", "best", "Hold the e5 pawn firmly. This is the main line."],
+["Bg7", "best", "Black attacks e5."],
+["Qf2", "best", "Step out of the pin. Your knight is ready for c3."]
+]],
+["Mieses: 8…Nb6", "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4", [
+["Nb6", "good", "Black retreats."],
+["Nc3", "best", "Develop."],
+["Qe6", "best", "Black frees the f8 bishop."],
+["Qe4", "best", "Protect e5 and take a strong place."],
+["Bb4", "best", "Black pins."],
+["Bd2", "best", "Break the pin."],
+["Ba6", "best", "Black attacks c4."],
+["b3", "best", "Protect it. You have more space."]
+]],
+["Schmidt: 5…dxc6 queen trade", "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6", [
+["dxc6", "dubious", "Black opens the d-file, but the queen trade is good for you."],
+["Qxd8+", "best", "Trade queens and take away castling."],
+["Kxd8", "best", "Black recaptures."],
+["Nc3", "best", "Develop. You have four pawns against three on the kingside, a winning plan for the endgame."],
+["Bb4", "best", "Black pins."],
+["f3", "best", "Protect e4. Your plan is Be3 and O-O-O+."]
+]],
+["4…Qh4 Steinitz", "e4 e5 Nf3 Nc6 d4 exd4 Nxd4", [
+["Qh4", "good", "Black attacks e4 with the queen."],
+["Nc3", "best", "Protect it and develop."],
+["Bb4", "best", "Black pins."],
+["Be2", "best", "Give the pawn for a strong attack."],
+["Qxe4", "best", "Black takes."],
+["Nb5", "best", "Attack c7 and b4."],
+["Bxc3+", "best", "Black takes."],
+["bxc3", "best", "Recapture."],
+["Kd8", "best", "Black protects c7."],
+["O-O", "best", "You have a big lead in development. Black’s king is stuck."]
+]],
+["4…Bb4+", "e4 e5 Nf3 Nc6 d4 exd4 Nxd4", [
+["Bb4+", "good", "Black checks."],
+["c3", "best", "Block with time."],
+["Bc5", "best", "Black steps back."],
+["Be3", "best", "Protect the knight."],
+["Bb6", "best", "Black retreats."],
+["Nf5", "best", "Jump to a strong square."],
+["g6", "best", "Black chases it."],
+["Bxb6", "best", "Trade first."],
+["axb6", "best", "Black recaptures."],
+["Ne3", "best", "Step back. Black’s dark squares are weak."]
+]],
+["4…Nxd4: main line", "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4", [
+["d6", "best", "Black stops e5."],
+["Nc3", "best", "Develop."],
+["Nf6", "best", "Black develops."],
+["Bg5", "best", "Pin the knight."],
+["Be7", "best", "Black breaks the pin."],
+["O-O-O", "best", "Castle long. Your queen stands proudly in the centre."],
+["O-O", "best", "Black castles."],
+["f4", "best", "Take space and prepare e5."]
+]],
+["3…d6", "e4 e5 Nf3 Nc6 d4", [
+["d6", "good", "Black protects e5 and stays passive."],
+["Bb5", "best", "Pin the knight and press the centre."],
+["exd4", "best", "Black trades."],
+["Nxd4", "best", "Recapture."],
+["Bd7", "best", "Black breaks the pin."],
+["O-O", "best", "Castle."],
+["Nf6", "best", "Black develops."],
+["Nc3", "best", "Develop. You have more space."]
+]],
+["4…d6", "e4 e5 Nf3 Nc6 d4 exd4 Nxd4", [
+["d6", "good", "Black plays solidly."],
+["Nc3", "best", "Develop."],
+["Nf6", "best", "Black develops."],
+["Bb5", "best", "Pin the knight."],
+["Bd7", "best", "Black breaks the pin."],
+["O-O", "best", "Castle."],
+["Be7", "best", "Black develops."],
+["Re1", "best", "Support e4. You have a nice space advantage."]
+]]
+],
+"kings-gambit": [
+["Kieseritzky: 5…Nf6 main line", "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5", [
+["Nf6", "good", "Black hits e4."],
+["Bc4", "best", "Attack f7."],
+["d5", "best", "Black blocks."],
+["exd5", "best", "Take."],
+["Bd6", "best", "Black attacks the knight."],
+["d4", "best", "Protect it and open your bishop."],
+["Nh5", "best", "Black protects f4."],
+["O-O", "best", "Castle. You have open lines against Black’s king."]
+]],
+["Kieseritzky: 5…d6", "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5", [
+["d6", "good", "Black chases the knight."],
+["Nxg4", "best", "Take the pawn."],
+["Nf6", "best", "Black attacks it."],
+["Nxf6+", "best", "Trade."],
+["Qxf6", "best", "Black recaptures."],
+["Nc3", "best", "Threaten Nd5."],
+["Nc6", "best", "Black develops."],
+["d4", "best", "Open your bishop and take the centre. You have fast play for a balanced game."]
+]],
+["Fischer Defence: 3…d6", "e4 e5 f4 exf4 Nf3", [
+["d6", "good", "Fischer’s idea. Black wants …g5 without Ne5."],
+["d4", "best", "Take the centre."],
+["g5", "best", "Black holds f4."],
+["h4", "best", "Hit the chain at once."],
+["g4", "best", "Black pushes."],
+["Ng1", "best", "Go back! The f4 pawn will fall soon."],
+["Bh6", "best", "Black protects f4."],
+["Nc3", "best", "Develop. You have the centre for the pawn."]
+]],
+["Cunningham: 3…Be7", "e4 e5 f4 exf4 Nf3", [
+["Be7", "good", "Black wants …Bh4+."],
+["Bc4", "best", "Develop and make room for the king."],
+["Nf6", "best", "Black hits e4."],
+["e5", "best", "Chase the knight."],
+["Ng4", "best", "Black jumps in."],
+["O-O", "best", "Castle. No check any more."],
+["d5", "best", "Black hits the centre."],
+["exd6", "best", "Take en passant."],
+["Bxd6", "best", "Black recaptures."],
+["Re1+", "best", "Check and take the open file."]
+]],
+["Modern Defence: 4…Nf6 main line", "e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bb5+ c6 dxc6 bxc6 Bc4", [
+["Nd5", "best", "Black protects f4."],
+["O-O", "best", "Castle."],
+["Bd6", "best", "Black develops."],
+["Nc3", "best", "Attack the d5 knight."],
+["Be6", "best", "Black protects."],
+["Ne4", "best", "Attack the bishop on d6. You have good piece play."]
+]],
+["Declined: main line …Bc5 with …d6", "e4 e5 f4 Bc5 Nf3 d6 c3", [
+["Nf6", "best", "Black attacks e4."],
+["d4", "best", "Take the centre."],
+["exd4", "best", "Black trades."],
+["cxd4", "best", "Recapture."],
+["Bb4+", "best", "Black checks."],
+["Bd2", "best", "Block."],
+["Bxd2+", "best", "Black trades."],
+["Nbxd2", "best", "You have a big, strong centre."]
+]],
+["Falkbeer: 2…d5", "e4 e5 f4", [
+["d5", "good", "Black gives a pawn to attack you."],
+["exd5", "best", "Take with the e-pawn. Never take on e5, because of …Qh4+."],
+["e4", "best", "Black takes space."],
+["d3", "best", "Hit the e4 pawn at once."],
+["Nf6", "best", "Black protects it."],
+["dxe4", "best", "Take."],
+["Nxe4", "best", "Black recaptures."],
+["Nf3", "best", "Develop."],
+["Bc5", "best", "Black attacks f2."],
+["Qe2", "best", "Pin the knight and protect. You are fine."]
+]],
+["2…exf4 3.Nf3 Nf6", "e4 e5 f4 exf4 Nf3", [
+["Nf6", "good", "Black hits e4."],
+["e5", "best", "Chase the knight."],
+["Nh5", "best", "Black protects f4."],
+["d4", "best", "Take the centre."],
+["d5", "best", "Black does the same."],
+["Be2", "best", "Develop and get ready to castle. Your centre is strong and the h5 knight may be hit."]
+]]
+],
+"london": [
+["…c5 main line with …Bd6", "d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3", [
+["Bd6", "best", "Black offers to trade your good bishop."],
+["Bg3", "best", "Keep it. If Black takes, you get the open h-file."],
+["O-O", "best", "Black castles."],
+["Bd3", "best", "Aim at h7."],
+["b6", "best", "Black prepares …Bb7."],
+["Ne5", "best", "Take the strong square."],
+["Bb7", "best", "Black develops."],
+["f4", "best", "Support the knight. Now you attack the king."]
+]],
+["…c5 with …Qb6 and …c4", "d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3", [
+["c4", "best", "Black gains space."],
+["Qc2", "best", "Keep the queen for a better place. Black’s bishop cannot go to f5 easily."],
+["Nf6", "best", "Black develops."],
+["Nd2", "best", "Develop. Your plan is e4."],
+["g6", "best", "Black prepares …Bf5."],
+["e4", "best", "Hit the centre at once."],
+["Bg7", "best", "Black develops."],
+["exd5", "best", "Open the centre. Black’s c4 pawn becomes weak."],
+["Nxd5", "best", "Black recaptures."],
+["Nxc4", "best", "Take the pawn and attack the queen. If Black takes your bishop, you take the queen."]
+]],
+["Against …Bf5", "d4 d5 Bf4 Nf6 e3", [
+["Bf5", "good", "Black copies you."],
+["c4", "best", "Do not copy any more. Hit d5 and then b7."],
+["e6", "best", "Black protects."],
+["Nc3", "best", "Develop."],
+["c6", "best", "Black is solid."],
+["Qb3", "best", "Attack b7."],
+["Qb6", "best", "Black protects."],
+["c5", "best", "Gain space and make Black decide."],
+["Qxb3", "best", "Black trades."],
+["axb3", "best", "Your a-file is open. You have a small, lasting edge."]
+]],
+["Against …e6 and …Bd6", "d4 d5 Bf4 Nf6 e3", [
+["e6", "good", "Black plays solidly."],
+["Nf3", "best", "Develop."],
+["Bd6", "best", "Black offers a trade."],
+["Bg3", "best", "Keep the bishop."],
+["O-O", "best", "Black castles."],
+["Bd3", "best", "Aim at h7."],
+["c5", "best", "Black hits the centre."],
+["c3", "best", "Hold it with a pawn."],
+["Nc6", "best", "Black develops."],
+["Nbd2", "best", "Your setup is ready. Next Ne5 or e4."]
+]],
+["King’s Indian style: …d6", "d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2", [
+["d6", "best", "Black prepares …e5."],
+["h3", "best", "Give the bishop a hole on h2."],
+["Nbd7", "best", "Black prepares …e5."],
+["O-O", "best", "Castle."],
+["b6", "good", "Black prepares …Bb7."],
+["c4", "best", "Take space on the queenside."],
+["Bb7", "best", "Black develops."],
+["Nc3", "best", "You have a safe game with more space."]
+]],
+["Pirc style: Nc3 and e4 (Barry Attack)", "d4 Nf6 Bf4 g6", [
+["Nc3", "good", "A sharper way. Now e4 is a real threat."],
+["d5", "best", "Black stops e4."],
+["e3", "best", "Support the centre."],
+["Bg7", "best", "Black develops."],
+["Nf3", "best", "Develop."],
+["O-O", "best", "Black castles."],
+["Be2", "best", "Develop."],
+["c5", "best", "Black hits the centre."],
+["dxc5", "best", "Take and make Black win it back."]
+]],
+["Against …c5 at once", "d4 Nf6 Bf4", [
+["c5", "good", "Black hits d4 at once."],
+["e3", "best", "Hold it."],
+["Qb6", "best", "Black attacks b2."],
+["Nc3", "best", "Give the pawn! If Black takes on b2, Nb5 comes with strong threats."],
+["d6", "best", "Black plays safe."],
+["Nf3", "best", "Develop."],
+["g6", "best", "Black prepares …Bg7."],
+["Bb5+", "best", "Develop with check."]
+]],
+["Queen’s Indian style: …b6", "d4 Nf6 Bf4", [
+["e6", "good", "Black waits."],
+["e3", "best", "Build your triangle."],
+["b6", "good", "Black wants …Bb7."],
+["Nf3", "best", "Develop."],
+["Bb7", "best", "Black develops."],
+["Nbd2", "best", "Control e4."],
+["Be7", "best", "Black develops."],
+["h3", "best", "Save the bishop from …Nh5."],
+["O-O", "best", "Black castles."],
+["Bd3", "best", "Aim at h7. You have an easy attacking setup."]
+]],
+["Dutch: 1…f5", "d4", [
+["f5", "good", "Black stops e4."],
+["Bf4", "best", "Play your setup."],
+["Nf6", "best", "Black develops."],
+["e3", "best", "Open your bishop."],
+["e6", "best", "Black is solid."],
+["Nf3", "best", "Develop."],
+["Be7", "best", "Black develops."],
+["Bd3", "best", "Look at f5 and h7."],
+["O-O", "best", "Black castles."],
+["O-O", "best", "Castle. Next c4 to open the centre."]
+]]
+],
+"english": [
+["Reversed Sicilian: main line 7…Nc6", "c4 e5 Nc3 Nf6 g3 d5 cxd5 Nxd5 Bg2 Nb6 Nf3", [
+["Nc6", "best", "Black develops."],
+["O-O", "best", "Castle."],
+["Be7", "best", "Black develops."],
+["d3", "best", "Open the other bishop."],
+["O-O", "best", "Black castles."],
+["a3", "best", "Prepare b4."],
+["Be6", "best", "Black develops."],
+["b4", "best", "Gain space. You play a good Dragon with an extra move."]
+]],
+["Four Knights: 4.g3 Bb4", "c4 e5 Nc3 Nf6", [
+["Nf3", "best", "Develop and attack e5."],
+["Nc6", "good", "Black protects it."],
+["g3", "best", "Your bishop goes to g2."],
+["Bb4", "best", "Black pins your knight."],
+["Bg2", "best", "Develop."],
+["O-O", "best", "Black castles."],
+["O-O", "best", "Castle."],
+["e4", "best", "Black gains space."],
+["Ng5", "best", "Attack e4."],
+["Bxc3", "best", "Black trades."],
+["bxc3", "best", "Recapture."],
+["Re8", "best", "Black protects e4."],
+["f3", "best", "Break the centre open for your bishops."]
+]],
+["Four Knights: 4…d5", "c4 e5 Nc3 Nf6 Nf3 Nc6 g3", [
+["d5", "good", "Black opens the centre."],
+["cxd5", "best", "Take."],
+["Nxd5", "best", "Black recaptures."],
+["Bg2", "best", "Press on d5."],
+["Nb6", "best", "Black steps back."],
+["O-O", "best", "Castle."],
+["Be7", "best", "Black develops."],
+["d3", "best", "Next a3 and b4 on the queenside."]
+]],
+["King’s Indian setup: …g6", "c4 e5 Nc3", [
+["Nc6", "good", "Black develops."],
+["g3", "best", "Prepare Bg2."],
+["g6", "best", "Black does the same."],
+["Bg2", "best", "Take the long diagonal."],
+["Bg7", "best", "Black develops."],
+["d3", "best", "Open the other bishop."],
+["d6", "best", "Black does the same."],
+["e4", "good", "The Botvinnik setup. You hold d5 with everything."],
+["Nge7", "best", "Black develops."],
+["Nge2", "best", "Keep the f-pawn free."],
+["O-O", "best", "Black castles."],
+["O-O", "best", "Castle. Your plans are Nd5 and f4."]
+]],
+["Symmetrical: main line with d4", "c4 c5", [
+["Nf3", "best", "Prepare d4."],
+["Nf6", "good", "Black develops."],
+["Nc3", "best", "Develop."],
+["Nc6", "best", "Black develops."],
+["d4", "best", "Open the centre."],
+["cxd4", "best", "Black trades."],
+["Nxd4", "best", "Recapture."],
+["e6", "best", "Black prepares …Bb4."],
+["g3", "best", "Put the bishop on g2."],
+["Qb6", "best", "Black attacks the knight."],
+["Nb3", "best", "Step back. You keep more space."]
+]],
+["Symmetrical: 5.e3 with d4", "c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7", [
+["Nf3", "best", "Develop."],
+["Nf6", "best", "Black develops."],
+["O-O", "best", "Castle."],
+["O-O", "best", "Black castles."],
+["d4", "best", "Break the symmetry first."],
+["cxd4", "best", "Black trades."],
+["Nxd4", "best", "Recapture. Your bishop is strong and you have more space."],
+["Nxd4", "best", "Black trades again."],
+["Qxd4", "best", "Your queen stands well."],
+["d6", "best", "Black develops."],
+["Qd3", "best", "Step away from …Ng4 and discovered attacks."]
+]],
+["Anglo-Indian: 2…g6", "c4 Nf6 Nc3", [
+["g6", "good", "Black plays like a King’s Indian."],
+["e4", "best", "Take the centre."],
+["d6", "best", "Black holds e5."],
+["d4", "best", "Now it is a King’s Indian with a full centre."],
+["Bg7", "best", "Black develops."],
+["Nf3", "best", "Develop."],
+["O-O", "best", "Black castles."],
+["Be2", "best", "Develop."],
+["e5", "best", "Black hits the centre."],
+["O-O", "best", "Castle. You have more space."]
+]],
+["1…e6", "c4", [
+["e6", "good", "Black prepares …d5."],
+["Nf3", "best", "Develop."],
+["d5", "best", "Black takes the centre."],
+["g3", "best", "Prepare Bg2."],
+["Nf6", "best", "Black develops."],
+["Bg2", "best", "Press on d5."],
+["Be7", "best", "Black develops."],
+["O-O", "best", "Castle."],
+["O-O", "best", "Black castles."],
+["b3", "best", "Your bishop goes to b2. Both bishops look at the king."]
+]],
+["1…c6", "c4", [
+["c6", "good", "Black plays like a Slav."],
+["Nf3", "best", "Develop."],
+["d5", "best", "Black takes the centre."],
+["g3", "best", "Prepare Bg2."],
+["Nf6", "best", "Black develops."],
+["Bg2", "best", "Press on d5."],
+["Bf5", "best", "Black develops outside the pawns."],
+["O-O", "best", "Castle."],
+["e6", "best", "Black is solid."],
+["d3", "best", "Prepare e4 to chase the bishop."]
+]],
+["1…f5", "c4", [
+["f5", "good", "Black plays the Dutch."],
+["Nc3", "best", "Control d5 and e4."],
+["Nf6", "best", "Black develops."],
+["g3", "best", "Prepare Bg2."],
+["e6", "best", "Black is solid."],
+["Bg2", "best", "Develop."],
+["Be7", "best", "Black develops."],
+["Nf3", "best", "Develop."],
+["O-O", "best", "Black castles."],
+["O-O", "best", "Castle. Later you play d4 or d3 and e4."]
+]],
+["Mikenas: main line", "c4 Nf6 Nc3 e6 e4 d5 e5", [
+["d4", "best", "Black counter-attacks your knight."],
+["exf6", "best", "Take."],
+["dxc3", "best", "Black takes too."],
+["bxc3", "best", "Recapture and keep a strong centre."],
+["Qxf6", "best", "Black recaptures."],
+["Nf3", "best", "Develop."],
+["e5", "best", "Black takes space."],
+["Bd3", "best", "Develop. You will castle and use the open lines."]
+]]
+],
+"vienna": [
+["Vienna Gambit: 5…Be7 main line", "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3", [
+["Be7", "best", "Black develops."],
+["d4", "best", "Take the centre."],
+["O-O", "best", "Black castles."],
+["Bd3", "best", "Attack the knight."],
+["f5", "best", "Black holds it."],
+["exf6", "best", "Take en passant and open lines."],
+["Nxf6", "best", "Black recaptures."],
+["O-O", "best", "Castle. Your pieces look at the king."]
+]],
+["Vienna Gambit: 5.Qf3", "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3", [
+["Bc5", "good", "Black looks at f2."],
+["d4", "best", "Take the centre with time."],
+["Bb4", "best", "Black pins."],
+["Bd2", "best", "Break the pin."],
+["c5", "best", "Black hits the centre."],
+["a3", "best", "Ask the bishop. You have a strong centre."]
+]],
+["Vienna Gambit accepted: 3…exf4", "e4 e5 Nc3 Nf6 f4", [
+["exf4", "good", "Black takes. This is a mistake here."],
+["e5", "best", "Chase the knight. It has no good square."],
+["Ng8", "best", "Black must go home. There is no good square."],
+["Nf3", "best", "Develop. You are far ahead."],
+["d6", "best", "Black hits the centre."],
+["d4", "best", "Take the whole centre."],
+["dxe5", "best", "Black takes."],
+["Qe2", "best", "Pin the pawn. You win it back with a strong game."]
+]],
+["Vienna Gambit accepted: 4…Qe7", "e4 e5 Nc3 Nf6 f4 exf4 e5", [
+["Qe7", "dubious", "Black pins the pawn, but it does not help."],
+["Qe2", "best", "Break the pin. Now the knight is attacked."],
+["Ng8", "best", "Black must go home."],
+["d4", "best", "Take the whole centre. You are clearly better."]
+]],
+["Vienna Gambit: 3…d6", "e4 e5 Nc3 Nf6 f4", [
+["d6", "good", "Black protects e5."],
+["Nf3", "best", "Develop."],
+["Nc6", "best", "Black develops."],
+["Bb5", "best", "Pin the knight."],
+["Bd7", "best", "Black breaks the pin."],
+["d3", "best", "Solid. You have more space."],
+["exf4", "best", "Black takes."],
+["Bxf4", "best", "Recapture. The f-file is yours after castling."]
+]],
+["3.Bc4 with …Nxe4", "e4 e5 Nc3 Nf6", [
+["Bc4", "good", "A quieter way. The bishop looks at f7."],
+["Nxe4", "best", "Black tries a trick."],
+["Qh5", "best", "Threaten mate on f7 and the e5 pawn."],
+["Nd6", "best", "Black stops both."],
+["Bb3", "best", "Keep the bishop."],
+["Be7", "best", "Black develops."],
+["Nf3", "best", "Attack e5."],
+["Nc6", "best", "Black protects it."],
+["Nxe5", "best", "Win the pawn back."]
+]],
+["…Bc5", "e4 e5 Nc3", [
+["Bc5", "good", "Black develops the bishop."],
+["Nf3", "best", "Attack e5."],
+["d6", "best", "Black protects it."],
+["d4", "best", "Take the centre."],
+["exd4", "best", "Black trades."],
+["Nxd4", "best", "Recapture. You have more space."],
+["Nf6", "best", "Black develops."],
+["Be2", "best", "Develop and get ready to castle."],
+["O-O", "best", "Black castles."],
+["O-O", "best", "Castle. Next f4 and Kh1 with an attack."]
+]],
+["…Nc6 with 3.Bc4 Bc5", "e4 e5 Nc3 Nc6 Bc4", [
+["Bc5", "good", "Black develops."],
+["Qg4", "best", "A strong move. Attack g7."],
+["g6", "good", "Black protects it."],
+["Qf3", "best", "Now attack f7."],
+["Nf6", "best", "Black blocks."],
+["Nge2", "best", "Develop. You want d3 and Bg5."],
+["d6", "best", "Black develops."],
+["d3", "best", "Open your bishop. Your play is easier."]
+]],
+["…Nc6: 3.Bc4 Nf6 4.d3 Bb4", "e4 e5 Nc3 Nc6 Bc4 Nf6 d3", [
+["Bb4", "good", "Black pins."],
+["Ne2", "best", "Break the effect of the pin."],
+["d5", "best", "Black hits the centre."],
+["exd5", "best", "Take."],
+["Nxd5", "best", "Black recaptures."],
+["O-O", "best", "Castle first. The d5 knight does not run away."],
+["Be6", "best", "Black protects it."],
+["Bxd5", "best", "Now trade."],
+["Bxd5", "best", "Black recaptures."],
+["f4", "best", "Open the f-file for your rook."]
+]],
+["3.f4 d5 4.fxe5 Nxe4: 5…Nc6", "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3", [
+["Nc6", "good", "Black attacks e5."],
+["Bb5", "best", "Pin the knight."],
+["Be7", "best", "Black develops."],
+["O-O", "best", "Castle."],
+["O-O", "best", "Black castles."],
+["Qe1", "best", "Attack e4 and move toward g3."]
+]]
+],
+"four-knights": [
+["Scotch Four Knights: main line", "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3", [
+["d5", "best", "Black hits the centre."],
+["exd5", "best", "Take."],
+["cxd5", "best", "Black recaptures."],
+["O-O", "best", "Castle."],
+["O-O", "best", "Black castles."],
+["Bg5", "best", "Pin the knight."],
+["c6", "best", "Black supports d5."],
+["Qf3", "best", "Press on f6. Your pieces are active."]
+]],
+["Scotch Four Knights: 5…Bc5", "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4", [
+["Bc5", "good", "Black attacks the knight."],
+["Be3", "best", "Protect it."],
+["Bb6", "best", "Black retreats."],
+["Qd2", "best", "Prepare to castle long."],
+["O-O", "best", "Black castles."],
+["O-O-O", "best", "Castle. You have a clear plan with f3 and g4."]
+]],
+["Scotch Four Knights: 5…Nxd4", "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4", [
+["Nxd4", "good", "Black trades."],
+["Qxd4", "best", "Your queen is strong in the centre."],
+["d6", "best", "Black stops e5."],
+["Bg5", "best", "Pin the knight."],
+["Be7", "best", "Black breaks the pin."],
+["O-O-O", "best", "Castle long."],
+["O-O", "best", "Black castles."],
+["f4", "best", "Gain space and prepare e5."]
+]],
+["Spanish Four Knights: main line", "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3", [
+["d6", "best", "Black develops."],
+["Bg5", "best", "Pin the knight."],
+["Bxc3", "best", "Black trades."],
+["bxc3", "best", "Recapture."],
+["Qe7", "best", "Black prepares …Nd8–e6."],
+["Re1", "best", "Support e4 and d4."],
+["Nd8", "best", "Black regroups."],
+["d4", "best", "Take the centre."]
+]],
+["Rubinstein: 4…Nd4", "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5", [
+["Nd4", "good", "Black offers a pawn for play."],
+["Ba4", "best", "Keep the bishop. This keeps the game rich."],
+["Bc5", "best", "Black develops."],
+["Nxe5", "best", "Take the pawn."],
+["O-O", "best", "Black castles."],
+["Nd3", "best", "Attack the bishop and save the knight."],
+["Bb6", "best", "Black retreats."],
+["e5", "best", "Gain time on the knight."]
+]],
+["Rubinstein: quiet 5.Nxd4", "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4", [
+["Nxd4", "good", "The simple way."],
+["exd4", "best", "Black recaptures."],
+["e5", "best", "Counter-attack."],
+["dxc3", "best", "Black takes."],
+["exf6", "best", "You take too."],
+["Qxf6", "best", "Black recaptures. Taking on d2 is dangerous for Black."],
+["dxc3", "best", "Recapture."],
+["c6", "best", "Black chases the bishop."],
+["Bd3", "best", "Step back. The game is equal and safe."]
+]],
+["4.Bb5 Bc5", "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5", [
+["Bc5", "good", "Black develops actively."],
+["O-O", "best", "Castle."],
+["O-O", "best", "Black castles."],
+["Nxe5", "best", "A small trick to win the centre."],
+["Nxe5", "best", "Black takes."],
+["d4", "best", "Fork the bishop and the knight."],
+["Bd6", "best", "Black saves what is possible."],
+["f4", "best", "Chase the knight. You have a huge centre."]
+]],
+["3…g6", "e4 e5 Nf3 Nc6 Nc3", [
+["g6", "good", "Black avoids the Four Knights."],
+["d4", "best", "Open the centre at once."],
+["exd4", "best", "Black trades."],
+["Nxd4", "best", "Recapture."],
+["Bg7", "best", "Black develops."],
+["Be3", "best", "Support the knight."],
+["Nf6", "best", "Black develops."],
+["Nxc6", "best", "Trade to push e5."],
+["bxc6", "best", "Black recaptures."],
+["e5", "best", "Chase the knight and take space."]
+]],
+["3…Bb4", "e4 e5 Nf3 Nc6 Nc3", [
+["Bb4", "good", "Black pins early."],
+["Nd5", "best", "Attack the bishop."],
+["Nf6", "best", "Black develops."],
+["Nxb4", "best", "Take the bishop."],
+["Nxb4", "best", "Black recaptures."],
+["Nxe5", "best", "Win a pawn."],
+["Qe7", "best", "Black attacks the knight."],
+["d4", "best", "Protect it. You are better."]
+]]
+],
+"catalan": [
+["Closed: main line with …c6", "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O", [
+["c6", "best", "Black protects d5."],
+["Qc2", "best", "Support e4."],
+["Nbd7", "best", "Black develops."],
+["Nbd2", "best", "Prepare e4."],
+["b6", "best", "Black prepares …Bb7."],
+["e4", "best", "Open the centre. Your g2 bishop wakes up."],
+["Bb7", "best", "Black develops."],
+["e5", "best", "Gain space and chase the knight."],
+["Ne8", "best", "Black retreats."],
+["cxd5", "best", "Trade before you go on."],
+["cxd5", "best", "Black recaptures."],
+["Re1", "best", "Hold e5. You have a big space advantage on the kingside."]
+]],
+["Open: 7.Qc2 a6 8.Qxc4", "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Be7 O-O O-O Qc2", [
+["a6", "best", "Black prepares …b5."],
+["Qxc4", "best", "Win the pawn back."],
+["b5", "best", "Black gains time."],
+["Qc2", "best", "Step back."],
+["Bb7", "best", "Black fights the long diagonal."],
+["Bd2", "best", "Prepare Ba5 or Rc1. Black’s c-pawn is weak."],
+["Be4", "best", "Black hits the queen."],
+["Qc1", "best", "Step away. You will press on the c-file."]
+]],
+["Open: 7.Qc2 with a4", "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 Be7 O-O O-O Qc2 a6", [
+["a4", "good", "Stop …b5."],
+["Bd7", "best", "Black wants …Bc6."],
+["Qxc4", "best", "Take the pawn."],
+["Bc6", "best", "Black takes the diagonal."],
+["Bg5", "best", "Develop and trade the defender of d5 and e4."]
+]],
+["Open: 4…dxc4 5.Nf3 c5", "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3", [
+["c5", "good", "Black hits the centre."],
+["O-O", "best", "Castle first."],
+["Nc6", "best", "Black develops."],
+["Qa4", "best", "Win the pawn back."],
+["Bd7", "best", "Black hides a trick behind the knight."],
+["Qxc4", "best", "Take it."],
+["cxd4", "best", "Black trades."],
+["Nxd4", "best", "Recapture. Your bishop on g2 is excellent."]
+]],
+["Open: 4…dxc4 5.Nf3 a6", "d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3", [
+["a6", "good", "Black wants to hold the pawn."],
+["O-O", "best", "Castle."],
+["Nc6", "best", "Black develops."],
+["e3", "best", "Protect d4."],
+["Bd7", "best", "Black supports …b5."],
+["Qe2", "best", "Win the pawn back."],
+["b5", "best", "Black holds it."],
+["b3", "best", "Break up Black’s pawns. You get open lines and strong pressure."]
+]],
+["…Bb4+", "d4 Nf6 c4 e6 g3", [
+["Bb4+", "good", "Black checks."],
+["Bd2", "best", "Block."],
+["Be7", "best", "Black retreats. Your bishop on d2 is a bit in the way."],
+["Bg2", "best", "Develop."],
+["d5", "best", "Black takes the centre."],
+["Nf3", "best", "Develop."],
+["O-O", "best", "Black castles."],
+["O-O", "best", "Castle."],
+["c6", "best", "Black is solid."],
+["Qc2", "best", "Protect c4 and prepare Rd1 and Nc3."]
+]],
+["…c5 Benoni style", "d4 Nf6 c4 e6 g3", [
+["c5", "good", "Black hits d4."],
+["d5", "best", "Take space."],
+["exd5", "best", "Black trades."],
+["cxd5", "best", "Recapture."],
+["d6", "best", "Black holds the centre."],
+["Nc3", "best", "Develop."],
+["g6", "best", "Black prepares …Bg7."],
+["Bg2", "best", "Develop."],
+["Bg7", "best", "Black develops."],
+["Nf3", "best", "Develop."],
+["O-O", "best", "Black castles."],
+["O-O", "best", "Castle. You have more space."]
+]],
+["Closed with …b6", "d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O", [
+["b6", "good", "Black wants …Bb7 at once."],
+["cxd5", "best", "Take now."],
+["exd5", "best", "Black recaptures."],
+["Nc3", "best", "Press on d5."],
+["Bb7", "best", "Black develops."],
+["Ne5", "best", "Take the strong square. Your pieces point at d5."]
+]]
+],
+"colle": [
+["Classical Colle: 7…Bd6 main line", "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2", [
+["Bd6", "best", "Black develops."],
+["O-O", "best", "Castle."],
+["O-O", "best", "Black castles."],
+["dxc5", "best", "Take first, then push e4."],
+["Bxc5", "best", "Black recaptures."],
+["e4", "best", "The key move of the Colle. Your pieces open up."],
+["Qc7", "best", "Black stops e5."],
+["Qe2", "best", "Support e5. Your attack starts."]
+]],
+["Classical Colle: 7…Be7", "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2", [
+["Be7", "good", "Black plays safe."],
+["O-O", "best", "Castle."],
+["O-O", "best", "Black castles."],
+["dxc5", "best", "Prepare e4."],
+["Bxc5", "best", "Black recaptures."],
+["e4", "best", "Open the centre."],
+["dxe4", "best", "Black trades."],
+["Nxe4", "best", "Recapture."],
+["Nxe4", "best", "Black trades again."],
+["Bxe4", "best", "Your bishops look at the king."]
+]],
+["Colle–Zukertort: b3", "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5", [
+["b3", "good", "Another plan. The bishop goes to b2."],
+["Nc6", "best", "Black develops."],
+["O-O", "best", "Castle."],
+["Bd6", "best", "Black develops."],
+["Bb2", "best", "Both bishops point at the king."],
+["O-O", "best", "Black castles."],
+["Nbd2", "best", "Control e4 and e5."],
+["Qe7", "best", "Black prepares …e5."],
+["Ne5", "best", "Stop it and start the attack."]
+]],
+["Against …Bf5: c4", "d4 d5 Nf3 Nf6 e3 Bf5", [
+["c4", "good", "Hit the queenside that the bishop left."],
+["e6", "best", "Black is solid."],
+["Nc3", "best", "Develop."],
+["c6", "best", "Black protects d5."],
+["Nh4", "best", "Hunt the bishop."],
+["Bg6", "best", "Black lets you take."],
+["Nxg6", "best", "Win the bishop pair."],
+["hxg6", "best", "Black recaptures."],
+["Qb3", "best", "Attack b7. You have a small edge."]
+]],
+["Against …Bg4", "d4 d5 Nf3 Nf6 e3", [
+["Bg4", "good", "Black pins."],
+["c4", "best", "Hit d5 and b7."],
+["e6", "best", "Black protects."],
+["Nc3", "best", "Develop."],
+["c6", "best", "Black is solid."],
+["h3", "best", "Ask the bishop."],
+["Bh5", "best", "Black keeps the pin."],
+["g4", "best", "Chase it."],
+["Bg6", "best", "Black retreats."],
+["Ne5", "best", "Win the bishop pair."]
+]],
+["Against …g6", "d4 d5 Nf3 Nf6 e3", [
+["g6", "good", "Black plays a Grünfeld setup."],
+["Bd3", "best", "Develop."],
+["Bg7", "best", "Black develops."],
+["O-O", "best", "Castle."],
+["O-O", "best", "Black castles."],
+["Nbd2", "best", "Support e4."],
+["c5", "best", "Black hits the centre."],
+["c3", "best", "Hold d4."],
+["Nc6", "best", "Black develops."],
+["dxc5", "best", "Take a pawn. Black must spend time to win it back."]
+]],
+["Against …c5 at once", "d4 d5 Nf3", [
+["c5", "good", "Black hits first."],
+["e3", "best", "Hold the centre."],
+["Nc6", "best", "Black develops."],
+["c4", "best", "Now it is an open Queen’s Gambit with your knight on a good square."],
+["e6", "best", "Black protects."],
+["Nc3", "best", "Develop."],
+["Nf6", "best", "Black develops."],
+["a3", "best", "A useful move. You prepare dxc5 and b4."]
+]],
+["King’s Indian setup", "d4", [
+["Nf6", "good", "Black develops first."],
+["Nf3", "best", "Develop."],
+["g6", "best", "Black plays the King’s Indian way."],
+["e3", "best", "Build your setup."],
+["Bg7", "best", "Black develops."],
+["Bd3", "best", "Develop."],
+["d6", "best", "Black prepares …e5."],
+["O-O", "best", "Castle."],
+["O-O", "best", "Black castles."],
+["Nbd2", "best", "Support e4."],
+["Nbd7", "best", "Black prepares …e5."],
+["e4", "best", "Take the whole centre."]
+]]
+],
+"torre": [
+["…e6 with …h6: main line", "d4 Nf6 Nf3 e6 Bg5 c5 e3 h6 Bh4", [
+["b6", "best", "Black prepares …Bb7."],
+["c3", "best", "Hold d4."],
+["Bb7", "best", "Black develops."],
+["Nbd2", "best", "Control e4."],
+["Be7", "best", "Black develops."],
+["Bd3", "best", "Aim at h7."],
+["O-O", "best", "Black castles."],
+["O-O", "best", "Castle. Your plan is Re1 and e4."]
+]],
+["…e6 with …Be7", "d4 Nf6 Nf3 e6 Bg5", [
+["Be7", "good", "Black breaks the pin."],
+["Nbd2", "best", "Prepare e4."],
+["d5", "best", "Black stops it."],
+["e3", "best", "Solid."],
+["O-O", "best", "Black castles."],
+["Bd3", "best", "Aim at h7."],
+["c5", "best", "Black hits the centre."],
+["c3", "best", "Hold d4."],
+["Nbd7", "best", "Black develops."],
+["O-O", "best", "Castle. Next Ne5 with an attack."]
+]],
+["…e6 with …Qb6", "d4 Nf6 Nf3 e6 Bg5 c5 e3", [
+["Qb6", "good", "Black attacks b2."],
+["Nbd2", "best", "Give the pawn for fast play."],
+["Qxb2", "best", "Black takes."],
+["Bd3", "best", "Develop quickly."],
+["d5", "best", "Black takes the centre."],
+["c4", "best", "Open lines while Black’s queen is far away."]
+]],
+["…h6 at once: 4.Bh4", "d4 Nf6 Nf3 e6 Bg5", [
+["h6", "good", "Black asks the bishop."],
+["Bxf6", "best", "Take, and then grab the whole centre."],
+["Qxf6", "best", "Black recaptures."],
+["e4", "best", "A big centre for the bishop."],
+["d6", "best", "Black holds e5."],
+["Nc3", "best", "Develop."],
+["g6", "best", "Black prepares …Bg7."],
+["Qd2", "best", "Prepare to castle long."],
+["Bg7", "best", "Black develops."],
+["O-O-O", "best", "You have space and an easy plan."]
+]],
+["…g6: main line …d5", "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2", [
+["d5", "good", "Black stops e4."],
+["e3", "best", "Solid."],
+["O-O", "best", "Black castles."],
+["Be2", "best", "Develop."],
+["c5", "best", "Black hits the centre."],
+["c3", "best", "Hold d4."],
+["b6", "best", "Black prepares …Bb7."],
+["O-O", "best", "Castle. Next Ne5 or b4."]
+]],
+["…g6: 5.e4 d6", "d4 Nf6 Nf3 g6 Bg5 Bg7 Nbd2 O-O e4", [
+["d6", "best", "Black plays a Pirc."],
+["c3", "best", "Support the centre."],
+["Nbd7", "best", "Black prepares …e5."],
+["Be2", "best", "Develop."],
+["e5", "best", "Black hits the centre."],
+["dxe5", "best", "Trade and open the d-file."],
+["dxe5", "best", "Black recaptures."],
+["O-O", "best", "Castle. You have easy, natural moves."]
+]],
+["…c5 with 4.c3", "d4 Nf6 Nf3 e6 Bg5", [
+["c5", "best", "Black hits d4."],
+["c3", "best", "Hold it with the other pawn."],
+["Qb6", "good", "Black attacks b2."],
+["Qc1", "best", "Protect it simply."],
+["d5", "best", "Black takes the centre."],
+["e3", "best", "Open your bishop."],
+["Nc6", "best", "Black develops."],
+["Nbd2", "best", "Develop. You are solid and Black’s queen has no targets."]
+]],
+["…d5 at once", "d4", [
+["d5", "good", "Black takes the centre."],
+["Nf3", "best", "Develop."],
+["Nf6", "best", "Black develops."],
+["Bg5", "best", "Your Torre move."],
+["Ne4", "best", "Black hits the bishop."],
+["Bf4", "best", "Step back. The knight on e4 can be chased later."],
+["c5", "best", "Black hits the centre."],
+["e3", "best", "Hold it."],
+["Nc6", "best", "Black develops."],
+["Nbd2", "best", "Challenge the e4 knight."]
+]]
+],
+"reti": [
+["Main line: …O-O and b3", "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O", [
+["O-O", "best", "Black castles."],
+["b3", "best", "The other bishop goes to b2."],
+["c5", "best", "Black takes space."],
+["Bb2", "best", "Both bishops look at the centre."],
+["Nc6", "best", "Black develops."],
+["e3", "best", "Prepare d4 or cxd5."],
+["b6", "best", "Black prepares …Bb7."],
+["Nc3", "best", "Press on d5."]
+]],
+["Against …c6 and …Bf5", "Nf3 d5 c4", [
+["c6", "good", "Black is solid."],
+["b3", "best", "Protect c4."],
+["Nf6", "best", "Black develops."],
+["g3", "best", "Prepare Bg2."],
+["Bf5", "best", "Black develops outside the pawns."],
+["Bg2", "best", "Take the long diagonal."],
+["e6", "best", "Black is solid."],
+["O-O", "best", "Castle."],
+["Nbd7", "best", "Black develops."],
+["Bb2", "best", "Your bishops work from far away."]
+]],
+["Against …c6 and …Bg4", "Nf3 d5 c4 c6", [
+["g3", "good", "Prepare Bg2."],
+["Nf6", "best", "Black develops."],
+["Bg2", "best", "Press on d5."],
+["dxc4", "best", "Black takes."],
+["a4", "best", "Stop …b5."],
+["Bf5", "good", "Black develops."],
+["Na3", "best", "Win the pawn back."],
+["e5", "gambit", "Black offers a pawn for play."],
+["Nxe5", "best", "Take it. Your knights are active."]
+]],
+["Against …dxc4", "Nf3 d5 c4", [
+["dxc4", "good", "Black takes."],
+["e3", "best", "Win the pawn back."],
+["Nf6", "best", "Black develops."],
+["Bxc4", "best", "Take it."],
+["e6", "best", "Black is solid."],
+["O-O", "best", "Castle."],
+["c5", "best", "Black hits the centre."],
+["d4", "best", "Now it is a good Queen’s Gambit Accepted for you."],
+["a6", "best", "Black prepares …b5."],
+["Bb3", "best", "Step away early."]
+]],
+["Against …d4: 3.b4", "Nf3 d5 c4 d4", [
+["b4", "good", "Take space and stop …c5."],
+["f6", "best", "Black prepares …e5."],
+["e3", "best", "Hit the d4 pawn."],
+["e5", "best", "Black holds it."],
+["c5", "best", "Cut the d4 pawn off. Black’s king feels open."]
+]],
+["Against …d4: 3.g3", "Nf3 d5 c4 d4", [
+["g3", "good", "Play against the pawn from far away."],
+["Nc6", "best", "Black supports d4."],
+["Bg2", "best", "Take the diagonal."],
+["e5", "best", "Black takes the centre."],
+["d3", "best", "Stop …e4."],
+["Nf6", "best", "Black develops."],
+["O-O", "best", "Castle."],
+["Be7", "best", "Black develops."],
+["b4", "best", "Attack the queenside with a gain of time."]
+]],
+["King’s Indian setup", "Nf3", [
+["Nf6", "good", "Black waits."],
+["c4", "best", "Take space."],
+["g6", "best", "Black plays a King’s Indian."],
+["Nc3", "best", "Develop."],
+["Bg7", "best", "Black develops."],
+["e4", "best", "Take the centre."],
+["d6", "best", "Black holds e5."],
+["d4", "best", "A full centre."],
+["O-O", "best", "Black castles."],
+["Be2", "best", "Develop and castle next."]
+]],
+["1…c5", "Nf3", [
+["c5", "good", "Black plays symmetrically."],
+["c4", "best", "Control d5."],
+["Nc6", "best", "Black develops."],
+["Nc3", "best", "Develop."],
+["Nf6", "best", "Black develops."],
+["g3", "best", "Prepare Bg2."],
+["d5", "best", "Black opens the centre."],
+["cxd5", "best", "Take."],
+["Nxd5", "best", "Black recaptures."],
+["Bg2", "best", "Press on d5. Your bishop is strong."]
+]]
+],
+"kia": [
+["Against …c5: main plan", "Nf3 d5 g3 Nf6 Bg2 c5 O-O Nc6 d3", [
+["e6", "best", "Black builds a solid centre."],
+["Nbd2", "best", "Prepare e4."],
+["Be7", "best", "Black develops."],
+["e4", "best", "The key move."],
+["O-O", "best", "Black castles."],
+["Re1", "best", "Support e5."],
+["b5", "best", "Black attacks on the queenside."],
+["e5", "best", "You attack on the kingside."],
+["Nd7", "best", "Black retreats."],
+["Nf1", "best", "The knight goes to e3 or h2–g4. Then h4 and Bf4."]
+]],
+["Against …e6: e5 attack", "Nf3 d5 g3 Nf6 Bg2 e6 O-O Be7 d3 O-O Nbd2", [
+["c5", "best", "Black takes space."],
+["e4", "best", "Take your space."],
+["Nc6", "best", "Black develops."],
+["Re1", "best", "Support e5."],
+["Qc7", "best", "Black stops e5 for a moment."],
+["e5", "best", "Push anyway. Your e2–e5 pawn is well protected."],
+["Nd7", "best", "Black retreats."],
+["Qe2", "best", "Hold e5. Next h4, Nf1 and Bf4."]
+]],
+["Against …Bg4", "Nf3 d5 g3", [
+["Bg4", "good", "Black develops the bishop early."],
+["Bg2", "best", "Develop."],
+["Nd7", "best", "Black prepares …e5."],
+["d3", "best", "Control e4."],
+["e5", "best", "Black takes the centre."],
+["h3", "best", "Ask the bishop."],
+["Bh5", "best", "Black keeps it."],
+["O-O", "best", "Castle."],
+["Ngf6", "best", "Black develops."],
+["e4", "best", "Hit the centre."]
+]],
+["Against …Bf5", "Nf3 d5 g3 Nf6 Bg2", [
+["Bf5", "good", "Black develops outside the pawns."],
+["O-O", "best", "Castle."],
+["e6", "best", "Black is solid."],
+["d3", "best", "Prepare e4."],
+["h6", "best", "Black makes room for the bishop."],
+["Nbd2", "best", "Support e4."],
+["Be7", "best", "Black develops."],
+["Qe1", "best", "A neat move. Now e4 comes and nothing is pinned."],
+["O-O", "best", "Black castles."],
+["e4", "best", "Gain time on the bishop."]
+]],
+["Against …g6", "Nf3 d5 g3 Nf6 Bg2", [
+["g6", "good", "Black copies you."],
+["O-O", "best", "Castle."],
+["Bg7", "best", "Black develops."],
+["d3", "best", "Prepare e4."],
+["O-O", "best", "Black castles."],
+["Nbd2", "best", "Support e4."],
+["c5", "best", "Black takes space."],
+["e4", "best", "Hit the centre."],
+["dxe4", "best", "Black trades."],
+["dxe4", "best", "Recapture. You have space for e5 and Nc4."]
+]],
+["Against …c6", "Nf3 d5 g3 Nf6 Bg2", [
+["c6", "good", "Black is solid."],
+["O-O", "best", "Castle."],
+["Bg4", "best", "Black develops."],
+["d3", "best", "Prepare e4."],
+["Nbd7", "best", "Black develops."],
+["Nbd2", "best", "Support e4."],
+["e5", "best", "Black takes the centre."],
+["e4", "best", "Hit it. The game is even with easy moves for you."]
+]],
+["Sicilian way: 1…c5", "Nf3", [
+["c5", "good", "Black takes space."],
+["g3", "best", "Your usual setup."],
+["Nc6", "best", "Black develops."],
+["Bg2", "best", "Develop."],
+["g6", "best", "Black does the same."],
+["O-O", "best", "Castle."],
+["Bg7", "best", "Black develops."],
+["d3", "best", "Prepare e4."],
+["d6", "best", "Black holds the centre."],
+["e4", "best", "Take the centre."],
+["e5", "best", "Black stops d4."],
+["c3", "best", "Prepare d4 or a slow attack with Nh4 and f4."]
+]],
+["French way: 1.Nf3 e6", "Nf3", [
+["e6", "good", "Black waits."],
+["g3", "best", "Your setup."],
+["d5", "best", "Black takes the centre."],
+["Bg2", "best", "Develop."],
+["c5", "best", "Black takes more."],
+["O-O", "best", "Castle."],
+["Nc6", "best", "Black develops."],
+["d3", "best", "Prepare e4."],
+["Bd6", "best", "Black develops."],
+["e4", "best", "Hit the centre."],
+["Nge7", "best", "Black develops."],
+["Re1", "best", "Press on the e-file."]
+]]
+],
+"bird": [
+["Main line: 6…O-O", "f4 d5 Nf3 Nf6 e3 g6 b3 Bg7 Bb2", [
+["O-O", "best", "Black castles."],
+["Be2", "best", "Develop."],
+["c5", "best", "Black takes space."],
+["O-O", "best", "Castle."],
+["Nc6", "best", "Black develops."],
+["Ne5", "best", "Take the strong square."],
+["Bd7", "best", "Black challenges it slowly."],
+["d3", "best", "Support your centre. Next Nd2 and Qe1–h4."]
+]],
+["Leningrad Bird: g3", "f4 d5 Nf3", [
+["g6", "good", "Black develops the bishop to g7."],
+["g3", "best", "Do the same."],
+["Bg7", "best", "Black develops."],
+["Bg2", "best", "Develop."],
+["Nf6", "best", "Black develops."],
+["O-O", "best", "Castle."],
+["O-O", "best", "Black castles."],
+["d3", "best", "Prepare e4."],
+["c5", "best", "Black takes space."],
+["c3", "best", "Stop …d4 tricks. Your plan is Qe1 and e4."]
+]],
+["Against …c5 and …Nc6", "f4 d5 Nf3", [
+["c5", "good", "Black takes space."],
+["e3", "best", "Solid."],
+["Nc6", "best", "Black develops."],
+["Bb5", "best", "Pin the knight. Now you control e5."],
+["Bd7", "best", "Black breaks the pin."],
+["O-O", "best", "Castle."],
+["e6", "best", "Black is solid."],
+["b3", "best", "The bishop goes to b2."],
+["Nf6", "best", "Black develops."],
+["Bb2", "best", "You have a strong hold on e5."]
+]],
+["Against …Bg4", "f4 d5 Nf3", [
+["Bg4", "good", "Black pins."],
+["e3", "best", "Solid."],
+["Nd7", "best", "Black prepares …e5."],
+["h3", "best", "Ask the bishop."],
+["Bxf3", "best", "Black trades."],
+["Qxf3", "best", "Recapture. You have the two bishops."],
+["Ngf6", "best", "Black develops."],
+["d4", "best", "Stop …e5 for good."]
+]],
+["From’s Gambit: 4…g5", "f4 e5 fxe5 d6 exd6 Bxd6 Nf3", [
+["g5", "best", "Black attacks with …g4."],
+["d4", "best", "Open the centre and your bishop."],
+["g4", "best", "Black chases the knight."],
+["Ne5", "best", "Jump to the centre."],
+["Bxe5", "best", "Black takes."],
+["dxe5", "best", "Recapture."],
+["Qxd1+", "best", "Black trades queens."],
+["Kxd1", "best", "You have the two bishops and a better endgame."]
+]],
+["From’s Gambit: 4…Nf6", "f4 e5 fxe5 d6 exd6 Bxd6 Nf3", [
+["Nf6", "good", "Black develops."],
+["g3", "best", "Close the way to your king."],
+["h5", "gambit", "Black attacks."],
+["d4", "best", "Take the centre."],
+["h4", "best", "Black goes on."],
+["gxh4", "best", "Take. Black does not have enough."],
+["Ne4", "best", "Black jumps in."],
+["Qd3", "best", "Attack the knight. You are a pawn up and your king is safe enough."]
+]],
+["From’s Gambit: 2…Nc6", "f4 e5 fxe5", [
+["Nc6", "good", "Black does not take back at once."],
+["Nf3", "best", "Develop and hold e5."],
+["g5", "gambit", "Black wants to chase the knight."],
+["h3", "best", "Stop …g4 calmly."],
+["Bg7", "best", "Black attacks e5."],
+["d4", "best", "Protect it. You are a pawn up with a big centre."]
+]],
+["1…Nf6 and …g6", "f4", [
+["Nf6", "good", "Black develops."],
+["Nf3", "best", "Develop."],
+["g6", "best", "Black prepares …Bg7."],
+["b3", "best", "Your bishop goes to b2 before Black’s takes the diagonal."],
+["Bg7", "best", "Black develops."],
+["Bb2", "best", "Oppose it."],
+["O-O", "best", "Black castles."],
+["e3", "best", "Open the other bishop."],
+["d6", "best", "Black prepares …e5."],
+["Be2", "best", "Develop and castle."]
+]],
+["1…c5", "f4", [
+["c5", "good", "Black plays like a Sicilian."],
+["Nf3", "best", "Develop."],
+["Nc6", "best", "Black develops."],
+["e4", "best", "Now it is a Grand Prix setup."],
+["g6", "best", "Black prepares …Bg7."],
+["Bb5", "best", "Look at the knight."],
+["Bg7", "best", "Black develops."],
+["O-O", "best", "Castle."],
+["e6", "best", "Black plans …Nge7."],
+["Bxc6", "best", "Take now, before …Nge7. Black gets doubled pawns."],
+["bxc6", "best", "Black recaptures."],
+["d3", "best", "Solid. You attack with Qe1–h4."]
+]]
+],
+"vs-caro-kann": [
+["Advance: 4…Nd7 with …Bg6", "e4 c6 d4 d5 e5 Bf5 Nf3", [
+["Nd7", "good", "Black develops first."],
+["Be2", "best", "Develop."],
+["e6", "best", "Black is solid."],
+["O-O", "best", "Castle."],
+["Bg6", "good", "Black gives the f5 square to a knight."],
+["b3", "best", "Take c5 away and prepare c4."],
+["Nh6", "best", "Black heads for f5."],
+["c4", "best", "Hit the centre. You have more space."]
+]],
+["Advance: 3…g6", "e4 c6 d4 d5 e5", [
+["g6", "good", "Black plays slowly."],
+["Nf3", "best", "Develop."],
+["Bg7", "best", "Black develops."],
+["Bd3", "best", "Develop."],
+["Bg4", "best", "Black pins."],
+["Nbd2", "best", "Protect the knight."],
+["e6", "best", "Black is solid."],
+["O-O", "best", "Castle."],
+["Ne7", "best", "Black develops."],
+["h3", "best", "Ask the bishop. You have more space."]
+]],
+["Modern way: 2…g6", "e4 c6 d4", [
+["g6", "good", "Black mixes the Caro-Kann with the Modern."],
+["Nc3", "best", "Develop."],
+["Bg7", "best", "Black develops."],
+["Nf3", "best", "Develop."],
+["d5", "best", "Black hits e4."],
+["h3", "best", "Stop …Bg4."],
+["dxe4", "best", "Black trades."],
+["Nxe4", "best", "Recapture. You have more space and easy development."]
+]]
+]
+};
+OL.OPENINGS.forEach(function (op) {
+(MAIN[op.id] || []).forEach(function (l) { op.lines.push({ name: l[0], after: l[1], moves: l[2] }); });
+});
+})(window.OL);
+</script>
+<script>
+window.OL = window.OL || {};
 OL.WHY = OL.WHY || {};
 OL.WHY.modern = {
 "e4": "White puts a pawn in the centre and opens lines for the queen and the light-squared bishop. It is the most popular first move, so this is the line you will meet most.",
@@ -5137,7 +8802,12 @@ try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store =
 return store;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* private mode: progress lasts for this visit */ } }
-function get(opId, key) { var s = load(); return (s[opId] && s[opId][key]) || {}; }
+function get(opId, key) {
+var s = load()[opId]; if (!s) return {};
+if (s[key]) return s[key];
+for (var k = key; /\.0$/.test(k);) { k = k.slice(0, -2); if (s[k]) return s[k]; }
+return {};
+}
 function set(opId, key, patch) {
 var s = load();
 s[opId] = s[opId] || {};

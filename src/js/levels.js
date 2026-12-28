@@ -72,7 +72,13 @@ window.OL = window.OL || {};
     return store;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* private mode: progress lasts for this visit */ } }
-  function get(opId, key) { var s = load(); return (s[opId] && s[opId][key]) || {}; }
+  // a line that got longer keeps the progress of its shorter version (the same path, then the first move each time)
+  function get(opId, key) {
+    var s = load()[opId]; if (!s) return {};
+    if (s[key]) return s[key];
+    for (var k = key; /\.0$/.test(k);) { k = k.slice(0, -2); if (s[k]) return s[k]; }
+    return {};
+  }
   function set(opId, key, patch) {
     var s = load();
     s[opId] = s[opId] || {};

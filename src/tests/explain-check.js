@@ -1,7 +1,7 @@
 const fs = require('fs'), vm = require('vm'), path = require('path'), assert = require('assert');
 const ctx = { localStorage: { getItem() { return null; }, setItem() {} }, Date, Int8Array, Int32Array, Math };
 ctx.window = ctx; vm.createContext(ctx);
-['chess.js', 'openings.js', 'lines.js', 'why.js', 'levels.js', 'engine.js', 'explain.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', f), 'utf8'), ctx));
+['chess.js', 'openings.js', 'lines.js', 'mainlines.js', 'why.js', 'levels.js', 'engine.js', 'explain.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', f), 'utf8'), ctx));
 const { Chess: C, Explain: X } = ctx.OL, E = ctx.OL.engineMain();
 const play = (s) => s.split(' ').reduce((p, x) => C.apply(p, C.legal(p).find(m => C.san(p, m) === x)), C.start());
 function show(label, moves) {

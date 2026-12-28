@@ -2,7 +2,7 @@
 const fs = require('fs'), vm = require('vm'), path = require('path'), assert = require('assert');
 const ctx = { localStorage: { getItem() { return null; }, setItem() {} }, Date, Int8Array, Math };
 ctx.window = ctx; vm.createContext(ctx);
-['chess.js', 'openings.js', 'lines.js', 'why.js', 'levels.js', 'engine.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', f), 'utf8'), ctx));
+['chess.js', 'openings.js', 'lines.js', 'mainlines.js', 'why.js', 'levels.js', 'engine.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', f), 'utf8'), ctx));
 const { Chess: C } = ctx.OL, E = ctx.OL.engineMain();
 const play = (sans) => sans.split(' ').reduce((p, s) => { const m = C.legal(p).find(x => C.san(p, x) === s); assert.ok(m, s); return C.apply(p, m); }, C.start());
 const top = (pos, ms) => { const t = Date.now(); const r = E.analyse(pos, ms || 1500); const b = r.moves[0]; return { san: C.san(pos, { from: b.from, to: b.to }), score: b.score, depth: r.depth, n: r.moves.length, ms: Date.now() - t, nodes: r.nodes, r }; };

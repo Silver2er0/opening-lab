@@ -5,7 +5,7 @@ const fs = require('fs'), vm = require('vm'), path = require('path'), assert = r
 const ctx = { localStorage: { _d: {}, getItem(k) { return this._d[k] || null; }, setItem(k, v) { this._d[k] = v; } } };
 ctx.window = ctx;
 vm.createContext(ctx);
-['chess.js', 'openings.js', 'lines.js', 'why.js', 'levels.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', f), 'utf8'), ctx));
+['chess.js', 'openings.js', 'lines.js', 'mainlines.js', 'why.js', 'levels.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', f), 'utf8'), ctx));
 const { Chess: C, Levels: L, OPENINGS } = ctx.OL;
 
 // perft from the start position (known values)
