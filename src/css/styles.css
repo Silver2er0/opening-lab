@@ -1445,3 +1445,28 @@ img.pc { -webkit-user-drag: none; user-select: none; pointer-events: none; objec
   .top .wrap > .nav { order: 2; flex: 1 0 100%; margin: 0; flex-wrap: nowrap; justify-content: space-between; }
   .nav a { white-space: nowrap; padding: 8px; }
 }
+
+/* talking to the coach on a laptop: a short panel has no room for the lesson and the chat, so the chat takes the room.
+   The bubble becomes one line (you still see your move), the progress row waits, and Close chat brings all of it back. */
+.cc-bar, .cc-open { display: none !important; }
+.cc-msg.me { scroll-margin-top: 72px; }
+.play.tk.cc-docked .cc-scroll, .tk-say { scrollbar-color: var(--rule-2) transparent; }
+@container tkpanel (max-height: 900px) {
+  .play.tk .panel:not(.tk-chat) .cc-thread { display: none; }
+  .play.tk .panel:not(.tk-chat):not(.tk-empty) .cc-open { display: inline-flex !important; background: var(--chat-me); border-color: var(--chat-me); color: #fff; }
+  .play.tk .panel.tk-chat .cc-bar { display: flex !important; flex: none; align-items: center; gap: 6px; min-height: 60px; padding: 8px 20px; background: var(--band); }
+  .cc-bar strong { flex: 1; min-width: 0; font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-bar button { min-height: 40px; padding: 0 13px; border: 0; border-radius: 11px; background: none; color: var(--ink-2); font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; text-decoration: none; }
+  .cc-bar .cc-close { background: var(--up); color: var(--ink); } .cc-bar button:hover { color: var(--ink); filter: brightness(1.1); }
+  .cc-bar button[hidden] { display: none; }
+  .play.tk .panel.tk-chat .tk-head, .play.tk .panel.tk-chat .tk-score, .play.tk .panel.tk-chat .cc-thread-head, .play.tk .panel.tk-chat .cc-scroll > :not(.cc-thread), .play.tk .panel.tk-chat .cc-chips { display: none !important; }
+  .play.tk .panel.tk-chat .tk-talk { padding: 12px 20px 0; }
+  .play.tk .panel.tk-chat .buddy-ava, .play.tk .panel.tk-chat .tk-tail, .play.tk .panel.tk-chat .tk-why, .play.tk .panel.tk-chat .tk-tag { display: none; }
+  .play.tk .panel.tk-chat .buddy-bubble { min-height: 0; padding: 8px 14px; border-radius: 12px; }
+  .play.tk .panel.tk-chat .tk-say { display: flex; align-items: center; gap: 12px; overflow: hidden; }
+  .play.tk .panel.tk-chat .tk-top { flex: 0 0 auto; max-width: 100%; flex-wrap: nowrap; } .play.tk .panel.tk-chat .tk-top strong { max-width: none; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .play.tk .panel.tk-chat .tk-say:has(.tk-foot.is-move) .tk-top { display: none; }
+  .play.tk .panel.tk-chat .tk-foot { flex: 1; min-width: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .play.tk.cc-docked .panel.tk-chat .cc-scroll { padding-top: 12px; }
+}
+@media (min-width: 961px) and (max-width: 1399px) { .play.tk .panel.tk-chat .cc-bar { padding-inline: 16px !important; } }

@@ -252,8 +252,10 @@ OL.Coach = (function () {
     if (els.panel) els.panel.classList.toggle('tk-empty', !history.length && streaming == null);
     els.log.innerHTML = h;
     if (els.head) els.head.textContent = 'Ask ' + me().name;
+    if (els.barName) els.barName.textContent = 'Chat with ' + me().name;
     if (els.input) els.input.placeholder = 'Ask ' + me().name + ' about any move';
-    els.clear.hidden = !history.length;
+    els.clear.hidden = els.clear2.hidden = !history.length;
+    if (!history.length && streaming == null) openChat(false);
     if (history.length || streaming != null) scrollEnd();
   }
   function chips() {
@@ -276,7 +278,7 @@ OL.Coach = (function () {
   }
   function paintHead() {
     if (!els.chips) return;
-    els.chips.innerHTML = chips().map(function (t) { return '<button type="button" class="cc-chip' + (t === 'Show the answer' ? ' quiet' : '') + '"><span>' + esc(t) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'; }).join('');
+    els.chips.innerHTML = (history.length ? '<button type="button" class="cc-chip cc-open"><span>Read the chat</span></button>' : '') + chips().map(function (t) { return '<button type="button" class="cc-chip' + (t === 'Show the answer' ? ' quiet' : '') + '"><span>' + esc(t) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'; }).join('');
   }
   function ask(text) {
     text = String(text || '').trim();
@@ -286,7 +288,7 @@ OL.Coach = (function () {
     if (sample && /^show the answer$/i.test(text)) text = 'Show me the answer, please, and explain it.';
     var cur = current();
     if (cur && !sample) {
-      busy = true; els.send.disabled = true; history.push({ role: 'user', content: text }); paintLog(''); paintHead();
+      busy = true; els.send.disabled = true; history.push({ role: 'user', content: text }); openChat(true); paintLog(''); paintHead();
       var here = ctx;
       Promise.resolve().then(function () { return localAnswer(text); }).catch(function () { return 'I could not check that. Try again.'; }).then(function (a) {
         busy = false; if (els.send) els.send.disabled = false;
@@ -300,7 +302,7 @@ OL.Coach = (function () {
     busy = true; els.send.disabled = true;
     history.push({ role: 'user', content: text, situation: '' });
     var me = history[history.length - 1];
-    paintLog(''); paintHead();
+    openChat(true); paintLog(''); paintHead();
     describe(cur).then(function (situation) { me.situation = situation; send(); }, function () { send(); });
   }
   function send() {
@@ -391,11 +393,25 @@ OL.Coach = (function () {
 
   // ---------- The docked panel: the coach lives in the view's own side panel, next to the board ----------
   function narrow() { return window.matchMedia('(max-width: 960px)').matches; }
+  // the end of the chat, but never past the question you asked last: you read an answer from its first word
   function scrollEnd() {
-    if (!narrow()) { els.scroll.scrollTop = els.scroll.scrollHeight; return; }
-    var last = els.log.lastElementChild;
-    if (last) last.scrollIntoView({ block: 'nearest' });
+    var asked = els.log.querySelectorAll('.cc-msg.me'), q = asked[asked.length - 1];
+    if (narrow()) { if (q) q.scrollIntoView({ block: 'start' }); return; }
+    var sc = els.scroll, end = sc.scrollHeight - sc.clientHeight;
+    sc.scrollTop = q ? Math.min(end, sc.scrollTop + q.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8) : end;
   }
+  // On a short panel the chat takes the room of the lesson while you talk (see .tk-chat in the styles).
+  // It gives the room back when you close it, or when something new happens on the board.
+  function openChat(on) {
+    if (!els.panel) return;
+    var was = els.panel.classList.contains('tk-chat');
+    on = !!(on && (history.length || busy));
+    if (was === on) return;
+    els.panel.classList.toggle('tk-chat', on);
+    paintHead();
+    if (on) scrollEnd(); else if (!narrow()) els.scroll.scrollTop = 0;
+  }
+  function news() { if (!busy && !(els.input && els.input.value.trim())) openChat(false); }
   function sizePanel() {
     if (!els.panel || !els.panel.isConnected) return;
     var pb = els.playBoard.getBoundingClientRect().height;
@@ -421,7 +437,10 @@ OL.Coach = (function () {
     dk.innerHTML = '<div class="cc-demo" hidden></div><div class="cc-chips" role="group" aria-label="Quick questions"></div>' +
       '<form class="cc-form"><label class="visually-hidden" for="' + uid + '">Ask the coach</label><textarea id="' + uid + '" rows="1" placeholder="Ask why about any move…"></textarea><button type="submit" class="cc-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>' +
       '';
-    panel.appendChild(scroll); panel.appendChild(dk);
+    var bar2 = document.createElement('div');
+    bar2.className = 'cc-bar';
+    bar2.innerHTML = '<strong></strong><button type="button" class="cc-new">Clear chat</button><button type="button" class="cc-close">Close chat</button>';
+    panel.appendChild(bar2); panel.appendChild(scroll); panel.appendChild(dk);
     var banner = document.createElement('div');
     banner.className = 'cc-banner'; banner.hidden = true;
     banner.innerHTML = '<span></span><button type="button">Back to my position</button>';
@@ -430,15 +449,17 @@ OL.Coach = (function () {
     bar.className = 'cc-eval'; bar.setAttribute('role', 'img'); bar.hidden = true;
     bar.innerHTML = '<i></i><b></b>';
     if (frame) frame.appendChild(bar);
-    els = { head: thread.querySelector('.cc-who'), panel: panel, playBoard: pb, scroll: scroll, dock: dk, log: thread.querySelector('.cc-log'), clear: thread.querySelector('.cc-new'), chips: dk.querySelector('.cc-chips'), demo: dk.querySelector('.cc-demo'),
+    els = { head: thread.querySelector('.cc-who'), panel: panel, playBoard: pb, scroll: scroll, dock: dk, log: thread.querySelector('.cc-log'), clear: thread.querySelector('.cc-new'), clear2: bar2.querySelector('.cc-new'), barName: bar2.querySelector('strong'), chips: dk.querySelector('.cc-chips'), demo: dk.querySelector('.cc-demo'),
       input: dk.querySelector('textarea'), send: dk.querySelector('.cc-send'), banner: banner, bannerText: banner.querySelector('span'), evalBar: frame ? bar : null };
     panel._cc = els;
     var form = dk.querySelector('form');
-    els.clear.onclick = function () { if (abort) abort.abort(); history = []; mark = 0; stopDemo(); paintLog(); paintHead(); };
+    els.clear.onclick = els.clear2.onclick = function () { if (abort) abort.abort(); history = []; mark = 0; stopDemo(); paintLog(); paintHead(); };
     form.onsubmit = function (e) { e.preventDefault(); var v = els.input.value; els.input.value = ''; els.input.style.height = ''; ask(v); };
     els.input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
     els.input.addEventListener('input', function () { var t = els.input; t.style.height = ''; t.style.height = Math.min(120, t.scrollHeight + 2) + 'px'; });
-    els.chips.addEventListener('click', function (e) { var b = e.target.closest('.cc-chip'); if (b) ask(b.textContent); });
+    els.chips.addEventListener('click', function (e) { var b = e.target.closest('.cc-chip'); if (b && b.classList.contains('cc-open')) openChat(true); else if (b) ask(b.textContent); });
+    els.input.addEventListener('focus', function () { openChat(true); });
+    bar2.querySelector('.cc-close').onclick = function () { els.input.blur(); openChat(false); };
     banner.querySelector('button').onclick = function () { stopDemo(); };
     els.demo.addEventListener('click', function (e) {
       if (!demo) return;
@@ -509,6 +530,6 @@ OL.Coach = (function () {
     }).catch(function () {});
   }
 
-  return { attach: attach, context: context, ask: ask, _play: play, _fen: fen, _describe: function () { var c = current(); return c ? describe(c) : null; }, _tools: tools,
+  return { attach: attach, context: context, ask: ask, news: news, _play: play, _fen: fen, _describe: function () { var c = current(); return c ? describe(c) : null; }, _tools: tools,
     _local: localAnswer, _test: function (s) { sample = s; ready = true; visible(); } };
 })();

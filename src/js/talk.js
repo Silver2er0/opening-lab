@@ -130,9 +130,10 @@ OL.Talk = (function () {
   function say(k, title, tag, why, foot) {
     var plain = why.join(' ').replace(/<[^>]+>/g, ''), size = plain.length > 330 ? ' is-long' : plain.length > 190 ? ' is-mid' : '';
     var h = '<div class="tk-top">' + (MARK[k] || '') + '<strong>' + esc(title) + '</strong>' + (tag ? '<span class="tk-tag k-' + k + '">' + esc(tag) + '</span>' : '') + '</div>' +
-      (why.length ? '<div class="tk-why' + size + '">' + why.map(function (w) { return '<p>' + w + '</p>'; }).join('') + '</div>' : '') + (foot ? '<p class="tk-foot">' + esc(foot) + '</p>' : '');
+      (why.length ? '<div class="tk-why' + size + '">' + why.map(function (w) { return '<p>' + w + '</p>'; }).join('') + '</div>' : '') + (foot ? '<p class="tk-foot' + (/^(Your move|Play the mistake)/.test(foot) ? ' is-move' : '') + '">' + esc(foot) + '</p>' : '');
     if (h === lastHtml && T.say.firstChild) return;
     lastHtml = h; T.say.innerHTML = h; T.say.scrollTop = 0;
+    if (OL.Coach && OL.Coach.news) OL.Coach.news();   // something new on the board: show it, not the chat
   }
   // the last moves as one quiet line under the bar
   function line() {

@@ -1349,6 +1349,28 @@ width: 100%; max-width: none; margin: 0; padding: 17px 16px 0 !important; grid-t
 .top .wrap > .nav { order: 2; flex: 1 0 100%; margin: 0; flex-wrap: nowrap; justify-content: space-between; }
 .nav a { white-space: nowrap; padding: 8px; }
 }
+.cc-bar, .cc-open { display: none !important; }
+.cc-msg.me { scroll-margin-top: 72px; }
+.play.tk.cc-docked .cc-scroll, .tk-say { scrollbar-color: var(--rule-2) transparent; }
+@container tkpanel (max-height: 900px) {
+.play.tk .panel:not(.tk-chat) .cc-thread { display: none; }
+.play.tk .panel:not(.tk-chat):not(.tk-empty) .cc-open { display: inline-flex !important; background: var(--chat-me); border-color: var(--chat-me); color: #fff; }
+.play.tk .panel.tk-chat .cc-bar { display: flex !important; flex: none; align-items: center; gap: 6px; min-height: 60px; padding: 8px 20px; background: var(--band); }
+.cc-bar strong { flex: 1; min-width: 0; font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-bar button { min-height: 40px; padding: 0 13px; border: 0; border-radius: 11px; background: none; color: var(--ink-2); font-size: 15px; font-weight: 700; white-space: nowrap; cursor: pointer; text-decoration: none; }
+.cc-bar .cc-close { background: var(--up); color: var(--ink); } .cc-bar button:hover { color: var(--ink); filter: brightness(1.1); }
+.cc-bar button[hidden] { display: none; }
+.play.tk .panel.tk-chat .tk-head, .play.tk .panel.tk-chat .tk-score, .play.tk .panel.tk-chat .cc-thread-head, .play.tk .panel.tk-chat .cc-scroll > :not(.cc-thread), .play.tk .panel.tk-chat .cc-chips { display: none !important; }
+.play.tk .panel.tk-chat .tk-talk { padding: 12px 20px 0; }
+.play.tk .panel.tk-chat .buddy-ava, .play.tk .panel.tk-chat .tk-tail, .play.tk .panel.tk-chat .tk-why, .play.tk .panel.tk-chat .tk-tag { display: none; }
+.play.tk .panel.tk-chat .buddy-bubble { min-height: 0; padding: 8px 14px; border-radius: 12px; }
+.play.tk .panel.tk-chat .tk-say { display: flex; align-items: center; gap: 12px; overflow: hidden; }
+.play.tk .panel.tk-chat .tk-top { flex: 0 0 auto; max-width: 100%; flex-wrap: nowrap; } .play.tk .panel.tk-chat .tk-top strong { max-width: none; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.play.tk .panel.tk-chat .tk-say:has(.tk-foot.is-move) .tk-top { display: none; }
+.play.tk .panel.tk-chat .tk-foot { flex: 1; min-width: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.play.tk.cc-docked .panel.tk-chat .cc-scroll { padding-top: 12px; }
+}
+@media (min-width: 961px) and (max-width: 1399px) { .play.tk .panel.tk-chat .cc-bar { padding-inline: 16px !important; } }
 </style>
 </head>
 <body>
@@ -10766,9 +10788,10 @@ var lastHtml = '';
 function say(k, title, tag, why, foot) {
 var plain = why.join(' ').replace(/<[^>]+>/g, ''), size = plain.length > 330 ? ' is-long' : plain.length > 190 ? ' is-mid' : '';
 var h = '<div class="tk-top">' + (MARK[k] || '') + '<strong>' + esc(title) + '</strong>' + (tag ? '<span class="tk-tag k-' + k + '">' + esc(tag) + '</span>' : '') + '</div>' +
-(why.length ? '<div class="tk-why' + size + '">' + why.map(function (w) { return '<p>' + w + '</p>'; }).join('') + '</div>' : '') + (foot ? '<p class="tk-foot">' + esc(foot) + '</p>' : '');
+(why.length ? '<div class="tk-why' + size + '">' + why.map(function (w) { return '<p>' + w + '</p>'; }).join('') + '</div>' : '') + (foot ? '<p class="tk-foot' + (/^(Your move|Play the mistake)/.test(foot) ? ' is-move' : '') + '">' + esc(foot) + '</p>' : '');
 if (h === lastHtml && T.say.firstChild) return;
 lastHtml = h; T.say.innerHTML = h; T.say.scrollTop = 0;
+if (OL.Coach && OL.Coach.news) OL.Coach.news();   // something new on the board: show it, not the chat
 }
 function line() {
 var el = T.score.querySelector('.tk-line'), sheet = T.p.querySelector('.sheet table'), out = [];
@@ -11031,8 +11054,10 @@ if (streaming != null) h += aiMsg(streaming ? md(streaming) : '<span class="dots
 if (els.panel) els.panel.classList.toggle('tk-empty', !history.length && streaming == null);
 els.log.innerHTML = h;
 if (els.head) els.head.textContent = 'Ask ' + me().name;
+if (els.barName) els.barName.textContent = 'Chat with ' + me().name;
 if (els.input) els.input.placeholder = 'Ask ' + me().name + ' about any move';
-els.clear.hidden = !history.length;
+els.clear.hidden = els.clear2.hidden = !history.length;
+if (!history.length && streaming == null) openChat(false);
 if (history.length || streaming != null) scrollEnd();
 }
 function chips() {
@@ -11055,7 +11080,7 @@ return list.filter(function (t) { return asked.indexOf(t) < 0 || /^Why not/.test
 }
 function paintHead() {
 if (!els.chips) return;
-els.chips.innerHTML = chips().map(function (t) { return '<button type="button" class="cc-chip' + (t === 'Show the answer' ? ' quiet' : '') + '"><span>' + esc(t) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'; }).join('');
+els.chips.innerHTML = (history.length ? '<button type="button" class="cc-chip cc-open"><span>Read the chat</span></button>' : '') + chips().map(function (t) { return '<button type="button" class="cc-chip' + (t === 'Show the answer' ? ' quiet' : '') + '"><span>' + esc(t) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'; }).join('');
 }
 function ask(text) {
 text = String(text || '').trim();
@@ -11065,7 +11090,7 @@ if (sample && /^another hint$/i.test(text)) text = 'Give me another hint, a bit 
 if (sample && /^show the answer$/i.test(text)) text = 'Show me the answer, please, and explain it.';
 var cur = current();
 if (cur && !sample) {
-busy = true; els.send.disabled = true; history.push({ role: 'user', content: text }); paintLog(''); paintHead();
+busy = true; els.send.disabled = true; history.push({ role: 'user', content: text }); openChat(true); paintLog(''); paintHead();
 var here = ctx;
 Promise.resolve().then(function () { return localAnswer(text); }).catch(function () { return 'I could not check that. Try again.'; }).then(function (a) {
 busy = false; if (els.send) els.send.disabled = false;
@@ -11079,7 +11104,7 @@ stopDemo();
 busy = true; els.send.disabled = true;
 history.push({ role: 'user', content: text, situation: '' });
 var me = history[history.length - 1];
-paintLog(''); paintHead();
+openChat(true); paintLog(''); paintHead();
 describe(cur).then(function (situation) { me.situation = situation; send(); }, function () { send(); });
 }
 function send() {
@@ -11166,10 +11191,21 @@ return 'I can answer questions about moves. Write a move, like “why not Nc3?�
 }
 function narrow() { return window.matchMedia('(max-width: 960px)').matches; }
 function scrollEnd() {
-if (!narrow()) { els.scroll.scrollTop = els.scroll.scrollHeight; return; }
-var last = els.log.lastElementChild;
-if (last) last.scrollIntoView({ block: 'nearest' });
+var asked = els.log.querySelectorAll('.cc-msg.me'), q = asked[asked.length - 1];
+if (narrow()) { if (q) q.scrollIntoView({ block: 'start' }); return; }
+var sc = els.scroll, end = sc.scrollHeight - sc.clientHeight;
+sc.scrollTop = q ? Math.min(end, sc.scrollTop + q.getBoundingClientRect().top - sc.getBoundingClientRect().top - 8) : end;
 }
+function openChat(on) {
+if (!els.panel) return;
+var was = els.panel.classList.contains('tk-chat');
+on = !!(on && (history.length || busy));
+if (was === on) return;
+els.panel.classList.toggle('tk-chat', on);
+paintHead();
+if (on) scrollEnd(); else if (!narrow()) els.scroll.scrollTop = 0;
+}
+function news() { if (!busy && !(els.input && els.input.value.trim())) openChat(false); }
 function sizePanel() {
 if (!els.panel || !els.panel.isConnected) return;
 var pb = els.playBoard.getBoundingClientRect().height;
@@ -11194,7 +11230,10 @@ var uid = 'cc-in-' + Math.random().toString(36).slice(2, 7);
 dk.innerHTML = '<div class="cc-demo" hidden></div><div class="cc-chips" role="group" aria-label="Quick questions"></div>' +
 '<form class="cc-form"><label class="visually-hidden" for="' + uid + '">Ask the coach</label><textarea id="' + uid + '" rows="1" placeholder="Ask why about any move…"></textarea><button type="submit" class="cc-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>' +
 '';
-panel.appendChild(scroll); panel.appendChild(dk);
+var bar2 = document.createElement('div');
+bar2.className = 'cc-bar';
+bar2.innerHTML = '<strong></strong><button type="button" class="cc-new">Clear chat</button><button type="button" class="cc-close">Close chat</button>';
+panel.appendChild(bar2); panel.appendChild(scroll); panel.appendChild(dk);
 var banner = document.createElement('div');
 banner.className = 'cc-banner'; banner.hidden = true;
 banner.innerHTML = '<span></span><button type="button">Back to my position</button>';
@@ -11203,15 +11242,17 @@ var frame = pb.querySelector('.board-frame'), bar = document.createElement('div'
 bar.className = 'cc-eval'; bar.setAttribute('role', 'img'); bar.hidden = true;
 bar.innerHTML = '<i></i><b></b>';
 if (frame) frame.appendChild(bar);
-els = { head: thread.querySelector('.cc-who'), panel: panel, playBoard: pb, scroll: scroll, dock: dk, log: thread.querySelector('.cc-log'), clear: thread.querySelector('.cc-new'), chips: dk.querySelector('.cc-chips'), demo: dk.querySelector('.cc-demo'),
+els = { head: thread.querySelector('.cc-who'), panel: panel, playBoard: pb, scroll: scroll, dock: dk, log: thread.querySelector('.cc-log'), clear: thread.querySelector('.cc-new'), clear2: bar2.querySelector('.cc-new'), barName: bar2.querySelector('strong'), chips: dk.querySelector('.cc-chips'), demo: dk.querySelector('.cc-demo'),
 input: dk.querySelector('textarea'), send: dk.querySelector('.cc-send'), banner: banner, bannerText: banner.querySelector('span'), evalBar: frame ? bar : null };
 panel._cc = els;
 var form = dk.querySelector('form');
-els.clear.onclick = function () { if (abort) abort.abort(); history = []; mark = 0; stopDemo(); paintLog(); paintHead(); };
+els.clear.onclick = els.clear2.onclick = function () { if (abort) abort.abort(); history = []; mark = 0; stopDemo(); paintLog(); paintHead(); };
 form.onsubmit = function (e) { e.preventDefault(); var v = els.input.value; els.input.value = ''; els.input.style.height = ''; ask(v); };
 els.input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
 els.input.addEventListener('input', function () { var t = els.input; t.style.height = ''; t.style.height = Math.min(120, t.scrollHeight + 2) + 'px'; });
-els.chips.addEventListener('click', function (e) { var b = e.target.closest('.cc-chip'); if (b) ask(b.textContent); });
+els.chips.addEventListener('click', function (e) { var b = e.target.closest('.cc-chip'); if (b && b.classList.contains('cc-open')) openChat(true); else if (b) ask(b.textContent); });
+els.input.addEventListener('focus', function () { openChat(true); });
+bar2.querySelector('.cc-close').onclick = function () { els.input.blur(); openChat(false); };
 banner.querySelector('button').onclick = function () { stopDemo(); };
 els.demo.addEventListener('click', function (e) {
 if (!demo) return;
@@ -11277,7 +11318,7 @@ if (els.chips) { paintLog(); paintHead(); }
 visible();
 }).catch(function () {});
 }
-return { attach: attach, context: context, ask: ask, _play: play, _fen: fen, _describe: function () { var c = current(); return c ? describe(c) : null; }, _tools: tools,
+return { attach: attach, context: context, ask: ask, news: news, _play: play, _fen: fen, _describe: function () { var c = current(); return c ? describe(c) : null; }, _tools: tools,
 _local: localAnswer, _test: function (s) { sample = s; ready = true; visible(); } };
 })();
 </script>
@@ -11994,7 +12035,7 @@ b.classList.add('is-timed'); b.style.setProperty('--read', ms + 'ms'); b.classLi
 if (readPaused) return;
 readT = setTimeout(function tick() {
 var a = document.activeElement;   // never jump while you type a question to the coach
-if (a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT')) { readT = setTimeout(tick, 1000); return; }
+if (document.querySelector('.panel.tk-chat') || a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT')) { readT = setTimeout(tick, 1000); return; }
 goNext();
 }, ms);
 }

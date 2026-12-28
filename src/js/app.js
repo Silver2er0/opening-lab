@@ -756,7 +756,7 @@
       if (readPaused) return;
       readT = setTimeout(function tick() {
         var a = document.activeElement;   // never jump while you type a question to the coach
-        if (a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT')) { readT = setTimeout(tick, 1000); return; }
+        if (document.querySelector('.panel.tk-chat') || a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT')) { readT = setTimeout(tick, 1000); return; }
         goNext();
       }, ms);
     }
