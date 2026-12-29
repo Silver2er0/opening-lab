@@ -99,7 +99,7 @@ OL.Coach = (function () {
     'When a line explains the point, play it on the student\'s board with show_line (at most 8 moves), and talk about what they will see. Both show_line and check_line can also start from an EARLIER move of the game: set instead_of to the move you want to replace, written as in the move list ("5. Nc3" for White\'s 5th move, "5… Nf6" for Black\'s), then give the other line from there. So for "what if he played 5.e5 instead of 5.Nc3?", use instead_of "5. Nc3" and moves ["e5", …]. Never say you cannot go back: you can. Use draw_arrows to point at a threat, a weak square or a plan. ' +
     'When the student asks "why not X?": check X, find the opponent\'s best answer, and explain what goes wrong (a piece is lost, the king gets unsafe, a key square or pawn is lost, time is wasted, the plan stops working). Show it on the board. If X is also good, say so honestly and say why the lesson prefers its move. ' +
     'The lesson reasons you are given are part of the site\'s repertoire: build on them. In a quiz or drill, do not give away the hidden answer unless the student asks for it directly.';
-  function rules() { var p = me().persona; return RULES + (p ? '\nYour character: ' + p + ' Stay in character, but never let it make you less correct.' : ''); }
+  function rules() { var p = me().persona; return RULES + (p ? '\nYour character: ' + p + ' Stay in character, but never let it make you less correct.' : '') + (OL.I18n.on ? '\nThe student uses the site in Arabic. Answer in simple Arabic, unless they write in another language. Keep moves and squares in Latin letters. Words: king ملك, queen وزير, rook قلعة, bishop فيل, knight حصان, pawn بيدق, check كش, castling تبييت.' : ''); }
 
   // where a line starts: the current position, or the position before an earlier move ("5. Nc3", "5… Nf6", or a ply count)
   function base(input) {
@@ -246,10 +246,10 @@ OL.Coach = (function () {
   function md(s) {
     return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>');
   }
-  function aiMsg(html, live) { return '<div class="cc-row">' + ava() + '<div class="cc-msg ai' + (live ? ' live' : '') + '" dir="auto"><p>' + html + '</p></div></div>'; }
+  function aiMsg(html, live) { return '<div class="cc-row">' + ava() + '<div class="cc-msg ai' + (live ? ' live' : '') + '" dir="' + (AR.test(html) ? 'rtl' : 'auto') + '"><p>' + html + '</p></div></div>'; }
   function paintLog(streaming) {
     if (!els.log) return;
-    var h = history.map(function (t) { return t.role === 'user' ? '<div class="cc-msg me"><p>' + esc(t.content) + '</p></div>' : aiMsg(md(t.content)); }).join('');
+    var h = history.map(function (t) { return t.role === 'user' ? '<div class="cc-msg me" dir="auto"><p>' + esc(t.content) + '</p></div>' : aiMsg(md(t.content)); }).join('');
     if (streaming != null) h += aiMsg(streaming ? md(streaming) : '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> ' + esc(me().name) + ' is thinking…', true);
     if (els.panel) els.panel.classList.toggle('tk-empty', !history.length && streaming == null);
     els.log.innerHTML = h;
@@ -273,7 +273,7 @@ OL.Coach = (function () {
   }
   if (OL.Brain) OL.Brain.on(paintBrain);
   function chips() {
-    var c = ctx || {}, list = [], asked = history.slice(mark).filter(function (t) { return t.role === 'user'; }).map(function (t) { return t.content; });
+    var c = ctx || {}, list = [], asked = history.slice(mark).filter(function (t) { return t.role === 'user'; }).map(function (t) { return t.q || t.content; });
     if (c.next && c.hidden) {
       list.push(c.look ? 'What do I look for?' : 'What is the plan?');
       if (c.prev) list.push('Why did they play ' + c.prev.san + '?');
@@ -293,24 +293,26 @@ OL.Coach = (function () {
   function paintHead() {
     paintBrain();
     if (!els.chips) return;
-    els.chips.innerHTML = (history.length ? '<button type="button" class="cc-chip cc-open"><span>Read the chat</span></button>' : '') + chips().map(function (t) { return '<button type="button" class="cc-chip' + (t === 'Show the answer' ? ' quiet' : '') + '"><span>' + esc(t) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'; }).join('');
+    els.chips.innerHTML = (history.length ? '<button type="button" class="cc-chip cc-open"><span>Read the chat</span></button>' : '') + chips().map(function (t) { return '<button type="button" class="cc-chip' + (t === 'Show the answer' ? ' quiet' : '') + '" data-q="' + esc(t) + '"><span>' + esc(t) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'; }).join('');
   }
   function ask(text) {
     text = String(text || '').trim();
     if (!text || busy) return;
-    if (/^why not another move\?$/i.test(text)) { els.input.value = 'Why not '; els.input.focus(); return; }
-    if (sample && /^another hint$/i.test(text)) text = 'Give me another hint, a bit more direct, but still not the answer.';
-    if (sample && /^show the answer$/i.test(text)) text = 'Show me the answer, please, and explain it.';
+    if (/^why not another move\?$/i.test(text)) { els.input.value = OL.I18n.on ? 'لماذا ليس ' : 'Why not '; els.input.focus(); return; }
+    var said = OL.I18n.on ? OL.I18n.t(text) : text, full = null;   // on the Arabic site the quick questions show in Arabic
+    if (sample && /^another hint$/i.test(text)) full = 'Give me another hint, a bit more direct, but still not the answer.';
+    if (sample && /^show the answer$/i.test(text)) full = 'Show me the answer, please, and explain it.';
+    if (full && !OL.I18n.on) said = full;
     var cur = current();
     if (cur && !sample) {
-      busy = true; els.send.disabled = true; history.push({ role: 'user', content: text }); openChat(true); paintLog(''); paintHead();
+      busy = true; els.send.disabled = true; history.push({ role: 'user', content: said, q: text }); openChat(true); paintLog(''); paintHead();
       var here = ctx.op + ctx.mode, B = brain(), sp = (ctx.sans || []).join(' ');
       stopDemo();
       if (OL.Buddy) OL.Buddy.mood('think');
       var woke = B && B.state.have ? Promise.race([B.wake(), new Promise(function (ok) { setTimeout(ok, 25000); })]) : null;
       Promise.resolve(woke).then(function () { return look(text); }).catch(function () { return { text: 'I could not check that. Try again.', exact: true }; }).then(function (a) {
         var still = function () { return ctx && ctx.op + ctx.mode === here && (ctx.sans || []).join(' ') === sp && history.length; };
-        return talking() ? speak(text, a).then(function (b) { if (still() && !b.painted) paint(b); return b.text; }) : (told = a.loose || a.exact ? told : a.text, still() && paint(a), a.text);
+        return talking() ? speak(text, a).then(function (b) { if (still() && !b.painted) paint(b); return b.text; }) : (told = a.loose || a.exact ? told : a.text, still() && paint(a), OL.I18n.on || AR.test(text) ? arabicOf(a.text) : a.text);
       }).then(function (t) {
         busy = false; if (els.send) els.send.disabled = false;
         if (history.length) history.push({ role: 'assistant', content: t });
@@ -319,10 +321,10 @@ OL.Coach = (function () {
       });
       return;
     }
-    if (!cur) { history.push({ role: 'user', content: text }, { role: 'assistant', content: 'Open a lesson, a quiz or any board first, and then ask me about the position.' }); paintLog(); return; }
+    if (!cur) { history.push({ role: 'user', content: said }, { role: 'assistant', content: 'Open a lesson, a quiz or any board first, and then ask me about the position.' }); paintLog(); return; }
     stopDemo();
     busy = true; els.send.disabled = true;
-    history.push({ role: 'user', content: text, situation: '' });
+    history.push({ role: 'user', content: said, q: text, full: full, situation: '' });
     var me = history[history.length - 1];
     openChat(true); paintLog(''); paintHead();
     describe(cur).then(function (situation) { me.situation = situation; send(); }, function () { send(); });
@@ -331,7 +333,7 @@ OL.Coach = (function () {
     var turns = history.slice(-12), input = turns.map(function (t, i) {
       if (t.role === 'assistant') return { role: 'assistant', content: t.content };
       var last = i === turns.length - 1;
-      return { role: 'user', content: (i === 0 ? rules() + '\n\n' : '') + (last ? 'The board now:\n' + t.situation + '\nThe student asks: ' : '') + t.content };
+      return { role: 'user', content: (i === 0 ? rules() + '\n\n' : '') + (last ? 'The board now:\n' + t.situation + '\nThe student asks: ' : '') + (t.full || t.content) };
     });
     while (input.length && input[0].role !== 'user') input.shift();
     if (input[0] && input[0].content.indexOf(rules()) !== 0) input[0].content = rules() + '\n\n' + input[0].content;
@@ -544,17 +546,43 @@ OL.Coach = (function () {
     return { text: 'Watch the board: **' + lineText(r.moves, ply) + '**. ' + (n[0] ? n[0].why : ''), facts: ['The lesson line is being played on the student’s board now: ' + lineText(r.moves, ply)].concat(n.map(function (x) { return x.san + ': ' + x.why; })),
       show: { pos: start, moves: r.moves, title: from0 ? 'From the start' : 'The lesson line', ply: ply } };
   }
+  // Arabic questions say the same things: turn them into the English ones look() knows
+  var ASK = [
+    [/الشوكة|شوكة/, 'what is a fork'], [/الربط|التسمير|تسمير/, 'what is a pin'], [/السيخ/, 'what is a skewer'], [/المكشوف/, 'what is a discovered attack'], [/غامبيت|جامبيت/, 'what is a gambit'], [/التطوير|تطوير/, 'what does develop mean'], [/(ما هو|ما هي|شو هو|شو يعني|ما معنى|يعني شو).*الوسط/, 'what is the centre'], [/فيانكيتو/, 'what is a fianchetto'], [/الأخذ بالمرور|الاخذ بالمرور/, 'what is en passant'], [/تيمبو/, 'what is a tempo'], [/المعزول|معزول/, 'what is an isolated pawn'], [/المزدوج|مزدوج/, 'what are doubled pawns'], [/البيدق الحر/, 'what is a passed pawn'], [/الصف الأخير/, 'what is a back rank mate'], [/الخنق/, 'what is stalemate']
+  ].map(function (x) { return [x[0], x[1], true]; }).concat([
+    [/تلميح|ساعدني|ساعدوني|عالق|علقت/, 'give me a hint'],
+    [/(الجواب|الحل|الإجابة|الاجابة)|(أرني|ارني|ورجيني|فرجيني|ما هي|شو) (هي )?النقلة( |$|؟)/, 'show me the answer'],
+    [/أبسط|ابسط|أسهل|اسهل|لم أفهم|لم افهم|ما فهمت|مش فاهم|مو فاهم|اشرح|إشرح/, 'explain'],
+    [/تهديد|يهدد|بهدد|خطر|(ماذا|شو|ايش|إيش) (يريد|بدو|بده|يخطط)/, 'what are the threats'],
+    [/من الأفضل|من الافضل|من أفضل|(مين|من) (أحسن|احسن|الأحسن|الاحسن|يفوز|عم يفوز|رابح)|التقييم|(أفضل|افضل|أحسن|احسن) (نقلة|حركة)|هل (أنا )?(أفوز|أخسر)|كيف وضعي/, 'who is better'],
+    [/(أرني|ارني|ورجيني|فرجيني|وريني|شغل|العب).*(الخط|الرقعة|البداية|الافتتاح)|^\s*(نعم|اه|أه|أيوه|ايوه|تمام|أكمل|كمل)/, 'show me the line'],
+    [/(ماذا|شو|ايش|إيش) (يأتي|ياتي|بعد|بيجي)|بعدها|بعدين|التالي|الجاي|(ماذا|شو) سيلعب/, 'what comes next'],
+    [/خطة|الخطه|فكرة|الفكرة|هدف|ماذا (أفعل|افعل|ألعب|العب)|شو (أعمل|اعمل|بعمل|بلعب|العب)/, 'what is the plan'],
+    [/لماذا|ليش|ليه|ما سبب|شو سبب/, 'why did they play that']
+  ]);
+  function fromArabic(text) {
+    if (!AR.test(text)) return text;
+    var t = text.replace(/[\u064B-\u0652\u0640\u2066\u2069]/g, '').replace(/(?:ال|بال|لل)?(ملك|وزير|قلعة|رخ|فيل|حصان|بيدق)\s+(?:إلى|الى|على|ع|لـ?|يأخذ|ياخذ)\s*(?:على\s*)?([a-h][1-8])/g, function (_, p, s) { return ' ' + { ملك: 'K', وزير: 'Q', قلعة: 'R', رخ: 'R', فيل: 'B', حصان: 'N', بيدق: '' }[p] + s + ' '; });
+    var moves = (t.match(SAN) || []).join(' ') || (/تبييت|أبيت|ابيت|بيت الملك/.test(t) && !/(ما هو|ما هي|لماذا|شو هو|شو يعني) التبييت/.test(t) ? 'O-O' : '');
+    if (/(ما هو|ما هي|شو هو|شو يعني|ما فائدة) التبييت/.test(t)) return 'what does castling mean';
+    if (moves) return (/(لماذا|ليش|ليه) (لعب|لعبوا|لعبت|النقلة)/.test(t) ? 'why ' : /(ليس|ليست|لا|مش|مو|ما)( |$)|لو |بدل|هل |أستطيع|بقدر|فيني|ممكن/.test(t) ? 'why not ' : /لماذا|ليش|ليه/.test(t) ? 'why ' : 'what if ') + moves;
+    var hit = ASK.filter(function (x) { return x[0].test(t) && (!x[2] || /ما هو|ما هي|ما ال|شو|يعني|معنى|اشرح|إشرح/.test(t)); })[0];
+    return hit ? hit[1] : text;
+  }
+  // the checked answer in Arabic (the texts come with the Arabic site; an Arabic question on the English site loads them)
+  function arabicOf(text) { return OL.I18n.load().then(function (ok) { return ok ? OL.I18n.t(text) : text; }); }
   function look(text) {
+    text = fromArabic(text);
     var c = ctx, cur = current(), q = plainMoves(text).toLowerCase(), n = c.next, my = cur.side === 'black' ? 'b' : 'w', turn = cur.pos.turn, ply = cur.moves.length, hunt = c.mode === 'punish' && /must find/.test(c.note || ''), secret = !!(c.hidden && n) || hunt;
     var arrow = function (san, color) { var m = find(cur.pos, strip(san)); return m ? [{ from: C.name(m.from), to: C.name(m.to), color: color || 'green' }] : null; };
     if (hunt && !n && /hint|stuck|help me|تلميح|ساعدني|answer|best move|what should|better|who/.test(q)) return engine().run(cur.pos, 1200, { multipv: 1 }).then(function (r) {
       var b = r.moves[0], open = /answer|best move/.test(q), m = C.legal(cur.pos).filter(function (l) { return l.from === b.from && l.to === b.to; })[0], san = C.san(cur.pos, m);
       if (open) return { text: 'The move is **' + moveLabel(ply, san) + '**. ' + why1(cur.pos, m), arrows: [{ from: C.name(m.from), to: C.name(m.to), color: 'green' }], open: true };
-      var used = history.slice(mark).filter(function (t) { return t.role === 'user' && /hint|تلميح/i.test(t.content); }).length, piece = NAMES[cur.pos.b[m.from].toLowerCase()];
+      var used = history.slice(mark).filter(function (t) { return t.role === 'user' && /hint|تلميح|ساعدني/i.test((t.q || '') + t.content); }).length, piece = NAMES[cur.pos.b[m.from].toLowerCase()];
       return { text: used > 1 ? 'Move your ' + piece + ' on ' + C.name(m.from) + ' to ' + C.name(m.to) + '.' : 'Look at your ' + piece + ' on ' + C.name(m.from) + '. What can it attack or take?', exact: true };
     });
     if (/hint|stuck|help me|تلميح|ساعدني/.test(q) && secret) {
-      var legal = find(cur.pos, strip(n.san)), used = history.slice(mark).filter(function (t) { return t.role === 'user' && /hint|تلميح/i.test(t.content); }).length;
+      var legal = find(cur.pos, strip(n.san)), used = history.slice(mark).filter(function (t) { return t.role === 'user' && /hint|تلميح|ساعدني/i.test((t.q || '') + t.content); }).length;
       if (!legal) return { text: 'Look at checks, captures and threats.', exact: true };
       var piece = NAMES[cur.pos.b[legal.from].toLowerCase()];
       return used > 1 ? { text: 'Move your ' + piece + ' to ' + C.name(legal.to) + '.', exact: true } : { text: 'Look at your ' + piece + ' on ' + C.name(legal.from) + '. Where does it go?', exact: true };
@@ -651,15 +679,16 @@ OL.Coach = (function () {
     var who = me(), cur = current(), past = history.slice(0, -1).slice(-4).map(function (t) { return { role: t.role, content: t.content.slice(0, 300) }; });
     while (past.length && past[0].role !== 'user') past.shift();
     var sys = (who.persona || '') + ' You are a chess coach on a website where people learn chess openings. The student learns this now: ' + cur.opName + '. ' + (cur.op ? 'About it: ' + cur.op.intro + ' ' : '') +
-      'Answer the message in 1 to 3 short, simple sentences. You may use general chess knowledge, but say nothing about the position on the board and name no moves. If you are not sure about a fact, say that you are not sure. If the message is not about chess, answer kindly that you only know chess. ' + (AR.test(text) || who.id === 'karim' ? 'Answer in simple Arabic.' : 'Answer in the language of the message.');
+      'Answer the message in 1 to 3 short, simple sentences. You may use general chess knowledge, but say nothing about the position on the board and name no moves. If you are not sure about a fact, say that you are not sure. If the message is not about chess, answer kindly that you only know chess. ' + (AR.test(text) || OL.I18n.on || who.id === 'karim' ? 'Answer in simple Arabic.' : 'Answer in the language of the message.');
     return run([{ role: 'system', content: sys }].concat(past, [{ role: 'user', content: text }]), function (t) { paintLog(t); }, 160, 0.3).then(function (out) {
       speak.last = { out: out, kept: !!out && !out.match(MOVES) };
-      return speak.last.kept ? out : 'I am here for this opening. Ask me about a move, the plan, the threats, or who is better.';
+      return speak.last.kept ? out : AR.test(text) || OL.I18n.on ? arabicOf(HERE) : HERE;
     });
   }
+  var HERE = 'I am here for this opening. Ask me about a move, the plan, the threats, or who is better.';
   // From the question and what look() found, to the words the student reads. Gives { text, show, arrows }.
   function speak(text, a) {
-    var plain = text.replace(SAN, ''), arabic = AR.test(text) || (me().id === 'karim' && !/[a-z]{3}/i.test(plain)), easy = EASY.test(text);
+    var plain = text.replace(SAN, ''), arabic = AR.test(text) || OL.I18n.on || (me().id === 'karim' && !/[a-z]{3}/i.test(plain)), easy = EASY.test(text);
     speak.last = speak.kind = null;
     var first = !a.loose ? Promise.resolve(a) : easy && told ? again() : understand(text);
     return first.then(function (b) {
@@ -668,7 +697,9 @@ OL.Coach = (function () {
       if (!b.exact && !b.loose) told = b.text;
       if (!arabic && !easy && !b.easy) return b;
       paint(b);
-      return rewrite(b.text, arabic, easy || b.easy).then(function (t) { return { text: t, show: b.show, arrows: b.arrows, painted: true }; });
+      var hard = easy || b.easy, done = function (t) { return { text: t, show: b.show, arrows: b.arrows, painted: true }; };
+      if (arabic && !hard) return arabicOf(b.text).then(function (t) { return AR.test(t) ? t : rewrite(b.text, true, false); }).then(done);   // our own Arabic first, the AI only for a text we do not have
+      return rewrite(b.text, arabic, hard).then(done);
     }).catch(function () { return a; });
   }
   function paint(a) {
@@ -742,7 +773,7 @@ OL.Coach = (function () {
     form.onsubmit = function (e) { e.preventDefault(); var v = els.input.value; els.input.value = ''; els.input.style.height = ''; ask(v); };
     els.input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
     els.input.addEventListener('input', function () { var t = els.input; t.style.height = ''; t.style.height = Math.min(120, t.scrollHeight + 2) + 'px'; });
-    els.chips.addEventListener('click', function (e) { var b = e.target.closest('.cc-chip'); if (b && b.classList.contains('cc-open')) openChat(true); else if (b) ask(b.textContent); });
+    els.chips.addEventListener('click', function (e) { var b = e.target.closest('.cc-chip'); if (b && b.classList.contains('cc-open')) openChat(true); else if (b) ask(b.dataset.q); });
     els.input.addEventListener('focus', function () { openChat(true); if (brain()) brain().wake(); });
     els.brain.addEventListener('click', function (e) {
       var b = e.target.closest('[data-b]'), B = brain(); if (!b || !B) return;

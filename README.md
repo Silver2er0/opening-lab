@@ -33,6 +33,7 @@ Tempo teaches chess openings move by move: 41 openings and 484 lines for White a
 cd src
 python3 tests/build.py        # dist/index.html, dist/index.min.html
 python3 tests/build_claude.py # dist/claude.html (Claude copy with the coach)
+npm i rtlcss postcss && node tests/build_lang.js # dist/lang/ar.js (Arabic: texts from src/lang, mirrored styles); copy it to /lang/ar.js
 node tests/run.js             # tests
 ```
 

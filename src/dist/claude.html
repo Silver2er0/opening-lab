@@ -1379,11 +1379,126 @@ width: 100%; max-width: none; margin: 0; padding: 17px 16px 0 !important; grid-t
 .play.tk .cc-demo-line { flex: 1; min-width: 0; margin: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; } .play.tk .cc-demo-btns { flex: none; order: -1; margin: 0; } .play.tk .cc-demo-btns button { min-height: 36px; }
 }
 .play.cc-docked .cc-dock { grid-template-columns: minmax(0, 1fr); } .cc-dock > *, .cc-thread > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.lang-s { display: none; font-size: 14px; font-weight: 800; line-height: 1; }
+@media (max-width: 960px) { .lang-btn svg { display: none; } .lang-btn .lang-s { display: block; } .lang-btn:hover { transform: none; } }
+@media (min-width: 721px) and (max-width: 960px) { .top .wrap > .lang-btn { margin-left: 0; } }
+@media (max-width: 720px) { .top .wrap > .brand { margin-right: auto; } .top .wrap > .lang-btn { order: 1; margin: 0 52px 0 0; } .top .wrap > .mode-btn:not(.lang-btn) { order: 2; } }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <noscript><p style="padding:24px">Tempo needs JavaScript to run the board.</p></noscript>
+<script>
+window.OL = window.OL || {};
+OL.I18n = (function () {
+var KEY = 'tempo.lang', lang = 'en', D = null, X = {}, W = {}, PATS = [], memo = new Map(), miss = new Set(), loading = null;
+try { lang = localStorage.getItem(KEY) || (/^ar\b/i.test(navigator.language || '') ? 'ar' : 'en'); } catch (e) {}
+if (lang !== 'ar') lang = 'en';
+var LRI = '\u2066', PDI = '\u2069';
+var MV = '(?:O-O-O|O-O|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?)[+#]?[!?]*';
+var NM = '(?:\\d{1,3}\\s?(?:…|\\.{1,3})\\s?)?…?' + MV;                    // a move with its number: 9…Bf5, 10.exf5
+var RUN = new RegExp('(^|[^A-Za-z0-9\\u2066.…])((?:' + NM + ')(?:(?:\\s+|[–-])(?:' + NM + '))*|[+−-]\\d+(?:[.,]\\d+)?)(?![A-Za-z0-9])', 'g');
+var PIECE = { king: 'الملك', queen: 'الوزير', rook: 'القلعة', bishop: 'الفيل', knight: 'الحصان', pawn: 'البيدق' };
+var PIECE1 = { king: 'ملك', queen: 'وزير', rook: 'قلعة', bishop: 'فيل', knight: 'حصان', pawn: 'بيدق' };
+var MONTH = { January: 'يناير', February: 'فبراير', March: 'مارس', April: 'أبريل', May: 'مايو', June: 'يونيو', July: 'يوليو', August: 'أغسطس', September: 'سبتمبر', October: 'أكتوبر', November: 'نوفمبر', December: 'ديسمبر' };
+function iso(s) { return s.replace(/[\u2066\u2069]/g, '').replace(RUN, function (_, a, b) { return a + LRI + b + PDI; }); }
+function hash(s) { var h = 2166136261, i; for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+function norm(s) { return s.replace(/[\u2066\u2069]/g, '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim(); }
+var KIND = {
+m: ['(\\*{0,2}(?:' + NM + ')(?:\\s+(?:' + NM + '))*\\*{0,2})', function (x) { return x; }], n: ['([+−-]?[\\d.,]+%?)', function (x) { return x; }], q: ['([a-h][1-8])', function (x) { return x; }],
+c: ['(White|Black)', function (x) { return x === 'White' ? 'الأبيض' : 'الأسود'; }], p: ['(king|queen|rook|bishop|knight|pawn)', function (x) { return PIECE[x]; }], i: ['(king|queen|rook|bishop|knight|pawn)', function (x) { return PIECE1[x]; }],
+y: ['your (king|queen|rook|bishop|knight|pawn)', function (x) { return { king: 'ملكك', queen: 'وزيرك', rook: 'قلعتك', bishop: 'فيلك', knight: 'حصانك', pawn: 'بيدقك' }[x]; }], z: ['their (king|queen|rook|bishop|knight|pawn)', function (x) { return { king: 'ملكه', queen: 'وزيره', rook: 'قلعته', bishop: 'فيله', knight: 'حصانه', pawn: 'بيدقه' }[x]; }],
+d: ['(\\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)(?: \\d{4})?)', function (x) { return x.replace(/[A-Z][a-z]+/, function (m) { return MONTH[m]; }); }],
+r: ['(.+?)', function (x) { return x; }], s: ['(.+?)', function (x) { var t = find(x); return t == null ? undefined : t; }]
+};
+function count(v, f) {
+var n = parseInt(String(v).replace(/,/g, ''), 10), m = n % 100;
+if (n === 1) return f[0]; if (n === 2) return f[1];
+return v + ' ' + (m >= 3 && m <= 10 ? f[2] : m >= 11 || n === 0 ? f[3] : f[0].split(' ')[0]);
+}
+function use(data) {
+D = data; memo.clear();
+data.x.split('\n').forEach(function (l) { var i = l.indexOf('|'); if (i > 0) X[norm(l.slice(0, i))] = l.slice(i + 1); });
+W = data.w;
+PATS = data.p.split('\n').filter(Boolean).map(function (l) {
+var i = l.indexOf('|'), kinds = [], src = norm(l.slice(0, i)).replace(/[.*+?^$()[\]\\]/g, '\\$&').replace(/\{(\w)\}/g, function (_, k) { kinds.push(k); return KIND[k][0]; });
+return { re: new RegExp('^' + src + '$'), kinds: kinds, to: l.slice(i + 1), head: norm(l.slice(0, i)).split('{')[0] };
+});
+}
+function one(s) {   // the whole text, as one entry
+if (X[s] != null) return X[s];
+var w = W[hash(s)]; if (w) return w;
+if (/^[a-z]/.test(s)) { var up = s.charAt(0).toUpperCase() + s.slice(1); w = X[up] || W[hash(up)]; if (w) return w; }
+for (var i = 0; i < PATS.length; i++) {
+var p = PATS[i]; if (p.head && s.lastIndexOf(p.head, 0) !== 0) continue;
+var m = p.re.exec(s); if (!m) continue;
+var ok = true, vals = p.kinds.map(function (k, j) { var v = KIND[k][1](m[j + 1]); if (v === undefined) ok = false; return v; });
+if (ok) return p.to.replace(/\{#(\d) ([^}]*)\}/g, function (_, n, f) { return count(vals[n - 1], f.split('~')); }).replace(/(ل)?\{(\d)\}/g, function (_, l, n) { var v = vals[n - 1]; return l && /^ال/.test(v) ? 'لل' + v.slice(2) : (l || '') + v; });
+}
+return null;
+}
+var NOTE = new RegExp('(?:' + NM + '|\\bpgn\\b|\\bPGN\\b)', 'g');
+function bare(s) { return !/[A-Za-z]{2,}/.test(s.replace(NOTE, ' ')); }   // only moves, numbers and signs
+function find(s) {
+if (memo.has(s)) return memo.get(s);
+memo.set(s, null);
+var t = bare(s) ? s : one(s);
+if (t == null) {   // several sentences: the longest beginning we know, then the rest
+var cuts = [], re = /[.!?…:](?:["”')*]*)\s+/g, m;
+while ((m = re.exec(s))) cuts.push(m.index + m[0].length);
+for (var i = cuts.length - 1; i >= 0 && t == null; i--) {
+var a = one(s.slice(0, cuts[i]).trim()); if (a == null) continue;
+var b = find(s.slice(cuts[i]).trim()); if (b != null) t = a + ' ' + b;
+}
+}
+memo.set(s, t); return t;
+}
+function t(s) {
+if (!D || s == null) return s;
+var raw = String(s), n = norm(raw); if (!n || /[\u0600-\u06FF]/.test(n)) return raw;
+var r = find(n);
+if (r == null) { miss.add(n); return raw; }
+return raw.match(/^\s*/)[0] + iso(r) + raw.match(/\s*$/)[0];
+}
+var SKIP = 'svg,script,style,textarea,.board,[data-notr],.cc-msg.me', ATTR = ['aria-label', 'title', 'placeholder', 'alt'];
+function node(x) {
+if (x._ar != null && x._ar === x.data) return;
+if (!/[A-Za-z0-9]/.test(x.data) || !x.parentElement || x.parentElement.closest(SKIP)) return;
+var a = t(x.data);
+if (a !== x.data) { x._en = x.data; x._ar = a; x.data = a; } else x._ar = null;
+}
+function attrs(el) {
+if (el.closest('[data-notr]')) return;
+ATTR.forEach(function (k) { var v = el.getAttribute(k), st = el._tr || (el._tr = {}); if (!v || st[k] === v || !/[A-Za-z]/.test(v)) return; var a = t(v); if (a !== v) { st[k] = a; el.setAttribute(k, a); } });
+}
+function page(root) {
+if (root.nodeType === 3) return node(root);
+if (root.nodeType !== 1) return;
+var w = document.createTreeWalker(root, 4), x; while ((x = w.nextNode())) node(x);
+if (root.matches('[aria-label],[title],[placeholder],[alt]')) attrs(root);
+root.querySelectorAll('[aria-label],[title],[placeholder],[alt]').forEach(attrs);
+}
+function en(root) { if (lang === 'en' || !root) return; var w = document.createTreeWalker(root, 4), x; while ((x = w.nextNode())) if (x._en != null && x.data === x._ar) x.data = x._en; }
+function watch() {
+var mo = new MutationObserver(function (list) {
+list.forEach(function (r) { if (r.type === 'childList') [].forEach.call(r.addedNodes, function (n) { if (n.isConnected) page(n); }); else if (r.type === 'characterData') node(r.target); else attrs(r.target); });
+mo.takeRecords();
+});
+mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
+page(document.documentElement);
+}
+function load() {   // the Arabic texts, once
+if (D) return Promise.resolve(true);
+return loading || (loading = new Promise(function (ok) { var s = document.createElement('script'); s.src = 'lang/ar.js'; s.onload = function () { if (OL.AR) use(OL.AR); ok(!!OL.AR); }; s.onerror = function () { loading = null; ok(false); }; document.head.appendChild(s); }));
+}
+function set(l) { try { localStorage.setItem(KEY, l); } catch (e) {} location.reload(); }
+if (typeof document !== 'undefined' && lang === 'ar') {
+document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl';
+document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&amp;display=swap"><script src="lang/ar.js"><\/script><script>if(window.OL&&OL.AR)OL.I18n._use(OL.AR);else{document.documentElement.lang="en";document.documentElement.dir="ltr"}<\/script>');
+}
+return { lang: lang, on: lang === 'ar', t: t, en: en, load: load, set: set, miss: miss, hash: hash, norm: norm, iso: iso, _use: function (d) { use(d); if (d.css && typeof document !== 'undefined') { var st = document.createElement('style'), old = document.querySelector('head style, link[href="css/styles.css"]'); st.textContent = d.css; document.head.appendChild(st); if (old) old.remove(); } if (typeof document !== 'undefined') watch(); }, _data: use, ready: function () { return !!D; } };
+})();
+</script>
 <script>
 window.OL = window.OL || {};
 (function (OL) {
@@ -10693,6 +10808,7 @@ var hex = function (n, label) { return '<span class="tk-hex" role="img" aria-lab
 var view = function () { return location.hash.slice(1).split('-')[0]; };
 function dress(panel, scroll, board) {
 var play = panel.closest('.play'), buddy = panel.querySelector('.buddy'), h1 = scroll.querySelector('h1'), crumb = scroll.querySelector('.crumb');
+OL.I18n.en(crumb);
 var steps = scroll.querySelector('#steps'), page = play.parentElement, picker = page && page.querySelector(':scope > .page-head .picker');
 play.classList.add('tk'); play.dataset.view = view();
 var head = document.createElement('div'); head.className = 'tk-head';
@@ -10759,6 +10875,7 @@ return k.contains('is-wrong') && !(c.turn) ? 'bad' : k.contains('is-correct') ||
 }
 function paint() {
 if (!on() || !T.p) return;
+OL.I18n.en(T.p); OL.I18n.en(T.buddy);   // the cards are read in English; the language layer translates the bubble again
 var p = T.p, v = T.play.dataset.view, cards = [].filter.call(p.querySelectorAll('.coach'), function (c) { return !c.parentElement.closest('.coach'); }).map(read);
 cards.forEach(function (c) { c.el.classList.remove('tk-used'); });
 var turn = cards.filter(function (c) { return c.turn; })[0], rest = cards.filter(function (c) { return !c.turn; }), main = rest[rest.length - 1] || turn;
@@ -10991,7 +11108,7 @@ var RULES = 'You are the chess coach inside Tempo, a site where a student learns
 'When a line explains the point, play it on the student\'s board with show_line (at most 8 moves), and talk about what they will see. Both show_line and check_line can also start from an EARLIER move of the game: set instead_of to the move you want to replace, written as in the move list ("5. Nc3" for White\'s 5th move, "5… Nf6" for Black\'s), then give the other line from there. So for "what if he played 5.e5 instead of 5.Nc3?", use instead_of "5. Nc3" and moves ["e5", …]. Never say you cannot go back: you can. Use draw_arrows to point at a threat, a weak square or a plan. ' +
 'When the student asks "why not X?": check X, find the opponent\'s best answer, and explain what goes wrong (a piece is lost, the king gets unsafe, a key square or pawn is lost, time is wasted, the plan stops working). Show it on the board. If X is also good, say so honestly and say why the lesson prefers its move. ' +
 'The lesson reasons you are given are part of the site\'s repertoire: build on them. In a quiz or drill, do not give away the hidden answer unless the student asks for it directly.';
-function rules() { var p = me().persona; return RULES + (p ? '\nYour character: ' + p + ' Stay in character, but never let it make you less correct.' : ''); }
+function rules() { var p = me().persona; return RULES + (p ? '\nYour character: ' + p + ' Stay in character, but never let it make you less correct.' : '') + (OL.I18n.on ? '\nThe student uses the site in Arabic. Answer in simple Arabic, unless they write in another language. Keep moves and squares in Latin letters. Words: king ملك, queen وزير, rook قلعة, bishop فيل, knight حصان, pawn بيدق, check كش, castling تبييت.' : ''); }
 function base(input) {
 var cur = current(); if (!cur) throw new Error('No board is open.');
 var sans = ctx.sans || [], ply = sans.length, note = null;
@@ -11128,10 +11245,10 @@ function ava() { var c = me(), src = OL.Buddy && OL.Buddy.img(c.id, 'happy'); re
 function md(s) {
 return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>');
 }
-function aiMsg(html, live) { return '<div class="cc-row">' + ava() + '<div class="cc-msg ai' + (live ? ' live' : '') + '" dir="auto"><p>' + html + '</p></div></div>'; }
+function aiMsg(html, live) { return '<div class="cc-row">' + ava() + '<div class="cc-msg ai' + (live ? ' live' : '') + '" dir="' + (AR.test(html) ? 'rtl' : 'auto') + '"><p>' + html + '</p></div></div>'; }
 function paintLog(streaming) {
 if (!els.log) return;
-var h = history.map(function (t) { return t.role === 'user' ? '<div class="cc-msg me"><p>' + esc(t.content) + '</p></div>' : aiMsg(md(t.content)); }).join('');
+var h = history.map(function (t) { return t.role === 'user' ? '<div class="cc-msg me" dir="auto"><p>' + esc(t.content) + '</p></div>' : aiMsg(md(t.content)); }).join('');
 if (streaming != null) h += aiMsg(streaming ? md(streaming) : '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> ' + esc(me().name) + ' is thinking…', true);
 if (els.panel) els.panel.classList.toggle('tk-empty', !history.length && streaming == null);
 els.log.innerHTML = h;
@@ -11154,7 +11271,7 @@ el.hidden = !h;
 }
 if (OL.Brain) OL.Brain.on(paintBrain);
 function chips() {
-var c = ctx || {}, list = [], asked = history.slice(mark).filter(function (t) { return t.role === 'user'; }).map(function (t) { return t.content; });
+var c = ctx || {}, list = [], asked = history.slice(mark).filter(function (t) { return t.role === 'user'; }).map(function (t) { return t.q || t.content; });
 if (c.next && c.hidden) {
 list.push(c.look ? 'What do I look for?' : 'What is the plan?');
 if (c.prev) list.push('Why did they play ' + c.prev.san + '?');
@@ -11174,24 +11291,26 @@ return list.filter(function (t) { return asked.indexOf(t) < 0 || /^Why not/.test
 function paintHead() {
 paintBrain();
 if (!els.chips) return;
-els.chips.innerHTML = (history.length ? '<button type="button" class="cc-chip cc-open"><span>Read the chat</span></button>' : '') + chips().map(function (t) { return '<button type="button" class="cc-chip' + (t === 'Show the answer' ? ' quiet' : '') + '"><span>' + esc(t) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'; }).join('');
+els.chips.innerHTML = (history.length ? '<button type="button" class="cc-chip cc-open"><span>Read the chat</span></button>' : '') + chips().map(function (t) { return '<button type="button" class="cc-chip' + (t === 'Show the answer' ? ' quiet' : '') + '" data-q="' + esc(t) + '"><span>' + esc(t) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'; }).join('');
 }
 function ask(text) {
 text = String(text || '').trim();
 if (!text || busy) return;
-if (/^why not another move\?$/i.test(text)) { els.input.value = 'Why not '; els.input.focus(); return; }
-if (sample && /^another hint$/i.test(text)) text = 'Give me another hint, a bit more direct, but still not the answer.';
-if (sample && /^show the answer$/i.test(text)) text = 'Show me the answer, please, and explain it.';
+if (/^why not another move\?$/i.test(text)) { els.input.value = OL.I18n.on ? 'لماذا ليس ' : 'Why not '; els.input.focus(); return; }
+var said = OL.I18n.on ? OL.I18n.t(text) : text, full = null;   // on the Arabic site the quick questions show in Arabic
+if (sample && /^another hint$/i.test(text)) full = 'Give me another hint, a bit more direct, but still not the answer.';
+if (sample && /^show the answer$/i.test(text)) full = 'Show me the answer, please, and explain it.';
+if (full && !OL.I18n.on) said = full;
 var cur = current();
 if (cur && !sample) {
-busy = true; els.send.disabled = true; history.push({ role: 'user', content: text }); openChat(true); paintLog(''); paintHead();
+busy = true; els.send.disabled = true; history.push({ role: 'user', content: said, q: text }); openChat(true); paintLog(''); paintHead();
 var here = ctx.op + ctx.mode, B = brain(), sp = (ctx.sans || []).join(' ');
 stopDemo();
 if (OL.Buddy) OL.Buddy.mood('think');
 var woke = B && B.state.have ? Promise.race([B.wake(), new Promise(function (ok) { setTimeout(ok, 25000); })]) : null;
 Promise.resolve(woke).then(function () { return look(text); }).catch(function () { return { text: 'I could not check that. Try again.', exact: true }; }).then(function (a) {
 var still = function () { return ctx && ctx.op + ctx.mode === here && (ctx.sans || []).join(' ') === sp && history.length; };
-return talking() ? speak(text, a).then(function (b) { if (still() && !b.painted) paint(b); return b.text; }) : (told = a.loose || a.exact ? told : a.text, still() && paint(a), a.text);
+return talking() ? speak(text, a).then(function (b) { if (still() && !b.painted) paint(b); return b.text; }) : (told = a.loose || a.exact ? told : a.text, still() && paint(a), OL.I18n.on || AR.test(text) ? arabicOf(a.text) : a.text);
 }).then(function (t) {
 busy = false; if (els.send) els.send.disabled = false;
 if (history.length) history.push({ role: 'assistant', content: t });
@@ -11200,10 +11319,10 @@ paintLog(); paintHead();
 });
 return;
 }
-if (!cur) { history.push({ role: 'user', content: text }, { role: 'assistant', content: 'Open a lesson, a quiz or any board first, and then ask me about the position.' }); paintLog(); return; }
+if (!cur) { history.push({ role: 'user', content: said }, { role: 'assistant', content: 'Open a lesson, a quiz or any board first, and then ask me about the position.' }); paintLog(); return; }
 stopDemo();
 busy = true; els.send.disabled = true;
-history.push({ role: 'user', content: text, situation: '' });
+history.push({ role: 'user', content: said, q: text, full: full, situation: '' });
 var me = history[history.length - 1];
 openChat(true); paintLog(''); paintHead();
 describe(cur).then(function (situation) { me.situation = situation; send(); }, function () { send(); });
@@ -11212,7 +11331,7 @@ function send() {
 var turns = history.slice(-12), input = turns.map(function (t, i) {
 if (t.role === 'assistant') return { role: 'assistant', content: t.content };
 var last = i === turns.length - 1;
-return { role: 'user', content: (i === 0 ? rules() + '\n\n' : '') + (last ? 'The board now:\n' + t.situation + '\nThe student asks: ' : '') + t.content };
+return { role: 'user', content: (i === 0 ? rules() + '\n\n' : '') + (last ? 'The board now:\n' + t.situation + '\nThe student asks: ' : '') + (t.full || t.content) };
 });
 while (input.length && input[0].role !== 'user') input.shift();
 if (input[0] && input[0].content.indexOf(rules()) !== 0) input[0].content = rules() + '\n\n' + input[0].content;
@@ -11411,17 +11530,41 @@ var n = bl.filter(function (x) { return x.why; }).slice(0, 3);
 return { text: 'Watch the board: **' + lineText(r.moves, ply) + '**. ' + (n[0] ? n[0].why : ''), facts: ['The lesson line is being played on the student’s board now: ' + lineText(r.moves, ply)].concat(n.map(function (x) { return x.san + ': ' + x.why; })),
 show: { pos: start, moves: r.moves, title: from0 ? 'From the start' : 'The lesson line', ply: ply } };
 }
+var ASK = [
+[/الشوكة|شوكة/, 'what is a fork'], [/الربط|التسمير|تسمير/, 'what is a pin'], [/السيخ/, 'what is a skewer'], [/المكشوف/, 'what is a discovered attack'], [/غامبيت|جامبيت/, 'what is a gambit'], [/التطوير|تطوير/, 'what does develop mean'], [/(ما هو|ما هي|شو هو|شو يعني|ما معنى|يعني شو).*الوسط/, 'what is the centre'], [/فيانكيتو/, 'what is a fianchetto'], [/الأخذ بالمرور|الاخذ بالمرور/, 'what is en passant'], [/تيمبو/, 'what is a tempo'], [/المعزول|معزول/, 'what is an isolated pawn'], [/المزدوج|مزدوج/, 'what are doubled pawns'], [/البيدق الحر/, 'what is a passed pawn'], [/الصف الأخير/, 'what is a back rank mate'], [/الخنق/, 'what is stalemate']
+].map(function (x) { return [x[0], x[1], true]; }).concat([
+[/تلميح|ساعدني|ساعدوني|عالق|علقت/, 'give me a hint'],
+[/(الجواب|الحل|الإجابة|الاجابة)|(أرني|ارني|ورجيني|فرجيني|ما هي|شو) (هي )?النقلة( |$|؟)/, 'show me the answer'],
+[/أبسط|ابسط|أسهل|اسهل|لم أفهم|لم افهم|ما فهمت|مش فاهم|مو فاهم|اشرح|إشرح/, 'explain'],
+[/تهديد|يهدد|بهدد|خطر|(ماذا|شو|ايش|إيش) (يريد|بدو|بده|يخطط)/, 'what are the threats'],
+[/من الأفضل|من الافضل|من أفضل|(مين|من) (أحسن|احسن|الأحسن|الاحسن|يفوز|عم يفوز|رابح)|التقييم|(أفضل|افضل|أحسن|احسن) (نقلة|حركة)|هل (أنا )?(أفوز|أخسر)|كيف وضعي/, 'who is better'],
+[/(أرني|ارني|ورجيني|فرجيني|وريني|شغل|العب).*(الخط|الرقعة|البداية|الافتتاح)|^\s*(نعم|اه|أه|أيوه|ايوه|تمام|أكمل|كمل)/, 'show me the line'],
+[/(ماذا|شو|ايش|إيش) (يأتي|ياتي|بعد|بيجي)|بعدها|بعدين|التالي|الجاي|(ماذا|شو) سيلعب/, 'what comes next'],
+[/خطة|الخطه|فكرة|الفكرة|هدف|ماذا (أفعل|افعل|ألعب|العب)|شو (أعمل|اعمل|بعمل|بلعب|العب)/, 'what is the plan'],
+[/لماذا|ليش|ليه|ما سبب|شو سبب/, 'why did they play that']
+]);
+function fromArabic(text) {
+if (!AR.test(text)) return text;
+var t = text.replace(/[\u064B-\u0652\u0640\u2066\u2069]/g, '').replace(/(?:ال|بال|لل)?(ملك|وزير|قلعة|رخ|فيل|حصان|بيدق)\s+(?:إلى|الى|على|ع|لـ?|يأخذ|ياخذ)\s*(?:على\s*)?([a-h][1-8])/g, function (_, p, s) { return ' ' + { ملك: 'K', وزير: 'Q', قلعة: 'R', رخ: 'R', فيل: 'B', حصان: 'N', بيدق: '' }[p] + s + ' '; });
+var moves = (t.match(SAN) || []).join(' ') || (/تبييت|أبيت|ابيت|بيت الملك/.test(t) && !/(ما هو|ما هي|لماذا|شو هو|شو يعني) التبييت/.test(t) ? 'O-O' : '');
+if (/(ما هو|ما هي|شو هو|شو يعني|ما فائدة) التبييت/.test(t)) return 'what does castling mean';
+if (moves) return (/(لماذا|ليش|ليه) (لعب|لعبوا|لعبت|النقلة)/.test(t) ? 'why ' : /(ليس|ليست|لا|مش|مو|ما)( |$)|لو |بدل|هل |أستطيع|بقدر|فيني|ممكن/.test(t) ? 'why not ' : /لماذا|ليش|ليه/.test(t) ? 'why ' : 'what if ') + moves;
+var hit = ASK.filter(function (x) { return x[0].test(t) && (!x[2] || /ما هو|ما هي|ما ال|شو|يعني|معنى|اشرح|إشرح/.test(t)); })[0];
+return hit ? hit[1] : text;
+}
+function arabicOf(text) { return OL.I18n.load().then(function (ok) { return ok ? OL.I18n.t(text) : text; }); }
 function look(text) {
+text = fromArabic(text);
 var c = ctx, cur = current(), q = plainMoves(text).toLowerCase(), n = c.next, my = cur.side === 'black' ? 'b' : 'w', turn = cur.pos.turn, ply = cur.moves.length, hunt = c.mode === 'punish' && /must find/.test(c.note || ''), secret = !!(c.hidden && n) || hunt;
 var arrow = function (san, color) { var m = find(cur.pos, strip(san)); return m ? [{ from: C.name(m.from), to: C.name(m.to), color: color || 'green' }] : null; };
 if (hunt && !n && /hint|stuck|help me|تلميح|ساعدني|answer|best move|what should|better|who/.test(q)) return engine().run(cur.pos, 1200, { multipv: 1 }).then(function (r) {
 var b = r.moves[0], open = /answer|best move/.test(q), m = C.legal(cur.pos).filter(function (l) { return l.from === b.from && l.to === b.to; })[0], san = C.san(cur.pos, m);
 if (open) return { text: 'The move is **' + moveLabel(ply, san) + '**. ' + why1(cur.pos, m), arrows: [{ from: C.name(m.from), to: C.name(m.to), color: 'green' }], open: true };
-var used = history.slice(mark).filter(function (t) { return t.role === 'user' && /hint|تلميح/i.test(t.content); }).length, piece = NAMES[cur.pos.b[m.from].toLowerCase()];
+var used = history.slice(mark).filter(function (t) { return t.role === 'user' && /hint|تلميح|ساعدني/i.test((t.q || '') + t.content); }).length, piece = NAMES[cur.pos.b[m.from].toLowerCase()];
 return { text: used > 1 ? 'Move your ' + piece + ' on ' + C.name(m.from) + ' to ' + C.name(m.to) + '.' : 'Look at your ' + piece + ' on ' + C.name(m.from) + '. What can it attack or take?', exact: true };
 });
 if (/hint|stuck|help me|تلميح|ساعدني/.test(q) && secret) {
-var legal = find(cur.pos, strip(n.san)), used = history.slice(mark).filter(function (t) { return t.role === 'user' && /hint|تلميح/i.test(t.content); }).length;
+var legal = find(cur.pos, strip(n.san)), used = history.slice(mark).filter(function (t) { return t.role === 'user' && /hint|تلميح|ساعدني/i.test((t.q || '') + t.content); }).length;
 if (!legal) return { text: 'Look at checks, captures and threats.', exact: true };
 var piece = NAMES[cur.pos.b[legal.from].toLowerCase()];
 return used > 1 ? { text: 'Move your ' + piece + ' to ' + C.name(legal.to) + '.', exact: true } : { text: 'Look at your ' + piece + ' on ' + C.name(legal.from) + '. Where does it go?', exact: true };
@@ -11513,14 +11656,15 @@ function chatter(text) {
 var who = me(), cur = current(), past = history.slice(0, -1).slice(-4).map(function (t) { return { role: t.role, content: t.content.slice(0, 300) }; });
 while (past.length && past[0].role !== 'user') past.shift();
 var sys = (who.persona || '') + ' You are a chess coach on a website where people learn chess openings. The student learns this now: ' + cur.opName + '. ' + (cur.op ? 'About it: ' + cur.op.intro + ' ' : '') +
-'Answer the message in 1 to 3 short, simple sentences. You may use general chess knowledge, but say nothing about the position on the board and name no moves. If you are not sure about a fact, say that you are not sure. If the message is not about chess, answer kindly that you only know chess. ' + (AR.test(text) || who.id === 'karim' ? 'Answer in simple Arabic.' : 'Answer in the language of the message.');
+'Answer the message in 1 to 3 short, simple sentences. You may use general chess knowledge, but say nothing about the position on the board and name no moves. If you are not sure about a fact, say that you are not sure. If the message is not about chess, answer kindly that you only know chess. ' + (AR.test(text) || OL.I18n.on || who.id === 'karim' ? 'Answer in simple Arabic.' : 'Answer in the language of the message.');
 return run([{ role: 'system', content: sys }].concat(past, [{ role: 'user', content: text }]), function (t) { paintLog(t); }, 160, 0.3).then(function (out) {
 speak.last = { out: out, kept: !!out && !out.match(MOVES) };
-return speak.last.kept ? out : 'I am here for this opening. Ask me about a move, the plan, the threats, or who is better.';
+return speak.last.kept ? out : AR.test(text) || OL.I18n.on ? arabicOf(HERE) : HERE;
 });
 }
+var HERE = 'I am here for this opening. Ask me about a move, the plan, the threats, or who is better.';
 function speak(text, a) {
-var plain = text.replace(SAN, ''), arabic = AR.test(text) || (me().id === 'karim' && !/[a-z]{3}/i.test(plain)), easy = EASY.test(text);
+var plain = text.replace(SAN, ''), arabic = AR.test(text) || OL.I18n.on || (me().id === 'karim' && !/[a-z]{3}/i.test(plain)), easy = EASY.test(text);
 speak.last = speak.kind = null;
 var first = !a.loose ? Promise.resolve(a) : easy && told ? again() : understand(text);
 return first.then(function (b) {
@@ -11529,7 +11673,9 @@ if (b.loose) b = { text: b.text };
 if (!b.exact && !b.loose) told = b.text;
 if (!arabic && !easy && !b.easy) return b;
 paint(b);
-return rewrite(b.text, arabic, easy || b.easy).then(function (t) { return { text: t, show: b.show, arrows: b.arrows, painted: true }; });
+var hard = easy || b.easy, done = function (t) { return { text: t, show: b.show, arrows: b.arrows, painted: true }; };
+if (arabic && !hard) return arabicOf(b.text).then(function (t) { return AR.test(t) ? t : rewrite(b.text, true, false); }).then(done);   // our own Arabic first, the AI only for a text we do not have
+return rewrite(b.text, arabic, hard).then(done);
 }).catch(function () { return a; });
 }
 function paint(a) {
@@ -11597,7 +11743,7 @@ els.clear.onclick = els.clear2.onclick = function () { if (abort) abort.abort();
 form.onsubmit = function (e) { e.preventDefault(); var v = els.input.value; els.input.value = ''; els.input.style.height = ''; ask(v); };
 els.input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
 els.input.addEventListener('input', function () { var t = els.input; t.style.height = ''; t.style.height = Math.min(120, t.scrollHeight + 2) + 'px'; });
-els.chips.addEventListener('click', function (e) { var b = e.target.closest('.cc-chip'); if (b && b.classList.contains('cc-open')) openChat(true); else if (b) ask(b.textContent); });
+els.chips.addEventListener('click', function (e) { var b = e.target.closest('.cc-chip'); if (b && b.classList.contains('cc-open')) openChat(true); else if (b) ask(b.dataset.q); });
 els.input.addEventListener('focus', function () { openChat(true); if (brain()) brain().wake(); });
 els.brain.addEventListener('click', function (e) {
 var b = e.target.closest('[data-b]'), B = brain(); if (!b || !B) return;
@@ -11798,8 +11944,13 @@ navLink('#explore-' + lastOpening(), 'search', 'Explore', active === 'explore') 
 navLink('#punish-' + lastOpening(), 'bolt', 'Punish', active === 'punish') +
 navLink(OL.Analyze && OL.Analyze.latest() ? '#report' : '#games', 'games', 'My games', active === 'games') +
 '<a class="nav-gear" href="#options" aria-label="Settings"' + (active === 'settings' ? ' aria-current="page"' : '') + '>' + icon('gear') + '<span class="nav-t">Settings</span></a>' +
-'</nav><button class="mode-btn" type="button" aria-label="' + (isDark() ? 'Switch to light mode' : 'Switch to dark mode') + '" title="' + (isDark() ? 'Light mode' : 'Dark mode') + '">' + icon(isDark() ? 'sun' : 'moon') + '<span class="nav-t">' + (isDark() ? 'Light mode' : 'Dark mode') + '</span></button></div></header>';
+'</nav><button class="mode-btn" type="button" aria-label="' + (isDark() ? 'Switch to light mode' : 'Switch to dark mode') + '" title="' + (isDark() ? 'Light mode' : 'Dark mode') + '">' + icon(isDark() ? 'sun' : 'moon') + '<span class="nav-t">' + (isDark() ? 'Light mode' : 'Dark mode') + '</span></button>' + langButton() + '</div></header>';
 }
+function langButton() {   // the name of the other language, in that language
+var ar = OL.I18n.on, name = ar ? 'English' : 'العربية';
+return '<button class="mode-btn lang-btn" type="button" data-notr data-lang="' + (ar ? 'en' : 'ar') + '" lang="' + (ar ? 'en' : 'ar') + '" aria-label="' + name + '" title="' + name + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.600 4 5.700 4 9s-1.400 6.400-4 9c-2.600-2.600-4-5.700-4-9s1.400-6.400 4-9z"/></svg><span class="nav-t">' + name + '</span><b class="lang-s" aria-hidden="true">' + (ar ? 'EN' : 'ع') + '</b></button>';
+}
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-lang]'); if (b && b.dataset.lang !== OL.I18n.lang) OL.I18n.set(b.dataset.lang); });
 function navLink(href, ic, text, on, extra) {
 return '<a href="' + href + '"' + (on ? ' aria-current="page"' : '') + '>' + navIcon(ic) + '<span class="nav-t">' + text + '</span>' + (extra || '') + '</a>';
 }
@@ -12292,7 +12443,7 @@ var list = document.getElementById('cat-list');
 function draw() {
 var ql = q.trim().toLowerCase();
 var shown = OL.OPENINGS.filter(function (o) {
-return (side === 'all' || (side === 'mine' ? U.isFav(o.id) : o.userSide === side)) && (!ql || (o.name + ' ' + o.moves + ' ' + o.intro).toLowerCase().indexOf(ql) >= 0);
+return (side === 'all' || (side === 'mine' ? U.isFav(o.id) : o.userSide === side)) && (!ql || (o.name + ' ' + o.moves + ' ' + o.intro + (OL.I18n.on ? ' ' + OL.I18n.t(o.name) + ' ' + OL.I18n.t(o.intro) : '')).toLowerCase().indexOf(ql) >= 0);
 });
 if (!shown.length) { list.innerHTML = side === 'mine' && !ql ? '<p class="cat-empty">No favourites yet. Tap the star next to an opening to add it to My openings.</p>' : '<p class="cat-empty">No opening matches “' + esc(q) + '”. Try a name like “Gambit” or a move like “c4”.</p>'; return; }
 list.innerHTML = groups(shown).map(function (g) {
@@ -13751,23 +13902,25 @@ var dark = isDark();
 if (r.dataset.theme && r.dataset.theme !== (dark ? 'dark' : 'light')) { r.classList.add('theme-fade'); setTimeout(function () { r.classList.remove('theme-fade'); }, 400); }
 r.dataset.theme = dark ? 'dark' : 'light';
 var meta = document.querySelector('meta[name=theme-color]'); if (meta) meta.content = dark ? '#12161F' : '#EEF0EC';
-document.querySelectorAll('.mode-btn').forEach(function (mb) { mb.innerHTML = icon(dark ? 'sun' : 'moon'); mb.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); mb.title = dark ? 'Light mode' : 'Dark mode'; });
+document.querySelectorAll('.mode-btn:not(.lang-btn)').forEach(function (mb) { mb.innerHTML = icon(dark ? 'sun' : 'moon'); mb.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); mb.title = dark ? 'Light mode' : 'Dark mode'; });
 }
 var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 function themeMode() { var s = U.settings(); return s.mode || (s.dark ? 'dark' : 'auto'); }
 function isDark() { var m = themeMode(); return m === 'dark' || (m === 'auto' && !!(darkQuery && darkQuery.matches)); }
 if (darkQuery) { var onScheme = function () { if (themeMode() === 'auto') applySettings(); }; if (darkQuery.addEventListener) darkQuery.addEventListener('change', onScheme); else if (darkQuery.addListener) darkQuery.addListener(onScheme); }
 document.addEventListener('click', function (e) {
-var b = e.target.closest && e.target.closest('.mode-btn'); if (!b) return;
+var b = e.target.closest && e.target.closest('.mode-btn:not(.lang-btn)'); if (!b) return;
 U.setSetting('mode', isDark() ? 'light' : 'dark'); applySettings();
 document.querySelectorAll('[data-mode]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.mode === themeMode()); });
 });
 function speakFirst(panel) {
 if (!U.settings().speak || !window.speechSynthesis) return;
+OL.I18n.en(panel);
 var t = [].map.call(panel.querySelectorAll('.coach-turn .coach-why, .coach:not(.coach-turn) .coach-why'), function (e) { return e.textContent; }).slice(0, 2).join(' ');
 if (!t || t === speakFirst.last) return;
 speakFirst.last = t;
-speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+var u = new SpeechSynthesisUtterance(OL.I18n.t(t)); u.lang = OL.I18n.on ? 'ar' : 'en-US';
+speechSynthesis.cancel(); speechSynthesis.speak(u);
 }
 document.addEventListener('coachchange', function () { if (/^#(options|settings)$/.test(location.hash)) settingsView(); });
 function paintAi() {
@@ -13802,6 +13955,8 @@ return '<label class="theme piece-opt"><input type="radio" name="pieces" value="
 ['slow', 'normal', 'fast'].map(function (k) { return '<button type="button" data-speed="' + k + '" aria-pressed="' + (s.speed === k) + '">' + k.charAt(0).toUpperCase() + k.slice(1) + '</button>'; }).join('') + '</div></fieldset>' +
 tog('autoNext', 'In lessons, go to the next move by itself after time to read') + tog('sound', 'Move and capture sounds') + tog('speak', 'Read the explanations aloud') + '</section>' +
 (OL.Brain && !OL.inClaude ? '<section class="box" aria-labelledby="ai-h" id="ai-box"></section>' : '') +
+'<section class="box" aria-labelledby="sg-h"><h2 id="sg-h">Language</h2><fieldset class="speed"><legend>Language of the site</legend><div class="seg" data-notr>' +
+[['en', 'English'], ['ar', 'العربية']].map(function (l) { return '<button type="button" data-lang="' + l[0] + '" lang="' + l[0] + '" aria-pressed="' + (OL.I18n.lang === l[0]) + '">' + l[1] + '</button>'; }).join('') + '</div></fieldset><p class="sub set-note">Buttons, lessons and the coach all change. The moves stay in normal chess notation.</p></section>' +
 '<section class="box" aria-labelledby="sa-h"><h2 id="sa-h">Appearance</h2><fieldset class="speed"><legend>Light or dark</legend><div class="seg">' +
 [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(function (m) { return '<button type="button" data-mode="' + m[0] + '" aria-pressed="' + (themeMode() === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div></fieldset><p class="sub set-note">Auto follows your computer or phone: light by day, dark if your system is set to dark. The moon and sun button at the top switches straight away.</p></section>' +
 '<section class="box wide" aria-labelledby="sd-h"><div><h2 id="sd-h">Your progress</h2><p class="sub">Progress is saved in this browser. Save a backup file to move it to your phone or another computer.</p></div>' +

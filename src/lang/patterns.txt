@@ -1,0 +1,557 @@
+// English pattern|Arabic. {m} moves, {n} number, {q} square, {c} White or Black, {p} the piece, {i} a piece, {y} your piece, {z} their piece, {r} as it is, {s} translated too. {#1 one~two~few~many} counts.
+{s} · Tempo|{1} · Tempo
+{q}, black {i}|{1}، {2} أسود
+{q}, white {i}|{1}، {2} أبيض
+{q}, black {i}, can move here|{1}، {2} أسود، يمكن اللعب هنا
+{q}, white {i}, can move here|{1}، {2} أبيض، يمكن اللعب هنا
+{q}, can move here|{1}، يمكن اللعب هنا
+{q}, empty|{1}، فارغ
+{n} openings for White and for Black, each with its main line, common sidelines and traps.|{1} افتتاحا للأبيض وللأسود، ولكل واحد خطه الرئيسي والخطوط الجانبية الشائعة والفخاخ.
+{n} openings, for White and for Black. I teach you every line, then I quiz you.|{1} افتتاحا للأبيض وللأسود. أعلمك كل خط ثم أختبرك.
+{n} levels|{#1 مستوى واحد~مستويان~مستويات~مستوى}
+{n} level|{#1 مستوى واحد~مستويان~مستويات~مستوى}
+{n} lines|{#1 خط واحد~خطان~خطوط~خطا}
+{n} line|{#1 خط واحد~خطان~خطوط~خطا}
+{n} openings|{#1 افتتاح واحد~افتتاحان~افتتاحات~افتتاحا}
+{n} positions|{#1 وضع واحد~وضعان~أوضاع~وضعا}
+{n} position|{#1 وضع واحد~وضعان~أوضاع~وضعا}
+{n} games|{#1 لعبة واحدة~لعبتان~ألعاب~لعبة}
+{n} game|{#1 لعبة واحدة~لعبتان~ألعاب~لعبة}
+{n} days ago|قبل {#1 يوم~يومين~أيام~يوما}
+{n} weeks ago|قبل {#1 أسبوع~أسبوعين~أسابيع~أسبوعا}
+{n} days in a row|{#1 يوم واحد~يومان متتاليان~أيام متتالية~يوما متتاليا}
+{n} days in a row. Keep it going with one short session.|{#1 يوم واحد~يومان متتاليان~أيام متتالية~يوما متتاليا}. تابع بجلسة قصيرة.
+{n} mistakes|{#1 خطأ واحد~خطآن~أخطاء~خطأ}
+{n} mistake|{#1 خطأ واحد~خطآن~أخطاء~خطأ}
+{n} times|{#1 مرة واحدة~مرتين~مرات~مرة}
+{n} time|{#1 مرة واحدة~مرتين~مرات~مرة}
+{n} big mistakes|{#1 خطأ كبير واحد~خطآن كبيران~أخطاء كبيرة~خطأ كبيرا}
+{n} big mistake|{#1 خطأ كبير واحد~خطآن كبيران~أخطاء كبيرة~خطأ كبيرا}
+{n} of {n} levels|{1} من {2} مستوى
+{n} of {n}|{1} من {2}
+{n} with three stars|{1} بثلاث نجوم
+{n} of {n} puzzles solved|حللت {1} من {2} لغزا
+{n} of {n} solved. Solve {n} to pass.|حللت {1} من {2}. حل {3} لتنجح.
+{n} solved, {n} to pass|حللت {1}، تحتاج {2} لتنجح
+{n} of {n} stars|{1} من {2} نجوم
+{n} stars|{#1 نجمة واحدة~نجمتان~نجوم~نجمة}
+{n} star|{#1 نجمة واحدة~نجمتان~نجوم~نجمة}
+{n} stars, due|{#1 نجمة واحدة~نجمتان~نجوم~نجمة}، مستحق
+{n} star, due|{#1 نجمة واحدة~نجمتان~نجوم~نجمة}، مستحق
+{n} due for review|{1} للمراجعة
+{n} lines are due|{#1 خط واحد مستحق~خطان مستحقان~خطوط مستحقة~خطا مستحقا}
+{n} line is due|{#1 خط واحد مستحق~خطان مستحقان~خطوط مستحقة~خطا مستحقا}
+{n} lines due today|{#1 خط واحد لليوم~خطان لليوم~خطوط لليوم~خطا لليوم}
+{n} line due today|{#1 خط واحد لليوم~خطان لليوم~خطوط لليوم~خطا لليوم}
+{n} lines are due for review|{#1 خط واحد مستحق~خطان مستحقان~خطوط مستحقة~خطا مستحقا} للمراجعة
+{n} line is due for review|{#1 خط واحد مستحق~خطان مستحقان~خطوط مستحقة~خطا مستحقا} للمراجعة
+From {s} and {s} and more.|من {1} و{2} والمزيد.
+From {s} and {s}.|من {1} و{2}.
+From {s}.|من {1}.
+Next review {s}. You can practise anyway.|المراجعة التالية {1}. يمكنك التدرب على أي حال.
+Next review {s}.|المراجعة التالية {1}.
+tomorrow|غدا
+today|اليوم
+yesterday|أمس
+in {n} days|بعد {#1 يوم~يومين~أيام~يوما}
+{n} days|{#1 يوم واحد~يومان~أيام~يوما}
+{n} day|{#1 يوم واحد~يومان~أيام~يوما}
+Pick from all {n}|اختر من {1}
+Practised on {n} of {n} days.|تدربت في {1} من {2} يوما.
+Practised on {n} of the last {n} days|تدربت في {1} من آخر {2} يوما
+{n}-day streak now|سلسلة {#1 يوم واحد~يومان~أيام~يوما} الآن
+Level {n}|المستوى {1}
+Level {n} of {n}|المستوى {1} من {2}
+Level {n} of {n}, learn|المستوى {1} من {2}، تعلم
+Level {n} of {n}, quiz|المستوى {1} من {2}، اختبار
+Level {n} of {n}, review|المستوى {1} من {2}، مراجعة
+Level {n} of {n}, trap lesson|المستوى {1} من {2}، درس فخ
+Level {n}, you learn {n} moves|المستوى {1}، تتعلم {#2 نقلة واحدة~نقلتين~نقلات~نقلة}
+Level {n}, you learn {n} move|المستوى {1}، تتعلم {#2 نقلة واحدة~نقلتين~نقلات~نقلة}
+Level {n}, a trap to watch|المستوى {1}، فخ للمشاهدة
+Level {n}, you learn {n} moves, due for review|المستوى {1}، تتعلم {#2 نقلة واحدة~نقلتين~نقلات~نقلة}، مستحق للمراجعة
+Level {n}, {s}|المستوى {1}، {2}
+Level {n}: {s}|المستوى {1}: {2}
+Level {n}, beginner|المستوى {1}، مبتدئ
+Level {n}, easy|المستوى {1}، سهل
+Level {n}, medium|المستوى {1}، متوسط
+Level {n}, hard|المستوى {1}، صعب
+Level {n}, expert|المستوى {1}، خبير
+Next: level {n}|التالي: المستوى {1}
+Next: Level {n}|التالي: المستوى {1}
+Next level: {s}|المستوى التالي: {1}
+Start level {n}|ابدأ المستوى {1}
+Continue level {n}|تابع المستوى {1}
+Pass level {n} to unlock this one|انجح في المستوى {1} لفتح هذا
+Pass level {n}|انجح في المستوى {1}
+Line {n} of {n}|الخط {1} من {2}
+Puzzle {n} of {n}|اللغز {1} من {2}
+Rated {n}|تقييمه {1}
+about {n}|حوالي {1}
+{n} to pass|{1} لتنجح
+{n} of {n} tries left|بقي {1} من {2} محاولات
+{s} after {m}|{1} بعد {2}
+{s} after {m} {n}. {m}|{1} بعد {2} {3}. {4}
+Add {s} to My openings|أضف {1} إلى افتتاحاتي
+Remove {s} from My openings|أزل {1} من افتتاحاتي
+Defences against 1. {m}|دفاعات ضد 1. {1}
+No opening matches "{r}". Try a name like "Gambit" or a move like "c4".|لا افتتاح يطابق "{1}". جرب اسما مثل "Gambit" أو نقلة مثل "c4".
+Your coach is {s}. Change coach|مدربك {1}. غير المدرب
+{n} lines. You play {c}. Pick one and I teach you.|{#1 خط واحد~خطان~خطوط~خطا}. تلعب ب{2}. اختر واحدا وأعلمك.
+{n} lines. You play {c}.|{#1 خط واحد~خطان~خطوط~خطا}. تلعب ب{2}.
+{n} passed.|نجحت في {1}.
+passed.|ناجحة.
+You play {c}|تلعب ب{1}
+You play {c}, {m}|تلعب ب{1}، {2}
+{s}, you play {c}|{1}، تلعب ب{2}
+You play|تلعب
+{c} plays {m}? That is your {s}|{1} يلعب {2}؟ هذا هو {3}
+{c} plays {m} instead of {m}? Learn your answer to the {s}|{1} يلعب {2} بدلا من {3}؟ تعلم ردك على {4}
+{c} answers {m} with {m}? Learn your answer to the {s}|{1} يرد على {2} بـ {3}؟ تعلم ردك على {4}
+Caro-Kann|كارو-كان
+Petrov|بيتروف
+Jump straight into a random position from your lines and find your move. {n} positions; the ones you miss come back more often.|انتقل مباشرة إلى وضع عشوائي من خطوطك وابحث عن نقلتك. {#1 وضع واحد~وضعان~أوضاع~وضعا}، والتي تخطئ فيها تعود أكثر.
+Play from move 1. {c} can pick any line your repertoire covers, so you never know which one is coming.|العب من النقلة الأولى. {1} يختار أي خط في دروسك، فلا تعرف أيها قادم.
+All {n} {c} moves your lessons cover, and your answer to each. Open a move to see how the game goes on. For any other move,|كل نقلات {2} في دروسك ({1})، وردك على كل واحدة. افتح نقلة لترى كيف تكمل اللعبة. ولأي نقلة أخرى،
+If {c} plays…|إذا لعب {1}…
+{c} plays…|{1} يلعب…
+If {c} plays something else instead|إذا لعب {1} شيئا آخر
+Also in your lessons: {m},|أيضا في دروسك: {1}،
+See every move {c} can play, your best answer to each, and why.|شاهد كل نقلة يستطيعها {1}، وأفضل رد لك، ولماذا.
+The position at the end of {s}|الوضع في نهاية {1}
+You passed all {n} levels. A few minutes a day and you will never forget a line.|نجحت في كل المستويات ({1}). دقائق قليلة كل يوم ولن تنسى خطا.
+{n} positions you got wrong, ready to drill.|{#1 وضع واحد~وضعان~أوضاع~وضعا} أخطأت فيها، جاهزة للتدريب.
+{n} position you got wrong, ready to drill.|{#1 وضع واحد~وضعان~أوضاع~وضعا} أخطأت فيه، جاهز للتدريب.
+{n} positions from the lines you have learned. The ones you miss come back more often.|{#1 وضع واحد~وضعان~أوضاع~وضعا} من الخطوط التي تعلمتها. التي تخطئ فيها تعود أكثر.
+{n} positions from every line of this opening. The ones you miss come back more often.|{#1 وضع واحد~وضعان~أوضاع~وضعا} من كل خطوط هذا الافتتاح. التي تخطئ فيها تعود أكثر.
+{n} right, {n} wrong|{1} صحيح، {2} خطأ
+right, {n} wrong|صحيح، {1} خطأ
+right, {n} wrong. {s}|صحيح، {1} خطأ. {2}
+{c} just played {m}|{1} لعب الآن {2}
+{c} played {m}|{1} لعب {2}
+{c} played|لعبها {1}
+{c} played, {s}|{1} لعب، {2}
+They played {m}|لعبوا {1}
+They played {m}. Punish it!|لعبوا {1}. عاقبها!
+You played {m}|لعبت {1}
+You played|لعبت
+{c} to move|الدور ل{1}
+{c} moves|نقلات {1}
+{c} is replying…|{1} يرد…
+{c} is thinking about a mistake|{1} يفكر في خطأ
+Next: {c}'s move|التالي: نقلة {1}
+Next: your move|التالي: نقلتك
+{c} moves first. Watch the board: the computer plays {c}'s moves and explains them, and tells you what to play.|{1} يبدأ. راقب الرقعة: الكمبيوتر يلعب نقلات {2} ويشرحها، ويخبرك ماذا تلعب.
+: you learn the answer in Level {n}, {s}|: تتعلم الرد في المستوى {1}، {2}
+See all {n} possible moves and your best answer to each|شاهد كل النقلات الممكنة ({1}) وأفضل رد لك على كل واحدة
+Play it on the board, following the blue arrow.|العبها على الرقعة متبعا السهم الأزرق.
+Play it on the board, following the red arrow.|العبها على الرقعة متبعا السهم الأحمر.
+Play it on the board, following the green arrow.|العبها على الرقعة متبعا السهم الأخضر.
+Your move: {m}. Follow the arrow.|نقلتك: {1}. اتبع السهم.
+Play the mistake to see the trap: {m}. Follow the arrow.|العب الخطأ لترى الفخ: {1}. اتبع السهم.
+Your move here is {m}|نقلتك هنا هي {1}
+Your move here is|نقلتك هنا هي
+(green arrow): {s}|(السهم الأخضر): {1}
+Why is {m} the move here?|لماذا {1} هي النقلة هنا؟
+Why did they play {m}?|لماذا لعبوا {1}؟
+Back to {s} levels|عد إلى مستويات {1}
+{s} levels|مستويات {1}
+Back to {s}|عد إلى {1}
+Ask {s} about any move|اسأل {1} عن أي نقلة
+Ask {s}|اسأل {1}
+Chat with {s}|محادثة مع {1}
+{s} is thinking…|{1} يفكر…
+{s} is waking up…|{1} يستيقظ…
+Downloading {s}'s AI|تنزيل ذكاء {1}
+{n} of {n} GB. You can keep playing.|{1} من {2} GB. يمكنك متابعة اللعب.
+Talk freely with {s}|تكلم بحرية مع {1}
+, in your own words or in Arabic. Download the AI once: {r}, free, and it stays on this computer.|، بكلامك العادي. نزل الذكاء مرة واحدة: {1}، مجاني ويبقى على هذا الكمبيوتر.
+Download {n} GB|تنزيل {1} GB
+Downloading… {n}|جار التنزيل… {1}
+Starting… {n}|جار التشغيل… {1}
+Stockfish {n} lite, depth {n}|ستوكفيش {1} الخفيف، العمق {2}
+Stockfish {n}, depth {n}|ستوكفيش {1}، العمق {2}
+Stockfish {n} lite, depth {n}. {r}|ستوكفيش {1} الخفيف، العمق {2}
+Stockfish {n}, depth {n}. {r}|ستوكفيش {1}، العمق {2}
+Engine, depth {n}|المحرك، العمق {1}
+Engine depth {n}, still thinking…|عمق المحرك {1}، ما زال يفكر…
+Engine depth {n}|عمق المحرك {1}
+Engine depth {n}.|عمق المحرك {1}.
+Evaluation: {c} better by {n}|التقييم: {1} أفضل بـ {2}
+Evaluation: {c} has a forced mate|التقييم: عند {1} مات إجباري
+The coach's line, start|خط المدرب، البداية
+The coach's line, move {n} of {n}|خط المدرب، النقلة {1} من {2}
+Move {n} of {n}|النقلة {1} من {2}
+Move {n}|النقلة {1}
+What if {m}|ماذا لو {1}
+After {m}|بعد {1}
+After {m}, your move|بعد {1}، دورك
+Instead of {m}|بدلا من {1}
+Every possible {c} move ({n})|كل نقلة ممكنة ل{1} ({2})
+Book moves first, then the rest from strongest to weakest. Click one to play it, or move a white piece on the board.|نقلات الدرس أولا، ثم الباقي من الأقوى إلى الأضعف. اضغط على واحدة لتلعبها، أو حرك قطعة بيضاء على الرقعة.
+Book moves first, then the rest from strongest to weakest. Click one to play it, or move a black piece on the board.|نقلات الدرس أولا، ثم الباقي من الأقوى إلى الأضعف. اضغط على واحدة لتلعبها، أو حرك قطعة سوداء على الرقعة.
+Your answer: {m}|ردك: {1}
+. {s}|. {1}
+Play {m}|العب {1}
+Play the main line|العب الخط الرئيسي
+Play their best move|العب أفضل نقلة لهم
+Better was {m}|الأفضل كان {1}
+Better was {m}.|الأفضل كان {1}.
+The engine slightly prefers {m} here, but the book move is the proven choice.|المحرك يفضل قليلا {1} هنا، لكن نقلة الدرس هي الخيار المجرب.
+Move {n}: {s}|النقلة {1}: {2}
+Position from {s}|وضع من {1}
+Missed {n} times|أخطأت فيه {#1 مرة واحدة~مرتين~مرات~مرة}
+Missed {n} time|أخطأت فيه {#1 مرة واحدة~مرتين~مرات~مرة}
+Missed {n} times. Last time {m}|أخطأت فيه {#1 مرة واحدة~مرتين~مرات~مرة}. آخر مرة {2}
+Drill all {n}|تدرب على الكل ({1})
+Next review|المراجعة التالية
+Every line|كل خط
+{s} levels passed|مستويات {1} ناجحة
+Weak spots, {s}|نقاط الضعف، {1}
+Drill, {s}|تدريب، {1}
+Correct, {m}|صحيح، {1}
+Correct, {n} left|صحيح، بقي {1}
+Now you have it, {m}|الآن أتقنتها، {1}
+Checking {m}…|فحص {1}…
+Checking {m} with Stockfish…|فحص {1} مع ستوكفيش…
+Checking {m} with the engine…|فحص {1} مع المحرك…
+{m} is a good move too|{1} نقلة جيدة أيضا
+{m} is also a good move|{1} نقلة جيدة أيضا
+{m} is also playable|{1} ممكنة أيضا
+{m} is a mistake here|{1} خطأ هنا
+{m} is playable, but not the best|{1} ممكنة، لكنها ليست الأفضل
+{m} is a mistake|{1} خطأ
+{m} is right|{1} صحيحة
+{m} is not it|ليست {1}
+{m} is also in your repertoire|{1} أيضا في دروسك
+{m}, now you have it|{1}، الآن أتقنتها
+That is {m}|هذه {1}
+The move is {m}|النقلة هي {1}
+It is covered in Level {n}|هي في المستوى {1}
+It is covered in Level {n}.|هي في المستوى {1}.
+It is covered in Level {n}, {s}.|هي في المستوى {1}، {2}.
+Line complete, {n} mistakes|اكتمل الخط، {#1 خطأ واحد~خطآن~أخطاء~خطأ}
+Line complete, {n} mistake|اكتمل الخط، {#1 خطأ واحد~خطآن~أخطاء~خطأ}
+Line complete, no mistakes|اكتمل الخط بلا أخطاء
+Review, {n} of {n}|مراجعة، {1} من {2}
+{n} of {n}, not passed|{1} من {2}، لم تنجح
+Surprise review: Level {n}. You learned this one earlier. Can you still play it?|مراجعة مفاجئة: المستوى {1}. تعلمت هذا من قبل. هل ما زلت تستطيع لعبه؟
+You made {n} mistakes in this game; this line will come back more often.|ارتكبت {#1 خطأ واحدا~خطأين~أخطاء~خطأ} في هذه اللعبة، سيعود هذا الخط أكثر.
+You made {n} mistake in this game; this line will come back more often.|ارتكبت {#1 خطأ واحدا~خطأين~أخطاء~خطأ} في هذه اللعبة، سيعود هذا الخط أكثر.
+You have met {n} of the {n} lines in this repertoire.|قابلت {1} من {2} خطا في هذه الدروس.
+No mistake counted. Your repertoire plays {m}, so play that to continue.|لم يحسب خطأ. دروسك تلعب {1}، فالعبها لتتابع.
+Your opponent can play|يستطيع خصمك أن يلعب
+any|أي
+move your repertoire covers, so you never know which line is coming. Lines you miss come back more often.|نقلة في دروسك، فلا تعرف أي خط قادم. الخطوط التي تخطئ فيها تعود أكثر.
+Hint: look at {y} on {q}.|تلميح: انظر إلى {1} على {2}.
+Look at {y} on {q}. Where does it go?|انظر إلى {1} على {2}. ما أفضل مربع هنا؟
+Look at {y} on {q}. What can it attack or take?|انظر إلى {1} على {2}. هل ترى هجوما أو أخذا؟
+Move {y} to {q}.|حرك {1} إلى {2}.
+Move {y} on {q} to {q}.|حرك {1} على {2} إلى {3}.
+{m}: it lets {c} off the hook.|{1}: تترك {2} يفلت.
+: it lets {c} off the hook.|: تترك {1} يفلت.
+: close, but there is something stronger.|: قريبة، لكن يوجد أقوى.
+{m} is not it: close, but there is something stronger.|ليست {1}: قريبة، لكن يوجد أقوى.
+{m} is not it: it lets {c} off the hook.|ليست {1}: تترك {2} يفلت.
+{m}, you keep the advantage.|{1}، تحتفظ بالأفضلية.
+Also strong: {m}|قوية أيضا: {1}
+Also strong: {m}.|قوية أيضا: {1}.
+The right move was {m}|النقلة الصحيحة كانت {1}
+The best punishment is {m}.|أفضل عقاب هو {1}.
+Computer, {s}|الكمبيوتر، {1}
+You, {c}|أنت، {1}
+Careful: {m} loses about {n} pawns.|انتبه: {1} تخسر حوالي {2} بيدق.
+Better is {m} (green arrow).|الأفضل {1} (السهم الأخضر).
+You solved puzzles {n} days in a row|حللت ألغازا {#1 يوم واحد~يومين متتاليين~أيام متتالية~يوما متتاليا}
+Your rating is {n}|تقييمك {1}
+. Pick a type and a level.|. اختر نوعا ومستوى.
+Your rating is|تقييمك
+Review my misses ({n})|راجع أخطائي ({1})
+{c} to move in the next puzzle. {s}|الدور ل{1} في اللغز التالي. {2}
+{m}. Now find the next move.|{1}. الآن ابحث عن النقلة التالية.
+. Now find the next move.|. الآن ابحث عن النقلة التالية.
+{n} of {n} to pass|{1} من {2} لتنجح
+Solution: {m}.|الحل: {1}.
+The idea: {s}|الفكرة: {1}
+Mate in {n}|مات في {#1 نقلة~نقلتين~نقلات~نقلة}
+The full build could not load, so the lite build is used|لم تعمل النسخة الكاملة، فنستعمل الخفيفة
+Downloading full Stockfish: {n}|تنزيل ستوكفيش الكامل: {1}
+// why a move is good
+It attacks the {p} on {q}.|تهاجم {1} على {2}.
+It attacks two pieces at once: the {p} on {q} and the {p} on {q}.|تهاجم قطعتين معا: {1} على {2} و{3} على {4}.
+It trades {y} for the {p} on {q}.|تبدل {1} مع {2} على {3}.
+It trades {z} for the {p} on {q}.|يبدل {1} مع {2} على {3}.
+It wins the {p} on {q} for free: nothing defends it.|تكسب {1} على {2} مجانا، بلا حماية.
+It wins material: {y} takes a more valuable {i}.|تكسب قطعا: {1} مقابل {2} أغلى.
+It wins material: {z} takes a more valuable {i}.|يكسب قطعا: {1} مقابل {2} أغلى.
+It recaptures on {q} to keep the material level.|تسترد على {1} لتبقى القطع متساوية.
+It moves {y} out of danger.|تبعد {1} عن الخطر.
+It moves {z} out of danger.|يبعد {1} عن الخطر.
+It protects {y} on {q}, which was under attack.|تحمي {1} على {2} من الهجوم.
+It protects {z} on {q}, which was under attack.|يحمي {1} على {2} من الهجوم.
+It removes the threat to {y} on {q}.|تزيل التهديد عن {1} على {2}.
+It removes the threat to {z} on {q}.|يزيل التهديد عن {1} على {2}.
+It gets their king out of check.|يخرج ملكه من الكش.
+Note: the piece can be challenged on {q}, so keep an eye on it.|ملاحظة: يمكن تحدي القطعة على {1}، فراقبها.
+It is the only good move here: the next best is about {n} pawns worse.|هي النقلة الجيدة الوحيدة هنا: التالية أسوأ بحوالي {1} بيدق.
+It threatens {y} on {q}.|تهدد {1} على {2}.
+It threatens {y} on {q} and {y} on {q}.|تهدد {1} على {2} و{3} على {4}.
+It threatens {y} on {q} and {y} on {q}.|تهدد {1} على {2} و{3} على {4}.
+It leaves the {i} on {q} unprotected.|تترك {1} على {2} بلا حماية.
+You end up clearly winning (about {n}).|تنتهي فائزا بوضوح (حوالي {1}).
+You end up better (about {n}).|تنتهي أفضل (حوالي {1}).
+The position stays about equal ({n}).|يبقى الوضع متعادلا تقريبا ({1}).
+You are slightly worse here, but this is the best try ({n}).|أنت أسوأ قليلا هنا، لكن هذه أفضل محاولة ({1}).
+The position is difficult; this move limits the damage ({n}).|الوضع صعب، وهذه النقلة تقلل الضرر ({1}).
+// the coach's answers
+{m} is a good move too.|{1} نقلة جيدة أيضا.
+{m} is playable, but not the best.|{1} ممكنة، لكنها ليست الأفضل.
+{m} is a mistake.|{1} خطأ.
+Your opponent answers {m}.|خصمك يرد بـ {1}.
+You answer {m}.|ترد بـ {1}.
+You lose about {n} pawns.|تخسر ما يساوي حوالي {1} بيدق.
+They lose about {n} pawns.|يخسرون ما يساوي حوالي {1} بيدق.
+Better is {m}.|الأفضل {1}.
+The lesson plays {m}: {s}|الدرس يلعب {1}: {2}
+The lesson plays {m}.|الدرس يلعب {1}.
+In the lesson they play {m}: {s}|في الدرس يلعبون {1}: {2}
+Their best move is {m}.|أفضل نقلة لهم {1}.
+Their best move now is {m}.|أفضل نقلة لهم الآن {1}.
+The best move now is {m}.|أفضل نقلة الآن {1}.
+Your opponent would like to play {m}.|خصمك يريد أن يلعب {1}.
+Yes, watch out: your opponent wants to play {m}.|نعم، انتبه: خصمك يريد أن يلعب {1}.
+It would cost you about {n} pawns if you do nothing.|تكلفك حوالي {1} بيدق إذا لم تفعل شيئا.
+The game is about equal.|اللعبة متعادلة تقريبا.
+You are a little better.|أنت أفضل قليلا.
+You are clearly better.|أنت أفضل بوضوح.
+You are winning.|أنت تفوز.
+Your opponent is a little better.|خصمك أفضل قليلا.
+Your opponent is clearly better.|خصمك أفضل بوضوح.
+Your opponent is winning.|خصمك يفوز.
+You have a forced mate.|عندك مات إجباري.
+You get mated.|ستتلقى كش مات.
+Watch the board: {m}.|انظر إلى الرقعة: {1}.
+Your next step is {m}: {s}|خطوتك التالية {1}: {2}
+You play {m}.|تلعب {1}.
+{c} usually plays {m}.|{1} يلعب عادة {2}.
+Now you play {m}: {s}|الآن تلعب {1}: {2}
+Now they play {m}: {s}|الآن يلعبون {1}: {2}
+The move is {m}.|النقلة هي {1}.
+{m} is possible, but not now: it is {c}'s turn first.|{1} ممكنة، لكن ليس الآن: الدور أولا ل{2}.
+{m} is not a legal move here. Check which piece can reach that square, and ask me again.|{1} ليست نقلة ممكنة هنا. انظر أي قطعة تصل إلى هذا المربع واسألني مرة أخرى.
+You cannot castle yet: first move the {i} on {q}.|لا تستطيع التبييت بعد: حرك أولا {1} على {2}.
+You cannot castle yet: first move the {i} on {q} and the {i} on {q}.|لا تستطيع التبييت بعد: حرك أولا {1} على {2} و{3} على {4}.
+You cannot castle yet: first move the {i} on {q} and the {i} on {q} and the {i} on {q}.|لا تستطيع التبييت بعد: حرك أولا {1} على {2} و{3} على {4} و{5} على {6}.
+You cannot do that now: no {i} can take a {i} here.|لا تستطيع ذلك الآن: لا يوجد {1} يستطيع أخذ {2} هنا.
+They cannot do that now: no {i} can take a {i} here.|لا يستطيعون ذلك الآن: لا يوجد {1} يستطيع أخذ {2} هنا.
+You cannot do that now: no piece can take a {i} here.|لا تستطيع ذلك الآن: لا توجد قطعة تستطيع أخذ {1} هنا.
+They cannot do that now: no piece can take a {i} here.|لا يستطيعون ذلك الآن: لا توجد قطعة تستطيع أخذ {1} هنا.
+The next puzzle in this level|اللغز التالي في هذا المستوى
+Continue quiz|تابع الاختبار
+Computer,|الكمبيوتر،
+club strength|قوة نادي
+easy strength|قوة سهلة
+strong strength|قوة عالية
+You, {c}. Book ended after {m}|أنت، {1}. انتهى الدرس بعد {2}
+The right move was {m}.|النقلة الصحيحة كانت {1}.
+{n} tries left.|بقي {#1 محاولة واحدة~محاولتان~محاولات~محاولة}.
+{n} try left.|بقي {#1 محاولة واحدة~محاولتان~محاولات~محاولة}.
+How do you punish it? {n} tries left.|كيف تعاقبه؟ بقي {#1 محاولة واحدة~محاولتان~محاولات~محاولة}.
+How do you punish it? {n} try left.|كيف تعاقبه؟ بقي {#1 محاولة واحدة~محاولتان~محاولات~محاولة}.
+of {n} punished|من {1} عوقبت
+If {c} answers {m}, you keep the advantage.|إذا رد {1} بـ {2} تحتفظ بالأفضلية.
+{r}: {n} games found|{1}: وجدنا {#2 لعبة واحدة~لعبتين~ألعاب~لعبة}
+{r}: {n} game found|{1}: وجدنا {#2 لعبة واحدة~لعبتين~ألعاب~لعبة}
+{r} ({n} games)|{1} ({#2 لعبة واحدة~لعبتان~ألعاب~لعبة})
+{r} ({n} game)|{1} ({#2 لعبة واحدة~لعبتان~ألعاب~لعبة})
+{s}, level {n}|{1}، المستوى {2}
+// compared with Stockfish
+{r} rates {m} about the same as {m} ({n} against {n} for you).|{1} يعطي {2} تقريبا نفس تقييم {3} ({4} مقابل {5} لك).
+{r} rates {m} about the same as {m} ({r} against {r} for you).|{1} يعطي {2} تقريبا نفس تقييم {3}.
+{r} prefers {m}.|{1} يفضل {2}.
+After {m} and {m} you give away about {n} of a pawn ({n} instead of {n}).|بعد {1} و {2} تخسر حوالي {3} من بيدق ({4} بدلا من {5}).
+After {m} you give away about {n} of a pawn ({n} instead of {n}).|بعد {1} تخسر حوالي {2} من بيدق ({3} بدلا من {4}).
+{r} answers {m} with|{1} يرد على {2} بـ
+{r} answers {m} with a strong reply, and you are worse off by about {n} pawns ({r} instead of {r}).|{1} يرد على {2} بنقلة قوية، ويسوء وضعك بحوالي {3} بيدق.
+, and you are worse off by about {n} pawns ({n} instead of {n}).|، ويسوء وضعك بحوالي {1} بيدق ({2} بدلا من {3}).
+, and you are worse off by about {n} pawns ({r} instead of {r}).|، ويسوء وضعك بحوالي {1} بيدق.
+Not this time: you played {m}|ليس هذه المرة: لعبت {1}
+Finish: {n} of {n} right|انتهى: {1} من {2} صحيح
+{s}, move {n}|{1}، النقلة {2}
+{n} star, missed moves|{#1 نجمة واحدة~نجمتان~نجوم~نجمة}، نقلات خاطئة
+{n} stars, missed moves|{#1 نجمة واحدة~نجمتان~نجوم~نجمة}، نقلات خاطئة
+{n} stars, due, missed moves|{#1 نجمة واحدة~نجمتان~نجوم~نجمة}، مستحق، نقلات خاطئة
+{n} star, due, missed moves|{#1 نجمة واحدة~نجمتان~نجوم~نجمة}، مستحق، نقلات خاطئة
+Last 30 days, all time {n}|آخر 30 يوما، والكل {1}
+Practised on {n} of 28 days, {n}-day streak now.|تدربت في {1} من 28 يوما، والآن {#2 يوم واحد~يومان متتاليان~أيام متتالية~يوما متتاليا}.
+The engine rates it best|المحرك يعتبرها الأفضل
+Play {m} anyway|العب {1} على أي حال
+{m} is a mistake.|{1} خطأ.
+Data saver is on, so the lite build is used|توفير البيانات يعمل، فنستعمل النسخة الخفيفة
+// my games: finding them
+Checking {n} games for {r}|فحص {#1 لعبة واحدة~لعبتين~ألعاب~لعبة} للاعب {2}
+Checking {n} game for {r}|فحص {#1 لعبة واحدة~لعبتين~ألعاب~لعبة} للاعب {2}
+{n} done so far.|انتهى {1} حتى الآن.
+Your last report: {r} on {s}|تقريرك الأخير: {1} على {2}
+Your last report: {r} on {r}|تقريرك الأخير: {1} على {2}
+{n} games, checked {s}.|{#1 لعبة واحدة~لعبتان~ألعاب~لعبة}، فحصت {2}.
+{n} game, checked {s}.|{#1 لعبة واحدة~لعبتان~ألعاب~لعبة}، فحصت {2}.
+last week|الأسبوع الماضي
+Inside Claude this page can't reach {r}. Download your games as a PGN file and upload them here, or use|داخل Claude لا تستطيع هذه الصفحة الوصول إلى {1}. نزل ألعابك كملف PGN وارفعها هنا، أو استعمل
+Type your {r} username.|اكتب اسم حسابك على {1}.
+Downloading your games from {r}…|جار تنزيل ألعابك من {1}…
+Downloading your games from {r}… {n} games so far|جار تنزيل ألعابك من {1}… {#2 لعبة واحدة~لعبتان~ألعاب~لعبة} حتى الآن
+Downloading your games from {r}… {n} game so far|جار تنزيل ألعابك من {1}… {#2 لعبة واحدة~لعبتان~ألعاب~لعبة} حتى الآن
+There is no Lichess player called "{r}".|لا يوجد لاعب على Lichess باسم "{1}".
+There is no Chess.com player called "{r}".|لا يوجد لاعب على Chess.com باسم "{1}".
+The site answered with error {n}.|رد الموقع بخطأ {1}.
+Lichess answered with error {n}.|رد Lichess بخطأ {1}.
+{r} has no standard chess games on {r} in this period. Try a longer period, or check that you picked the right player.|لا توجد ألعاب شطرنج عادية لـ {1} في هذه الفترة. جرب فترة أطول، أو تأكد أنك اخترت اللاعب الصحيح.
+{r} has no standard chess games on {r} in this period. Try a longer period, or check the spelling of the username.|لا توجد ألعاب شطرنج عادية لـ {1} على {2} في هذه الفترة. جرب فترة أطول، أو تأكد من كتابة الاسم.
+Found {n} games|وجدنا {#1 لعبة واحدة~لعبتين~ألعاب~لعبة}
+Found {n} game|وجدنا {#1 لعبة واحدة~لعبتين~ألعاب~لعبة}
+That is the most checked at once, so these are your newest {n}.|هذا أكبر عدد نفحصه مرة واحدة، وهذه أحدث {1} لعبة لك.
+About {n} minutes|حوالي {#1 دقيقة~دقيقتين~دقائق~دقيقة}
+About {n} minutes left|بقي حوالي {#1 دقيقة~دقيقتين~دقائق~دقيقة}
+About {n} minute left|بقي حوالي دقيقة
+About {n} minutes.|حوالي {#1 دقيقة~دقيقتين~دقائق~دقيقة}.
+About a minute.|حوالي دقيقة.
+Check my {n} games|افحص {#1 لعبة واحدة~لعبتين~ألعاب~لعبة}
+Check my {n} game|افحص {#1 لعبة واحدة~لعبتين~ألعاب~لعبة}
+{r} on {r}, quick check|{1} على {2}، فحص سريع
+{r} on {r}, deep check|{1} على {2}، فحص عميق
+All {n} games checked|فحصت كل الألعاب ({1})
+All {n} game checked|فحصت كل الألعاب ({1})
+Check stopped after {n} games|توقف الفحص بعد {#1 لعبة واحدة~لعبتين~ألعاب~لعبة}
+Check stopped after {n} game|توقف الفحص بعد {#1 لعبة واحدة~لعبتين~ألعاب~لعبة}
+Checking game {n} of {n}|فحص اللعبة {1} من {2}
+// my games: the mistakes
+Move {n}: {y} could be taken|النقلة {1}: كان يمكن أخذ {2}
+Move {n}: {y} could be taken by a pawn|النقلة {1}: كان يمكن أخذ {2} ببيدق
+Move {n}: you could have won material with {m}|النقلة {1}: كان يمكنك كسب قطع بـ {2}
+Move {n}: {m} allowed checkmate|النقلة {1}: {2} سمحت بكش مات
+Move {n}: you had checkmate with {m}|النقلة {1}: كان عندك كش مات بـ {2}
+Move {n}: {m} was a big mistake, {m} was better|النقلة {1}: {2} خطأ كبير، {3} كانت أفضل
+{s}, after {n} seconds of thought|{1}، بعد {#2 ثانية~ثانيتين~ثوان~ثانية} من التفكير
+{s}, after {n} second of thought|{1}، بعد {#2 ثانية~ثانيتين~ثوان~ثانية} من التفكير
+{s}, {s}, against {r}|{1}، {2}، ضد {3}
+{r}, {s}, against {r}|{1}، {2}، ضد {3}
+{s}, move {n}. You played {m}. Better was {m}|{1}، النقلة {2}. لعبت {3}. الأفضل كان {4}
+{r}, move {n}. You played {m}. Better was {m}|{1}، النقلة {2}. لعبت {3}. الأفضل كان {4}
+{n} times in {n} games.|{#1 مرة واحدة~مرتان~مرات~مرة} في {#2 لعبة واحدة~لعبتين~ألعاب~لعبة}.
+{n} time in {n} games.|{#1 مرة واحدة~مرتان~مرات~مرة} في {#2 لعبة واحدة~لعبتين~ألعاب~لعبة}.
+You lost {n} of those games.|خسرت {1} من هذه الألعاب.
+You lost {n} of them.|خسرت {1} منها.
+Here, {m} lets {m} take {y}.|هنا {1} تسمح لـ {2} بأخذ {3}.
+{n} of your {n} big mistakes took under 5 seconds, with time still on your clock.|{1} من أخطائك الكبيرة ({2}) كانت في أقل من 5 ثوان، والوقت ما زال معك.
+{m} took {n} seconds.|{1} أخذت {#2 ثانية~ثانيتين~ثوان~ثانية}.
+{m} took {n} second.|{1} أخذت {#2 ثانية~ثانيتين~ثوان~ثانية}.
+In {n} games you were clearly winning and did not win.|في {#1 لعبة واحدة~لعبتين~ألعاب~لعبة} كنت تفوز بوضوح ولم تفز.
+In {n} game you were clearly winning and did not win.|في {#1 لعبة واحدة~لعبتين~ألعاب~لعبة} كنت تفوز بوضوح ولم تفز.
+Here, {m} let it go.|هنا {1} أضاعت الفوز.
+{n} times your opponent left something unprotected and you did not take it.|{#1 مرة واحدة~مرتين~مرات~مرة} ترك خصمك شيئا بلا حماية ولم تأخذه.
+{n} time your opponent left something unprotected and you did not take it.|{#1 مرة واحدة~مرتين~مرات~مرة} ترك خصمك شيئا بلا حماية ولم تأخذه.
+Here, {m} wins material.|هنا {1} تكسب قطعا.
+{n} times your move allowed checkmate.|{#1 مرة واحدة~مرتين~مرات~مرة} سمحت نقلتك بكش مات.
+{n} time your move allowed checkmate.|{#1 مرة واحدة~مرتين~مرات~مرة} سمحت نقلتك بكش مات.
+It decided {n} games.|حسم {#1 لعبة واحدة~لعبتين~ألعاب~لعبة}.
+It decided {n} game.|حسم {#1 لعبة واحدة~لعبتين~ألعاب~لعبة}.
+{n} times you had checkmate and played something else.|{#1 مرة واحدة~مرتين~مرات~مرة} كان عندك كش مات ولعبت شيئا آخر.
+{n} time you had checkmate and played something else.|{#1 مرة واحدة~مرتين~مرات~مرة} كان عندك كش مات ولعبت شيئا آخر.
+In {n} games you played a different move from your lesson.|في {#1 لعبة واحدة~لعبتين~ألعاب~لعبة} لعبت نقلة مختلفة عن درسك.
+In {n} game you played a different move from your lesson.|في {#1 لعبة واحدة~لعبتين~ألعاب~لعبة} لعبت نقلة مختلفة عن درسك.
+Here you played {m}. Your lesson move is {m}.|هنا لعبت {1}. نقلة درسك هي {2}.
+In {n} games you had not castled by move 12.|في {#1 لعبة واحدة~لعبتين~ألعاب~لعبة} لم تبيت حتى النقلة 12.
+In {n} game you had not castled by move 12.|في {#1 لعبة واحدة~لعبتين~ألعاب~لعبة} لم تبيت حتى النقلة 12.
+You lost {n} games on time.|خسرت {#1 لعبة واحدة~لعبتين~ألعاب~لعبة} بالوقت.
+You lost {n} game on time.|خسرت {#1 لعبة واحدة~لعبتين~ألعاب~لعبة} بالوقت.
+{n} big mistakes that fit no other pattern.|{#1 خطأ كبير واحد~خطآن كبيران~أخطاء كبيرة~خطأ كبيرا} لا تناسب أي نمط آخر.
+{n} big mistake that fit no other pattern.|{#1 خطأ كبير واحد~خطآن كبيران~أخطاء كبيرة~خطأ كبيرا} لا يناسب أي نمط آخر.
+See all {n}|شاهد الكل ({1})
+// my games: the report
+{n}% of your mistakes|{1}% من أخطائك
+Moves {n} to {n}: {n} of your mistakes|النقلات {1} إلى {2}: {3} من أخطائك
+Big mistakes by move number. The most come at moves {n} to {n}.|الأخطاء الكبيرة حسب رقم النقلة. أكثرها في النقلات {1} إلى {2}.
+Big mistakes per game, week by week, from {n} to {n}|الأخطاء الكبيرة في كل لعبة أسبوعا بأسبوع، من {1} إلى {2}
+{r} on {r}, {n} games, {d} to {d}|{1} على {2}، {#3 لعبة واحدة~لعبتان~ألعاب~لعبة}، من {4} إلى {5}
+{r} on {r}, {n} game, {d} to {d}|{1} على {2}، {#3 لعبة واحدة~لعبتان~ألعاب~لعبة}، من {4} إلى {5}
+{r} on {r}, {n} games|{1} على {2}، {#3 لعبة واحدة~لعبتان~ألعاب~لعبة}
+One habit cost you {n} games|عادة واحدة كلفتك {#1 لعبة واحدة~لعبتين~ألعاب~لعبة}
+One habit cost you {n} game|عادة واحدة كلفتك {#1 لعبة واحدة~لعبتين~ألعاب~لعبة}
+Two habits cost you {n} games|عادتان كلفتاك {#1 لعبة واحدة~لعبتين~ألعاب~لعبة}
+Two habits cost you {n} game|عادتان كلفتاك {#1 لعبة واحدة~لعبتين~ألعاب~لعبة}
+Three habits cost you {n} games|ثلاث عادات كلفتك {#1 لعبة واحدة~لعبتين~ألعاب~لعبة}
+Three habits cost you {n} game|ثلاث عادات كلفتك {#1 لعبة واحدة~لعبتين~ألعاب~لعبة}
+One habit keeps coming back|عادة واحدة تتكرر
+Two habits keep coming back|عادتان تتكرران
+Three habits keep coming back|ثلاث عادات تتكرر
+You won {n}, drew {n} and lost {n}.|فزت {1}، تعادلت {2}، خسرت {3}.
+In {n} of these games, one of the habits below decided the result. Fix them first.|في {1} من هذه الألعاب حسمت النتيجة عادة من العادات التالية. أصلحها أولا.
+Still checking: {n} of {n} games done|ما زال الفحص جاريا: انتهت {1} من {2} لعبة
+Your lessons cover you until move {n} on average.|دروسك تغطيك حتى النقلة {1} في المتوسط.
+Most of your big mistakes come at moves {n} to {n}.|معظم أخطائك الكبيرة في النقلات {1} إلى {2}.
+Big mistakes by move number, all {n} games|الأخطاء الكبيرة حسب رقم النقلة، كل الألعاب ({1})
+Big mistakes by move number, all {n} game|الأخطاء الكبيرة حسب رقم النقلة، كل الألعاب ({1})
+The middlegame is where your games go wrong.|في وسط اللعبة تسوء ألعابك.
+The endgame is where your games go wrong.|في نهاية اللعبة تسوء ألعابك.
+The opening is where your games go wrong.|في الافتتاح تسوء ألعابك.
+Week of {d}|أسبوع {1}
+As {c}|ب{1}
+As {c}, not in your lessons|ب{1}، ليس في دروسك
+You leave the lesson at move {n} with {m}. Your lesson move is {m}.|تترك الدرس عند النقلة {1} بـ {2}. نقلة درسك هي {3}.
+{s}, around move {n}|{1}، حوالي النقلة {2}
+{s}, {n} games, lost {n}|{1}، {#2 لعبة واحدة~لعبتان~ألعاب~لعبة}، خسرت {3}
+{s}, {n} game, lost {n}|{1}، {#2 لعبة واحدة~لعبتان~ألعاب~لعبة}، خسرت {3}
+{s}, {n} games|{1}، {#2 لعبة واحدة~لعبتان~ألعاب~لعبة}
+{s}, {n} game|{1}، {#2 لعبة واحدة~لعبتان~ألعاب~لعبة}
+{d} compared with now, per 10 games|{1} مقارنة بالآن، لكل 10 ألعاب
+Then {m} takes {y}.|بعدها {1} يأخذ {2}.
+{s}, move {n}. {s}, {s}, {d}|{1}، النقلة {2}. {3}، {4}، {5}
+{s}, move {n}. {s}, {s}|{1}، النقلة {2}. {3}، {4}
+{r}, move {n}. {s}, {s}, {d}|{1}، النقلة {2}. {3}، {4}، {5}
+{s}, {s}, against {r}, {d}|{1}، {2}، ضد {3}، {4}
+You played {m}.|لعبت {1}.
+Better: {m}.|الأفضل: {1}.
+Open the game on {r}|افتح اللعبة على {1}
+{n} s|{1} ث
+Practise all {n}|تدرب على الكل ({1})
+All {n}|الكل ({1})
+Habit {n} of {n}|العادة {1} من {2}
+Show {n} more|أظهر {1} أخرى
+{s} {n}|{1} {2}
+// my games: the plan
+Slow down: {n} positions where you moved too fast|تمهل: {#1 وضع واحد~وضعان~أوضاع~وضعا} لعبت فيها بسرعة كبيرة
+Slow down: {n} position where you moved too fast|تمهل: وضع واحد لعبت فيه بسرعة كبيرة
+Slow down: {n} positions from your games|تمهل: {#1 وضع واحد~وضعان~أوضاع~وضعا} من ألعابك
+Slow down: {n} position from your games|تمهل: وضع واحد من ألعابك
+{s}, {n} positions|{1}، {#2 وضع واحد~وضعان~أوضاع~وضعا}
+{s}, {n} position|{1}، {#2 وضع واحد~وضعان~أوضاع~وضعا}
+{s}: play the line again|{1}: العب الخط مرة أخرى
+{s}: take the quiz|{1}: قم بالاختبار
+Day {n}|اليوم {1}
+About {n} min|حوالي {1} د
+Check again on {d}|افحص مرة أخرى في {1}
+Your training plan: day {n}|خطة تدريبك: اليوم {1}
+Position {n} of {n}|الوضع {1} من {2}
+of {n} right|من {1} صحيح
+{c} to move, as in your game against {r}|الدور ل{1}، كما في لعبتك ضد {2}
+You can move in {n} seconds.|تستطيع اللعب بعد {#1 ثانية~ثانيتين~ثوان~ثانية}.
+You can move in {n} second.|تستطيع اللعب بعد ثانية.
+Not this one: {m}|ليست هذه: {1}
+The move here is|النقلة هنا هي
+The move here is {m}.|النقلة هنا هي {1}.
+In the game you played {m}|في اللعبة لعبت {1}
+In the game you played {m}.|في اللعبة لعبت {1}.
+In the game you played {m}, and your opponent answered {m}.|في اللعبة لعبت {1}، ورد خصمك بـ {2}.
+In the game you played {m}, which allowed checkmate.|في اللعبة لعبت {1}، وهذا سمح بكش مات.
+In the game you played {m}, and {m} took {y}.|في اللعبة لعبت {1}، وبعدها {2} أخذ {3}.
+Other good moves: {m}.|نقلات جيدة أخرى: {1}.
+Other good moves: {r}.|نقلات جيدة أخرى: {1}.
+{m} is the top move, and yours works too.|{1} هي أفضل نقلة، ونقلتك جيدة أيضا.
+{n} positions to fix|{#1 وضع واحد~وضعان~أوضاع~وضعا} للإصلاح
+{n} position to fix|وضع واحد للإصلاح
+{d}|{1}
+{d} to {d}|من {1} إلى {2}
+Day {n}: {s}|اليوم {1}: {2}
+{m}: {s}|{1}: {2}
+{s}, {s}|{1}، {2}

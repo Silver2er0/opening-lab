@@ -1,0 +1,13 @@
+/* Only for the Arabic site, after the mirrored styles. */
+:root { --font: "Cairo", "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; }
+body { line-height: 1.65; }
+h1, h2, h3, h4, strong, button { letter-spacing: 0 !important; }
+.board, .board-frame, .cc-demo-line, .tk-line, .op-moves, .sheet table, .cc-demo-btns, .mini-board, .mx-when, .mx-axis2 { direction: ltr; }
+h1, h2, h3, .page-title, .mx-h1 { line-height: 1.35; }
+.mx-axis2 span, .mx-band span { direction: rtl; }
+.tk-back svg, .lv-go svg, .cc-chip svg, .crumb svg, .arr { transform: scaleX(-1); }
+textarea, input { text-align: start; }
+.page-title { padding-bottom: 6px; }
+.op-moves, .cc-demo-line, .tk-line { text-align: right; }
+@media (max-width: 720px) { .cat-tools .seg button { padding: 9px 9px; font-size: 14px; } }
+#mxname { width: 100%; }

@@ -22,6 +22,7 @@ OL.Talk = (function () {
   // ---------- build the panel once per page ----------
   function dress(panel, scroll, board) {
     var play = panel.closest('.play'), buddy = panel.querySelector('.buddy'), h1 = scroll.querySelector('h1'), crumb = scroll.querySelector('.crumb');
+    OL.I18n.en(crumb);
     var steps = scroll.querySelector('#steps'), page = play.parentElement, picker = page && page.querySelector(':scope > .page-head .picker');
     play.classList.add('tk'); play.dataset.view = view();
     var head = document.createElement('div'); head.className = 'tk-head';
@@ -93,6 +94,7 @@ OL.Talk = (function () {
   }
   function paint() {
     if (!on() || !T.p) return;
+    OL.I18n.en(T.p); OL.I18n.en(T.buddy);   // the cards are read in English; the language layer translates the bubble again
     var p = T.p, v = T.play.dataset.view, cards = [].filter.call(p.querySelectorAll('.coach'), function (c) { return !c.parentElement.closest('.coach'); }).map(read);
     cards.forEach(function (c) { c.el.classList.remove('tk-used'); });
     var turn = cards.filter(function (c) { return c.turn; })[0], rest = cards.filter(function (c) { return !c.turn; }), main = rest[rest.length - 1] || turn;

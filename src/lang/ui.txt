@@ -1,0 +1,944 @@
+// English|Arabic, whole texts.
+Tempo · chess openings, move by move|Tempo · افتتاحات الشطرنج نقلة نقلة
+My openings|افتتاحاتي
+All openings|كل الافتتاحات
+Puzzles|ألغاز
+Explore|استكشف
+Punish|عاقب
+My games|مبارياتي
+Settings|الإعدادات
+Light mode|الوضع الفاتح
+Dark mode|الوضع الداكن
+Switch to light mode|انتقل إلى الوضع الفاتح
+Switch to dark mode|انتقل إلى الوضع الداكن
+Skip to content|انتقل إلى المحتوى
+Main|القائمة
+Best move|أفضل نقلة
+Best|الأفضل
+Good|جيدة
+Gambit|غامبيت
+Dubious|مشكوك فيها
+Trap|فخ
+Mistake|خطأ
+Only move|النقلة الوحيدة
+Book|من الدرس
+White|الأبيض
+Black|الأسود
+Remove|إزالة
+Add|إضافة
+In My openings|في افتتاحاتي
+Add to My openings|أضف إلى افتتاحاتي
+Today|اليوم
+Yesterday|أمس
+Last week|الأسبوع الماضي
+Scoresheet|ورقة النقلات
+No moves yet.|لا نقلات بعد.
+Moves played|النقلات
+Sound on|الصوت يعمل
+Sound off|الصوت مطفأ
+Turn sound on|شغل الصوت
+Turn sound off|أطفئ الصوت
+Know every line of your opening, and why each move is played.|اعرف كل خطوط افتتاحك، ولماذا تلعب كل نقلة.
+Pick an opening. The computer plays your opponent and shows you every move you should make, with the reason. Then it quizzes you, and brings old lines back so you remember them at the board.|اختر افتتاحا. الكمبيوتر يلعب دور خصمك ويريك كل نقلة عليك لعبها مع السبب. بعدها يختبرك ويعيد لك الخطوط القديمة حتى تتذكرها أمام الرقعة.
+Choose your opening|اختر افتتاحك
+Choose an opening|اختر افتتاحا
+Continue learning|تابع التعلم
+Pause the demo|أوقف العرض
+Play the demo|شغل العرض
+Watch the main line, one move at a time.|شاهد الخط الرئيسي نقلة نقلة.
+How a level works|كيف يعمل المستوى
+Learn|تعلم
+The computer plays your opponent and explains each reply. On your turn an arrow shows the move and why, and you play it.|الكمبيوتر يلعب دور خصمك ويشرح كل رد. في دورك يريك السهم النقلة وسببها، وأنت تلعبها.
+Quiz|اختبار
+Now play the line from memory, no arrows. The computer replies. Make three mistakes and you replay the level until you have it.|الآن العب الخط من الذاكرة بلا أسهم. الكمبيوتر يرد. إذا أخطأت ثلاث مرات تعيد المستوى حتى تتقنه.
+Review|مراجعة
+Lines you passed come back after 1, 3, 7, 16 and 35 days, and surprise questions from earlier levels appear mid-training.|الخطوط التي نجحت فيها تعود بعد 1 و 3 و 7 و 16 و 35 يوما، وتظهر أسئلة مفاجئة من مستويات سابقة أثناء التدريب.
+Tempo keeps your progress in this browser. Chess pieces by Colin M.L. Burnett, CC BY-SA 3.0.|يحفظ Tempo تقدمك في هذا المتصفح. قطع الشطرنج من تصميم Colin M.L. Burnett، رخصة CC BY-SA 3.0.
+Tempo needs JavaScript to run the board.|يحتاج Tempo إلى JavaScript لتشغيل الرقعة.
+All|الكل
+I play White|ألعب بالأبيض
+I play Black|ألعب بالأسود
+Search openings|ابحث عن افتتاح
+Openings for White|افتتاحات للأبيض
+Start|ابدأ
+Continue|تابع
+Search, e.g. Sicilian or d4|ابحث، مثلا Sicilian أو d4
+Show openings for|أظهر الافتتاحات لـ
+No favourites yet. Tap the star next to an opening to add it to My openings.|لا مفضلات بعد. اضغط على النجمة بجانب أي افتتاح لإضافته إلى افتتاحاتي.
+Chess board|رقعة الشطرنج
+Real positions from real games. Your rating is|أوضاع حقيقية من ألعاب حقيقية. تقييمك هو
+Tactics|تكتيك
+Win material or give mate. Find the move that hits hardest.|اكسب قطعا أو أعط مات. ابحث عن أقوى نقلة.
+Inside:|في الداخل:
+forks, pins, skewers, mates, discovered attacks|شوكات وربط وسيخ ومات وهجوم مكشوف
+Start level 1|ابدأ المستوى 1
+All 10 levels|كل المستويات العشرة
+Defend|دافع
+Your opponent threatens something. Spot the danger and find the only good move.|خصمك يهدد شيئا. اكتشف الخطر وابحث عن النقلة الجيدة الوحيدة.
+stopping mate, saving a piece, escaping a fork|منع المات وإنقاذ قطعة والهروب من شوكة
+Endgame|نهاية اللعبة
+Few pieces left, every move counts. Learn the endings that win games.|بقيت قطع قليلة وكل نقلة مهمة. تعلم النهايات التي تكسب الألعاب.
+king and pawn, rook endings, promotion races|ملك وبيدق ونهايات القلاع وسباقات الترقية
+Puzzles from the Lichess puzzle database (free to use, CC0).|الألغاز من قاعدة بيانات Lichess (استعمال حر، CC0).
+Tactics puzzle|لغز تكتيك
+Defend puzzle|لغز دفاع
+Endgame puzzle|لغز نهاية
+Find the best move.|ابحث عن أفضل نقلة.
+Find the move that saves you.|ابحث عن النقلة التي تنقذك.
+Find the winning move.|ابحث عن نقلة الفوز.
+Give me your username. I check your real games, find the mistakes you make again and again, and turn them into training.|أعطني اسم حسابك. أفحص ألعابك الحقيقية، وأجد الأخطاء التي تكررها، وأحولها إلى تدريب.
+Where are your games?|أين ألعابك؟
+Fetched by username|نجلبها باسم الحساب
+Upload a file|ارفع ملفا
+Any site, or over the board|أي موقع، أو ألعاب على الرقعة
+Lichess username|اسم حساب Lichess
+Chess.com username|اسم حساب Chess.com
+Username|اسم الحساب
+Drop a .pgn file here, or choose one|أفلت ملف pgn هنا أو اختر واحدا
+One file can hold hundreds of games.|ملف واحد يستوعب مئات الألعاب.
+Or paste the games as text|أو الصق الألعاب كنص
+Games in PGN format|ألعاب بصيغة PGN
+Which player are you?|أي لاعب أنت؟
+Time period|الفترة الزمنية
+Last 7 days|آخر 7 أيام
+Last month|الشهر الماضي
+Last 3 months|آخر 3 أشهر
+Last year|السنة الماضية
+Choose dates|اختر التواريخ
+From|من
+To|إلى
+Find my games|ابحث عن ألعابي
+Your games are checked here, in your browser. Nothing is sent to Tempo.|تفحص ألعابك هنا في متصفحك. لا يرسل شيء إلى Tempo.
+Games somewhere else?|ألعابك في مكان آخر؟
+Download them as a PGN file, then choose Upload a file.|نزلها كملف PGN، ثم اختر "ارفع ملفا".
+Your profile, then Export games.|ملفك الشخصي، ثم Export games.
+Archive, pick the month, then Download.|الأرشيف (Archive)، اختر الشهر، ثم Download.
+Over-the-board games|ألعاب على رقعة حقيقية
+Export them from ChessBase or your tournament app, or type the moves into a PGN file.|صدرها من ChessBase أو تطبيق البطولة، أو اكتب النقلات في ملف PGN.
+What you get|ماذا ستحصل عليه
+The habits that cost you the most games, shown in your own positions|العادات التي تكلفك أكثر الألعاب، من أوضاعك أنت
+When in the game your mistakes happen|متى تحدث أخطاؤك أثناء اللعبة
+A 7-day training plan made from your mistakes|خطة تدريب لمدة 7 أيام مصنوعة من أخطائك
+Your coach|مدربك
+Change coach|غير المدرب
+Board|الرقعة
+Colours|الألوان
+Ice|جليد
+Walnut|جوز
+Green|أخضر
+Blue|أزرق
+Slate|رمادي
+Pieces|القطع
+Show coordinates on the board|أظهر الإحداثيات على الرقعة
+Highlight the last move|ظلل آخر نقلة
+Lessons and sound|الدروس والصوت
+How fast the opponent moves|سرعة نقلات الخصم
+Slow|بطيء
+Normal|عادي
+Fast|سريع
+In lessons, go to the next move by itself after time to read|في الدروس، انتقل وحدك إلى النقلة التالية بعد وقت القراءة
+Move and capture sounds|أصوات النقلات والأخذ
+Read the explanations aloud|اقرأ الشرح بصوت عال
+The coach's AI|ذكاء المدرب
+Appearance|المظهر
+Light or dark|فاتح أو داكن
+Auto|تلقائي
+Light|فاتح
+Dark|داكن
+Auto follows your computer or phone: light by day, dark if your system is set to dark. The moon and sun button at the top switches straight away.|"تلقائي" يتبع جهازك: فاتح نهارا، وداكن إذا كان نظامك داكنا. زر الشمس والقمر يبدل فورا.
+Language|اللغة
+Language of the site|لغة الموقع
+Buttons, lessons and the coach all change. The moves stay in normal chess notation.|تتغير الأزرار والدروس والمدرب. وتبقى النقلات بالكتابة العادية للشطرنج.
+Your progress|تقدمك
+Progress is saved in this browser. Save a backup file to move it to your phone or another computer.|يحفظ التقدم في هذا المتصفح. احفظ نسخة احتياطية لنقله إلى هاتفك أو كمبيوتر آخر.
+Save a backup|احفظ نسخة احتياطية
+Load a backup|حمل نسخة احتياطية
+Reset all progress|امسح كل التقدم
+Backup saved to your downloads.|حفظت النسخة في التنزيلات.
+That file could not be read.|لم نتمكن من قراءة هذا الملف.
+This is not a Tempo backup file.|هذا ليس ملف نسخة احتياطية من Tempo.
+Click again to erase everything|اضغط مرة أخرى لمسح كل شيء
+This deletes all levels, stars, favourites and the mistake bank in this browser.|هذا يحذف كل المستويات والنجوم والمفضلات وبنك الأخطاء في هذا المتصفح.
+The AI needs a computer with 8 GB of memory or more, and the newest Chrome, Edge or Safari. On this device your coach still answers questions about moves, plans and threats, with the lessons and Stockfish.|يحتاج الذكاء إلى كمبيوتر بذاكرة 8 GB أو أكثر، وأحدث Chrome أو Edge أو Safari. على هذا الجهاز يجيب مدربك عن النقلات والخطط والتهديدات، من الدروس ومع ستوكفيش.
+With it your coach understands your own words, explains things more simply, and speaks Arabic and other languages. It is free, it runs on this computer, and nothing you write leaves it.|معه يفهم مدربك كلامك العادي ويشرح بشكل أبسط. مجاني، ويعمل على هذا الكمبيوتر، ولا يخرج منه شيء مما تكتبه.
+Model: Google Gemma 4 E2B. One download of 2.8 GB, for a computer with 8 GB of memory or more.|النموذج: Google Gemma 4 E2B. تنزيل واحد بحجم 2.8 GB، لكمبيوتر بذاكرة 8 GB أو أكثر.
+Ready on this computer.|جاهز على هذا الكمبيوتر.
+Remove it|احذفه
+Stop|توقف
+Download|تنزيل
+Not now|ليس الآن
+Try again|حاول مرة أخرى
+Downloading…|جار التنزيل…
+Starting…|جار التشغيل…
+There is not enough free space for it.|لا توجد مساحة فارغة كافية له.
+This computer does not have enough graphics memory for it.|لا توجد ذاكرة رسوميات كافية في هذا الكمبيوتر.
+The download stopped. Check your internet and press the button again: it goes on from where it was.|توقف التنزيل. تحقق من الإنترنت واضغط الزر مرة أخرى: سيكمل من حيث توقف.
+It could not start here. The coach still answers with Stockfish.|لم يعمل هنا. ما زال المدرب يجيب مع ستوكفيش.
+You can keep playing.|يمكنك متابعة اللعب.
+Kiko|كيكو
+Ines|إيناس
+Mia|ميا
+Augustin|أوغستين
+Karim|كريم
+Leo|ليو
+The friendly one|الودود
+The planner|صاحبة الخطط
+The trap hunter|صيادة الفخاخ
+The old master|الأستاذ القديم
+Arabic and English|عربي وإنجليزي
+The numbers kid|ولد الأرقام
+Your first openings|افتتاحاتك الأولى
+Knowing why moves work|معرفة سبب النقلات
+Traps and fast attacks|الفخاخ والهجوم السريع
+Classic games and ideas|ألعاب وأفكار كلاسيكية
+Learning in Arabic|التعلم بالعربية
+Players who want data|لمن يحب الأرقام
+Pick your coach|اختر مدربك
+Close|إغلاق
+Every coach teaches the same openings and checks moves with Stockfish. They just talk in their own way.|كل المدربين يعلمون نفس الافتتاحات ويفحصون النقلات بستوكفيش. لكل واحد أسلوبه في الكلام فقط.
+Opening|الافتتاح
+See all openings|شاهد كل الافتتاحات
+Learn this line|تعلم هذا الخط
+Learn again|تعلم مرة أخرى
+Watch the trap|شاهد الفخ
+Watch again|شاهد مرة أخرى
+Take the quiz|ابدأ الاختبار
+Test me|اختبرني
+Locked|مقفل
+Trap, seen|فخ، شوهد
+Quiz next|الاختبار التالي
+Course complete|اكتملت الدورة
+Keep it sharp|حافظ على مستواك
+Reviews start after your first quiz|تبدأ المراجعات بعد أول اختبار
+Lines you pass come back here so they stick.|الخطوط التي تنجح فيها تعود هنا لتثبت في ذاكرتك.
+Practise what you have learned|تدرب على ما تعلمته
+Learn a level first, then practise it here in a random order.|تعلم مستوى أولا، ثم تدرب عليه هنا بترتيب عشوائي.
+Mix up the lines you have learned so far, in a random order.|اخلط الخطوط التي تعلمتها حتى الآن بترتيب عشوائي.
+Random positions|أوضاع عشوائية
+Random full lines|خطوط كاملة عشوائية
+Whatever they play|مهما لعب الخصم
+Every possible move|كل نقلة ممكنة
+See every move|شاهد كل نقلة
+shows the engine's best answer.|تريك أفضل رد من المحرك.
+Punish mistakes|عاقب الأخطاء
+The computer plays a real mistake in this opening. Find the move that wins for you.|الكمبيوتر يلعب خطأ حقيقيا في هذا الافتتاح. ابحث عن النقلة التي تفوز لك.
+Progress and weak spots|التقدم ونقاط الضعف
+Which lines you know well, which are shaky, and the moves you miss most.|أي الخطوط تعرفها جيدا، وأيها ضعيف، والنقلات التي تخطئ فيها أكثر.
+Mistake bank|بنك الأخطاء
+Positions you get wrong in quizzes collect here.|الأوضاع التي تخطئ فيها في الاختبارات تتجمع هنا.
+Lines|الخطوط
+Levels|المستويات
+No reviews due|لا مراجعات مستحقة
+A quick replay keeps them fresh. Each pass pushes the next review further out.|إعادة سريعة تبقيها في ذاكرتك. كل نجاح يؤخر المراجعة التالية أكثر.
+You can practise anyway.|يمكنك التدرب على أي حال.
+Review now|راجع الآن
+Practise passed lines|تدرب على الخطوط الناجحة
+Explore from here|استكشف من هنا
+Also in your lessons:|أيضا في دروسك:
+Play any move for either side. Book moves come with a human explanation; for every other move the built-in engine finds your best answer and explains it.|العب أي نقلة لأي طرف. نقلات الدرس معها شرح، ولكل نقلة أخرى يجد المحرك أفضل رد لك ويشرحه.
+You can move either side's pieces|يمكنك تحريك قطع الطرفين
+Back to my position|عد إلى وضعي
+Flip board|اقلب الرقعة
+Flip the board|اقلب الرقعة
+Clear chat|امسح المحادثة
+Close chat|أغلق المحادثة
+Read the chat|اقرأ المحادثة
+Your best move|أفضل نقلة لك
+Play it on the board, or try any other move to see how it compares.|العبها على الرقعة، أو جرب أي نقلة أخرى لتقارن.
+Take back|تراجع
+Play the best move|العب أفضل نقلة
+Restart|من البداية
+What is the plan?|ما الخطة؟
+Why not another move?|لماذا ليست نقلة أخرى؟
+What are the threats?|ما التهديدات؟
+What comes next?|ماذا يأتي بعدها؟
+Who is better here?|من الأفضل هنا؟
+Who is better now?|من الأفضل الآن؟
+What do I look for?|عن ماذا أبحث؟
+Why does this work?|لماذا تنجح هذه؟
+Give me a hint|أعطني تلميحا
+Another hint|تلميح آخر
+Show the answer|أرني الجواب
+Ask the coach|اسأل المدرب
+Evaluation: working it out|التقييم: جار الحساب
+Evaluation: equal|التقييم: تعادل
+Chat with the coach|محادثة مع المدرب
+Quick questions|أسئلة سريعة
+Send|أرسل
+Previous move|النقلة السابقة
+Next move|النقلة التالية
+Replay|أعد
+Coach line|خط المدرب
+The lesson line|خط الدرس
+From the start|من البداية
+Other moves you could play|نقلات أخرى يمكنك لعبها
+A move outside the opening book.|نقلة خارج كتاب الافتتاح.
+Checkmate|كش مات
+Stalemate|تعادل بالخنق
+Checkmate.|كش مات.
+Thinking…|يفكر…
+Analysing…|جار التحليل…
+Working out your best answer…|جار البحث عن أفضل رد لك…
+Ends the game or leaves no reply.|تنهي اللعبة أو لا تترك ردا.
+Your answer:|ردك:
+Your move|دورك
+Starting position|الوضع الأول
+Moves so far|النقلات حتى الآن
+Follow the arrow.|اتبع السهم.
+just played|لعبت الآن
+The orange square is the piece to move. Where does it go?|المربع البرتقالي هو القطعة التي تتحرك. إلى أين تذهب؟
+What does your repertoire play here?|ماذا تلعب دروسك هنا؟
+Drag a piece, or click it and then a square|اسحب قطعة، أو اضغط عليها ثم على مربع
+Follow the arrow: drag the piece, or click it and then the square|اتبع السهم: اسحب القطعة، أو اضغط عليها ثم على المربع
+No mistake counted. Now find the move your repertoire plays.|لم يحسب خطأ. الآن ابحث عن النقلة التي تلعبها دروسك.
+Not your repertoire move|ليست نقلة دروسك
+Play it to continue.|العبها لتتابع.
+Play a full line|العب خطا كاملا
+Next position|الوضع التالي
+Skip|تخط
+Random opponent|خصم عشوائي
+End of the line|نهاية الخط
+No mistakes in this game.|لا أخطاء في هذه اللعبة.
+All levels|كل المستويات
+Next game|اللعبة التالية
+New game|لعبة جديدة
+Your opponent is choosing a move…|خصمك يختار نقلة…
+Your opponent is moving…|خصمك يلعب…
+Start lesson|ابدأ الدرس
+Lesson|درس
+Go on by itself|تابع وحدك
+Pause|توقف مؤقت
+Pause, I am still reading|توقف، ما زلت أقرأ
+moves learned|نقلات تعلمتها
+moves played|نقلات لعبت
+moves in the quiz|نقلات في الاختبار
+your rating|تقييمك
+puzzles solved|ألغاز محلولة
+punished so far|عوقبت حتى الآن
+That is not the move|ليست هذه النقلة
+Not that one|ليست هذه
+Play the move shown by the arrow.|العب النقلة التي يشير إليها السهم.
+In this level, play the move shown by the arrow.|في هذا المستوى العب النقلة التي يشير إليها السهم.
+Play the mistake to see the trap|العب الخطأ لترى الفخ
+You have seen the whole line|شاهدت الخط كله
+Now you know the trap. Never play that mistake in your games.|الآن تعرف الفخ. لا تلعب هذا الخطأ أبدا في ألعابك.
+Next, play it from memory. The computer will play the other side, and no arrows will help you.|الآن العبه من الذاكرة. الكمبيوتر يلعب الطرف الآخر، ولن تساعدك الأسهم.
+Play it out|أكمل اللعبة
+Got it, mark as seen|فهمت، علمه كمشاهد
+Start the quiz|ابدأ الاختبار
+Play it for me|العبها عني
+Line|الخط
+Tries|المحاولات
+Review: do you still remember this line?|مراجعة: هل ما زلت تتذكر هذا الخط؟
+What do you play here?|ماذا تلعب هنا؟
+You start|أنت تبدأ
+Now you have it|الآن أتقنتها
+Play it to go on: follow the green arrow.|العبها لتتابع: اتبع السهم الأخضر.
+This level is about a different move. Try again, no mistake counted.|هذا المستوى عن نقلة أخرى. حاول مرة أخرى، لم يحسب خطأ.
+Not the move in this line|ليست نقلة هذا الخط
+Learn it again|تعلمه مرة أخرى
+Learn it again first|تعلمه مرة أخرى أولا
+A hint counts as a mistake|التلميح يحسب خطأ
+Almost. One line needs another go.|تقريبا. خط واحد يحتاج محاولة أخرى.
+Not yet. Let's run it again.|ليس بعد. لنعد مرة أخرى.
+Reviews done|انتهت المراجعات
+You pass a line with two mistakes or fewer. Lines you miss come back until you know them.|تنجح في الخط بخطأين أو أقل. الخطوط التي تخطئ فيها تعود حتى تعرفها.
+These lines will come back later, at a longer gap.|ستعود هذه الخطوط لاحقا بعد فترة أطول.
+This line will come back for review tomorrow, then at growing gaps.|سيعود هذا الخط للمراجعة غدا، ثم بفترات أطول.
+Play it out vs the computer|أكمل اللعبة ضد الكمبيوتر
+Try again for 3 stars|حاول مرة أخرى لأجل 3 نجوم
+Play it again|العبه مرة أخرى
+The computer plays a real mistake from your opening. Find the move that punishes it. You get three tries, then the answer and why it works.|الكمبيوتر يلعب خطأ حقيقيا من افتتاحك. ابحث عن النقلة التي تعاقبه. عندك ثلاث محاولات، ثم الجواب وسببه.
+Punish the mistake|عاقب الخطأ
+in a row|على التوالي
+This opening has no book positions to practise yet.|لا توجد أوضاع للتدريب في هذا الافتتاح بعد.
+Picking a tempting wrong move…|يختار نقلة خاطئة مغرية…
+How do you punish it?|كيف تعاقبه؟
+It looks natural, but it gives you a chance.|تبدو طبيعية، لكنها تعطيك فرصة.
+Punished!|عاقبته!
+The punishment|العقاب
+Explore it|استكشفه
+Next mistake|الخطأ التالي
+Review due|مراجعة مستحقة
+Reviews|المراجعات
+Nothing due|لا شيء مستحق
+Lines you pass come back here on the right day.|الخطوط التي تنجح فيها تعود هنا في اليوم المناسب.
+Learn a new level|تعلم مستوى جديدا
+Begin with level 1.|ابدأ بالمستوى 1.
+Moves you got wrong in quizzes. Get each right twice to clear it.|نقلات أخطأت فيها في الاختبارات. أصب كل واحدة مرتين لتزول.
+Drill them|تدرب عليها
+Mistakes from your openings|أخطاء من افتتاحاتك
+The computer blunders, you find the winning reply.|الكمبيوتر يخطئ وأنت تجد رد الفوز.
+Check again|افحص مرة أخرى
+Two weeks since your mistake report|مر أسبوعان على تقرير أخطائك
+Check your new games and see which habits are fading.|افحص ألعابك الجديدة وشاهد أي العادات تختفي.
+Check my games|افحص ألعابي
+Your training plan|خطة تدريبك
+Training plan|خطة التدريب
+Done for today. Come back tomorrow, or do it again.|انتهيت لليوم. عد غدا أو أعدها.
+Do it again|أعدها
+You practised today. Come back tomorrow to start a streak.|تدربت اليوم. عد غدا لتبدأ سلسلة أيام.
+One short session a day is enough to remember your lines.|جلسة قصيرة كل يوم تكفي لتتذكر خطوطك.
+Tap the star on any opening to add it here.|اضغط على نجمة أي افتتاح لإضافته هنا.
+Add an opening|أضف افتتاحا
+Pick from all|اختر من الكل
+Openings you've tried|افتتاحات جربتها
+Most recent first.|الأحدث أولا.
+Last practised|آخر تدريب
+Levels passed|مستويات ناجحة
+Quiz accuracy|دقة الاختبار
+Favourite|مفضل
+Filter by opening|صف حسب الافتتاح
+Your first move|نقلتك الأولى
+Right|صحيح
+Try it|جربها
+Wrong moves from your quizzes land here. Play each one right twice in a row and it leaves.|النقلات الخاطئة من اختباراتك تصل هنا. العب كل واحدة صحيحة مرتين متتاليتين فتخرج.
+Drill all|تدرب على الكل
+The bank is empty. Wrong moves in quizzes are saved here so you can fix them.|البنك فارغ. النقلات الخاطئة في الاختبارات تحفظ هنا لتصلحها.
+Drill|تدريب
+Position|الوضع
+Opening move|نقلة افتتاح
+Play the move from your lessons.|العب النقلة من دروسك.
+Right twice in a row: cleared from the bank|صحيحة مرتين متتاليتين: خرجت من البنك
+Not learned|لم يتعلم بعد
+Learned, quiz not passed|تعلمته ولم تنجح في الاختبار
+How well do I know it?|كم أعرفه؟
+with three stars|بثلاث نجوم
+Moves you know|نقلات تعرفها
+Your moves in passed levels|نقلاتك في المستويات الناجحة
+Take a quiz to see it|قم باختبار لتراها
+Last 30 days|آخر 30 يوما
+Due for review|مستحق للمراجعة
+Repertoire map|خريطة خطوطك
+Solid|متين
+Shaky|مهزوز
+Weak spots|نقاط الضعف
+The moves you get wrong most often.|النقلات التي تخطئ فيها أكثر.
+Practise these|تدرب على هذه
+No weak spots yet. Moves you miss in quizzes show up here.|لا نقاط ضعف بعد. النقلات التي تخطئ فيها تظهر هنا.
+Last 4 weeks|آخر 4 أسابيع
+Easy|سهل
+Club|نادي
+Strong|قوي
+The lesson is over, the game isn't. Keep playing against the computer and practise the plans you learned.|انتهى الدرس ولم تنته اللعبة. تابع اللعب ضد الكمبيوتر وتدرب على الخطط التي تعلمتها.
+Computer strength|قوة الكمبيوتر
+Your plan in this position|خطتك في هذا الوضع
+Warn me before I play a mistake|نبهني قبل أن ألعب خطأ
+Checkmate. The computer wins this one.|كش مات. فاز الكمبيوتر هذه المرة.
+Checkmate. You win!|كش مات. فزت!
+Stalemate: a draw.|خنق: تعادل.
+Game over|انتهت اللعبة
+The computer is thinking…|الكمبيوتر يفكر…
+Make your move on the board.|العب نقلتك على الرقعة.
+Choose another move|اختر نقلة أخرى
+Hint|تلميح
+Bullet|رصاصة
+Blitz|خاطف
+Rapid|سريع
+Classical and daily|كلاسيكي ويومي
+No time control|بلا وقت
+Unknown opening|افتتاح غير معروف
+Piece lost|قطعة ضاعت
+Mate|مات
+Missed mate|مات ضائع
+Too fast|سريع جدا
+Slipped|ضاع الفوز
+King|الملك
+Queen|الوزير
+Rook|القلعة
+Bishop|الفيل
+Knight|الحصان
+Pawn|البيدق
+Clock|الساعة
+Free piece|قطعة مجانية
+Other|أخرى
+Other openings|افتتاحات أخرى
+that fit no other pattern.|لا تناسب أي نمط آخر.
+1. Costs you the most|1. الأكثر تكلفة لك
+2. Next most costly|2. التالي في التكلفة
+3. Also costly|3. مكلف أيضا
+Train them|تدرب عليها
+Train it|تدرب عليها
+See all|شاهد الكل
+All games in the file|كل الألعاب في الملف
+See the progress|شاهد التقدم
+Your last report:|تقريرك الأخير:
+Open the report|افتح التقرير
+Read my games|اقرأ ألعابي
+No games found in that text. Is it a PGN file?|لم نجد ألعابا في هذا النص. هل هو ملف PGN؟
+Choose the first day of the period.|اختر أول يوم من الفترة.
+Choose a PGN file or paste your games first.|اختر ملف PGN أو الصق ألعابك أولا.
+Could not download the games.|لم نتمكن من تنزيل الألعاب.
+Check your internet connection and try again.|تحقق من الإنترنت وحاول مرة أخرى.
+No games found|لم نجد ألعابا
+The site asked us to slow down. Wait a minute and try again.|طلب الموقع التمهل. انتظر دقيقة وحاول مرة أخرى.
+Lichess asked us to slow down. Wait a minute and try again.|طلب Lichess التمهل. انتظر دقيقة وحاول مرة أخرى.
+That Lichess account is closed.|حساب Lichess هذا مغلق.
+A month of games is missing.|ينقص شهر من الألعاب.
+Game speed|سرعة اللعبة
+Your colour|لونك
+Both|الاثنان
+How deep|عمق الفحص
+Quick check|فحص سريع
+Deep check|فحص عميق
+About a minute|حوالي دقيقة
+Big mistakes only.|الأخطاء الكبيرة فقط.
+Smaller slips too.|والزلات الصغيرة أيضا.
+Choose at least one game speed|اختر سرعة واحدة على الأقل
+Games checked|ألعاب فحصت
+Patterns found so far|الأنماط حتى الآن
+Just found|وجدنا الآن
+Starting the engine…|تشغيل المحرك…
+Less than a minute left|بقي أقل من دقيقة
+See the report so far|شاهد التقرير حتى الآن
+The report fills in as each game finishes. You can keep training in another tab.|يمتلئ التقرير مع انتهاء كل لعبة. يمكنك متابعة التدريب في تبويب آخر.
+Open my report|افتح تقريري
+Nothing yet. Big mistakes show up here as they are found.|لا شيء بعد. الأخطاء الكبيرة تظهر هنا عند اكتشافها.
+Moves|النقلات
+No games checked yet|لم تفحص ألعاب بعد
+No mistake keeps coming back|لا خطأ يتكرر
+These are the mistakes you make most often.|هذه الأخطاء التي تكررها أكثر.
+Check more games to find patterns.|افحص ألعابا أكثر لإيجاد الأنماط.
+Still checking:|ما زال الفحص جاريا:
+This report grows as the rest finish.|يكبر هذا التقرير مع انتهاء البقية.
+Start my training plan|ابدأ خطة تدريبي
+Check other games|افحص ألعابا أخرى
+Your habits, most costly first|عاداتك، الأكثر تكلفة أولا
+That is where to study next.|هناك عليك أن تدرس.
+When your mistakes happen|متى تحدث أخطاؤك
+Where your lessons usually end|حيث تنتهي دروسك عادة
+Big mistakes per game, by stage|الأخطاء الكبيرة في كل لعبة حسب المرحلة
+Opening, moves 1 to 12|الافتتاح، النقلات 1 إلى 12
+No big mistakes found.|لم نجد أخطاء كبيرة.
+You are not short of time. You have time to check before moving.|الوقت لا ينقصك. عندك وقت لتفحص قبل أن تلعب.
+Time trouble costs you games. Play your opening moves faster: you know them.|ضيق الوقت يكلفك ألعابا. العب نقلات الافتتاح أسرع، فأنت تعرفها.
+Use your time on the moves after your lessons end.|استعمل وقتك في النقلات بعد انتهاء دروسك.
+You and the clock|أنت والساعة
+Big mistakes made in under 5 seconds|أخطاء كبيرة في أقل من 5 ثوان
+Games lost on time|ألعاب خسرتها بالوقت
+Time left at move 20, on average|الوقت الباقي عند النقلة 20 في المتوسط
+Week by week|أسبوعا بأسبوع
+Keep going.|تابع.
+Not in your lessons|ليس في دروسك
+, not in your lessons|، ليس في دروسك
+No big mistakes here|لا أخطاء كبيرة هنا
+Find a lesson|ابحث عن درس
+Your openings|افتتاحاتك
+Games|الألعاب
+Your score|نتيجتك
+Where it goes wrong|أين يحدث الخطأ
+Action|ماذا تفعل
+Moves your opponents surprised you with|نقلات فاجأك بها خصومك
+These left your lessons. See the best answer to each.|هذه خرجت عن دروسك. شاهد أفضل رد على كل واحدة.
+See my best answer|شاهد أفضل رد لي
+Smaller patterns|أنماط أصغر
+Smaller pattern|نمط أصغر
+Since your last check|منذ آخر فحص
+Habit|العادة
+Before|قبل
+Now|الآن
+Green means fewer than before. Red means more.|الأخضر يعني أقل من قبل. الأحمر يعني أكثر.
+It allows checkmate.|تسمح بكش مات.
+Fixed: right twice in a row|أصلحت: صحيحة مرتين متتاليتين
+Right twice in a row: fixed|صحيحة مرتين متتاليتين: أصلحت
+Try this position|جرب هذا الوضع
+Open the game on|افتح اللعبة على
+The games|الألعاب
+Won|فوز
+Lost|خسارة
+Draw|تعادل
+Open the game|افتح اللعبة
+Which pieces you lose|أي القطع تخسر
+What takes them|من يأخذها
+Your clock in these moves|ساعتك في هذه النقلات
+Time you thought|وقت تفكيرك
+Time you had left|الوقت الباقي لك
+Practise all|تدرب على الكل
+Each position comes back until you find a good move twice in a row.|كل وضع يعود حتى تجد نقلة جيدة مرتين متتاليتين.
+The board waits 10 seconds before you can move.|الرقعة تنتظر 10 ثوان قبل أن تتمكن من اللعب.
+The board waits 10 seconds before you can move. Use the time for the check.|الرقعة تنتظر 10 ثوان قبل أن تتمكن من اللعب. استعمل الوقت للفحص.
+Start practising|ابدأ التدريب
+Back to the report|عد إلى التقرير
+The fix: a 3-second check|الحل: فحص 3 ثوان
+The fix|الحل
+Before you let go of the piece, ask:|قبل أن تترك القطعة اسأل:
+From your games|من ألعابك
+Your games|ألعابك
+from your games|من ألعابك
+Show|أظهر
+Slow down:|تمهل:
+where you moved too fast|حيث لعبت بسرعة كبيرة
+Each one is a moment from your own games.|كل واحد لحظة من ألعابك.
+: play the line again|: العب الخط مرة أخرى
+: take the quiz|: قم بالاختبار
+Your lowest score of your lesson openings. Replay the lessons and take the quiz.|أقل نتيجة بين افتتاحات دروسك. أعد الدروس وقم بالاختبار.
+Everything you have not fixed yet|كل ما لم تصلحه بعد
+The positions you got wrong this week come back.|الأوضاع التي أخطأت فيها هذا الأسبوع تعود.
+Your second-weakest opening from your lessons.|ثاني أضعف افتتاح من دروسك.
+Check the games you played this week|افحص ألعاب هذا الأسبوع
+See which habits are fading.|شاهد أي العادات تختفي.
+Positions from your games come back until you get them right twice.|أوضاع من ألعابك تعود حتى تصيبها مرتين.
+Practice|تدريب
+Mon|الاثنين
+Tue|الثلاثاء
+Wed|الأربعاء
+Thu|الخميس
+Fri|الجمعة
+Sat|السبت
+Sun|الأحد
+Done|انتهى
+Again|مرة أخرى
+New drill: slow down|تدريب جديد: تمهل
+In positions from your games, the board makes you wait 10 seconds before you can move. Use the time to check what can be taken and what your opponent threatens.|في أوضاع من ألعابك تجعلك الرقعة تنتظر 10 ثوان قبل اللعب. استعمل الوقت لترى ما يمكن أخذه وما يهدد به خصمك.
+Your new games are compared with this report, so you can see which habits are fading.|تقارن ألعابك الجديدة بهذا التقرير، فترى أي العادات تختفي.
+Remind me on the home page|ذكرني في الصفحة الأولى
+Your plan for the next 7 days|خطتك للأيام السبعة القادمة
+About 15 minutes a day. Every position comes from your own games, worst habit first.|حوالي 15 دقيقة كل يوم. كل وضع من ألعابك، وأسوأ عادة أولا.
+Day by day|يوما بيوم
+Back|رجوع
+Nothing left to fix here|لا شيء للإصلاح هنا
+You found a good move twice in a row in every position. Check new games to find the next habit.|وجدت نقلة جيدة مرتين متتاليتين في كل وضع. افحص ألعابا جديدة لتجد العادة التالية.
+Check new games|افحص ألعابا جديدة
+Positions to fix|أوضاع للإصلاح
+Look first|انظر أولا
+Training|تدريب
+This is the position where you left your lesson.|هنا تركت درسك.
+This is the position where you went wrong.|هنا أخطأت.
+Good move|نقلة جيدة
+That is your lesson move.|هذه نقلة درسك.
+That is the move from your game|هذه النقلة من لعبتك
+It is the move from your lesson.|هي النقلة من درسك.
+It comes back until you get it right twice in a row.|تعود حتى تصيبها مرتين متتاليتين.
+Classic|كلاسيك
+Install|تثبيت
+Add Tempo to your home screen.|أضف Tempo إلى شاشتك الرئيسية.
+It opens like an app and works without internet.|يفتح كتطبيق ويعمل بلا إنترنت.
+It opens like an app and works without internet. In Safari, tap Share, then "Add to Home Screen".|يفتح كتطبيق ويعمل بلا إنترنت. في Safari اضغط مشاركة ثم "إضافة إلى الشاشة الرئيسية".
+Look for checks and captures first. Then look for one move that attacks two things.|ابحث أولا عن الكش والأخذ. ثم ابحث عن نقلة واحدة تهاجم شيئين.
+Ask first: what does my opponent want to do? Then find the move that stops it.|اسأل أولا: ماذا يريد خصمي؟ ثم ابحث عن النقلة التي تمنعه.
+Look at your king and your passed pawns. A pawn that becomes a queen usually wins.|انظر إلى ملكك وبيادقك الحرة. البيدق الذي يصبح وزيرا يفوز عادة.
+Beginner|مبتدئ
+Easy level|مستوى سهل
+Medium|متوسط
+Hard|صعب
+Expert|خبير
+One move and it is checkmate.|نقلة واحدة وكش مات.
+Two moves and it is checkmate.|نقلتان وكش مات.
+A forced mate: each move leaves only one reply.|مات إجباري: كل نقلة تترك ردا واحدا.
+A long forced mate. Checks first, then the king runs out of squares.|مات إجباري طويل. الكش أولا، ثم تنفد مربعات الملك.
+The king is stuck behind its own pawns, so a check on the back rank is mate.|الملك محبوس خلف بيادقه، فالكش على الصف الأخير مات.
+The king is boxed in by its own pieces, so a knight check is mate.|الملك محاصر بقطعه، فكش الحصان مات.
+One piece attacks two things at once, and only one can be saved.|قطعة واحدة تهاجم شيئين معا، ويمكن إنقاذ واحد فقط.
+The pinned piece can't move without losing something bigger behind it.|القطعة المربوطة لا تتحرك دون خسارة شيء أكبر خلفها.
+Attack the big piece first. When it moves, you take the one behind it.|هاجم القطعة الكبيرة أولا. حين تتحرك تأخذ التي خلفها.
+Move one piece out of the way and the piece behind it attacks.|أبعد قطعة عن الطريق فتهاجم القطعة التي خلفها.
+Two checks at once: the king has to move.|كشان معا: على الملك أن يتحرك.
+Give material to open the king or win back more.|أعط قطعا لتكشف الملك أو تستعيد أكثر.
+A piece was left without a defender. Take it.|تركت قطعة بلا حماية. خذها.
+The piece has no safe square left.|لم يبق للقطعة مربع آمن.
+Push the pawn all the way and make a new queen.|ادفع البيدق إلى النهاية واصنع وزيرا جديدا.
+The far-advanced pawn decides the game.|البيدق المتقدم يحسم اللعبة.
+Pull a defender away from the square it guards.|اسحب الحامي بعيدا عن المربع الذي يحرسه.
+Lure the king or a piece onto a bad square.|استدرج الملك أو قطعة إلى مربع سيئ.
+Clear a square or a line for your other piece.|أخل مربعا أو خطا لقطعتك الأخرى.
+Put a piece between the enemy piece and what it defends.|ضع قطعة بين قطعة الخصم وما تحميه.
+Stop the threat first. The calm move saves the game.|أوقف التهديد أولا. النقلة الهادئة تنقذ اللعبة.
+Find the move that holds the balance.|ابحث عن النقلة التي تحفظ التوازن.
+Any move your opponent makes now makes things worse.|أي نقلة يلعبها خصمك الآن تزيد وضعه سوءا.
+A quiet move with a big threat behind it.|نقلة هادئة خلفها تهديد كبير.
+Put in a stronger move first, before the obvious one.|العب نقلة أقوى أولا قبل النقلة الواضحة.
+Your piece works through another piece on the same line.|قطعتك تعمل عبر قطعة أخرى على نفس الخط.
+The idea:|الفكرة:
+Mate in 1|مات في نقلة
+Mate in 2|مات في نقلتين
+Mate in 3|مات في 3 نقلات
+Mate in 4|مات في 4 نقلات
+Long mate|مات طويل
+Back-rank mate|مات الصف الأخير
+Smothered mate|المات المخنوق
+Fork|شوكة
+Pin|ربط
+Skewer|سيخ
+Discovered attack|هجوم مكشوف
+Double check|كش مزدوج
+Hanging piece|قطعة بلا حماية
+Trapped piece|قطعة محبوسة
+Deflection|إبعاد
+Attraction|استدراج
+Remove the defender|إزالة الحامي
+Clearance|إخلاء
+Interference|اعتراض
+In-between move|نقلة بينية
+X-ray attack|هجوم عبر القطعة
+Sacrifice|تضحية
+Promotion|ترقية
+Advanced pawn|بيدق متقدم
+Zugzwang|زوغزوانغ
+Quiet move|نقلة هادئة
+Exposed king|ملك مكشوف
+Kingside attack|هجوم جناح الملك
+Queenside attack|هجوم جناح الوزير
+Rook ending|نهاية قلاع
+Pawn ending|نهاية بيادق
+Queen ending|نهاية وزراء
+Knight ending|نهاية أحصنة
+Bishop ending|نهاية أفيال
+Queen and rook ending|نهاية وزير وقلعة
+Winning blow|ضربة فوز
+Gain the edge|اكسب الأفضلية
+Hold the balance|حافظ على التوازن
+Puzzle type|نوع اللغز
+Passed|ناجح
+My missed puzzles|ألغاز أخطأت فيها
+No missed puzzles. Nice work!|لا ألغاز خاطئة. عمل جميل!
+No puzzles here yet.|لا ألغاز هنا بعد.
+Puzzle|لغز
+Breadcrumb|المسار
+Good, keep going!|جيد، تابع!
+There is a stronger move. Try again.|توجد نقلة أقوى. حاول مرة أخرى.
+Hint: move the piece on the yellow square.|تلميح: حرك القطعة على المربع الأصفر.
+The arrow shows the move.|السهم يشير إلى النقلة.
+Show the move|أرني النقلة
+on the first try|من أول محاولة
+after a retry|بعد إعادة
+learn it for next time|تعلمها للمرة القادمة
+Solved!|حللته!
+The answer|الجواب
+Try it again|جربه مرة أخرى
+Next puzzle|اللغز التالي
+Back to levels|عد إلى المستويات
+Rated|تقييم
+Level passed|نجحت في المستوى
+Progress|التقدم
+Checking your games|فحص ألعابك
+Your mistake report|تقرير أخطائك
+Your habit|عادتك
+Fix your mistakes|أصلح أخطاءك
+You leave pieces where they can be taken for free|تترك قطعا يمكن أخذها مجانا
+Pieces left to be taken|قطع متروكة للأخذ
+Can a pawn or a smaller piece take it on its new square?|هل يستطيع بيدق أو قطعة أصغر أخذها على مربعها الجديد؟
+Is it protected there? Count attackers and defenders.|هل هي محمية هناك؟ عد المهاجمين والمدافعين.
+What did my opponent's last move start attacking?|ماذا بدأت نقلة خصمي الأخيرة تهاجم؟
+Find a move that keeps all your pieces safe.|ابحث عن نقلة تبقي كل قطعك آمنة.
+You move fast when the position gets sharp|تلعب بسرعة حين يصبح الوضع حادا
+When a capture or a check is possible, stop.|حين يكون الأخذ أو الكش ممكنا توقف.
+Count to ten and look at every capture and check for both sides.|عد إلى عشرة وانظر إلى كل أخذ وكش للطرفين.
+Only then move. You have the time.|بعدها فقط العب. عندك الوقت.
+Take your time. Find the best move.|خذ وقتك. ابحث عن أفضل نقلة.
+You let winning positions slip|تضيع أوضاعا رابحة
+Winning games that slipped away|ألعاب رابحة ضاعت
+When you are a piece up, trade pieces, not pawns.|حين تكون لك قطعة زائدة بدل القطع لا البيادق.
+Keep your king safe before you attack.|أمن ملكك قبل أن تهاجم.
+Ask what your opponent wants, and stop it first.|اسأل ماذا يريد خصمك وامنعه أولا.
+You are winning here. Find the move that keeps the win.|أنت تفوز هنا. ابحث عن النقلة التي تحفظ الفوز.
+You miss free pieces|تفوتك قطع مجانية
+Free pieces you did not take|قطع مجانية لم تأخذها
+After every move your opponent makes, ask: what did they leave unprotected?|بعد كل نقلة من خصمك اسأل: ماذا ترك بلا حماية؟
+Look at every capture you have before anything else.|انظر إلى كل أخذ ممكن قبل أي شيء.
+Check that the piece is really free: count the defenders.|تأكد أن القطعة مجانية فعلا: عد المدافعين.
+Your opponent left something unprotected. Find it.|ترك خصمك شيئا بلا حماية. ابحث عنه.
+You allow checkmate|تسمح بكش مات
+Mates you allowed|مات سمحت به
+Look at every check your opponent can give after your move.|انظر إلى كل كش يستطيعه خصمك بعد نقلتك.
+Watch the back rank: give your king an escape square.|انتبه للصف الأخير: أعط ملكك مربع هروب.
+When pieces gather near your king, defend first.|حين تتجمع القطع قرب ملكك دافع أولا.
+There is a mating threat against you. Stop it.|يوجد تهديد بالمات ضدك. أوقفه.
+You miss checkmates|تفوتك نقلات مات
+Mates you missed|مات فاتك
+When their king has few squares, look at every check first.|حين تقل مربعات ملكهم انظر إلى كل كش أولا.
+Checks, captures, threats: in that order.|كش ثم أخذ ثم تهديد: بهذا الترتيب.
+Picture the king boxed in: which piece gives the last check?|تخيل الملك محاصرا: أي قطعة تعطي الكش الأخير؟
+You have a checkmate. Find it.|عندك كش مات. ابحث عنه.
+You leave your lessons early|تترك دروسك مبكرا
+Left your lesson early|تركت درسك مبكرا
+Replay the line in the lesson until move 12.|أعد الخط في الدرس حتى النقلة 12.
+Learn why the lesson move is played, not just the move.|تعلم لماذا تلعب نقلة الدرس، لا النقلة فقط.
+Take the quiz again for these lines.|أعد الاختبار لهذه الخطوط.
+Play the move from your lesson.|العب النقلة من درسك.
+You leave your king in the centre|تترك ملكك في الوسط
+King left in the centre|ملك متروك في الوسط
+Castle by move 10 unless there is a clear reason not to.|بيت قبل النقلة 10 إلا لسبب واضح.
+Do not open the centre while your king is still there.|لا تفتح الوسط وملكك ما زال هناك.
+Develop the kingside pieces first, so you can castle.|طور قطع جناح الملك أولا لتتمكن من التبييت.
+You run out of time|ينفد وقتك
+Play your opening moves quickly: you know them.|العب نقلات الافتتاح بسرعة، فأنت تعرفها.
+Save your time for the moves after your lessons end.|وفر وقتك للنقلات بعد انتهاء دروسك.
+With under a minute left, play simple, safe moves.|إذا بقي أقل من دقيقة العب نقلات بسيطة وآمنة.
+Other big mistakes|أخطاء كبيرة أخرى
+Puzzle time! Look for checks first.|وقت الألغاز! ابحث عن الكش أولا.
+There's a great move here. Can you find it?|توجد نقلة رائعة هنا. هل تجدها؟
+Hi! I'm Kiko. Let's learn this one together.|مرحبا! أنا كيكو. لنتعلم هذا معا.
+Ready? Follow the arrow and I'll cheer you on.|جاهز؟ اتبع السهم وأنا أشجعك.
+Nice! That's the move.|جميل! هذه هي النقلة.
+Yes! You got it.|نعم! أصبت.
+Great job, keep going!|عمل رائع، تابع!
+Ooh, that's a good move too!|أوه، هذه نقلة جيدة أيضا!
+Not the lesson move, but Stockfish likes it!|ليست نقلة الدرس، لكن ستوكفيش يحبها!
+Hmm, close. There's a better one.|همم، قريبة. توجد أفضل منها.
+Not bad, but we can do better.|ليست سيئة، لكن نستطيع أفضل.
+Oops! Let's look at that again.|أوه! لننظر مرة أخرى.
+No worries, everyone misses this one.|لا تقلق، الكل يخطئ في هذه.
+You did it! The whole line!|فعلتها! الخط كله!
+All done. High five!|انتهينا. كفك!
+Let me check that with Stockfish…|دعني أفحصها مع ستوكفيش…
+Look at every check, capture and threat.|انظر إلى كل كش وأخذ وتهديد.
+Calmly. What is your opponent threatening?|بهدوء. بماذا يهدد خصمك؟
+Hello. Watch the pawns: they tell us the plan.|مرحبا. راقب البيادق، فهي تخبرنا بالخطة.
+Let's take this calmly, one idea at a time.|لنأخذها بهدوء، فكرة فكرة.
+Good. That move fits the plan.|جيد. هذه النقلة تناسب الخطة.
+Correct. See how it helps your pieces.|صحيح. انظر كيف تساعد قطعك.
+Well played. Calm and precise.|لعب جيد. هادئ ودقيق.
+Interesting choice, and a sound one.|خيار مثير وسليم.
+Also good. A different road to the same goal.|جيدة أيضا. طريق آخر لنفس الهدف.
+Playable, but it drifts from the plan.|ممكنة، لكنها تبتعد عن الخطة.
+Hmm. Ask what it does for the centre.|همم. اسأل ماذا تفعل للوسط.
+Let's pause. What did that move allow?|لنتوقف. بماذا سمحت هذه النقلة؟
+That one weakens us. Read why below.|هذه تضعفنا. اقرأ السبب في الأسفل.
+Well done. You understand the plan now.|أحسنت. أنت تفهم الخطة الآن.
+Complete. Next time, play it from memory.|اكتمل. في المرة القادمة العبه من الذاكرة.
+One moment, I'm checking it with Stockfish.|لحظة، أفحصها مع ستوكفيش.
+Ooh, a puzzle! Find the trick.|أوه، لغز! ابحث عن الحيلة.
+Something sneaky is hiding here…|شيء ماكر يختبئ هنا…
+Hey! Let's find some tricks.|أهلا! لنجد بعض الحيل.
+I love this opening. So many traps!|أحب هذا الافتتاح. فخاخ كثيرة!
+Yes! Sneaky and strong.|نعم! ماكرة وقوية.
+Boom. That's the one.|بوم. هذه هي.
+Ha, nice. They won't like that.|ها، جميل. لن يعجبهم ذلك.
+Ooh, creative! That works too.|أوه، مبتكرة! تنجح أيضا.
+Cheeky! Stockfish says it's fine.|جريئة! ستوكفيش يقول إنها جيدة.
+Hmm, a bit slow. Where's the attack?|همم، بطيئة قليلا. أين الهجوم؟
+Close, but you're missing a trick.|قريبة، لكن تفوتك حيلة.
+Uh oh, that walks into a trap!|أوه، هذه تدخل في فخ!
+Careful! They can punish that.|انتبه! يستطيعون معاقبة هذه.
+Line done! You're getting dangerous.|انتهى الخط! صرت خطيرا.
+All the way! Now go trap someone.|حتى النهاية! الآن اصطد أحدا.
+Hold on, checking for tricks…|لحظة، أبحث عن الحيل…
+A puzzle! Take your time, my friend.|لغز! خذ وقتك يا صديقي.
+Study the position. The answer is there.|ادرس الوضع. الجواب أمامك.
+Ah, welcome. Sit down, and let us study.|أهلا بك. اجلس ولندرس معا.
+A fine opening. The old masters loved it.|افتتاح جميل. أحبه الأساتذة القدامى.
+Splendid! Just as the masters played it.|رائع! تماما كما لعبها الأساتذة.
+Very good. Classical and correct.|جيد جدا. كلاسيكي وصحيح.
+Bravo.|برافو.
+Hm! Not the book, but a fine move.|همم! ليست من الكتاب، لكنها نقلة جميلة.
+An old idea, and still a good one.|فكرة قديمة وما زالت جيدة.
+Hmm. In my day we'd call that a little loose.|همم. في أيامي كنا نقول إنها غير دقيقة.
+Not wrong, but not the finest.|ليست خطأ، لكنها ليست الأجمل.
+Ah, my friend. That one costs us.|آه يا صديقي. هذه تكلفنا.
+Careful. That is how great games are lost.|انتبه. هكذا تخسر الألعاب الكبيرة.
+Bravo! You played it like a master.|برافو! لعبته كأستاذ.
+Excellent. Now this line is yours.|ممتاز. صار هذا الخط لك.
+Let me consult the engine…|دعني أستشير المحرك…
+Puzzle loaded. One move is clearly best.|اللغز جاهز. نقلة واحدة هي الأفضل بوضوح.
+The engine knows the answer. Do you?|المحرك يعرف الجواب. هل تعرفه؟
+Hi! I'm Leo. I speak Stockfish.|مرحبا! أنا ليو. أتكلم لغة ستوكفيش.
+Let's see what the numbers say.|لنر ماذا تقول الأرقام.
+Top move! The engine agrees.|أفضل نقلة! المحرك موافق.
+Correct. The eval stays solid.|صحيح. التقييم ثابت.
+Yes! Best line kept.|نعم! بقينا على أفضل خط.
+Engine says that's fine too!|المحرك يقول إنها جيدة أيضا!
+Different move, about the same eval. Nice.|نقلة أخرى وتقييم قريب. جميل.
+The eval dips a little there.|التقييم ينخفض قليلا هنا.
+Hmm, a better move exists.|همم، توجد نقلة أفضل.
+Ouch, the eval drops a lot.|آخ، التقييم يهبط كثيرا.
+The engine really doesn't like that one.|المحرك لا يحب هذه أبدا.
+Line complete. Great accuracy!|اكتمل الخط. دقة رائعة!
+Done! The numbers look great.|انتهى! الأرقام رائعة.
+Running Stockfish… one sec.|ستوكفيش يعمل… ثانية.
+It gets your king out of check.|تخرج ملكك من الكش.
+It captures the checking piece.|تأخذ القطعة التي تعطي الكش.
+It blocks the check.|تسد الكش.
+It is checkmate.|كش مات.
+It gives check, so your opponent must respond to it.|تعطي كش، فعلى خصمك أن يرد.
+It gives check, so you must respond to it.|تعطي كش، فعليك أن ترد.
+It gives check.|تعطي كش.
+It castles: your king is safe and your rook joins the game.|تبييت: ملكك في أمان وقلعتك تدخل اللعب.
+It castles: their king is safe and their rook joins the game.|تبييت: ملكهم في أمان وقلعتهم تدخل اللعب.
+It develops a piece toward the centre.|تطور قطعة نحو الوسط.
+It claims space in the centre.|تأخذ مساحة في الوسط.
+It fights for the centre from the side.|تقاتل على الوسط من الجانب.
+A few moves are about equally good; this is the engine's top choice.|عدة نقلات متقاربة، وهذه خيار المحرك الأول.
+A useful improving move that keeps your position solid.|نقلة مفيدة تحسن وضعك وتبقيه متينا.
+A useful, solid move.|نقلة مفيدة ومتينة.
+This leads to a forced checkmate for you.|تقود إلى مات إجباري لصالحك.
+Careful: the engine sees a forced mate against you.|انتبه: المحرك يرى ماتا إجباريا ضدك.
+I could not check that. Try again.|لم أستطع فحصها. حاول مرة أخرى.
+I could not check that move. Try again.|لم أستطع فحص هذه النقلة. حاول مرة أخرى.
+You are in check. You must stop the check first: move the king, block it, or take the piece that gives it.|أنت في كش. أوقف الكش أولا: حرك الملك، أو سد، أو خذ القطعة التي تعطيه.
+You give check. Your opponent must stop it first.|أنت تعطي كش. على خصمك أن يوقفه أولا.
+I see no threat right now.|لا أرى تهديدا الآن.
+There is no big threat now.|لا يوجد تهديد كبير الآن.
+It is your opponent's turn.|الدور لخصمك.
+If you do nothing, you lose the game.|إذا لم تفعل شيئا تخسر اللعبة.
+After that you are lost.|بعدها تخسر اللعبة.
+After that they are lost.|بعدها يخسرون اللعبة.
+Look at checks, captures and threats.|انظر إلى الكش والأخذ والتهديدات.
+Try it on the board and see.|جربها على الرقعة وانظر.
+Find the move first, then I tell you. Do you want a hint? Ask me for one.|ابحث عن النقلة أولا ثم أخبرك. تريد تلميحا؟ اطلبه مني.
+It is checkmate. The game is over.|كش مات. انتهت اللعبة.
+No legal moves: it is a draw.|لا نقلات ممكنة: تعادل.
+You cannot castle here: the king or that rook has already moved.|لا تستطيع التبييت هنا: الملك أو تلك القلعة تحركت من قبل.
+You cannot castle long: the king or that rook has already moved.|لا تستطيع التبييت الطويل: الملك أو تلك القلعة تحركت من قبل.
+You cannot castle while you are in check.|لا تستطيع التبييت وأنت في كش.
+You cannot castle now: the king would go through or into an attacked square.|لا تستطيع التبييت الآن: سيمر الملك على مربع مهاجم أو يصل إليه.
+I can answer questions about moves. Write a move, like "why not Nc3?", and I check it with Stockfish. Or ask "what is the plan?", "what are the threats?", "show me the line" or "who is better?".|أستطيع الإجابة عن النقلات. اكتب نقلة، مثل "لماذا ليس Nc3؟"، وأفحصها مع ستوكفيش. أو اسأل "ما الخطة؟" أو "ما التهديدات؟" أو "أرني الخط" أو "من الأفضل؟".
+I am here for this opening. Ask me about a move, the plan, the threats, or who is better.|أنا هنا لهذا الافتتاح. اسألني عن نقلة أو الخطة أو التهديدات أو من الأفضل.
+Open a lesson, a quiz or any board first, and then ask me about the position.|افتح درسا أو اختبارا أو أي رقعة أولا، ثم اسألني عن الوضع.
+A fork is one piece attacking two things at the same time. The opponent can save only one of them.|الشوكة هي قطعة واحدة تهاجم شيئين في نفس الوقت. يستطيع الخصم إنقاذ واحد فقط.
+A pin is when a piece cannot move, because a more valuable piece stands behind it on the same line.|الربط هو حين لا تستطيع قطعة أن تتحرك، لأن قطعة أغلى تقف خلفها على نفس الخط.
+A skewer attacks a valuable piece first. When it moves away, you take the piece behind it.|السيخ يهاجم قطعة غالية أولا. حين تبتعد تأخذ القطعة التي خلفها.
+A discovered attack happens when one piece moves away and opens the line of the piece behind it.|الهجوم المكشوف يحدث حين تبتعد قطعة وتفتح الخط للقطعة التي خلفها.
+A gambit gives a pawn (or more) in the opening, to get fast development or a strong centre for it.|الغامبيت يعطي بيدقا أو أكثر في الافتتاح مقابل تطوير سريع أو وسط قوي.
+To develop means to bring your knights and bishops from their first squares into the game.|التطوير يعني إخراج الأحصنة والأفيال من مربعاتها الأولى إلى اللعب.
+The centre is the four squares e4, d4, e5 and d5. Pieces near it reach more squares, so both sides fight for it.|الوسط هو المربعات الأربعة e4 و d4 و e5 و d5. القطع القريبة منه تصل إلى مربعات أكثر، لذلك يقاتل الطرفان عليه.
+A fianchetto puts a bishop on g2, b2, g7 or b7, after you move the knight's pawn one step. It looks down the long diagonal.|الفيانكيتو يضع الفيل على g2 أو b2 أو g7 أو b7 بعد دفع بيدق الحصان خطوة. ينظر الفيل على القطر الطويل.
+En passant: when a pawn goes two steps and lands next to your pawn, you may take it as if it went one step. Only on the very next move.|الأخذ بالمرور: حين يتقدم بيدق خطوتين ويقف بجانب بيدقك تستطيع أخذه كأنه تقدم خطوة واحدة. فقط في النقلة التالية مباشرة.
+A tempo is one move of time. You win a tempo when you make a useful move and your opponent must react.|التيمبو هو نقلة من الوقت. تكسب تيمبو حين تلعب نقلة مفيدة ويضطر خصمك للرد.
+An isolated pawn has no pawn of its own colour on the lines next to it, so only pieces can protect it.|البيدق المعزول ليس بجانبه بيدق من لونه، فلا تحميه إلا القطع.
+Doubled pawns are two pawns of one colour on the same line. They are harder to protect.|البيادق المزدوجة بيدقان من لون واحد على نفس العمود. حمايتهما أصعب.
+A passed pawn has no enemy pawn in front of it or on the lines next to it, so it can run to become a queen.|البيدق الحر لا يوجد أمامه ولا بجانبه بيدق للخصم، فيستطيع الركض ليصبح وزيرا.
+A back-rank mate happens when a rook or queen checks on the last row and the king is shut in by its own pawns.|مات الصف الأخير يحدث حين تعطي قلعة أو وزير كش على الصف الأخير والملك محبوس ببيادقه.
+Stalemate: the side to move has no legal move and is not in check. The game is a draw.|الخنق: صاحب الدور لا يملك نقلة ممكنة وليس في كش. اللعبة تعادل.
+An in-between move is a surprise move, often a check, that you play before the move everybody expects.|النقلة البينية نقلة مفاجئة، غالبا كش، تلعبها قبل النقلة المتوقعة.
+Castling makes the king safe behind his pawns and brings the rook into the game, in one move.|التبييت يؤمن الملك خلف بيادقه ويدخل القلعة إلى اللعب، في نقلة واحدة.
+Computer|الكمبيوتر
+You|أنت
+Your habits|عاداتك
+Trap lesson|درس فخ
+Continue lesson|تابع الدرس
+Ask why about any move…|اسأل عن سبب أي نقلة…
+How a game goes on|كيف تكمل اللعبة
+The AI could not start.|لم يعمل الذكاء.
+No board is open.|لا توجد رقعة مفتوحة.
+Data saver is on, so the lite build is used|توفير البيانات يعمل، فنستعمل النسخة الخفيفة
+Claude is busy right now. Wait a minute and ask again.|Claude مشغول الآن. انتظر دقيقة واسأل مرة أخرى.
+The coach needs your permission to use Claude. Ask again and allow it.|يحتاج المدرب إلى إذنك لاستعمال Claude. اسأل مرة أخرى واسمح بذلك.
+Something went wrong talking to Claude. Try again.|حدث خطأ في الاتصال مع Claude. حاول مرة أخرى.
+Stopped.|توقف.
+Missed|ضاعت
+The engine|المحرك
+your file|ملفك
+Anonymous|مجهول
+Look first. What can be taken? What does your opponent threaten?|انظر أولا. ماذا يمكن أخذه؟ بماذا يهدد خصمك؟
+It is a fine move; this lesson just teaches a different one.|هي نقلة جيدة، لكن هذا الدرس يعلم نقلة أخرى.
+is the top move, and yours works too.|هي أفضل نقلة، ونقلتك جيدة أيضا.
+Big mistakes per game went from|الأخطاء الكبيرة في كل لعبة تغيرت من
+to|إلى
+. Keep going.|. تابع.
+the web version of Tempo|نسخة الموقع من Tempo
+, which downloads them for you.|، فهي تنزلها لك.
+were taken by a pawn. Before moving a piece forward, look at the pawns in front of it.|أخذها بيدق. قبل أن تدفع قطعة إلى الأمام انظر إلى البيادق أمامها.
+Middlegame|وسط اللعبة
+won|فوز
+lost|خسارة
+drawn|تعادل
+draw|تعادل
+bullet|رصاصة
+blitz|خاطف
+rapid|سريع
+classical and daily|كلاسيكي ويومي
+no time control|بلا وقت
+Inaccuracy|غير دقيقة
+Blunder|خطأ فادح
+Great|رائعة
+Why did they play that?|لماذا لعبوا ذلك؟

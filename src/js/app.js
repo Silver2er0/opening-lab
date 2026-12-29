@@ -127,8 +127,13 @@
       navLink('#punish-' + lastOpening(), 'bolt', 'Punish', active === 'punish') +
       navLink(OL.Analyze && OL.Analyze.latest() ? '#report' : '#games', 'games', 'My games', active === 'games') +
       '<a class="nav-gear" href="#options" aria-label="Settings"' + (active === 'settings' ? ' aria-current="page"' : '') + '>' + icon('gear') + '<span class="nav-t">Settings</span></a>' +
-      '</nav><button class="mode-btn" type="button" aria-label="' + (isDark() ? 'Switch to light mode' : 'Switch to dark mode') + '" title="' + (isDark() ? 'Light mode' : 'Dark mode') + '">' + icon(isDark() ? 'sun' : 'moon') + '<span class="nav-t">' + (isDark() ? 'Light mode' : 'Dark mode') + '</span></button></div></header>';
+      '</nav><button class="mode-btn" type="button" aria-label="' + (isDark() ? 'Switch to light mode' : 'Switch to dark mode') + '" title="' + (isDark() ? 'Light mode' : 'Dark mode') + '">' + icon(isDark() ? 'sun' : 'moon') + '<span class="nav-t">' + (isDark() ? 'Light mode' : 'Dark mode') + '</span></button>' + langButton() + '</div></header>';
   }
+  function langButton() {   // the name of the other language, in that language
+    var ar = OL.I18n.on, name = ar ? 'English' : 'العربية';
+    return '<button class="mode-btn lang-btn" type="button" data-notr data-lang="' + (ar ? 'en' : 'ar') + '" lang="' + (ar ? 'en' : 'ar') + '" aria-label="' + name + '" title="' + name + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.600 4 5.700 4 9s-1.400 6.400-4 9c-2.600-2.600-4-5.700-4-9s1.400-6.400 4-9z"/></svg><span class="nav-t">' + name + '</span><b class="lang-s" aria-hidden="true">' + (ar ? 'EN' : 'ع') + '</b></button>';
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-lang]'); if (b && b.dataset.lang !== OL.I18n.lang) OL.I18n.set(b.dataset.lang); });
   function navLink(href, ic, text, on, extra) {
     return '<a href="' + href + '"' + (on ? ' aria-current="page"' : '') + '>' + navIcon(ic) + '<span class="nav-t">' + text + '</span>' + (extra || '') + '</a>';
   }
@@ -650,7 +655,7 @@
     function draw() {
       var ql = q.trim().toLowerCase();
       var shown = OL.OPENINGS.filter(function (o) {
-        return (side === 'all' || (side === 'mine' ? U.isFav(o.id) : o.userSide === side)) && (!ql || (o.name + ' ' + o.moves + ' ' + o.intro).toLowerCase().indexOf(ql) >= 0);
+        return (side === 'all' || (side === 'mine' ? U.isFav(o.id) : o.userSide === side)) && (!ql || (o.name + ' ' + o.moves + ' ' + o.intro + (OL.I18n.on ? ' ' + OL.I18n.t(o.name) + ' ' + OL.I18n.t(o.intro) : '')).toLowerCase().indexOf(ql) >= 0);
       });
       if (!shown.length) { list.innerHTML = side === 'mine' && !ql ? '<p class="cat-empty">No favourites yet. Tap the star next to an opening to add it to My openings.</p>' : '<p class="cat-empty">No opening matches “' + esc(q) + '”. Try a name like “Gambit” or a move like “c4”.</p>'; return; }
       list.innerHTML = groups(shown).map(function (g) {
@@ -2176,7 +2181,7 @@
     if (r.dataset.theme && r.dataset.theme !== (dark ? 'dark' : 'light')) { r.classList.add('theme-fade'); setTimeout(function () { r.classList.remove('theme-fade'); }, 400); }
     r.dataset.theme = dark ? 'dark' : 'light';
     var meta = document.querySelector('meta[name=theme-color]'); if (meta) meta.content = dark ? '#12161F' : '#EEF0EC';
-    document.querySelectorAll('.mode-btn').forEach(function (mb) { mb.innerHTML = icon(dark ? 'sun' : 'moon'); mb.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); mb.title = dark ? 'Light mode' : 'Dark mode'; });
+    document.querySelectorAll('.mode-btn:not(.lang-btn)').forEach(function (mb) { mb.innerHTML = icon(dark ? 'sun' : 'moon'); mb.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); mb.title = dark ? 'Light mode' : 'Dark mode'; });
   }
   // Appearance: 'auto' follows the computer's light or dark setting; the moon/sun button picks one
   var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
@@ -2184,16 +2189,18 @@
   function isDark() { var m = themeMode(); return m === 'dark' || (m === 'auto' && !!(darkQuery && darkQuery.matches)); }
   if (darkQuery) { var onScheme = function () { if (themeMode() === 'auto') applySettings(); }; if (darkQuery.addEventListener) darkQuery.addEventListener('change', onScheme); else if (darkQuery.addListener) darkQuery.addListener(onScheme); }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.mode-btn'); if (!b) return;
+    var b = e.target.closest && e.target.closest('.mode-btn:not(.lang-btn)'); if (!b) return;
     U.setSetting('mode', isDark() ? 'light' : 'dark'); applySettings();
     document.querySelectorAll('[data-mode]').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.mode === themeMode()); });
   });
   function speakFirst(panel) {
     if (!U.settings().speak || !window.speechSynthesis) return;
+    OL.I18n.en(panel);
     var t = [].map.call(panel.querySelectorAll('.coach-turn .coach-why, .coach:not(.coach-turn) .coach-why'), function (e) { return e.textContent; }).slice(0, 2).join(' ');
     if (!t || t === speakFirst.last) return;
     speakFirst.last = t;
-    speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+    var u = new SpeechSynthesisUtterance(OL.I18n.t(t)); u.lang = OL.I18n.on ? 'ar' : 'en-US';
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
   }
   document.addEventListener('coachchange', function () { if (/^#(options|settings)$/.test(location.hash)) settingsView(); });
   // The coach's AI: download it once, or remove it
@@ -2229,6 +2236,8 @@
       ['slow', 'normal', 'fast'].map(function (k) { return '<button type="button" data-speed="' + k + '" aria-pressed="' + (s.speed === k) + '">' + k.charAt(0).toUpperCase() + k.slice(1) + '</button>'; }).join('') + '</div></fieldset>' +
       tog('autoNext', 'In lessons, go to the next move by itself after time to read') + tog('sound', 'Move and capture sounds') + tog('speak', 'Read the explanations aloud') + '</section>' +
       (OL.Brain && !OL.inClaude ? '<section class="box" aria-labelledby="ai-h" id="ai-box"></section>' : '') +
+      '<section class="box" aria-labelledby="sg-h"><h2 id="sg-h">Language</h2><fieldset class="speed"><legend>Language of the site</legend><div class="seg" data-notr>' +
+      [['en', 'English'], ['ar', 'العربية']].map(function (l) { return '<button type="button" data-lang="' + l[0] + '" lang="' + l[0] + '" aria-pressed="' + (OL.I18n.lang === l[0]) + '">' + l[1] + '</button>'; }).join('') + '</div></fieldset><p class="sub set-note">Buttons, lessons and the coach all change. The moves stay in normal chess notation.</p></section>' +
       '<section class="box" aria-labelledby="sa-h"><h2 id="sa-h">Appearance</h2><fieldset class="speed"><legend>Light or dark</legend><div class="seg">' +
       [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(function (m) { return '<button type="button" data-mode="' + m[0] + '" aria-pressed="' + (themeMode() === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div></fieldset><p class="sub set-note">Auto follows your computer or phone: light by day, dark if your system is set to dark. The moon and sun button at the top switches straight away.</p></section>' +
       '<section class="box wide" aria-labelledby="sd-h"><div><h2 id="sd-h">Your progress</h2><p class="sub">Progress is saved in this browser. Save a backup file to move it to your phone or another computer.</p></div>' +
