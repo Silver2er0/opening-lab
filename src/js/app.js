@@ -2196,23 +2196,20 @@
     speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(t));
   }
   document.addEventListener('coachchange', function () { if (/^#(options|settings)$/.test(location.hash)) settingsView(); });
-  // The coach's AI: choose the size, download it once, or remove it
+  // The coach's AI: download it once, or remove it
   function paintAi() {
     var box = document.getElementById('ai-box'), B = OL.Brain; if (!box || !B) return;
-    var s = B.state, m = B.get(s.choice), run = s.state === 'loading' || s.state === 'waking', h = '<h2 id="ai-h">The coach’s AI</h2>';
-    if (s.state === 'unsupported') h += '<p class="sub">This browser cannot run the AI. Try the newest Chrome, Edge or Safari on a computer. The coach still answers here from the lessons and Stockfish.</p>';
-    else if (m) {
-      h += '<p class="sub">With it you can talk freely with your coach, in your own words. It is free, it runs on this device, and nothing you write leaves it.</p><div class="ai-list">' +
-        B.models().map(function (x) { return '<label class="ai-opt"><input type="radio" name="ai" value="' + x.id + '"' + (x.id === s.choice ? ' checked' : '') + (run ? ' disabled' : '') + '><span><b>' + x.name + (x.id === B.best() ? ' <em>good for this device</em>' : '') + '</b><span class="sub">' + B.size(x) + ' download, for a device with ' + (x.needs > 2 ? x.needs + ' GB of memory or more' : 'little memory') + '. ' + esc(x.by) + '</span></span></label>'; }).join('') + '</div>' +
+    var s = B.state, run = s.state === 'loading' || s.state === 'waking', h = '<h2 id="ai-h">The coach’s AI</h2>';
+    if (s.state === 'unsupported') h += '<p class="sub">The AI needs a computer with 8 GB of memory or more, and the newest Chrome, Edge or Safari. On this device your coach still answers questions about moves, plans and threats, with the lessons and Stockfish.</p>';
+    else if (s.state !== 'checking') h += '<p class="sub">With it your coach understands your own words, explains things more simply, and speaks Arabic and other languages. It is free, it runs on this computer, and nothing you write leaves it.</p>' +
+        '<p class="sub">Model: ' + esc(B.model.by + ' ' + B.model.name) + '. One download of ' + B.size + ', for a computer with 8 GB of memory or more.</p>' +
         (run ? '<div class="cc-load"><i style="width:' + (s.pct * 100).toFixed(1) + '%"></i></div>' : '') +
         '<div class="actionbar">' + (run ? '<button class="btn" type="button" data-ai="stop">Stop</button><span class="sub">' + (s.state === 'waking' ? 'Starting… ' : 'Downloading… ') + Math.round(s.pct * 100) + '%</span>'
-          : s.have ? '<span class="sub"><b>Ready on this device.</b></span><button class="btn btn-quiet" type="button" data-ai="remove">Remove it</button>'
-          : '<button class="btn btn-go" type="button" data-ai="get">Download ' + B.size(m) + '</button>') + '</div>' + (s.error ? '<p class="sub" role="status">' + esc(s.error) + '</p>' : '');
-    }
+          : s.have ? '<span class="sub"><b>Ready on this computer.</b></span><button class="btn btn-quiet" type="button" data-ai="remove">Remove it</button>'
+          : '<button class="btn btn-go" type="button" data-ai="start">Download ' + B.size + '</button>') + '</div>' + (s.error ? '<p class="sub" role="status">' + esc(s.error) + '</p>' : '');
     if (box._h === h) return;
     box._h = h; box.innerHTML = h;
-    box.querySelectorAll('input[name=ai]').forEach(function (r) { r.onchange = function () { var go = function () { B.choose(r.value); }; if (s.have) B.remove().then(go); else go(); }; });
-    box.querySelectorAll('[data-ai]').forEach(function (b) { b.onclick = function () { B[b.dataset.ai === 'get' ? 'start' : b.dataset.ai](); }; });
+    box.querySelectorAll('[data-ai]').forEach(function (b) { b.onclick = function () { B[b.dataset.ai](); }; });
   }
   if (OL.Brain) OL.Brain.on(paintAi);
   function settingsView() {

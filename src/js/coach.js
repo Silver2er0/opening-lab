@@ -61,7 +61,7 @@ OL.Coach = (function () {
     var changed = !ctx || ctx.board !== board || ctx.op !== o.op || ctx.mode !== o.mode;
     ctx = o; ctx.board = board;
     var key = (o.sans || []).join(' ') + (o.startPos ? OL.fen(o.startPos) : '');
-    if (key !== context.key) { context.key = key; mark = history.length; }
+    if (key !== context.key) { context.key = key; mark = history.length; told = null; }
     if (changed) { history = []; mark = 0; if (els.log) paintLog(); }
     if (els.chips) paintHead();
     visible();
@@ -264,10 +264,10 @@ OL.Coach = (function () {
   var later = false; try { later = !!sessionStorage.getItem('tempo.brain.later'); } catch (e) {}
   function paintBrain() {
     var el = els.brain, B = brain(); if (!el) return;
-    var s = B && B.state, m = s && B.get(s.choice), n = esc(me().name), h = '';
-    if (s && s.state === 'loading') h = '<p><b>Downloading ' + n + '’s AI</b> ' + Math.round(s.pct * 100) + '% of ' + B.size(m) + '. You can keep playing.</p><button type="button" data-b="stop">Stop</button><i class="cc-load"><i style="width:' + (s.pct * 100).toFixed(1) + '%"></i></i>';
+    var s = B && B.state, n = esc(me().name), h = '';
+    if (s && s.state === 'loading') h = '<p><b>Downloading ' + n + '’s AI</b> ' + Math.round(s.pct * 100) + '% of ' + B.size + '. You can keep playing.</p><button type="button" data-b="stop">Stop</button><i class="cc-load"><i style="width:' + (s.pct * 100).toFixed(1) + '%"></i></i>';
     else if (s && s.state === 'waking' && busy) h = '<p><b>' + n + ' is waking up…</b></p><i class="cc-load"><i style="width:' + (s.pct * 100).toFixed(1) + '%"></i></i>';
-    else if (s && s.state === 'off' && !s.have && !later && (s.error || history.length > 1)) h = '<p>' + (s.error ? esc(s.error) : '<b>Talk freely with ' + n + '</b> Download his AI once: ' + B.size(m) + ', free, and it stays on this device.').replace('his AI', 'the AI') + '</p><button type="button" class="go" data-b="get">' + (s.error ? 'Try again' : 'Download') + '</button><button type="button" data-b="later">Not now</button>';
+    else if (s && s.state === 'off' && !s.have && !later && (s.error || history.length > 1)) h = '<p>' + (s.error ? esc(s.error) : '<b>Talk freely with ' + n + '</b>, in your own words or in Arabic. Download the AI once: ' + B.size + ', free, and it stays on this computer.') + '</p><button type="button" class="go" data-b="get">' + (s.error ? 'Try again' : 'Download') + '</button><button type="button" data-b="later">Not now</button>';
     if (el._h !== h) { el._h = h; el.innerHTML = h; }
     el.hidden = !h;
   }
@@ -310,9 +310,7 @@ OL.Coach = (function () {
       var woke = B && B.state.have ? Promise.race([B.wake(), new Promise(function (ok) { setTimeout(ok, 25000); })]) : null;
       Promise.resolve(woke).then(function () { return look(text); }).catch(function () { return { text: 'I could not check that. Try again.', exact: true }; }).then(function (a) {
         var still = function () { return ctx && ctx.op + ctx.mode === here && (ctx.sans || []).join(' ') === sp && history.length; };
-        if (still() && a.show) startDemo(a.show.pos, a.show.moves, a.show.title, a.show.ply, true);   // on a phone the page stays at the answer; Replay goes to the board
-        if (still() && a.arrows) tools()[2].execute({ arrows: a.arrows });
-        return a.exact || !talking() ? a.text : speak(text, a);
+        return talking() ? speak(text, a).then(function (b) { if (still() && !b.painted) paint(b); return b.text; }) : (told = a.loose || a.exact ? told : a.text, still() && paint(a), a.text);
       }).then(function (t) {
         busy = false; if (els.send) els.send.disabled = false;
         if (history.length) history.push({ role: 'assistant', content: t });
@@ -386,6 +384,38 @@ OL.Coach = (function () {
     while ((m = re.exec(t))) { p = (m[1] - 1) * 2 + (m[2] === '.' ? 0 : 1); if (p <= ply && p >= 0) { spot = at(p); if ((hit = find(spot.pos, m[3]))) return give(spot, hit); } }
     for (i = 0; i < toks.length; i++) for (p = ply; p >= 0; p--) if ((hit = find(at(p).pos, toks[i]))) return give(at(p), hit);
     return null;
+  }
+  // "take the pawn with my knight", "push the d pawn two squares", "attack my bishop with the a pawn"
+  function guess(text, cur, my) {
+    var t = String(text).toLowerCase(), P = { pawn: 'p', knight: 'n', horse: 'n', bishop: 'b', rook: 'r', queen: 'q', king: 'k' }, W = '(pawn|knight|horse|bishop|rook|queen|king)';
+    var side = /\bblack\b/.test(t) && !/black(’|')?s? (pawn|knight|bishop|rook|queen)/.test(t) ? 'b' : /\bwhite\b/.test(t) && !/white(’|')?s? (pawn|knight|bishop|rook|queen)/.test(t) ? 'w' : /\b(he|she|they|opponent|enemy)\b/.test(t) ? (my === 'w' ? 'b' : 'w') : my;
+    var cap = t.match(new RegExp('\\b(?:take|grab|captur|eat|win|snatch)\\w*\\s+(?:the |his |her |their |my |that |on )?(?:[a-h][- ])?' + W)), by = t.match(new RegExp('with (?:my |his |her |their |the |a )?(?:([a-h])[- ])?(?:other )?' + W)) || t.match(new RegExp('(?:my|his|her|their|the) (?:([a-h])[- ])?' + W + ' (?:take|grab|capture|eat|attack|chase|kick)'));
+    var push = t.match(/\b([a-h])[- ]pawn\b/), hit = t.match(new RegExp('\\b(?:attack|chas|kick|threaten|hit)\\w*\\s+(?:the |his |her |their |my )?' + W));
+    if (!(cap || (push && /push|move|play|advance|with|two|one|go/.test(t)))) return null;
+    var piece = by ? P[by[2]] : push ? 'p' : null, file = by && by[1] ? by[1] : push ? push[1] : null, ply = cur.moves.length;
+    for (var p = ply; p >= Math.max(0, ply - 3); p--) {
+      var pos = p === ply ? cur.pos : cur.moves[p].before; if (pos.turn !== side) continue;
+      var list = C.legal(pos).filter(function (m) {
+        var who = pos.b[m.from].toLowerCase(), prey = pos.b[m.to].toLowerCase();
+        if (piece && who !== piece) return false;
+        if (file && C.name(m.from)[0] !== file) return false;
+        if (cap ? prey !== P[cap[1]] : (file && prey !== '.')) return false;
+        if (!cap && /two/.test(t) && Math.abs(m.to - m.from) !== 16) return false;
+        if (!cap && /\bone\b/.test(t) && Math.abs(m.to - m.from) !== 8) return false;
+        if (hit && !cap && who === 'p') { var d = side === 'w' ? -1 : 1, r = (m.to >> 3) + d, f = m.to & 7; return [f - 1, f + 1].some(function (x) { return x >= 0 && x < 8 && r >= 0 && r < 8 && pos.b[r * 8 + x].toLowerCase() === P[hit[1]]; }); }
+        return true;
+      });
+      if (list.length && list.length < 7) return { pos: pos, ply: p, list: list };
+    }
+    if (!cap) return null;
+    // nobody can do that now; perhaps after the other side has moved
+    var pn = Object.keys(P).filter(function (k) { return P[k] === piece; })[0], who1 = side === my ? 'You' : 'They', later = null;
+    if (cur.pos.turn !== side && !C.inCheck(cur.pos)) {
+      var fl = Object.assign({}, cur.pos, { turn: side, ep: -1 });
+      later = C.legal(fl).filter(function (m) { return (!piece || fl.b[m.from].toLowerCase() === piece) && fl.b[m.to].toLowerCase() === P[cap[1]]; })[0];
+      if (later) return { say: '**' + strip(C.san(fl, later)) + '** is possible, but not now: it is ' + (cur.pos.turn === 'w' ? 'White' : 'Black') + '’s turn first.' };
+    }
+    return { say: who1 + ' cannot do that now: no ' + (pn || 'piece') + ' can take a ' + cap[1] + ' here.' };
   }
   function byUci(pos, u) { var f = C.sq(u.slice(0, 2)), t = C.sq(u.slice(2, 4)); return C.legal(pos).filter(function (l) { return l.from === f && l.to === t; })[0]; }
   function pvLine(pos, pv, n) {
@@ -544,11 +574,14 @@ OL.Coach = (function () {
       }
       return judge(f, f.ply === ply ? (secret ? null : n) : bookAt(f.ply), !secret || f.ply < ply);
     }
+    var g = guess(text, cur, my), take = function (m) { var x = { m: m, san: C.san(g.pos, m), pos: g.pos, ply: g.ply }; return n && secret && g.ply === ply && strip(x.san) === strip(n.san) ? { text: 'Try it on the board and see.', exact: true } : judge(x, g.ply === ply ? (secret ? null : n) : bookAt(g.ply), !secret || g.ply < ply); };
+    if (g && g.say) return { text: g.say };
+    if (g) return g.list.length === 1 ? take(g.list[0]) : engine().run(g.pos, 1200).then(function (r) { var b = (r.moves || []).map(function (x) { return g.list.filter(function (m) { return m.from === x.from && m.to === x.to; })[0]; }).filter(Boolean)[0]; return take(b || g.list[0]); });
     var no = cannot(text, cur, my); if (no) return no;
-    if (/threat|danger|attack(ing|s)? me|scared|safe|تهديد|خطر/.test(q)) return threats(cur, my);
+    if (/threat|danger|attack(ing|s)? me|scared|\bsafe\b|what (does|do|is|are) (he|she|they|black|white|my opponent) (want|up to|trying|threaten)|تهديد|خطر|شو بدو|شو بده/.test(q)) return threats(cur, my);
     var show = /\bshow\b|play it|play the line|main line|continue|from the start|first moves|^\s*(yes|yeah|ok|okay|sure|please)\b|ورجيني|فرجيني|وريني|^\s*(نعم|اه|أه|تمام)/.test(q);
     if (show && !secret && !/threat/.test(q)) { var sb = showBook(cur, /start|first moves|beginning|البداية/.test(q) || !bookLine(1).length); if (sb) return sb; }
-    if (/plan|idea|goal|what now|what (do|should) i (do|play)|خطة|شو (بلعب|اعمل|أعمل)/.test(q)) {
+    if (/\bplan|idea|goal|what now|what am i trying|what (do|should) i (do|play)|خطة|شو (بلعب|اعمل|أعمل)/.test(q)) {
       if (c.look && c.hidden) return { text: c.look, exact: true };
       if (cur.op) return { text: cur.op.intro + (n && !c.hidden && n.mine ? ' Your next step is **' + moveLabel(ply, n.san) + '**: ' + n.why : ''), arrows: n && !c.hidden && n.mine ? arrow(n.san) : null };
       if (c.idea) return { text: c.idea };
@@ -557,8 +590,9 @@ OL.Coach = (function () {
     if (/understand|confus|explain|again|مش فاهم|ما فهمت|اشرح/.test(q) && !secret && (c.prev || n)) return { text: (c.prev && c.prev.why ? '**' + moveLabel(ply - 1, c.prev.san) + '**: ' + c.prev.why + ' ' : '') + (n && n.why ? (n.mine ? 'Now you play' : 'Now they play') + ' **' + moveLabel(ply, n.san) + '**: ' + n.why : ''), arrows: n ? arrow(n.san, n.mine ? 'green' : 'blue') : null };
     if (/why|ليش|لماذا/.test(q) && c.prev && c.prev.why && !/not/.test(q)) return { text: '**' + moveLabel(ply - 1, c.prev.san) + '**: ' + c.prev.why };
     if (!C.legal(cur.pos).length) return { text: C.inCheck(cur.pos) ? 'It is checkmate. The game is over.' : 'No legal moves: it is a draw.', exact: true };
-    var evalQ = /better|winning|who|score|eval|good for|position|best|مين|أحسن|احسن/.test(q);
-    if (!c.hidden && !secret && (evalQ || talking())) return engine().run(cur.pos, 1200, { multipv: 1 }).then(function (r) {
+    var evalQ = /better|winning|losing|who('s| is) (ahead|better|winning)|score|eval|good for (me|him|white|black)|in trouble|am i (ok|fine|good|lost)|best move|strong player|مين (أحسن|احسن)|أحسن نقلة/.test(q);
+    if (secret && evalQ) return { text: 'Find the move first, then I tell you. Do you want a hint? Ask me for one.', exact: true };
+    if (!c.hidden && !secret && evalQ) return engine().run(cur.pos, 1200, { multipv: 1 }).then(function (r) {
       var b = r.moves[0], m = C.legal(cur.pos).filter(function (l) { return l.from === b.from && l.to === b.to; })[0], sc = turn === my ? b.score : -b.score, w = words(sc), san = C.san(cur.pos, m);
       var t = w.charAt(0).toUpperCase() + w.slice(1) + '. ' + (turn === my ? 'The best move now is **' : 'Their best move now is **') + moveLabel(ply, san) + '**. ' + why1(cur.pos, m, r.moves);
       return { text: t, arrows: evalQ ? [{ from: C.name(m.from), to: C.name(m.to), color: turn === my ? 'green' : 'red' }] : null, loose: !evalQ };
@@ -567,46 +601,79 @@ OL.Coach = (function () {
   }
   function localAnswer(text) { return Promise.resolve(look(text)).then(function (a) { return a.text; }); }
 
-  // ---------- The free AI on this computer puts the facts into the coach's own words ----------
+  // ---------- The free AI on this computer (js/brain.js) ----------
+  // A checked answer is shown word for word. The AI does what code cannot: it understands free questions, says an answer
+  // again in simpler words or in Arabic, and makes small talk. It is never asked to judge a position.
+  var AR = /[\u0600-\u06FF]/, MOVES = /O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]/g, told = null;
+  var EASY = /like i.?(a)?m (a |an )?\w+|for (a )?(kid|child|beginner)|\beasier\b|\bsimpl(er|y|e words)\b|\btoo (hard|long|complicated)|\bshorter\b|بشكل ابسط|ببساطة|أبسط|ابسط|أسهل|اسهل/i;
   function brain() { return !sample && OL.Brain ? OL.Brain : null; }
   function talking() { var b = brain(); return !!(b && b.state.state === 'ready'); }
-  function brainInput(text, a) {
-    var c = ctx, cur = current(), who = me(), secret = !a.open && ((c.hidden && c.next) || (c.mode === 'punish' && /must find/.test(c.note || ''))), arabic = /[\u0600-\u06FF]/.test(text) || (who.id === 'karim' && !/[a-z]{3}/i.test(text.replace(SAN, '')));
-    var F = [];
-    F.push('Opening: ' + cur.opName + '. The student plays ' + (cur.side === 'black' ? 'Black' : 'White') + '.');
-    F.push(cur.moves.length ? 'Moves so far: ' + lineText(cur.moves, 0) + '.' : 'The game has just started.');
-    F.push((cur.pos.turn === 'w' ? 'White' : 'Black') + ' moves now' + ((cur.pos.turn === 'b') === (cur.side === 'black') ? ' (the student).' : ' (the opponent).'));
-    if (a.loose) {
-      if (c.prev && c.prev.why) F.push('Last move ' + c.prev.san + ': ' + c.prev.why);
-      if (cur.op) F.push('Plan of this opening: ' + cur.op.intro);
-      if (c.next && !c.hidden && c.next.why) F.push('Lesson move now ' + c.next.san + ': ' + c.next.why);
-      if (!/^I can answer/.test(a.text)) F.push(a.text);
-    }
-    (a.facts || []).forEach(function (x) { F.push(x); });
-    if (secret) F.push('The student is in a quiz. You know there is a right move but you must not say which move it is.');
-    var sys = (who.persona || 'You are a friendly chess coach.') + ' You are a chess coach. You talk to a student who is learning a chess opening and may not be a native English speaker.\n' +
-      'Rules:\n- Answer the question first, in 2 to 4 short, simple sentences.\n- The facts you get were checked by Stockfish. Use only them. Never add your own moves, squares, numbers or lines.\n- Write moves exactly as in the facts, like **Nf3**.\n- If the facts do not answer the question, say so in one sentence and tell the student what you can check: a move, the plan, the threats, or who is better.\n- No lists, no headings, no question at the end.\n' +
-      (arabic ? '- Answer in simple Arabic. Keep the chess moves in Latin letters.' : '- Answer in the language of the question.');
-    var past = history.slice(0, -1).slice(-4).map(function (t) { return { role: t.role, content: t.content.slice(0, 400) }; });
-    while (past.length && past[0].role !== 'user') past.shift();
-    return [{ role: 'system', content: sys }].concat(past, [{ role: 'user', content: 'Facts:\n- ' + F.join('\n- ').slice(0, 2600) + (a.loose ? '' : '\nThe answer (say this in your own words, change nothing in its meaning):\n' + a.text) + '\n\nQuestion: ' + text }]);
-  }
-  // Every move the AI writes must come from the facts or the question. If one does not, the checked text is used instead.
-  function honest(out, input, a) {
-    var RX = /O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]/g, ok = {}, src = input.map(function (m) { return m.role === 'system' ? '' : m.content; }).join(' ');
-    (src.match(RX) || []).forEach(function (m) { ok[m.replace('x', '')] = 1; });
-    if ((out.match(RX) || []).some(function (m) { return !ok[m.replace('x', '')]; })) return false;
-    if (ctx && ctx.hidden && ctx.next && !a.open && out.match(new RegExp('(^|[^A-Za-z0-9])' + strip(ctx.next.san).replace('x', 'x?') + '(?![0-9a-z])'))) return false;
-    return out.trim().length > 8;
-  }
+  function run(messages, onText, max, warm) { return brain().chat(messages, onText && function (p) { var t = tidy(p); if (t) onText(t); }, { max: max, temperature: warm || 0 }).then(function (r) { return tidy(r.text); }); }
   function tidy(s) { return String(s || '').replace(/<think>[\s\S]*?(<\/think>|$)/g, '').replace(/^\s*#+\s*/gm, '').replace(/^\s*[-*•]\s+/gm, '').trim(); }
+  var KINDS = 'You sort a chess student\'s messages. Reply with one label only.\n' +
+    'PLAN = what is my goal, what am I trying to do in this opening\nTHREAT = danger, what does the opponent want, is my piece safe\nWHO = who is better, is a side in trouble, is my position ok\n' +
+    'LINE = play or show the next moves on the board\nLAST = why the last move was played, what is the point of it\nNEXT = what to play now, what comes next, what would a strong player do\n' +
+    'SIMPLE = did not understand, wants an easier explanation\nTALK = greeting, feelings, thanks, or a question not about this board';
+  var KIND_EX = [['what is my goal here?', 'PLAN'], ['what is he up to', 'THREAT'], ['is my queen safe', 'THREAT'], ['did I mess up?', 'WHO'], ['let me see it on the board', 'LINE'], ['what was that move for', 'LAST'], ['so what now', 'NEXT'], ['I am lost, too complicated', 'SIMPLE'], ['good morning!', 'TALK'], ['how can I get better at chess', 'TALK'], ['who invented this', 'TALK'], ['شو بدو الخصم', 'THREAT']];
+  function kind(text) {
+    var m = [{ role: 'system', content: KINDS }];
+    KIND_EX.forEach(function (e) { m.push({ role: 'user', content: e[0] }, { role: 'assistant', content: e[1] }); });
+    return run(m.concat([{ role: 'user', content: text.slice(0, 300) }]), null, 6).then(function (t) { return (t.match(/PLAN|THREAT|WHO|LINE|LAST|NEXT|SIMPLE|TALK/) || ['TALK'])[0]; });
+  }
+  function again() {   // what "I did not understand" is about: the last checked answer, or else the last move
+    if (told) return Promise.resolve({ text: told });
+    return Promise.resolve(look('explain'));
+  }
+  function understand(text) {
+    return kind(text).then(function (k) {
+      speak.kind = k;
+      if (k === 'TALK') return { talk: true };
+      if (k === 'SIMPLE') return again().then(function (a) { return { text: a.text, easy: true }; });
+      var c = ctx, ask = { PLAN: 'what is the plan', THREAT: 'what are the threats', WHO: 'who is better', LINE: 'show me the line', LAST: 'why did they play that', NEXT: c.hidden ? 'give me a hint' : c.next ? 'what comes next' : 'what is the best move' }[k];
+      if (k === 'WHO' && c.hidden) ask = 'what is the plan';
+      return Promise.resolve(look(ask));
+    });
+  }
+  // the AI may use only the moves of the checked answer, and must keep its verdict
+  function faithful(out, src, arabic) {
+    var ok = {}; (src.match(MOVES) || []).forEach(function (m) { ok[m.replace('x', '')] = 1; });
+    if ((out.match(MOVES) || []).some(function (m) { return !ok[m.replace('x', '')]; })) return false;
+    if (out.length < Math.min(40, src.length * .3)) return false;
+    if (arabic) return AR.test(out);
+    return (!/is a mistake/.test(src) || /mistake|bad|lose|wrong|not (a )?good/i.test(out)) && (!/about equal/.test(src) || /equal|even|same|balanced/i.test(out)) && (!/cannot|not now|not a legal/.test(src) || /can.?t|cannot|not|n.t\b/i.test(out));
+  }
+  function rewrite(src, arabic, easy) {
+    var sys = arabic ? 'Translate the chess coach\'s answer into simple, natural Arabic for a student' + (easy ? ', with very easy words, in 2 to 4 short sentences' : '. Translate every sentence') + '. Add nothing. Keep chess moves and squares in Latin letters, like **Nf3** and e5. Chess words: king ملك, queen وزير, rook قلعة, bishop فيل, knight حصان, pawn بيدق, check كش, castle تبييت, opening افتتاحية. Write only the translation.'
+      : 'Say the chess coach\'s answer again for a 10 year old child, in 2 to 4 very short sentences with easy words. Keep the moves, and keep what is good and what is bad. Add no new move and no new fact. Write only the new answer.';
+    return run([{ role: 'system', content: sys }, { role: 'user', content: src }], function (t) { paintLog(t); }, 320).then(function (out) { speak.last = { src: src, out: out, kept: faithful(out, src, arabic) }; return speak.last.kept ? out : src; });
+  }
+  function chatter(text) {
+    var who = me(), cur = current(), past = history.slice(0, -1).slice(-4).map(function (t) { return { role: t.role, content: t.content.slice(0, 300) }; });
+    while (past.length && past[0].role !== 'user') past.shift();
+    var sys = (who.persona || '') + ' You are a chess coach on a website where people learn chess openings. The student learns this now: ' + cur.opName + '. ' + (cur.op ? 'About it: ' + cur.op.intro + ' ' : '') +
+      'Answer the message in 1 to 3 short, simple sentences. You may use general chess knowledge, but say nothing about the position on the board and name no moves. If you are not sure about a fact, say that you are not sure. If the message is not about chess, answer kindly that you only know chess. ' + (AR.test(text) || who.id === 'karim' ? 'Answer in simple Arabic.' : 'Answer in the language of the message.');
+    return run([{ role: 'system', content: sys }].concat(past, [{ role: 'user', content: text }]), function (t) { paintLog(t); }, 160, 0.3).then(function (out) {
+      speak.last = { out: out, kept: !!out && !out.match(MOVES) };
+      return speak.last.kept ? out : 'I am here for this opening. Ask me about a move, the plan, the threats, or who is better.';
+    });
+  }
+  // From the question and what look() found, to the words the student reads. Gives { text, show, arrows }.
   function speak(text, a) {
-    var input = brainInput(text, a);
-    return brain().chat(input, function (p) { var t = tidy(p); if (t) paintLog(t); }, { max: 240 }).then(function (r) {
-      var out = tidy(r.text);
-      speak.last = { input: input, raw: r.text, usage: r.usage, kept: honest(out, input, a) };
-      return speak.last.kept ? out : a.text;
-    }).catch(function () { return a.text; });
+    var plain = text.replace(SAN, ''), arabic = AR.test(text) || (me().id === 'karim' && !/[a-z]{3}/i.test(plain)), easy = EASY.test(text);
+    speak.last = speak.kind = null;
+    var first = !a.loose ? Promise.resolve(a) : easy && told ? again() : understand(text);
+    return first.then(function (b) {
+      if (b.talk) return chatter(text).then(function (t) { return { text: t }; });
+      if (b.loose) b = { text: b.text };
+      if (!b.exact && !b.loose) told = b.text;
+      if (!arabic && !easy && !b.easy) return b;
+      paint(b);
+      return rewrite(b.text, arabic, easy || b.easy).then(function (t) { return { text: t, show: b.show, arrows: b.arrows, painted: true }; });
+    }).catch(function () { return a; });
+  }
+  function paint(a) {
+    if (a.show) startDemo(a.show.pos, a.show.moves, a.show.title, a.show.ply, true);   // on a phone the page stays at the answer; Replay goes to the board
+    if (a.arrows) tools()[2].execute({ arrows: a.arrows });
   }
 
   // ---------- The docked panel: the coach lives in the view's own side panel, next to the board ----------
@@ -679,7 +746,7 @@ OL.Coach = (function () {
     els.input.addEventListener('focus', function () { openChat(true); if (brain()) brain().wake(); });
     els.brain.addEventListener('click', function (e) {
       var b = e.target.closest('[data-b]'), B = brain(); if (!b || !B) return;
-      if (b.dataset.b === 'get') B.start(B.state.choice);
+      if (b.dataset.b === 'get') B.start();
       if (b.dataset.b === 'stop') B.stop();
       if (b.dataset.b === 'later') { later = true; try { sessionStorage.setItem('tempo.brain.later', '1'); } catch (x) {} paintBrain(); }
     });
@@ -754,6 +821,6 @@ OL.Coach = (function () {
     }).catch(function () {});
   }
 
-  return { _look: look, _speak: speak, attach: attach, context: context, ask: ask, news: news, _play: play, _fen: fen, _describe: function () { var c = current(); return c ? describe(c) : null; }, _tools: tools,
+  return { _look: look, _speak: speak, _kind: kind, attach: attach, context: context, ask: ask, news: news, _play: play, _fen: fen, _describe: function () { var c = current(); return c ? describe(c) : null; }, _tools: tools,
     _local: localAnswer, _test: function (s) { sample = s; ready = true; visible(); } };
 })();

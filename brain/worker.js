@@ -17,7 +17,6 @@ const jobs = {
     stopped = false;
     let text = '', last = 0;
     const req = { messages: m.messages, stream: true, stream_options: { include_usage: true }, temperature: m.temperature ?? 0.3, top_p: 0.9, max_tokens: m.max || 260 };
-    if (/Qwen3|MiniCPM5/.test(loaded)) req.extra_body = { enable_thinking: false };
     let usage = null;
     for await (const c of await engine.chat.completions.create(req)) {
       text += c.choices[0]?.delta?.content || '';
