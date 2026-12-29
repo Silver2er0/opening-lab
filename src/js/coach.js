@@ -590,7 +590,7 @@ OL.Coach = (function () {
     if (/understand|confus|explain|again|مش فاهم|ما فهمت|اشرح/.test(q) && !secret && (c.prev || n)) return { text: (c.prev && c.prev.why ? '**' + moveLabel(ply - 1, c.prev.san) + '**: ' + c.prev.why + ' ' : '') + (n && n.why ? (n.mine ? 'Now you play' : 'Now they play') + ' **' + moveLabel(ply, n.san) + '**: ' + n.why : ''), arrows: n ? arrow(n.san, n.mine ? 'green' : 'blue') : null };
     if (/why|ليش|لماذا/.test(q) && c.prev && c.prev.why && !/not/.test(q)) return { text: '**' + moveLabel(ply - 1, c.prev.san) + '**: ' + c.prev.why };
     if (!C.legal(cur.pos).length) return { text: C.inCheck(cur.pos) ? 'It is checkmate. The game is over.' : 'No legal moves: it is a draw.', exact: true };
-    var evalQ = /better|winning|losing|who('s| is) (ahead|better|winning)|score|eval|good for (me|him|white|black)|in trouble|am i (ok|fine|good|lost)|best move|strong player|مين (أحسن|احسن)|أحسن نقلة/.test(q);
+    var evalQ = !/every game|all my games|always|all the time/.test(q) && /better|winning|losing|who('s| is) (ahead|better|winning)|score|eval|good for (me|him|white|black)|in trouble|am i (ok|fine|good|lost)|best move|strong player|مين (أحسن|احسن)|أحسن نقلة/.test(q);
     if (secret && evalQ) return { text: 'Find the move first, then I tell you. Do you want a hint? Ask me for one.', exact: true };
     if (!c.hidden && !secret && evalQ) return engine().run(cur.pos, 1200, { multipv: 1 }).then(function (r) {
       var b = r.moves[0], m = C.legal(cur.pos).filter(function (l) { return l.from === b.from && l.to === b.to; })[0], sc = turn === my ? b.score : -b.score, w = words(sc), san = C.san(cur.pos, m);
@@ -605,7 +605,7 @@ OL.Coach = (function () {
   // A checked answer is shown word for word. The AI does what code cannot: it understands free questions, says an answer
   // again in simpler words or in Arabic, and makes small talk. It is never asked to judge a position.
   var AR = /[\u0600-\u06FF]/, MOVES = /O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]/g, told = null;
-  var EASY = /like i.?(a)?m (a |an )?\w+|for (a )?(kid|child|beginner)|\beasier\b|\bsimpl(er|y|e words)\b|\btoo (hard|long|complicated)|\bshorter\b|بشكل ابسط|ببساطة|أبسط|ابسط|أسهل|اسهل/i;
+  var EASY = /like i.?(a)?m (a |an )?(\d+|five|six|seven|eight|nine|ten|kid|child|baby|beginner|new|stupid|dumb)|for (a )?(kid|child|beginner)|\beasier\b|\bsimpl(er|y|e words)\b|\btoo (hard|long|complicated)|\bshorter\b|بشكل ابسط|ببساطة|أبسط|ابسط|أسهل|اسهل/i;
   function brain() { return !sample && OL.Brain ? OL.Brain : null; }
   function talking() { var b = brain(); return !!(b && b.state.state === 'ready'); }
   function run(messages, onText, max, warm) { return brain().chat(messages, onText && function (p) { var t = tidy(p); if (t) onText(t); }, { max: max, temperature: warm || 0 }).then(function (r) { return tidy(r.text); }); }
@@ -614,7 +614,7 @@ OL.Coach = (function () {
     'PLAN = what is my goal, what am I trying to do in this opening\nTHREAT = danger, what does the opponent want, is my piece safe\nWHO = who is better, is a side in trouble, is my position ok\n' +
     'LINE = play or show the next moves on the board\nLAST = why the last move was played, what is the point of it\nNEXT = what to play now, what comes next, what would a strong player do\n' +
     'SIMPLE = did not understand, wants an easier explanation\nTALK = greeting, feelings, thanks, or a question not about this board';
-  var KIND_EX = [['what is my goal here?', 'PLAN'], ['what is he up to', 'THREAT'], ['is my queen safe', 'THREAT'], ['did I mess up?', 'WHO'], ['let me see it on the board', 'LINE'], ['what was that move for', 'LAST'], ['so what now', 'NEXT'], ['I am lost, too complicated', 'SIMPLE'], ['good morning!', 'TALK'], ['how can I get better at chess', 'TALK'], ['who invented this', 'TALK'], ['شو بدو الخصم', 'THREAT']];
+  var KIND_EX = [['what is my goal here?', 'PLAN'], ['what is he up to', 'THREAT'], ['is my queen safe', 'THREAT'], ['what is he cooking', 'THREAT'], ['what is the story with that knight', 'LAST'], ['did I mess up?', 'WHO'], ['let me see it on the board', 'LINE'], ['what was that move for', 'LAST'], ['so what now', 'NEXT'], ['I am lost, too complicated', 'SIMPLE'], ['good morning!', 'TALK'], ['I lose all the time', 'TALK'], ['how can I get better at chess', 'TALK'], ['who invented this', 'TALK'], ['شو بدو الخصم', 'THREAT']];
   function kind(text) {
     var m = [{ role: 'system', content: KINDS }];
     KIND_EX.forEach(function (e) { m.push({ role: 'user', content: e[0] }, { role: 'assistant', content: e[1] }); });
