@@ -41,7 +41,6 @@ def build(minify):
 print('built', len(build(False)), len(build(True)))
 
 import shutil
-if (root / 'brain').exists(): shutil.copytree(root / 'brain', root / 'dist' / 'brain', dirs_exist_ok=True)   # the coach's AI (WebLLM, Apache 2.0)
 # Stockfish (GPLv3) ships next to the page: the worker loads the .js, which loads the .wasm beside it.
 import shutil
 for f in ['stockfish-19-lite-single.js', 'stockfish-19-lite-single.wasm', 'stockfish-19-single.js', 'STOCKFISH-LICENSE.txt'] + ['sf19-full-%d.bin' % i for i in range(5)]:

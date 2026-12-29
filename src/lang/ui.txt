@@ -139,7 +139,6 @@ Fast|سريع
 In lessons, go to the next move by itself after time to read|في الدروس، انتقل وحدك إلى النقلة التالية بعد وقت القراءة
 Move and capture sounds|أصوات النقلات والأخذ
 Read the explanations aloud|اقرأ الشرح بصوت عال
-The coach's AI|ذكاء المدرب
 Appearance|المظهر
 Light or dark|فاتح أو داكن
 Auto|تلقائي
@@ -159,21 +158,11 @@ That file could not be read.|لم نتمكن من قراءة هذا الملف.
 This is not a Tempo backup file.|هذا ليس ملف نسخة احتياطية من Tempo.
 Click again to erase everything|اضغط مرة أخرى لمسح كل شيء
 This deletes all levels, stars, favourites and the mistake bank in this browser.|هذا يحذف كل المستويات والنجوم والمفضلات وبنك الأخطاء في هذا المتصفح.
-The AI needs a computer with 8 GB of memory or more, and the newest Chrome, Edge or Safari. On this device your coach still answers questions about moves, plans and threats, with the lessons and Stockfish.|يحتاج الذكاء إلى كمبيوتر بذاكرة 8 GB أو أكثر، وأحدث Chrome أو Edge أو Safari. على هذا الجهاز يجيب مدربك عن النقلات والخطط والتهديدات، من الدروس ومع ستوكفيش.
-With it your coach understands your own words, explains things more simply, and speaks Arabic and other languages. It is free, it runs on this computer, and nothing you write leaves it.|معه يفهم مدربك كلامك العادي ويشرح بشكل أبسط. مجاني، ويعمل على هذا الكمبيوتر، ولا يخرج منه شيء مما تكتبه.
-Model: Google Gemma 4 E2B. One download of 2.8 GB, for a computer with 8 GB of memory or more.|النموذج: Google Gemma 4 E2B. تنزيل واحد بحجم 2.8 GB، لكمبيوتر بذاكرة 8 GB أو أكثر.
-Ready on this computer.|جاهز على هذا الكمبيوتر.
-Remove it|احذفه
 Stop|توقف
 Download|تنزيل
 Not now|ليس الآن
 Try again|حاول مرة أخرى
-Downloading…|جار التنزيل…
 Starting…|جار التشغيل…
-There is not enough free space for it.|لا توجد مساحة فارغة كافية له.
-This computer does not have enough graphics memory for it.|لا توجد ذاكرة رسوميات كافية في هذا الكمبيوتر.
-The download stopped. Check your internet and press the button again: it goes on from where it was.|توقف التنزيل. تحقق من الإنترنت واضغط الزر مرة أخرى: سيكمل من حيث توقف.
-It could not start here. The coach still answers with Stockfish.|لم يعمل هنا. ما زال المدرب يجيب مع ستوكفيش.
 You can keep playing.|يمكنك متابعة اللعب.
 Kiko|كيكو
 Ines|إيناس
@@ -908,7 +897,6 @@ Trap lesson|درس فخ
 Continue lesson|تابع الدرس
 Ask why about any move…|اسأل عن سبب أي نقلة…
 How a game goes on|كيف تكمل اللعبة
-The AI could not start.|لم يعمل الذكاء.
 No board is open.|لا توجد رقعة مفتوحة.
 Data saver is on, so the lite build is used|توفير البيانات يعمل، فنستعمل النسخة الخفيفة
 Claude is busy right now. Wait a minute and ask again.|Claude مشغول الآن. انتظر دقيقة واسأل مرة أخرى.

@@ -2203,22 +2203,6 @@
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   }
   document.addEventListener('coachchange', function () { if (/^#(options|settings)$/.test(location.hash)) settingsView(); });
-  // The coach's AI: download it once, or remove it
-  function paintAi() {
-    var box = document.getElementById('ai-box'), B = OL.Brain; if (!box || !B) return;
-    var s = B.state, run = s.state === 'loading' || s.state === 'waking', h = '<h2 id="ai-h">The coach’s AI</h2>';
-    if (s.state === 'unsupported') h += '<p class="sub">The AI needs a computer with 8 GB of memory or more, and the newest Chrome, Edge or Safari. On this device your coach still answers questions about moves, plans and threats, with the lessons and Stockfish.</p>';
-    else if (s.state !== 'checking') h += '<p class="sub">With it your coach understands your own words, explains things more simply, and speaks Arabic and other languages. It is free, it runs on this computer, and nothing you write leaves it.</p>' +
-        '<p class="sub">Model: ' + esc(B.model.by + ' ' + B.model.name) + '. One download of ' + B.size + ', for a computer with 8 GB of memory or more.</p>' +
-        (run ? '<div class="cc-load"><i style="width:' + (s.pct * 100).toFixed(1) + '%"></i></div>' : '') +
-        '<div class="actionbar">' + (run ? '<button class="btn" type="button" data-ai="stop">Stop</button><span class="sub">' + (s.state === 'waking' ? 'Starting… ' : 'Downloading… ') + Math.round(s.pct * 100) + '%</span>'
-          : s.have ? '<span class="sub"><b>Ready on this computer.</b></span><button class="btn btn-quiet" type="button" data-ai="remove">Remove it</button>'
-          : '<button class="btn btn-go" type="button" data-ai="start">Download ' + B.size + '</button>') + '</div>' + (s.error ? '<p class="sub" role="status">' + esc(s.error) + '</p>' : '');
-    if (box._h === h) return;
-    box._h = h; box.innerHTML = h;
-    box.querySelectorAll('[data-ai]').forEach(function (b) { b.onclick = function () { B[b.dataset.ai](); }; });
-  }
-  if (OL.Brain) OL.Brain.on(paintAi);
   function settingsView() {
     var s = U.settings();
     var tog = function (k, text) { return '<label class="check"><input type="checkbox" data-set="' + k + '"' + (s[k] ? ' checked' : '') + '>' + text + '</label>'; };
@@ -2235,7 +2219,6 @@
       '<section class="box" aria-labelledby="sl-h"><h2 id="sl-h">Lessons and sound</h2><fieldset class="speed"><legend>How fast the opponent moves</legend><div class="seg">' +
       ['slow', 'normal', 'fast'].map(function (k) { return '<button type="button" data-speed="' + k + '" aria-pressed="' + (s.speed === k) + '">' + k.charAt(0).toUpperCase() + k.slice(1) + '</button>'; }).join('') + '</div></fieldset>' +
       tog('autoNext', 'In lessons, go to the next move by itself after time to read') + tog('sound', 'Move and capture sounds') + tog('speak', 'Read the explanations aloud') + '</section>' +
-      (OL.Brain && !OL.inClaude ? '<section class="box" aria-labelledby="ai-h" id="ai-box"></section>' : '') +
       '<section class="box" aria-labelledby="sg-h"><h2 id="sg-h">Language</h2><fieldset class="speed"><legend>Language of the site</legend><div class="seg" data-notr>' +
       [['en', 'English'], ['ar', 'العربية']].map(function (l) { return '<button type="button" data-lang="' + l[0] + '" lang="' + l[0] + '" aria-pressed="' + (OL.I18n.lang === l[0]) + '">' + l[1] + '</button>'; }).join('') + '</div></fieldset><p class="sub set-note">Buttons, lessons and the coach all change. The moves stay in normal chess notation.</p></section>' +
       '<section class="box" aria-labelledby="sa-h"><h2 id="sa-h">Appearance</h2><fieldset class="speed"><legend>Light or dark</legend><div class="seg">' +
@@ -2248,7 +2231,7 @@
     document.querySelectorAll('input[name=pieces]').forEach(function (r) { r.onchange = function () { U.setSetting('pieces', r.value); applySettings(); }; });
     document.querySelectorAll('[data-mode]').forEach(function (b) { b.onclick = function () { U.setSetting('mode', b.dataset.mode); applySettings(); document.querySelectorAll('[data-mode]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
     document.querySelectorAll('[data-speed]').forEach(function (b) { b.onclick = function () { U.setSetting('speed', b.dataset.speed); document.querySelectorAll('[data-speed]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
-    paintAi();
+
     if (document.getElementById('pickcoach')) document.getElementById('pickcoach').onclick = function () { OL.Buddy.picker(); };
     var msg = document.getElementById('sd-msg');
     document.getElementById('bk').onclick = function () {

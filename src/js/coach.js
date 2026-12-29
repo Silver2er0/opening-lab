@@ -1,5 +1,5 @@
 /* Tempo coach: a chess teacher you can talk to while you practise. On the public site it finds the answers with the lesson
-   notes and Stockfish, and a free AI model on the student's own device (js/brain.js) says them in the coach's words.
+   notes and Stockfish, and the AI on our server (js/brain.js, server/worker.js) understands free questions.
    In the claude.ai copy it runs on Claude through the page's "sample" capability (the claude.ai copy of the site uses the viewer's own
    Claude plan). Each board view tells the coach what is on the board; the coach can play lines on that board,
    check them with the site's engine and draw arrows. Where Claude is not available the coach still
@@ -260,18 +260,6 @@ OL.Coach = (function () {
     if (!history.length && streaming == null) openChat(false);
     if (history.length || streaming != null) scrollEnd();
   }
-  // the row that offers the coach's AI, and shows how far the download is
-  var later = false; try { later = !!sessionStorage.getItem('tempo.brain.later'); } catch (e) {}
-  function paintBrain() {
-    var el = els.brain, B = brain(); if (!el) return;
-    var s = B && B.state, n = esc(me().name), h = '';
-    if (s && s.state === 'loading') h = '<p><b>Downloading ' + n + '’s AI</b> ' + Math.round(s.pct * 100) + '% of ' + B.size + '. You can keep playing.</p><button type="button" data-b="stop">Stop</button><i class="cc-load"><i style="width:' + (s.pct * 100).toFixed(1) + '%"></i></i>';
-    else if (s && s.state === 'waking' && busy) h = '<p><b>' + n + ' is waking up…</b></p><i class="cc-load"><i style="width:' + (s.pct * 100).toFixed(1) + '%"></i></i>';
-    else if (s && s.state === 'off' && !s.have && !later && (s.error || history.length > 1)) h = '<p>' + (s.error ? esc(s.error) : '<b>Talk freely with ' + n + '</b>, in your own words or in Arabic. Download the AI once: ' + B.size + ', free, and it stays on this computer.') + '</p><button type="button" class="go" data-b="get">' + (s.error ? 'Try again' : 'Download') + '</button><button type="button" data-b="later">Not now</button>';
-    if (el._h !== h) { el._h = h; el.innerHTML = h; }
-    el.hidden = !h;
-  }
-  if (OL.Brain) OL.Brain.on(paintBrain);
   function chips() {
     var c = ctx || {}, list = [], asked = history.slice(mark).filter(function (t) { return t.role === 'user'; }).map(function (t) { return t.q || t.content; });
     if (c.next && c.hidden) {
@@ -291,7 +279,6 @@ OL.Coach = (function () {
     return list.filter(function (t) { return asked.indexOf(t) < 0 || /^Why not/.test(t); }).slice(0, 4);
   }
   function paintHead() {
-    paintBrain();
     if (!els.chips) return;
     els.chips.innerHTML = (history.length ? '<button type="button" class="cc-chip cc-open"><span>Read the chat</span></button>' : '') + chips().map(function (t) { return '<button type="button" class="cc-chip' + (t === 'Show the answer' ? ' quiet' : '') + '" data-q="' + esc(t) + '"><span>' + esc(t) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'; }).join('');
   }
@@ -306,11 +293,10 @@ OL.Coach = (function () {
     var cur = current();
     if (cur && !sample) {
       busy = true; els.send.disabled = true; history.push({ role: 'user', content: said, q: text }); openChat(true); paintLog(''); paintHead();
-      var here = ctx.op + ctx.mode, B = brain(), sp = (ctx.sans || []).join(' ');
+      var here = ctx.op + ctx.mode, sp = (ctx.sans || []).join(' ');
       stopDemo();
       if (OL.Buddy) OL.Buddy.mood('think');
-      var woke = B && B.state.have ? Promise.race([B.wake(), new Promise(function (ok) { setTimeout(ok, 25000); })]) : null;
-      Promise.resolve(woke).then(function () { return look(text); }).catch(function () { return { text: 'I could not check that. Try again.', exact: true }; }).then(function (a) {
+      Promise.resolve().then(function () { return look(text); }).catch(function () { return { text: 'I could not check that. Try again.', exact: true }; }).then(function (a) {
         var still = function () { return ctx && ctx.op + ctx.mode === here && (ctx.sans || []).join(' ') === sp && history.length; };
         return talking() ? speak(text, a).then(function (b) { if (still() && !b.painted) paint(b); return b.text; }) : (told = a.loose || a.exact ? told : a.text, still() && paint(a), OL.I18n.on || AR.test(text) ? arabicOf(a.text) : a.text);
       }).then(function (t) {
@@ -352,7 +338,7 @@ OL.Coach = (function () {
 
   // ---------- Answers without Claude ----------
   // look() works out what is asked and finds the true answer itself: the lesson's own notes, and Stockfish for the rest.
-  // It gives back { text, facts, show, arrows, exact }. With the free AI (js/brain.js) the facts become the coach's own words;
+  // It gives back { text, facts, show, arrows, exact }. With our AI server (js/brain.js) the facts become the coach's own words;
   // without it the text is the answer. So a wrong move can never come from the AI.
   function words(score) {   // from the student's side
     if (score > 90000) return 'you have a forced mate';
@@ -629,25 +615,15 @@ OL.Coach = (function () {
   }
   function localAnswer(text) { return Promise.resolve(look(text)).then(function (a) { return a.text; }); }
 
-  // ---------- The free AI on this computer (js/brain.js) ----------
+  // ---------- The AI on our server (js/brain.js) ----------
   // A checked answer is shown word for word. The AI does what code cannot: it understands free questions, says an answer
   // again in simpler words or in Arabic, and makes small talk. It is never asked to judge a position.
   var AR = /[\u0600-\u06FF]/, MOVES = /O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]/g, told = null;
   var EASY = /like i.?(a)?m (a |an )?(\d+|five|six|seven|eight|nine|ten|kid|child|baby|beginner|new|stupid|dumb)|for (a )?(kid|child|beginner)|\beasier\b|\bsimpl(er|y|e words)\b|\btoo (hard|long|complicated)|\bshorter\b|بشكل ابسط|ببساطة|أبسط|ابسط|أسهل|اسهل/i;
-  function brain() { return !sample && OL.Brain ? OL.Brain : null; }
-  function talking() { var b = brain(); return !!(b && b.state.state === 'ready'); }
-  function run(messages, onText, max, warm) { return brain().chat(messages, onText && function (p) { var t = tidy(p); if (t) onText(t); }, { max: max, temperature: warm || 0 }).then(function (r) { return tidy(r.text); }); }
+  function talking() { return !sample && !!OL.Brain && OL.Brain.ready(); }
+  function run(job, data) { return OL.Brain.run(job, data).then(tidy); }
   function tidy(s) { return String(s || '').replace(/<think>[\s\S]*?(<\/think>|$)/g, '').replace(/^\s*#+\s*/gm, '').replace(/^\s*[-*•]\s+/gm, '').trim(); }
-  var KINDS = 'You sort a chess student\'s messages. Reply with one label only.\n' +
-    'PLAN = what is my goal, what am I trying to do in this opening\nTHREAT = danger, what does the opponent want, is my piece safe\nWHO = who is better, is a side in trouble, is my position ok\n' +
-    'LINE = play or show the next moves on the board\nLAST = why the last move was played, what is the point of it\nNEXT = what to play now, what comes next, what would a strong player do\n' +
-    'SIMPLE = did not understand, wants an easier explanation\nTALK = greeting, feelings, thanks, or a question not about this board';
-  var KIND_EX = [['what is my goal here?', 'PLAN'], ['what is he up to', 'THREAT'], ['is my queen safe', 'THREAT'], ['what is he cooking', 'THREAT'], ['what is the story with that knight', 'LAST'], ['did I mess up?', 'WHO'], ['let me see it on the board', 'LINE'], ['what was that move for', 'LAST'], ['so what now', 'NEXT'], ['I am lost, too complicated', 'SIMPLE'], ['good morning!', 'TALK'], ['I lose all the time', 'TALK'], ['how can I get better at chess', 'TALK'], ['who invented this', 'TALK'], ['شو بدو الخصم', 'THREAT']];
-  function kind(text) {
-    var m = [{ role: 'system', content: KINDS }];
-    KIND_EX.forEach(function (e) { m.push({ role: 'user', content: e[0] }, { role: 'assistant', content: e[1] }); });
-    return run(m.concat([{ role: 'user', content: text.slice(0, 300) }]), null, 6).then(function (t) { return (t.match(/PLAN|THREAT|WHO|LINE|LAST|NEXT|SIMPLE|TALK/) || ['TALK'])[0]; });
-  }
+  function kind(text) { return run('kind', { text: text.slice(0, 300) }).then(function (t) { return (t.match(/PLAN|THREAT|WHO|LINE|LAST|NEXT|SIMPLE|TALK/) || ['TALK'])[0]; }); }
   function again() {   // what "I did not understand" is about: the last checked answer, or else the last move
     if (told) return Promise.resolve({ text: told });
     return Promise.resolve(look('explain'));
@@ -671,16 +647,11 @@ OL.Coach = (function () {
     return (!/is a mistake/.test(src) || /mistake|bad|lose|wrong|not (a )?good/i.test(out)) && (!/about equal/.test(src) || /equal|even|same|balanced/i.test(out)) && (!/cannot|not now|not a legal/.test(src) || /can.?t|cannot|not|n.t\b/i.test(out));
   }
   function rewrite(src, arabic, easy) {
-    var sys = arabic ? 'Translate the chess coach\'s answer into simple, natural Arabic for a student' + (easy ? ', with very easy words, in 2 to 4 short sentences' : '. Translate every sentence') + '. Add nothing. Keep chess moves and squares in Latin letters, like **Nf3** and e5. Chess words: king ملك, queen وزير, rook قلعة, bishop فيل, knight حصان, pawn بيدق, check كش, castle تبييت, opening افتتاحية. Write only the translation.'
-      : 'Say the chess coach\'s answer again for a 10 year old child, in 2 to 4 very short sentences with easy words. Keep the moves, and keep what is good and what is bad. Add no new move and no new fact. Write only the new answer.';
-    return run([{ role: 'system', content: sys }, { role: 'user', content: src }], function (t) { paintLog(t); }, 320).then(function (out) { speak.last = { src: src, out: out, kept: faithful(out, src, arabic) }; return speak.last.kept ? out : src; });
+    return run('say', { src: src, arabic: !!arabic, easy: !!easy }).then(function (out) { speak.last = { src: src, out: out, kept: faithful(out, src, arabic) }; return speak.last.kept ? out : src; });
   }
   function chatter(text) {
     var who = me(), cur = current(), past = history.slice(0, -1).slice(-4).map(function (t) { return { role: t.role, content: t.content.slice(0, 300) }; });
-    while (past.length && past[0].role !== 'user') past.shift();
-    var sys = (who.persona || '') + ' You are a chess coach on a website where people learn chess openings. The student learns this now: ' + cur.opName + '. ' + (cur.op ? 'About it: ' + cur.op.intro + ' ' : '') +
-      'Answer the message in 1 to 3 short, simple sentences. You may use general chess knowledge, but say nothing about the position on the board and name no moves. If you are not sure about a fact, say that you are not sure. If the message is not about chess, answer kindly that you only know chess. ' + (AR.test(text) || OL.I18n.on || who.id === 'karim' ? 'Answer in simple Arabic.' : 'Answer in the language of the message.');
-    return run([{ role: 'system', content: sys }].concat(past, [{ role: 'user', content: text }]), function (t) { paintLog(t); }, 160, 0.3).then(function (out) {
+    return run('talk', { text: text, coach: who.id, opening: cur.opName, about: cur.op ? cur.op.intro : '', arabic: AR.test(text) || OL.I18n.on, past: past }).then(function (out) {
       speak.last = { out: out, kept: !!out && !out.match(MOVES) };
       return speak.last.kept ? out : AR.test(text) || OL.I18n.on ? arabicOf(HERE) : HERE;
     });
@@ -745,7 +716,7 @@ OL.Coach = (function () {
     while (panel.firstChild) scroll.appendChild(panel.firstChild);
     var thread = document.createElement('section');
     thread.className = 'cc-thread'; thread.setAttribute('aria-label', 'Chat with the coach');
-    thread.innerHTML = '<div class="cc-thread-head"><strong class="cc-who">Your coach</strong><button type="button" class="cc-new">Clear chat</button></div><div class="cc-log" aria-live="polite"></div><div class="cc-brain" role="status" hidden></div>';
+    thread.innerHTML = '<div class="cc-thread-head"><strong class="cc-who">Your coach</strong><button type="button" class="cc-new">Clear chat</button></div><div class="cc-log" aria-live="polite"></div>';
     scroll.appendChild(thread);
     var dk = document.createElement('div');
     dk.className = 'cc-dock';
@@ -765,22 +736,16 @@ OL.Coach = (function () {
     bar.className = 'cc-eval'; bar.setAttribute('role', 'img'); bar.hidden = true;
     bar.innerHTML = '<i></i><b></b>';
     if (frame) frame.appendChild(bar);
-    els = { head: thread.querySelector('.cc-who'), panel: panel, playBoard: pb, scroll: scroll, dock: dk, log: thread.querySelector('.cc-log'), clear: thread.querySelector('.cc-new'), clear2: bar2.querySelector('.cc-new'), barName: bar2.querySelector('strong'), chips: dk.querySelector('.cc-chips'), demo: dk.querySelector('.cc-demo'), brain: thread.querySelector('.cc-brain'),
+    els = { head: thread.querySelector('.cc-who'), panel: panel, playBoard: pb, scroll: scroll, dock: dk, log: thread.querySelector('.cc-log'), clear: thread.querySelector('.cc-new'), clear2: bar2.querySelector('.cc-new'), barName: bar2.querySelector('strong'), chips: dk.querySelector('.cc-chips'), demo: dk.querySelector('.cc-demo'),
       input: dk.querySelector('textarea'), send: dk.querySelector('.cc-send'), banner: banner, bannerText: banner.querySelector('span'), evalBar: frame ? bar : null };
     panel._cc = els;
     var form = dk.querySelector('form');
-    els.clear.onclick = els.clear2.onclick = function () { if (abort) abort.abort(); if (brain()) brain().halt(); history = []; mark = 0; stopDemo(); paintLog(); paintHead(); };
+    els.clear.onclick = els.clear2.onclick = function () { if (abort) abort.abort(); history = []; mark = 0; stopDemo(); paintLog(); paintHead(); };
     form.onsubmit = function (e) { e.preventDefault(); var v = els.input.value; els.input.value = ''; els.input.style.height = ''; ask(v); };
     els.input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
     els.input.addEventListener('input', function () { var t = els.input; t.style.height = ''; t.style.height = Math.min(120, t.scrollHeight + 2) + 'px'; });
     els.chips.addEventListener('click', function (e) { var b = e.target.closest('.cc-chip'); if (b && b.classList.contains('cc-open')) openChat(true); else if (b) ask(b.dataset.q); });
-    els.input.addEventListener('focus', function () { openChat(true); if (brain()) brain().wake(); });
-    els.brain.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-b]'), B = brain(); if (!b || !B) return;
-      if (b.dataset.b === 'get') B.start();
-      if (b.dataset.b === 'stop') B.stop();
-      if (b.dataset.b === 'later') { later = true; try { sessionStorage.setItem('tempo.brain.later', '1'); } catch (x) {} paintBrain(); }
-    });
+    els.input.addEventListener('focus', function () { openChat(true); });
     bar2.querySelector('.cc-close').onclick = function () { els.input.blur(); openChat(false); };
     banner.querySelector('button').onclick = function () { stopDemo(); };
     els.demo.addEventListener('click', function (e) {

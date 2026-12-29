@@ -1371,12 +1371,6 @@ width: 100%; max-width: none; margin: 0; padding: 17px 16px 0 !important; grid-t
 .play.tk.cc-docked .panel.tk-chat .cc-scroll { padding-top: 12px; }
 }
 @media (min-width: 961px) and (max-width: 1399px) { .play.tk .panel.tk-chat .cc-bar { padding-inline: 16px !important; } }
-.cc-brain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 12px 0 4px; padding: 10px 12px; border-radius: 12px; background: var(--up); } .cc-brain[hidden] { display: none; }
-.cc-brain p { flex: 1 1 200px; min-width: 0; margin: 0; font-size: 15px; line-height: 1.35; color: var(--ink); } .cc-brain b { font-weight: 800; }
-.cc-brain button { min-height: 40px; padding: 0 13px; border: 0; border-radius: 10px; background: none; color: var(--ink-2); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; } .cc-brain button:hover { color: var(--ink); }
-.cc-brain .go { background: var(--go); color: var(--go-ink); } .cc-brain .go:hover { color: var(--go-ink); filter: brightness(1.08); }
-.cc-load { flex: 1 0 100%; display: block; height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; } .cc-load > i { display: block; height: 100%; border-radius: 4px; background: var(--go); transition: width .3s linear; }
-#ai-box .actionbar { align-items: center; margin-top: 12px; }
 @container tkpanel (max-height: 900px) {
 .play.tk .cc-demo { display: flex; align-items: center; gap: 8px; padding: 7px 8px; } .play.tk .cc-demo[hidden] { display: none; } .play.tk .cc-demo-top { display: none; }
 .play.tk .cc-demo-line { flex: 1; min-width: 0; margin: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; } .play.tk .cc-demo-btns { flex: none; order: -1; margin: 0; } .play.tk .cc-demo-btns button { min-height: 36px; }
@@ -10950,74 +10944,22 @@ return { dress: dress, paint: paint, score: score, level: level, badge: badge, h
 <script>
 window.OL = window.OL || {};
 OL.Brain = (function () {
-var KEY = 'tempo.brain.v1';
-var MODEL = { name: 'Gemma 4 E2B', by: 'Google', model: 'gemma-4-E2B-it-q4f16_1-MLC', mb: 2830 };
-var st = { state: 'checking', have: false, pct: 0, error: '' };   // checking | unsupported | off | loading | waking | ready
-var worker = null, seq = 0, calls = {}, subs = [], boot = null;
-function saved() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
-function save(o) { try { localStorage.setItem(KEY, JSON.stringify(Object.assign(saved(), o))); } catch (e) {} }
-function tell() { subs.forEach(function (f) { try { f(st); } catch (e) {} }); }
-function set(o) { Object.assign(st, o); tell(); }
-function big() { return !(/iphone|ipad|ipod|android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || '')) || (navigator.deviceMemory && navigator.deviceMemory < 8)); }
-function call(job, o, onPart) {
-return new Promise(function (ok, no) {
-if (!worker) {
-worker = new Worker('brain/worker.js', { type: 'module' });
-worker.onmessage = function (e) {
-var m = e.data, c = calls[m.id]; if (!c) return;
-if (!m.done) { if (c.part) c.part(m); return; }
-delete calls[m.id]; if (m.error) c.no(new Error(m.error)); else c.ok(m);
-};
-worker.onerror = function (e) { kill(e.message || 'The AI could not start.'); };
+var API = '';   // the address of server/worker.js
+var rest = 0;   // after a failure: leave the server alone until then
+function ready() { return !!API && !window.claude && navigator.onLine !== false && Date.now() > rest; }
+function run(job, data) {
+var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000);
+return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ job: job }, data)), signal: stop.signal }).then(function (r) {
+if (!r.ok) throw new Error('server ' + r.status);
+return r.json();
+}).then(function (r) { clearTimeout(timer); return r.text || ''; }, function (e) { clearTimeout(timer); rest = Date.now() + 60000; throw e; });
 }
-var id = ++seq; calls[id] = { ok: ok, no: no, part: onPart };
-worker.postMessage(Object.assign({ id: id, job: job }, o));
-});
-}
-function kill(why) {
-if (worker) worker.terminate(); worker = null;
-var c = calls; calls = {}; Object.keys(c).forEach(function (k) { c[k].no(new Error(why || 'stopped')); });
-}
-var able = (function () {
-if (window.claude || location.protocol.indexOf('http') !== 0 || !navigator.gpu || typeof Worker === 'undefined' || !big()) return Promise.resolve(false);
-return navigator.gpu.requestAdapter().then(function (a) { return !!a && a.features.has('shader-f16'); }).catch(function () { return false; });
-})().then(function (yes) { set({ state: yes ? 'off' : 'unsupported', have: !!(yes && saved().have === MODEL.model) }); return yes; });
-function start() {
-if (boot) return boot;
-var had = st.have;
-set({ state: had ? 'waking' : 'loading', pct: 0, error: '' });
-var mine = boot = able.then(function (yes) {
-if (!yes) throw new Error('unsupported');
-if (navigator.storage && navigator.storage.persist && !had) navigator.storage.persist().catch(function () {});
-return call('load', { model: MODEL.model }, function (p) { if (boot === mine) set({ pct: Math.max(st.pct, Math.min(1, p.progress || 0)) }); });
-}).then(function () { if (boot === mine) { save({ have: MODEL.model }); set({ state: 'ready', have: true, pct: 1 }); } return true; },
-function (e) {
-if (boot !== mine) return false;
-boot = null; kill();
-var t = String(e.message || e);
-set({ state: 'off', pct: 0, error: t === 'stopped' ? '' : /quota|storage/i.test(t) ? 'There is not enough free space for it.' : /memory|lost|allocat|buffer/i.test(t) ? 'This computer does not have enough graphics memory for it.' : /fetch|network|load/i.test(t) ? 'The download stopped. Check your internet and press the button again: it goes on from where it was.' : 'It could not start here. The coach still answers with Stockfish.', raw: t });
-return false;
-});
-return mine;
-}
-function wake() {
-if (boot) return boot;
-if (!st.have) return Promise.resolve(false);
-return call('has', { model: MODEL.model }).then(function (r) {
-if (boot) return boot;
-if (r.has) return start();
-save({ have: false }); set({ have: false }); return false;
-}, function () { return false; });
-}
-function stop() { boot = null; kill('stopped'); set({ state: 'off', pct: 0, error: '' }); }
-function remove() {
-return call('remove', { model: MODEL.model }).catch(function () {}).then(function () { boot = null; kill(); save({ have: false }); set({ state: 'off', have: false, pct: 0, error: '' }); });
-}
-function chat(messages, onText, o) {
-return call('chat', Object.assign({ messages: messages }, o), function (p) { if (onText && p.partial) onText(p.partial); });
-}
-return { able: able, state: st, model: MODEL, size: (MODEL.mb / 1000).toFixed(1) + ' GB', start: start, wake: wake, stop: stop, remove: remove, chat: chat,
-halt: function () { if (worker) call('stop', {}).catch(function () {}); }, on: function (f) { subs.push(f); } };
+try {
+if (localStorage.getItem('tempo.brain.v1') && window.caches) caches.keys().then(function (k) {
+return Promise.all(k.filter(function (n) { return /^webllm/.test(n); }).map(function (n) { return caches.delete(n); }));
+}).then(function () { localStorage.removeItem('tempo.brain.v1'); }).catch(function () {});
+} catch (e) {}
+return { ready: ready, run: run, _api: function (u) { API = u; rest = 0; } };
 })();
 </script>
 <script>
@@ -11262,17 +11204,6 @@ els.clear.hidden = els.clear2.hidden = !history.length;
 if (!history.length && streaming == null) openChat(false);
 if (history.length || streaming != null) scrollEnd();
 }
-var later = false; try { later = !!sessionStorage.getItem('tempo.brain.later'); } catch (e) {}
-function paintBrain() {
-var el = els.brain, B = brain(); if (!el) return;
-var s = B && B.state, n = esc(me().name), h = '';
-if (s && s.state === 'loading') h = '<p><b>Downloading ' + n + '’s AI</b> ' + Math.round(s.pct * 100) + '% of ' + B.size + '. You can keep playing.</p><button type="button" data-b="stop">Stop</button><i class="cc-load"><i style="width:' + (s.pct * 100).toFixed(1) + '%"></i></i>';
-else if (s && s.state === 'waking' && busy) h = '<p><b>' + n + ' is waking up…</b></p><i class="cc-load"><i style="width:' + (s.pct * 100).toFixed(1) + '%"></i></i>';
-else if (s && s.state === 'off' && !s.have && !later && (s.error || history.length > 1)) h = '<p>' + (s.error ? esc(s.error) : '<b>Talk freely with ' + n + '</b>, in your own words or in Arabic. Download the AI once: ' + B.size + ', free, and it stays on this computer.') + '</p><button type="button" class="go" data-b="get">' + (s.error ? 'Try again' : 'Download') + '</button><button type="button" data-b="later">Not now</button>';
-if (el._h !== h) { el._h = h; el.innerHTML = h; }
-el.hidden = !h;
-}
-if (OL.Brain) OL.Brain.on(paintBrain);
 function chips() {
 var c = ctx || {}, list = [], asked = history.slice(mark).filter(function (t) { return t.role === 'user'; }).map(function (t) { return t.q || t.content; });
 if (c.next && c.hidden) {
@@ -11292,7 +11223,6 @@ list.push('What are the threats?');
 return list.filter(function (t) { return asked.indexOf(t) < 0 || /^Why not/.test(t); }).slice(0, 4);
 }
 function paintHead() {
-paintBrain();
 if (!els.chips) return;
 els.chips.innerHTML = (history.length ? '<button type="button" class="cc-chip cc-open"><span>Read the chat</span></button>' : '') + chips().map(function (t) { return '<button type="button" class="cc-chip' + (t === 'Show the answer' ? ' quiet' : '') + '" data-q="' + esc(t) + '"><span>' + esc(t) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>'; }).join('');
 }
@@ -11307,11 +11237,10 @@ if (full && !OL.I18n.on) said = full;
 var cur = current();
 if (cur && !sample) {
 busy = true; els.send.disabled = true; history.push({ role: 'user', content: said, q: text }); openChat(true); paintLog(''); paintHead();
-var here = ctx.op + ctx.mode, B = brain(), sp = (ctx.sans || []).join(' ');
+var here = ctx.op + ctx.mode, sp = (ctx.sans || []).join(' ');
 stopDemo();
 if (OL.Buddy) OL.Buddy.mood('think');
-var woke = B && B.state.have ? Promise.race([B.wake(), new Promise(function (ok) { setTimeout(ok, 25000); })]) : null;
-Promise.resolve(woke).then(function () { return look(text); }).catch(function () { return { text: 'I could not check that. Try again.', exact: true }; }).then(function (a) {
+Promise.resolve().then(function () { return look(text); }).catch(function () { return { text: 'I could not check that. Try again.', exact: true }; }).then(function (a) {
 var still = function () { return ctx && ctx.op + ctx.mode === here && (ctx.sans || []).join(' ') === sp && history.length; };
 return talking() ? speak(text, a).then(function (b) { if (still() && !b.painted) paint(b); return b.text; }) : (told = a.loose || a.exact ? told : a.text, still() && paint(a), OL.I18n.on || AR.test(text) ? arabicOf(a.text) : a.text);
 }).then(function (t) {
@@ -11615,20 +11544,10 @@ return { text: 'I can answer questions about moves. Write a move, like “why no
 function localAnswer(text) { return Promise.resolve(look(text)).then(function (a) { return a.text; }); }
 var AR = /[\u0600-\u06FF]/, MOVES = /O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]/g, told = null;
 var EASY = /like i.?(a)?m (a |an )?(\d+|five|six|seven|eight|nine|ten|kid|child|baby|beginner|new|stupid|dumb)|for (a )?(kid|child|beginner)|\beasier\b|\bsimpl(er|y|e words)\b|\btoo (hard|long|complicated)|\bshorter\b|بشكل ابسط|ببساطة|أبسط|ابسط|أسهل|اسهل/i;
-function brain() { return !sample && OL.Brain ? OL.Brain : null; }
-function talking() { var b = brain(); return !!(b && b.state.state === 'ready'); }
-function run(messages, onText, max, warm) { return brain().chat(messages, onText && function (p) { var t = tidy(p); if (t) onText(t); }, { max: max, temperature: warm || 0 }).then(function (r) { return tidy(r.text); }); }
+function talking() { return !sample && !!OL.Brain && OL.Brain.ready(); }
+function run(job, data) { return OL.Brain.run(job, data).then(tidy); }
 function tidy(s) { return String(s || '').replace(/<think>[\s\S]*?(<\/think>|$)/g, '').replace(/^\s*#+\s*/gm, '').replace(/^\s*[-*•]\s+/gm, '').trim(); }
-var KINDS = 'You sort a chess student\'s messages. Reply with one label only.\n' +
-'PLAN = what is my goal, what am I trying to do in this opening\nTHREAT = danger, what does the opponent want, is my piece safe\nWHO = who is better, is a side in trouble, is my position ok\n' +
-'LINE = play or show the next moves on the board\nLAST = why the last move was played, what is the point of it\nNEXT = what to play now, what comes next, what would a strong player do\n' +
-'SIMPLE = did not understand, wants an easier explanation\nTALK = greeting, feelings, thanks, or a question not about this board';
-var KIND_EX = [['what is my goal here?', 'PLAN'], ['what is he up to', 'THREAT'], ['is my queen safe', 'THREAT'], ['what is he cooking', 'THREAT'], ['what is the story with that knight', 'LAST'], ['did I mess up?', 'WHO'], ['let me see it on the board', 'LINE'], ['what was that move for', 'LAST'], ['so what now', 'NEXT'], ['I am lost, too complicated', 'SIMPLE'], ['good morning!', 'TALK'], ['I lose all the time', 'TALK'], ['how can I get better at chess', 'TALK'], ['who invented this', 'TALK'], ['شو بدو الخصم', 'THREAT']];
-function kind(text) {
-var m = [{ role: 'system', content: KINDS }];
-KIND_EX.forEach(function (e) { m.push({ role: 'user', content: e[0] }, { role: 'assistant', content: e[1] }); });
-return run(m.concat([{ role: 'user', content: text.slice(0, 300) }]), null, 6).then(function (t) { return (t.match(/PLAN|THREAT|WHO|LINE|LAST|NEXT|SIMPLE|TALK/) || ['TALK'])[0]; });
-}
+function kind(text) { return run('kind', { text: text.slice(0, 300) }).then(function (t) { return (t.match(/PLAN|THREAT|WHO|LINE|LAST|NEXT|SIMPLE|TALK/) || ['TALK'])[0]; }); }
 function again() {   // what "I did not understand" is about: the last checked answer, or else the last move
 if (told) return Promise.resolve({ text: told });
 return Promise.resolve(look('explain'));
@@ -11651,16 +11570,11 @@ if (arabic) return AR.test(out);
 return (!/is a mistake/.test(src) || /mistake|bad|lose|wrong|not (a )?good/i.test(out)) && (!/about equal/.test(src) || /equal|even|same|balanced/i.test(out)) && (!/cannot|not now|not a legal/.test(src) || /can.?t|cannot|not|n.t\b/i.test(out));
 }
 function rewrite(src, arabic, easy) {
-var sys = arabic ? 'Translate the chess coach\'s answer into simple, natural Arabic for a student' + (easy ? ', with very easy words, in 2 to 4 short sentences' : '. Translate every sentence') + '. Add nothing. Keep chess moves and squares in Latin letters, like **Nf3** and e5. Chess words: king ملك, queen وزير, rook قلعة, bishop فيل, knight حصان, pawn بيدق, check كش, castle تبييت, opening افتتاحية. Write only the translation.'
-: 'Say the chess coach\'s answer again for a 10 year old child, in 2 to 4 very short sentences with easy words. Keep the moves, and keep what is good and what is bad. Add no new move and no new fact. Write only the new answer.';
-return run([{ role: 'system', content: sys }, { role: 'user', content: src }], function (t) { paintLog(t); }, 320).then(function (out) { speak.last = { src: src, out: out, kept: faithful(out, src, arabic) }; return speak.last.kept ? out : src; });
+return run('say', { src: src, arabic: !!arabic, easy: !!easy }).then(function (out) { speak.last = { src: src, out: out, kept: faithful(out, src, arabic) }; return speak.last.kept ? out : src; });
 }
 function chatter(text) {
 var who = me(), cur = current(), past = history.slice(0, -1).slice(-4).map(function (t) { return { role: t.role, content: t.content.slice(0, 300) }; });
-while (past.length && past[0].role !== 'user') past.shift();
-var sys = (who.persona || '') + ' You are a chess coach on a website where people learn chess openings. The student learns this now: ' + cur.opName + '. ' + (cur.op ? 'About it: ' + cur.op.intro + ' ' : '') +
-'Answer the message in 1 to 3 short, simple sentences. You may use general chess knowledge, but say nothing about the position on the board and name no moves. If you are not sure about a fact, say that you are not sure. If the message is not about chess, answer kindly that you only know chess. ' + (AR.test(text) || OL.I18n.on || who.id === 'karim' ? 'Answer in simple Arabic.' : 'Answer in the language of the message.');
-return run([{ role: 'system', content: sys }].concat(past, [{ role: 'user', content: text }]), function (t) { paintLog(t); }, 160, 0.3).then(function (out) {
+return run('talk', { text: text, coach: who.id, opening: cur.opName, about: cur.op ? cur.op.intro : '', arabic: AR.test(text) || OL.I18n.on, past: past }).then(function (out) {
 speak.last = { out: out, kept: !!out && !out.match(MOVES) };
 return speak.last.kept ? out : AR.test(text) || OL.I18n.on ? arabicOf(HERE) : HERE;
 });
@@ -11718,7 +11632,7 @@ scroll.className = 'cc-scroll';
 while (panel.firstChild) scroll.appendChild(panel.firstChild);
 var thread = document.createElement('section');
 thread.className = 'cc-thread'; thread.setAttribute('aria-label', 'Chat with the coach');
-thread.innerHTML = '<div class="cc-thread-head"><strong class="cc-who">Your coach</strong><button type="button" class="cc-new">Clear chat</button></div><div class="cc-log" aria-live="polite"></div><div class="cc-brain" role="status" hidden></div>';
+thread.innerHTML = '<div class="cc-thread-head"><strong class="cc-who">Your coach</strong><button type="button" class="cc-new">Clear chat</button></div><div class="cc-log" aria-live="polite"></div>';
 scroll.appendChild(thread);
 var dk = document.createElement('div');
 dk.className = 'cc-dock';
@@ -11738,22 +11652,16 @@ var frame = pb.querySelector('.board-frame'), bar = document.createElement('div'
 bar.className = 'cc-eval'; bar.setAttribute('role', 'img'); bar.hidden = true;
 bar.innerHTML = '<i></i><b></b>';
 if (frame) frame.appendChild(bar);
-els = { head: thread.querySelector('.cc-who'), panel: panel, playBoard: pb, scroll: scroll, dock: dk, log: thread.querySelector('.cc-log'), clear: thread.querySelector('.cc-new'), clear2: bar2.querySelector('.cc-new'), barName: bar2.querySelector('strong'), chips: dk.querySelector('.cc-chips'), demo: dk.querySelector('.cc-demo'), brain: thread.querySelector('.cc-brain'),
+els = { head: thread.querySelector('.cc-who'), panel: panel, playBoard: pb, scroll: scroll, dock: dk, log: thread.querySelector('.cc-log'), clear: thread.querySelector('.cc-new'), clear2: bar2.querySelector('.cc-new'), barName: bar2.querySelector('strong'), chips: dk.querySelector('.cc-chips'), demo: dk.querySelector('.cc-demo'),
 input: dk.querySelector('textarea'), send: dk.querySelector('.cc-send'), banner: banner, bannerText: banner.querySelector('span'), evalBar: frame ? bar : null };
 panel._cc = els;
 var form = dk.querySelector('form');
-els.clear.onclick = els.clear2.onclick = function () { if (abort) abort.abort(); if (brain()) brain().halt(); history = []; mark = 0; stopDemo(); paintLog(); paintHead(); };
+els.clear.onclick = els.clear2.onclick = function () { if (abort) abort.abort(); history = []; mark = 0; stopDemo(); paintLog(); paintHead(); };
 form.onsubmit = function (e) { e.preventDefault(); var v = els.input.value; els.input.value = ''; els.input.style.height = ''; ask(v); };
 els.input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
 els.input.addEventListener('input', function () { var t = els.input; t.style.height = ''; t.style.height = Math.min(120, t.scrollHeight + 2) + 'px'; });
 els.chips.addEventListener('click', function (e) { var b = e.target.closest('.cc-chip'); if (b && b.classList.contains('cc-open')) openChat(true); else if (b) ask(b.dataset.q); });
-els.input.addEventListener('focus', function () { openChat(true); if (brain()) brain().wake(); });
-els.brain.addEventListener('click', function (e) {
-var b = e.target.closest('[data-b]'), B = brain(); if (!b || !B) return;
-if (b.dataset.b === 'get') B.start();
-if (b.dataset.b === 'stop') B.stop();
-if (b.dataset.b === 'later') { later = true; try { sessionStorage.setItem('tempo.brain.later', '1'); } catch (x) {} paintBrain(); }
-});
+els.input.addEventListener('focus', function () { openChat(true); });
 bar2.querySelector('.cc-close').onclick = function () { els.input.blur(); openChat(false); };
 banner.querySelector('button').onclick = function () { stopDemo(); };
 els.demo.addEventListener('click', function (e) {
@@ -13926,21 +13834,6 @@ var u = new SpeechSynthesisUtterance(OL.I18n.t(t)); u.lang = OL.I18n.on ? 'ar' :
 speechSynthesis.cancel(); speechSynthesis.speak(u);
 }
 document.addEventListener('coachchange', function () { if (/^#(options|settings)$/.test(location.hash)) settingsView(); });
-function paintAi() {
-var box = document.getElementById('ai-box'), B = OL.Brain; if (!box || !B) return;
-var s = B.state, run = s.state === 'loading' || s.state === 'waking', h = '<h2 id="ai-h">The coach’s AI</h2>';
-if (s.state === 'unsupported') h += '<p class="sub">The AI needs a computer with 8 GB of memory or more, and the newest Chrome, Edge or Safari. On this device your coach still answers questions about moves, plans and threats, with the lessons and Stockfish.</p>';
-else if (s.state !== 'checking') h += '<p class="sub">With it your coach understands your own words, explains things more simply, and speaks Arabic and other languages. It is free, it runs on this computer, and nothing you write leaves it.</p>' +
-'<p class="sub">Model: ' + esc(B.model.by + ' ' + B.model.name) + '. One download of ' + B.size + ', for a computer with 8 GB of memory or more.</p>' +
-(run ? '<div class="cc-load"><i style="width:' + (s.pct * 100).toFixed(1) + '%"></i></div>' : '') +
-'<div class="actionbar">' + (run ? '<button class="btn" type="button" data-ai="stop">Stop</button><span class="sub">' + (s.state === 'waking' ? 'Starting… ' : 'Downloading… ') + Math.round(s.pct * 100) + '%</span>'
-: s.have ? '<span class="sub"><b>Ready on this computer.</b></span><button class="btn btn-quiet" type="button" data-ai="remove">Remove it</button>'
-: '<button class="btn btn-go" type="button" data-ai="start">Download ' + B.size + '</button>') + '</div>' + (s.error ? '<p class="sub" role="status">' + esc(s.error) + '</p>' : '');
-if (box._h === h) return;
-box._h = h; box.innerHTML = h;
-box.querySelectorAll('[data-ai]').forEach(function (b) { b.onclick = function () { B[b.dataset.ai](); }; });
-}
-if (OL.Brain) OL.Brain.on(paintAi);
 function settingsView() {
 var s = U.settings();
 var tog = function (k, text) { return '<label class="check"><input type="checkbox" data-set="' + k + '"' + (s[k] ? ' checked' : '') + '>' + text + '</label>'; };
@@ -13957,7 +13850,6 @@ return '<label class="theme piece-opt"><input type="radio" name="pieces" value="
 '<section class="box" aria-labelledby="sl-h"><h2 id="sl-h">Lessons and sound</h2><fieldset class="speed"><legend>How fast the opponent moves</legend><div class="seg">' +
 ['slow', 'normal', 'fast'].map(function (k) { return '<button type="button" data-speed="' + k + '" aria-pressed="' + (s.speed === k) + '">' + k.charAt(0).toUpperCase() + k.slice(1) + '</button>'; }).join('') + '</div></fieldset>' +
 tog('autoNext', 'In lessons, go to the next move by itself after time to read') + tog('sound', 'Move and capture sounds') + tog('speak', 'Read the explanations aloud') + '</section>' +
-(OL.Brain && !OL.inClaude ? '<section class="box" aria-labelledby="ai-h" id="ai-box"></section>' : '') +
 '<section class="box" aria-labelledby="sg-h"><h2 id="sg-h">Language</h2><fieldset class="speed"><legend>Language of the site</legend><div class="seg" data-notr>' +
 [['en', 'English'], ['ar', 'العربية']].map(function (l) { return '<button type="button" data-lang="' + l[0] + '" lang="' + l[0] + '" aria-pressed="' + (OL.I18n.lang === l[0]) + '">' + l[1] + '</button>'; }).join('') + '</div></fieldset><p class="sub set-note">Buttons, lessons and the coach all change. The moves stay in normal chess notation.</p></section>' +
 '<section class="box" aria-labelledby="sa-h"><h2 id="sa-h">Appearance</h2><fieldset class="speed"><legend>Light or dark</legend><div class="seg">' +
@@ -13970,7 +13862,6 @@ document.querySelectorAll('input[name=theme]').forEach(function (r) { r.onchange
 document.querySelectorAll('input[name=pieces]').forEach(function (r) { r.onchange = function () { U.setSetting('pieces', r.value); applySettings(); }; });
 document.querySelectorAll('[data-mode]').forEach(function (b) { b.onclick = function () { U.setSetting('mode', b.dataset.mode); applySettings(); document.querySelectorAll('[data-mode]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
 document.querySelectorAll('[data-speed]').forEach(function (b) { b.onclick = function () { U.setSetting('speed', b.dataset.speed); document.querySelectorAll('[data-speed]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
-paintAi();
 if (document.getElementById('pickcoach')) document.getElementById('pickcoach').onclick = function () { OL.Buddy.picker(); };
 var msg = document.getElementById('sd-msg');
 document.getElementById('bk').onclick = function () {

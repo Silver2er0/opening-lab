@@ -161,13 +161,6 @@ Ask {s} about any move|اسأل {1} عن أي نقلة
 Ask {s}|اسأل {1}
 Chat with {s}|محادثة مع {1}
 {s} is thinking…|{1} يفكر…
-{s} is waking up…|{1} يستيقظ…
-Downloading {s}'s AI|تنزيل ذكاء {1}
-{n} of {n} GB. You can keep playing.|{1} من {2} GB. يمكنك متابعة اللعب.
-Talk freely with {s}|تكلم بحرية مع {1}
-, in your own words or in Arabic. Download the AI once: {r}, free, and it stays on this computer.|، بكلامك العادي. نزل الذكاء مرة واحدة: {1}، مجاني ويبقى على هذا الكمبيوتر.
-Download {n} GB|تنزيل {1} GB
-Downloading… {n}|جار التنزيل… {1}
 Starting… {n}|جار التشغيل… {1}
 Stockfish {n} lite, depth {n}|ستوكفيش {1} الخفيف، العمق {2}
 Stockfish {n}, depth {n}|ستوكفيش {1}، العمق {2}
