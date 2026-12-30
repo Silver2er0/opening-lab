@@ -15,7 +15,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const { request: req } = e, url = new URL(req.url);
   if (req.method !== 'GET') return;
-  const fonts = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com', fixed = fonts || /\/assets\//.test(url.pathname); // these never change under the same name
+  const fonts = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com', fixed = fonts || /\/(assets\/|sf19-full-|stockfish-19-)/.test(url.pathname); // these never change under the same name
   if (url.origin !== location.origin && !fonts) return; // game downloads and the coach always go to the network
   const load = () => fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; });
   e.respondWith(fixed ? caches.match(req).then(hit => hit || load()) : load().catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('./index.html'))));

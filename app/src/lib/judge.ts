@@ -1,9 +1,10 @@
 /* Stockfish's verdict on a move the lesson does not cover. A repertoire teaches one good move; other moves can be
    just as good, so we ask Stockfish instead of calling them wrong. Texts use **bold**, see components/Rich. */
 import * as C from '../core/chess';
-import { makeEngine, sf, type Engine } from '../core/engine';
+import { sf } from '../core/engine';
 import type { Move, Position } from '../core/types';
 import { sameMove } from './chessText';
+import { pageEngine } from './useAnalysis';
 import { react } from '../core/buddy';
 
 export interface Verdict {
@@ -15,13 +16,15 @@ export interface Verdict {
   engine: string;
 }
 
-let engine: Engine | undefined;
 export async function judge(pos: Position, move: Move, lesson: Move): Promise<Verdict | null> {
-  engine ??= makeEngine();
   react('checking');
-  const r = await new Promise<Verdict | null>(resolve =>
-    engine!.analyse(pos, 1800, (res, done) => {
-      if (!done) return;
+  const r = await new Promise<Verdict | null>(resolve => {
+    let told = false;
+    pageEngine().analyse(pos, 1800, (res, done) => {
+      // twelve moves deep is enough to judge a move in an opening: do not keep people waiting for more
+      if (told || (!done && res.depth < 12)) return;
+      told = true;
+      if (!done) pageEngine().cancel();
       const rows = res.moves,
         best = rows[0],
         mine = rows.find(x => sameMove(x, move)),
@@ -39,8 +42,8 @@ export async function judge(pos: Position, move: Move, lesson: Move): Promise<Ve
         lesson: les.score,
         engine: res.engine || sf.name || 'The engine',
       });
-    }),
-  );
+    });
+  });
   react(r ? (r.verdict === 'good' ? 'also' : r.verdict) : 'mistake');
   return r;
 }

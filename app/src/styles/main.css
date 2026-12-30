@@ -430,8 +430,9 @@ kbd { font: inherit; font-weight: 700; border: 1px solid var(--rule-2); border-b
 .fav-add:hover { border-color: var(--teal); color: var(--ink); }
 .fav-plus { width: 48px; height: 48px; border-radius: 99px; background: var(--teal-bg); color: var(--teal); font-size: 28px; line-height: 48px; font-weight: 600; }
 .fav-add strong { color: var(--ink); }
-.mini-board { display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; border-radius: 4px; overflow: hidden; }
-.mini-board span { display: block; aspect-ratio: 1; position: relative; }
+.mini-board { position: relative; aspect-ratio: 1; border-radius: 4px; overflow: hidden; background: conic-gradient(var(--walnut) 25%, var(--maple) 0 50%, var(--walnut) 0 75%, var(--maple) 0) 0 0 / 25% 25%; }
+.mini-board span { position: absolute; width: 12.5%; height: 12.5%; }
+.mini-board .pc { filter: none; transition: none; }
 .mini-board .l { background: var(--maple); } .mini-board .d { background: var(--walnut); }
 .mini-board svg { position: absolute; inset: 4%; width: 92%; height: 92%; }
 .table-box { position: relative; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-l); overflow-x: auto; }
@@ -824,7 +825,7 @@ html.theme-fade, html.theme-fade body, html.theme-fade .top, html.theme-fade .pa
 .pc-wrap.leave .pc { transform: scale(.5) rotate(-8deg); transition: transform .26s .1s var(--ease); }
 .pc-wrap.lifted:not(.dragging) .pc { transform: translateY(-5%) scale(1.07); filter: drop-shadow(0 7px 6px rgba(0, 0, 0, .3)); }
 .pc-wrap.land .pc { animation: pc-land .36s .22s cubic-bezier(.34, 1.56, .5, 1) both; }
-@keyframes pc-land { 0% { transform: scale(1.1); filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .28)); } 100% { transform: scale(1); filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .18)); } }
+@keyframes pc-land { 0% { transform: scale(1.1); } 100% { transform: scale(1); } }
 .board .sq.check { animation: check-pulse 1s ease-out 2; }
 @keyframes check-pulse { 0% { box-shadow: inset 0 0 0 0 rgba(176, 58, 39, 0); } 45% { box-shadow: inset 0 0 22px 6px rgba(214, 64, 40, .85); } 100% { box-shadow: inset 0 0 0 0 rgba(176, 58, 39, 0); } }
 .board .sq.dot::after, .board .sq.ring::after { animation: pop .18s var(--ease) both; }

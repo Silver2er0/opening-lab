@@ -6,5 +6,11 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+/stockfish-19-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/coaches/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /sf19-full-*
   Cache-Control: public, max-age=31536000, immutable

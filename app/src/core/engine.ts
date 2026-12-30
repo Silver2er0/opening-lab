@@ -51,14 +51,20 @@ export function fen(pos: Position) {
 }
 
 // Stockfish 19 (GPLv3, github.com/nmrugg/stockfish.js), single-threaded WASM builds, served next to the page.
-// The lite build (1.8 MB) starts at once; the full build (99 MB, the full-strength network) downloads in the
-// background in five parts, and every engine moves over to it when it is ready.
+// The lite build (1.8 MB) starts at once and answers first. The full build (99 MB, the full-strength network) follows
+// when the page has been quiet for a moment: it downloads part by part, starts up next to the lite build, and takes over
+// between two searches, so nobody waits for it.
 const SF_URL = 'stockfish-19-lite-single.js';
 const SF_FULL_JS = 'stockfish-19-single.js';
 const SF_FULL_PARTS = ['sf19-full-0.bin', 'sf19-full-1.bin', 'sf19-full-2.bin', 'sf19-full-3.bin', 'sf19-full-4.bin'];
 const SF_FULL_SIZE = 99169054;
 export const sf = { status: '', blobUrl: '', broken: false, name: '' };
 let sfFull: Promise<string | null> | null = null;
+/** The page has opened and drawn: a few seconds later, when the browser has nothing better to do. */
+const quiet = () =>
+  new Promise<void>(go =>
+    setTimeout(() => (typeof requestIdleCallback === 'function' ? requestIdleCallback(() => go(), { timeout: 4000 }) : go()), 4000),
+  );
 export function loadFullStockfish() {
   if (sfFull) return sfFull;
   const conn = typeof navigator !== 'undefined' && (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
@@ -66,24 +72,20 @@ export function loadFullStockfish() {
     sf.status = 'Data saver is on, so the lite build is used';
     return (sfFull = Promise.resolve(null));
   }
-  let got = 0;
-  sf.status = 'Downloading full Stockfish: 0%';
-  sfFull = Promise.all(
-    SF_FULL_PARTS.map(u =>
-      fetch(u)
-        .then(r => {
-          if (!r.ok) throw new Error(`${u} ${r.status}`);
-          return r.arrayBuffer();
-        })
-        .then(b => {
-          got += b.byteLength;
-          sf.status = `Downloading full Stockfish: ${Math.round((100 * got) / SF_FULL_SIZE)}%`;
-          return b;
-        }),
-    ),
-  )
-    .then(bufs => {
-      const blob = new Blob(bufs, { type: 'application/wasm' });
+  sfFull = quiet()
+    .then(async () => {
+      const parts: Blob[] = [];
+      let got = 0;
+      // one part at a time and with low priority, so pictures and the coach's answers go first
+      for (const u of SF_FULL_PARTS) {
+        sf.status = `Downloading full Stockfish: ${Math.round((100 * got) / SF_FULL_SIZE)}%`;
+        const r = await fetch(u, { priority: 'low' });
+        if (!r.ok) throw new Error(`${u} ${r.status}`);
+        const part = await r.blob();
+        got += part.size;
+        parts.push(part);
+      }
+      const blob = new Blob(parts, { type: 'application/wasm' });
       if (blob.size !== SF_FULL_SIZE) throw new Error('size');
       sf.status = '';
       return (sf.blobUrl = URL.createObjectURL(blob));
@@ -110,7 +112,9 @@ export function makeEngine(own?: { light?: boolean }): Engine {
     cur: Search | null = null,
     lines: Record<number, PvLine> = {},
     bootTimer: ReturnType<typeof setTimeout> | undefined,
-    tier: Tier = 'lite';
+    tier: Tier = 'lite',
+    spare: Worker | null = null,
+    spareReady = false;
   let inner: Worker | null = null,
     innerCur: { id: number; onUpdate: OnUpdate } | null = null,
     seq = 0;
@@ -165,21 +169,13 @@ export function makeEngine(own?: { light?: boolean }): Engine {
   function boot(kind?: Tier): void {
     state = 'loading';
     tier = kind || 'lite';
-    if (tier === 'lite' && !sf.broken && !light) loadFullStockfish();
+    if (tier === 'lite' && !sf.broken && !light) void loadFullStockfish().then(warmUp);
     try {
       worker = new Worker(tier === 'full' ? `${SF_FULL_JS}#${encodeURIComponent(sf.blobUrl)}` : SF_URL);
     } catch {
       return fail();
     }
-    worker.onerror = () => {
-      if (state !== 'ready') fail();
-    };
-    worker.onmessage = e => {
-      const t = typeof e.data === 'string' ? e.data : '';
-      t.split('\n').forEach(l => {
-        if (l) line(l.trim());
-      });
-    };
+    listen(worker);
     bootTimer = setTimeout(
       () => {
         if (state === 'loading') fail();
@@ -188,17 +184,61 @@ export function makeEngine(own?: { light?: boolean }): Engine {
     );
     worker?.postMessage('uci');
   }
-  // between searches, move to the full build once it has downloaded
-  function upgrade() {
-    if (light || tier !== 'lite' || !sf.blobUrl || sf.broken) return false;
+  // start the full build next to the lite one; it takes over between two searches, when it is ready
+  function warmUp() {
+    if (light || tier !== 'lite' || spare || !sf.blobUrl || sf.broken || state !== 'ready') return;
+    let w: Worker;
     try {
-      worker?.terminate();
+      w = new Worker(`${SF_FULL_JS}#${encodeURIComponent(sf.blobUrl)}`);
     } catch {
-      /* storage or the engine is not there: carry on */
+      sf.broken = true;
+      return;
     }
-    worker = null;
-    boot('full');
-    return true;
+    spare = w;
+    const giveUp = () => {
+      w.terminate();
+      if (spare !== w) return;
+      spare = null;
+      sf.broken = true;
+    };
+    const late = setTimeout(giveUp, 45000);
+    w.onerror = () => {
+      clearTimeout(late);
+      giveUp();
+    };
+    w.onmessage = e => {
+      const t = typeof e.data === 'string' ? e.data : '';
+      if (t.includes('uciok')) {
+        w.postMessage('setoption name Hash value 32');
+        w.postMessage('isready');
+      } else if (t.includes('readyok')) {
+        clearTimeout(late);
+        spareReady = true;
+        upgrade();
+      }
+    };
+    w.postMessage('uci');
+  }
+  function upgrade() {
+    if (!spare || !spareReady || cur || state !== 'ready') return;
+    worker?.terminate();
+    worker = spare;
+    spare = null;
+    spareReady = false;
+    tier = 'full';
+    sf.name = 'Stockfish 19';
+    listen(worker);
+  }
+  function listen(w: Worker) {
+    w.onerror = () => {
+      if (state !== 'ready') fail();
+    };
+    w.onmessage = e => {
+      const t = typeof e.data === 'string' ? e.data : '';
+      t.split('\n').forEach(l => {
+        if (l) line(l.trim());
+      });
+    };
   }
   function toRow(pos: Position, legal: Move[], L: PvLine) {
     const mv = L.pv[0],
@@ -266,7 +306,8 @@ export function makeEngine(own?: { light?: boolean }): Engine {
   }
   function next() {
     if (state !== 'ready' || cur || !job) return;
-    if (upgrade()) return;
+    upgrade();
+    warmUp();
     const j = job;
     job = null;
     const legal = C.legal(j.pos);
@@ -313,6 +354,8 @@ export function makeEngine(own?: { light?: boolean }): Engine {
         /* storage or the engine is not there: carry on */
       }
       worker = null;
+      spare?.terminate();
+      spare = null;
       innerCancel();
     },
     // Promise form: resolves with the final result. Calls are queued, never dropped.
