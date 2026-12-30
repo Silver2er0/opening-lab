@@ -1,0 +1,8 @@
+Piece sets used by Tempo
+
+Maestro, Cardinal and Staunty by sadsnake1
+License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0)
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Taken unchanged from the Lichess repository: https://github.com/lichess-org/lila/tree/master/public/piece
+
+Classic pieces: drawn in js/board.js after Colin M.L. Burnett's set (GPLv2+).

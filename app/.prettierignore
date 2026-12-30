@@ -1,0 +1,8 @@
+src/data
+src/styles
+lang
+public
+server
+tests/fixtures
+dist
+package-lock.json
