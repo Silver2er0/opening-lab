@@ -670,7 +670,7 @@ OL.Coach = (function () {
     return go(2).catch(function () { return plainly(b.text, arabic); });
   }
   function plainly(text, arabic) { return arabic ? arabicOf(text) : Promise.resolve(text); }
-  function before() { return history.slice(0, -1).slice(-4).map(function (t) { return { role: t.role, content: t.content.slice(0, 300) }; }); }
+  function before() { var ar = AR.test(history[history.length - 1].content) || OL.I18n.on; return history.slice(0, -1).slice(-4).filter(function (t) { return AR.test(t.content) === ar; }).map(function (t) { return { role: t.role, content: t.content.slice(0, 300) }; }); }
   function chatter(text) {
     var who = me(), cur = current(), past = before();
     return run('talk', { text: text, coach: who.id, opening: cur.opName, about: cur.op ? cur.op.intro : '', arabic: AR.test(text) || OL.I18n.on, past: past }).then(function (out) {
