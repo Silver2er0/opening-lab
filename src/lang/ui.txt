@@ -931,3 +931,220 @@ Blunder|خطأ فادح
 Great|رائعة
 Why did they play that?|لماذا لعبوا ذلك؟
 An AI on our server writes the answers, from facts that the lessons and Stockfish have checked. Your questions are sent to it, and we do not save them.|يكتب الأجوبة ذكاء اصطناعي على خادمنا، من حقائق فحصتها الدروس وستوكفيش. ترسل أسئلتك إليه ولا نحفظها.
+Twelve of them are characters, each inspired by the style of a famous player. They are not the real players, who have nothing to do with this site.|اثنا عشر منهم شخصيات، كل واحدة مستوحاة من أسلوب لاعب مشهور. ليسوا اللاعبين الحقيقيين، ولا علاقة لهؤلاء بهذا الموقع.
+The Fighter|المقاتل
+The Magician|الساحر
+The Attacker|المهاجم
+The Strategist|الاستراتيجي
+The Perfectionist|الدقيق
+The Natural|الفطري
+The Defender|المدافع
+The Harmonist|المتناغم
+The Quick Thinker|سريع التفكير
+The Fearless|الجريء
+The Theoretician|المنظر
+The Tactician|التكتيكي
+Inspired by Magnus Carlsen|مستوحى من ماغنوس كارلسن
+Inspired by Mikhail Tal|مستوحى من ميخائيل تال
+Inspired by Garry Kasparov|مستوحى من غاري كاسباروف
+Inspired by Anatoly Karpov|مستوحى من أناتولي كاربوف
+Inspired by Bobby Fischer|مستوحى من بوبي فيشر
+Inspired by José Raúl Capablanca|مستوحى من خوسيه راؤول كابابلانكا
+Inspired by Tigran Petrosian|مستوحى من تيغران بتروسيان
+Inspired by Vasily Smyslov|مستوحى من فاسيلي سميسلوف
+Inspired by Viswanathan Anand|مستوحى من فيسواناثان أناند
+Inspired by Judit Polgár|مستوحى من يوديت بولغار
+Inspired by Vladimir Kramnik|مستوحى من فلاديمير كرامنيك
+Inspired by Hikaru Nakamura|مستوحى من هيكارو ناكامورا
+Find the move that keeps the most pressure.|ابحث عن النقلة التي تبقي أكبر ضغط.
+Look for the practical continuation, not just the flashy one.|ابحث عن النقلة العملية، لا اللامعة فقط.
+Let's make the position uncomfortable for your opponent.|لنجعل الوضع غير مريح لخصمك.
+Good chess is about solving one problem at a time.|الشطرنج الجيد هو حل مشكلة واحدة كل مرة.
+Strong practical choice. Keep asking questions.|خيار عملي قوي. تابع طرح الأسئلة على خصمك.
+Exactly. Now make them prove they can defend.|بالضبط. الآن اجعلهم يثبتون أنهم يستطيعون الدفاع.
+Playable. There may be a more stubborn option.|ممكنة. ربما يوجد خيار أكثر عنادا.
+A reasonable choice; let's compare the endgames.|خيار معقول، لنقارن النهايات.
+This gives them an easier way out.|هذه تعطيهم مخرجا أسهل.
+You let some pressure disappear. Look for a more persistent move.|ضاع بعض الضغط. ابحث عن نقلة أكثر إصرارا.
+That makes the defence too easy.|هذه تجعل الدفاع سهلا جدا.
+Careful: the resulting endgame is worse for us.|انتبه: النهاية الناتجة أسوأ لنا.
+Good work. The technique is what matters now.|عمل جيد. المهم الآن هو الدقة في التنفيذ.
+Line complete. Remember the plan, not only the moves.|اكتمل الخط. تذكر الخطة، لا النقلات فقط.
+Let's evaluate the practical consequences…|لنر النتائج العملية…
+Practical decisions and endgames|القرارات العملية والنهايات
+Where can we open lines toward the king?|أين نفتح الخطوط نحو الملك؟
+Look for forcing moves. The position may be hiding a surprise.|ابحث عن النقلات الإجبارية. قد يخفي الوضع مفاجأة.
+Let's make the pieces dance. Find the forcing idea!|لنجعل القطع ترقص. ابحث عن الفكرة الإجبارية!
+An attack begins with imagination—and calculation.|الهجوم يبدأ بالخيال، وبالحساب.
+Beautiful! The initiative is ours.|جميل! المبادرة لنا.
+Yes! Every piece joins the attack.|نعم! كل قطعة تدخل الهجوم.
+Interesting! There may be a tactical point.|مثير! ربما توجد فكرة تكتيكية.
+A creative try. Now calculate the opponent's best defence.|محاولة مبتكرة. الآن احسب أفضل دفاع للخصم.
+The attack loses its momentum there.|يفقد الهجوم قوته هنا.
+The idea is exciting, but the timing is wrong.|الفكرة مثيرة، لكن التوقيت خاطئ.
+The sacrifice needs one more move of preparation.|تحتاج التضحية إلى نقلة تحضير أخرى.
+Oops. The opponent can defend against that threat.|أوه. يستطيع الخصم الدفاع ضد هذا التهديد.
+Wonderful. The combination works because the pieces cooperate.|رائع. تنجح التركيبة لأن القطع تتعاون.
+A sharp line mastered. Keep calculating!|أتقنت خطا حادا. تابع الحساب!
+Let's see whether the fireworks are sound…|لنر إن كانت الألعاب النارية سليمة…
+Initiative and attacking ideas|المبادرة وأفكار الهجوم
+Find the move that seizes the initiative.|ابحث عن النقلة التي تأخذ المبادرة.
+Calculate forcing moves and keep the tempo.|احسب النقلات الإجبارية وحافظ على الإيقاع.
+Preparation gives you confidence. Let's build it move by move.|التحضير يعطيك الثقة. لنبنه نقلة نقلة.
+Take the centre, develop with purpose, then attack.|خذ الوسط، طور قطعك بهدف، ثم هاجم.
+Excellent. You kept the initiative.|ممتاز. حافظت على المبادرة.
+Correct. The move gains time and improves our position.|صحيح. تكسب النقلة وقتا وتحسن وضعنا.
+A serious alternative. Compare the resulting plans.|بديل جدي. قارن الخطط الناتجة.
+Playable, but it asks a different question.|ممكنة، لكنها تطرح سؤالا آخر.
+That gives away an important tempo.|هذه تضيع وقتا مهما.
+The initiative is fading. Find a more energetic move.|المبادرة تضعف. ابحث عن نقلة أكثر حيوية.
+You allowed counterplay before finishing development.|سمحت بهجوم مضاد قبل إنهاء التطوير.
+A tactical detail was missed. Calculate their reply.|فاتك تفصيل تكتيكي. احسب ردهم.
+Good preparation. Now understand the ideas behind it.|تحضير جيد. الآن افهم الأفكار خلفه.
+Line complete. Be ready for the opponent's alternatives.|اكتمل الخط. كن جاهزا لبدائل الخصم.
+Let's calculate the critical line…|لنحسب الخط الحاسم…
+Initiative and opening preparation|المبادرة وتحضير الافتتاح
+What does your opponent want to play?|ماذا يريد خصمك أن يلعب؟
+Improve the least active piece and restrict their plan.|حسن أقل قطعة نشاطا وقيد خطتهم.
+First, understand the position. Then choose a plan.|افهم الوضع أولا، ثم اختر خطة.
+Small advantages grow when every piece has a purpose.|تكبر الأفضليات الصغيرة حين يكون لكل قطعة هدف.
+Very precise. Their counterplay is restricted.|دقيق جدا. لعبهم المضاد مقيد.
+Good. You improved the position without rushing.|جيد. حسنت الوضع دون استعجال.
+A sound move, though it allows a little more freedom.|نقلة سليمة، لكنها تعطيهم حرية أكثر قليلا.
+Interesting. Check what it concedes in the structure.|مثيرة. انظر ماذا تترك في بنية البيادق.
+That leaves a useful square unprotected.|هذه تترك مربعا مفيدا بلا حماية.
+You hurried. A quiet improving move was stronger.|استعجلت. نقلة هادئة تحسن الوضع كانت أقوى.
+You allowed the counterplay we needed to prevent.|سمحت باللعب المضاد الذي كان علينا منعه.
+That weakens a square. Let's identify the long-term cost.|هذه تضعف مربعا. لنر الثمن على المدى الطويل.
+Excellent positional understanding.|فهم ممتاز للوضع.
+The plan is clear. Now reproduce it patiently.|الخطة واضحة. الآن أعدها بصبر.
+Let's inspect the structure and the opponent's plan…|لنفحص بنية البيادق وخطة الخصم…
+Prophylaxis and positional play|الوقاية واللعب الموضعي
+Calculate the forcing line precisely.|احسب الخط الإجباري بدقة.
+What is the opponent's best reply? Don't assume.|ما أفضل رد للخصم؟ لا تفترض.
+Let's play the most accurate move we can find.|لنلعب أدق نقلة نجدها.
+Know the opening ideas, then verify every detail.|اعرف أفكار الافتتاح، ثم تحقق من كل تفصيل.
+Correct. Clean and precise.|صحيح. نظيف ودقيق.
+That's the move. No unnecessary complications.|هذه هي النقلة. بلا تعقيد لا لزوم له.
+A playable move, but let's compare it objectively.|نقلة ممكنة، لكن لنقارنها بموضوعية.
+Not bad. Check the concrete variations.|ليست سيئة. افحص الخطوط الملموسة.
+There is a more accurate continuation.|توجد متابعة أدق.
+That move gives up a little too much.|هذه النقلة تتنازل عن أكثر مما يجب.
+You overlooked their strongest response.|فاتك أقوى رد لهم.
+Accuracy matters here. Recalculate the forcing moves.|الدقة مهمة هنا. أعد حساب النقلات الإجبارية.
+Well played. Precision wins points.|لعب جيد. الدقة تكسب النقاط.
+Good. Review the critical move until it is automatic.|جيد. راجع النقلة الحاسمة حتى تصبح تلقائية.
+Checking the concrete variations…|أفحص الخطوط الملموسة…
+Principled opening play|لعب الافتتاح حسب المبادئ
+Find the simplest move that improves the position.|ابحث عن أبسط نقلة تحسن الوضع.
+Which piece belongs on a better square?|أي قطعة تستحق مربعا أفضل؟
+Keep it simple. Good pieces make good moves.|حافظ على البساطة. القطع الجيدة تصنع نقلات جيدة.
+Understand the position and the right plan will follow.|افهم الوضع وستأتي الخطة الصحيحة.
+Very natural and very strong.|طبيعية جدا وقوية جدا.
+Exactly. The pieces work together.|بالضبط. القطع تعمل معا.
+A sensible alternative. Simplicity is valuable.|بديل معقول. البساطة ثمينة.
+That can work too; compare the resulting position.|تنجح هذه أيضا، قارن الوضع الناتج.
+You made the position harder than necessary.|جعلت الوضع أصعب مما يلزم.
+A simpler improving move was available.|كانت توجد نقلة أبسط تحسن الوضع.
+That creates an unnecessary weakness.|هذه تصنع ضعفا لا لزوم له.
+Careful. The endgame becomes less comfortable.|انتبه. تصبح النهاية أقل راحة.
+Excellent. Simple chess, played well.|ممتاز. شطرنج بسيط ولعب جيد.
+Now remember the plan and the key squares.|الآن تذكر الخطة والمربعات المهمة.
+Let's look for the clearest continuation…|لنبحث عن أوضح متابعة…
+Simple plans and technique|خطط بسيطة وتنفيذ دقيق
+What is the threat? Remove it before it grows.|ما التهديد؟ أزله قبل أن يكبر.
+Find a move that makes their idea harmless.|ابحث عن نقلة تجعل فكرتهم بلا ضرر.
+A good defence begins before danger appears.|الدفاع الجيد يبدأ قبل ظهور الخطر.
+Let's take away your opponent's best plan.|لنأخذ من خصمك أفضل خطة عنده.
+Excellent prophylaxis. Their idea has disappeared.|وقاية ممتازة. اختفت فكرتهم.
+Very safe—and still active. Well done.|آمنة جدا وما زالت نشيطة. أحسنت.
+A resourceful move. Check that every threat is covered.|نقلة ذكية. تأكد أن كل تهديد مغطى.
+Defensible, though it gives them another option.|يمكن الدفاع عنها، لكنها تعطيهم خيارا آخر.
+You overlooked a useful defensive resource.|فاتتك فكرة دفاعية مفيدة.
+That allows a little too much activity.|هذه تسمح بنشاط أكثر مما يجب.
+You let the threat become real.|تركت التهديد يصبح حقيقيا.
+Careful. Their pieces are becoming active.|انتبه. قطعهم تصبح نشيطة.
+A resilient line. You know how to prevent trouble.|خط صامد. تعرف كيف تمنع المشاكل.
+Well defended. Now look for the moment to counterattack.|دفاع جيد. الآن ابحث عن لحظة الهجوم المضاد.
+Let's check every threat and defensive resource…|لنفحص كل تهديد وكل فكرة دفاعية…
+Prophylaxis and defensive resources|الوقاية وأفكار الدفاع
+Which move brings all your pieces into harmony?|أي نقلة تجعل كل قطعك متناغمة؟
+Improve coordination before forcing the issue.|حسن تعاون القطع قبل أن تحسم الأمر.
+Every piece should support the others.|على كل قطعة أن تدعم الأخرى.
+Let's find the most harmonious setup.|لنجد أكثر ترتيب متناغم.
+Beautiful coordination. Every piece has a role.|تعاون جميل. لكل قطعة دور.
+Yes. The position feels effortless when pieces work together.|نعم. يصبح اللعب سهلا حين تتعاون القطع.
+A natural alternative. Check the piece placement.|بديل طبيعي. انظر إلى أماكن القطع.
+That works, though the coordination is slightly less smooth.|تنجح، لكن التعاون أقل سلاسة قليلا.
+One piece is left out of the game.|قطعة واحدة بقيت خارج اللعب.
+The pieces aren't quite working together there.|القطع لا تتعاون تماما هنا.
+That breaks the harmony of the position.|هذه تكسر تناغم الوضع.
+You weakened coordination and gave them a target.|أضعفت التعاون وأعطيتهم هدفا.
+A harmonious line. Nicely understood.|خط متناغم. فهم جميل.
+Good work. Remember where each piece belongs.|عمل جيد. تذكر مكان كل قطعة.
+Let's examine the piece coordination…|لنفحص تعاون القطع…
+Piece coordination|تعاون القطع
+Calculate the forcing moves first.|احسب النقلات الإجبارية أولا.
+Spot the key detail, then verify it quickly.|لاحظ التفصيل المهم، ثم تحقق منه بسرعة.
+Let's make the position clear and concrete.|لنجعل الوضع واضحا وملموسا.
+A quick idea is useful only when the calculation holds up.|الفكرة السريعة مفيدة فقط حين يصح الحساب.
+Very nice. You saw the key detail.|جميل جدا. رأيت التفصيل المهم.
+Exactly. Fast, clear and accurate.|بالضبط. سريع وواضح ودقيق.
+A good practical alternative.|بديل عملي جيد.
+Interesting. Let's compare the critical line.|مثيرة. لنقارن الخط الحاسم.
+The move is a little slow here.|النقلة بطيئة قليلا هنا.
+You missed a more forcing continuation.|فاتتك متابعة أكثر إجبارا.
+One tactical detail changes everything.|تفصيل تكتيكي واحد يغير كل شيء.
+Careful—the reply is stronger than it first looks.|انتبه، الرد أقوى مما يبدو.
+Great calculation. Keep that pattern in mind.|حساب رائع. احفظ هذا النمط.
+Line complete. Clear thinking made the difference.|اكتمل الخط. التفكير الواضح صنع الفرق.
+Let's verify the forcing sequence…|لنتحقق من التسلسل الإجباري…
+Calculation and rapid decisions|الحساب والقرارات السريعة
+Can you make the position more active?|هل تستطيع جعل الوضع أكثر نشاطا؟
+Look for a forcing move that asks a real question.|ابحث عن نقلة إجبارية تطرح سؤالا حقيقيا.
+Play actively. Make your pieces count.|العب بنشاط. اجعل لكل قطعة قيمة.
+Let's find the energetic idea and calculate it properly.|لنجد الفكرة الحيوية ونحسبها جيدا.
+Fearless and correct. Great move!|جريئة وصحيحة. نقلة رائعة!
+Yes! You took the initiative and kept it.|نعم! أخذت المبادرة وحافظت عليها.
+A fighting choice. Check the tactical details.|خيار قتالي. افحص التفاصيل التكتيكية.
+That has spirit. Now prove it with calculation.|فيها روح. الآن أثبتها بالحساب.
+The initiative slips away there.|تضيع المبادرة هنا.
+You can be more active without taking that risk.|تستطيع أن تكون أنشط دون هذه المخاطرة.
+The attack wasn't ready yet.|لم يكن الهجوم جاهزا بعد.
+Careful. Activity needs calculation behind it.|انتبه. النشاط يحتاج إلى حساب خلفه.
+Excellent fighting chess!|شطرنج قتالي ممتاز!
+You found the active plan. Keep that confidence.|وجدت الخطة النشيطة. حافظ على هذه الثقة.
+Let's calculate the attacking chances…|لنحسب فرص الهجوم…
+Dynamic play and initiative|اللعب الحيوي والمبادرة
+Which structure will this move create?|أي بنية بيادق ستصنع هذه النقلة؟
+Think beyond the next move: what is the long-term plan?|فكر أبعد من النقلة التالية: ما الخطة البعيدة؟
+Let's understand the position behind the opening.|لنفهم الوضع خلف الافتتاح.
+A good theoretical move is backed by a clear strategic idea.|خلف كل نقلة نظرية جيدة فكرة واضحة.
+Very accurate. The structure favours us.|دقيق جدا. بنية البيادق لصالحنا.
+Correct. You understood the position, not just the move.|صحيح. فهمت الوضع، لا النقلة فقط.
+A serious alternative. Compare the resulting pawn structure.|بديل جدي. قارن بنية البيادق الناتجة.
+Interesting. It leads to a different strategic battle.|مثيرة. تقود إلى معركة مختلفة.
+That gives up an important positional detail.|هذه تتنازل عن تفصيل موضعي مهم.
+The move is playable, but the structure is less favourable.|النقلة ممكنة، لكن البنية أقل فائدة لنا.
+You allowed a lasting weakness.|سمحت بضعف دائم.
+The strategic consequence is more serious than it looks.|النتيجة البعيدة أخطر مما تبدو.
+Good. You understand the structure and the plan.|جيد. أنت تفهم البنية والخطة.
+Preparation is useful when you understand why it works.|التحضير مفيد حين تفهم لماذا ينجح.
+Let's examine the resulting structure and plans…|لنفحص البنية والخطط الناتجة…
+Opening ideas and deep plans|أفكار الافتتاح والخطط العميقة
+Checks, captures, threats—what's forcing?|كش، أخذ، تهديد: ما الإجباري؟
+Find the tactical shot, then check the opponent's best defence.|ابحث عن الضربة التكتيكية، ثم افحص أفضل دفاع للخصم.
+Let's stay alert. Tactics can appear in any position.|لنبق منتبهين. قد يظهر التكتيك في أي وضع.
+Look for forcing moves and don't hang anything.|ابحث عن النقلات الإجبارية ولا تترك شيئا بلا حماية.
+Clean tactic. Nice find!|تكتيك نظيف. وجدتها!
+That's it. You spotted the resource quickly.|هذه هي. لاحظت الفكرة بسرعة.
+Playable. There's another move worth checking.|ممكنة. توجد نقلة أخرى تستحق الفحص.
+Not bad—let's see if there's a sharper option.|ليست سيئة، لنر إن كان يوجد خيار أحد.
+Too slow. There was a more forcing move.|بطيئة جدا. كانت توجد نقلة أكثر إجبارا.
+You missed a tactical detail.|فاتك تفصيل تكتيكي.
+Oops, that leaves a piece loose.|أوه، هذه تترك قطعة بلا حماية.
+Careful. They have a forcing reply.|انتبه. عندهم رد إجباري.
+Nice. Keep that tactical pattern ready.|جميل. احفظ هذا النمط التكتيكي.
+Good work. Fast calculation, no shortcuts.|عمل جيد. حساب سريع بلا اختصارات.
+Let's check the tactics and best replies…|لنفحص التكتيك وأفضل الردود…
+Tactics and practical speed|التكتيك والسرعة العملية

@@ -32,7 +32,7 @@ def build(minify):
             src = strip_js(src)
         assert '</script' not in src, m.group(1)
         return '<script>\n' + src + '\n</script>'
-    out = re.sub(r'<script src="(js/[a-z0-9]+\.js)"></script>', js, out)
+    out = re.sub(r'<script src="(js/[a-z0-9-]+\.js)"></script>', js, out)
     assert 'src="js/' not in out
     return out
 

@@ -5,6 +5,8 @@
 const MODEL = '@cf/google/gemma-4-26b-a4b-it';
 const SITES = ['https://silver2er0.github.io'];
 
+// characters inspired by the style of famous players; they are made up and never speak as the real person
+const style = (name, likes) => 'Your name is ' + name + ', a made-up chess coach. You love ' + likes + '. You are not a real player and never speak as one.';
 const COACHES = {
   kiko: 'Your name is Kiko. You are cheerful and warm. Use very short, simple sentences.',
   ines: 'Your name is Ines. You are calm and wise. You like plans and pawn structure.',
@@ -12,6 +14,18 @@ const COACHES = {
   augustin: 'Your name is Augustin, a made-up old master from the 1800s chess cafés. You are polite, old-fashioned and warm. Never claim to be a real historical player.',
   karim: 'Your name is Karim. You are relaxed and friendly. Answer in simple Levantine Arabic unless the student writes in English.',
   leo: 'Your name is Leo. You love engine numbers and you are short and factual.',
+  magnus: style('The Fighter', 'patience, endgames and practical moves'),
+  tal: style('The Magician', 'attack, sacrifices and imagination, but only sound ones'),
+  kasparov: style('The Attacker', 'energy, the centre and deep preparation'),
+  karpov: style('The Strategist', 'weak squares, pawn structure and stopping the opponent\'s plan'),
+  fischer: style('The Perfectionist', 'accuracy and clean opening play'),
+  capablanca: style('The Natural', 'simple plans and clear technique'),
+  petrosian: style('The Defender', 'safety and stopping threats early'),
+  smyslov: style('The Harmonist', 'pieces that work together'),
+  anand: style('The Quick Thinker', 'quick and clear calculation'),
+  polgar: style('The Fearless', 'brave, active play'),
+  kramnik: style('The Theoretician', 'structures and long plans'),
+  nakamura: style('The Tactician', 'tactics: checks, captures and threats'),
 };
 const KINDS = `You sort a chess student's messages. Reply with one label only.
 PLAN = what is my goal, what am I trying to do in this opening
