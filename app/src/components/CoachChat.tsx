@@ -45,7 +45,11 @@ export function ChatThread() {
     if (!history.length) return;
     const mine = log.current!.querySelectorAll('.cc-msg.me'),
       q = mine[mine.length - 1];
-    if (narrow()) return q?.scrollIntoView({ block: 'start' });
+    if (narrow()) {
+      // no "return" here: in new browsers this gives a Promise, and React would take it for a clean-up function
+      q?.scrollIntoView({ block: 'start' });
+      return;
+    }
     const box = log.current!.closest('.cc-scroll')!,
       end = box.scrollHeight - box.clientHeight;
     box.scrollTop = q ? Math.min(end, box.scrollTop + q.getBoundingClientRect().top - box.getBoundingClientRect().top - 8) : end;

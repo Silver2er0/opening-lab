@@ -1148,3 +1148,6 @@ Nice. Keep that tactical pattern ready.|جميل. احفظ هذا النمط ا�
 Good work. Fast calculation, no shortcuts.|عمل جيد. حساب سريع بلا اختصارات.
 Let's check the tactics and best replies…|لنفحص التكتيك وأفضل الردود…
 Tactics and practical speed|التكتيك والسرعة العملية
+Something went wrong|حدث خطأ ما
+Your progress is safe. Load the page again to carry on.|تقدّمك محفوظ. أعد تحميل الصفحة للمتابعة.
+Load again|إعادة التحميل

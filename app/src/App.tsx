@@ -1,6 +1,7 @@
 /* The page: header, the screen that fits the address, and the coach window. Addresses look like #learn-petrov-0. */
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { CoachPicker } from './components/CoachPicker';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Header, type Section } from './components/Header';
 import { Hello } from './components/Hello';
 import { Catalog } from './components/Openings';
@@ -140,7 +141,9 @@ export function App() {
     <>
       <Header section={section} route={address} />
       <main id="main" tabIndex={-1} key={address}>
-        <Suspense fallback={null}>{show}</Suspense>
+        <ErrorBoundary>
+          <Suspense fallback={null}>{show}</Suspense>
+        </ErrorBoundary>
       </main>
       <CoachPicker />
     </>
