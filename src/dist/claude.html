@@ -10941,11 +10941,11 @@ return { dress: dress, paint: paint, score: score, level: level, badge: badge, h
 <script>
 window.OL = window.OL || {};
 OL.Brain = (function () {
-var API = '';   // the address of server/worker.js
+var API = 'https://tempo-coach.ahmadallahham251.workers.dev/';   // the address of server/worker.js
 var rest = 0;   // after a failure: leave the server alone until then
 function ready() { return !!API && !window.claude && navigator.onLine !== false && Date.now() > rest; }
 function run(job, data) {
-var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000);
+var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 25000);
 return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ job: job }, data)), signal: stop.signal }).then(function (r) {
 if (!r.ok) throw new Error('server ' + r.status);
 return r.json();
@@ -11559,18 +11559,38 @@ if (k === 'WHO' && c.hidden) ask = 'what is the plan';
 return Promise.resolve(look(ask));
 });
 }
-function faithful(out, src, arabic) {
-var ok = {}; (src.match(MOVES) || []).forEach(function (m) { ok[m.replace('x', '')] = 1; });
-if ((out.match(MOVES) || []).some(function (m) { return !ok[m.replace('x', '')]; })) return false;
-if (out.length < Math.min(40, src.length * .3)) return false;
-if (arabic) return AR.test(out);
-return (!/is a mistake/.test(src) || /mistake|bad|lose|wrong|not (a )?good/i.test(out)) && (!/about equal/.test(src) || /equal|even|same|balanced/i.test(out)) && (!/cannot|not now|not a legal/.test(src) || /can.?t|cannot|not|n.t\b/i.test(out));
+function faithful(out, facts, src, arabic) {
+var has = {}, bad = false; (facts.match(/[a-h][1-8]/g) || []).forEach(function (q) { has[q] = 1; });
+var ok = {}; (facts.match(MOVES) || []).forEach(function (m) { ok[m.replace('x', '')] = 1; });
+(out.match(MOVES) || []).forEach(function (m) { if (!ok[m.replace('x', '')]) bad = true; });
+(out.match(/[a-h][1-8]/g) || []).forEach(function (q) { if (!has[q]) bad = true; });
+if (bad || out.length < 12) return false;
+if (arabic) return AR.test(out) && (!/is a mistake/.test(src) || /خطأ|غلط|سيئ|تخسر|ضعيف|ليست جيدة|مش منيح/.test(out));
+return (!/is a mistake/.test(src) || /mistake|bad|lose|wrong|not (a )?good|weak|cost/i.test(out)) && (!/about equal/.test(src) || /equal|even|same|balance|nobody/i.test(out)) && (!/cannot|not now|not a legal/.test(src) || /can.?t|cannot|not|n.t\b/i.test(out));
 }
-function rewrite(src, arabic, easy) {
-return run('say', { src: src, arabic: !!arabic, easy: !!easy }).then(function (out) { speak.last = { src: src, out: out, kept: faithful(out, src, arabic) }; return speak.last.kept ? out : src; });
+function known(b) {
+var c = ctx || {}, cur = current(), t = [b.text];
+if (c.prev && c.prev.why) t.push('Last move: ' + c.prev.san + '. ' + c.prev.why);
+if (c.next && !c.hidden) t.push((c.next.mine ? 'The lesson move for the student now: ' : 'The usual next move of the opponent: ') + c.next.san + '. ' + (c.next.why || ''));
+if (cur && cur.op && cur.op.intro) t.push('About the opening: ' + cur.op.intro);
+return t.filter(Boolean).join('\n');
 }
+function answer(text, b, arabic, easy) {
+var c = ctx || {}, cur = current(), facts = known(b), line = cur.moves.map(function (m, i) { return moveLabel(i, m.san); }).join(' ');
+var data = { text: text, facts: facts, coach: me().id, opening: cur.opName, line: line, side: cur.side === 'black' ? 'Black' : 'White', arabic: !!arabic, easy: !!easy, hidden: !!c.hidden, past: before() };
+var go = function (n) {
+return run('answer', data).then(function (out) {
+var kept = faithful(out, facts + ' ' + line, b.text, arabic);
+speak.last = { src: b.text, out: out, kept: kept, tries: 3 - n };
+return kept ? out : n > 1 ? go(n - 1) : plainly(b.text, arabic);
+});
+};
+return go(2).catch(function () { return plainly(b.text, arabic); });
+}
+function plainly(text, arabic) { return arabic ? arabicOf(text) : Promise.resolve(text); }
+function before() { return history.slice(0, -1).slice(-4).map(function (t) { return { role: t.role, content: t.content.slice(0, 300) }; }); }
 function chatter(text) {
-var who = me(), cur = current(), past = history.slice(0, -1).slice(-4).map(function (t) { return { role: t.role, content: t.content.slice(0, 300) }; });
+var who = me(), cur = current(), past = before();
 return run('talk', { text: text, coach: who.id, opening: cur.opName, about: cur.op ? cur.op.intro : '', arabic: AR.test(text) || OL.I18n.on, past: past }).then(function (out) {
 speak.last = { out: out, kept: !!out && !out.match(MOVES) };
 return speak.last.kept ? out : AR.test(text) || OL.I18n.on ? arabicOf(HERE) : HERE;
@@ -11585,12 +11605,10 @@ return first.then(function (b) {
 if (b.talk) return chatter(text).then(function (t) { return { text: t }; });
 if (b.loose) b = { text: b.text };
 if (!b.exact && !b.loose) told = b.text;
-if (!arabic && !easy && !b.easy) return b;
-paint(b);
-var hard = easy || b.easy, done = function (t) { return { text: t, show: b.show, arrows: b.arrows, painted: true }; };
-if (arabic && !hard) return arabicOf(b.text).then(function (t) { return AR.test(t) ? t : rewrite(b.text, true, false); }).then(done);   // our own Arabic first, the AI only for a text we do not have
-return rewrite(b.text, arabic, hard).then(done);
-}).catch(function () { return a; });
+if (b.exact) return plainly(b.text, arabic).then(function (t) { return { text: t, show: b.show, arrows: b.arrows }; });   // a hint, or a rule of the game: word for word
+paint(b);   // the board shows it at once, the words follow
+return answer(text, b, arabic, easy || b.easy).then(function (t) { return { text: t, show: b.show, arrows: b.arrows, painted: true }; });
+}).catch(function () { return plainly(a.text, arabic).then(function (t) { return { text: t, show: a.show, arrows: a.arrows }; }); });
 }
 function paint(a) {
 if (a.show) startDemo(a.show.pos, a.show.moves, a.show.title, a.show.ply, true);   // on a phone the page stays at the answer; Replay goes to the board
@@ -13837,7 +13855,7 @@ var tog = function (k, text) { return '<label class="check"><input type="checkbo
 var cc = OL.Buddy ? OL.Buddy.coach() : null;
 mount('settings', '<div class="wrap"><div class="page-head"><h1 class="page-title">Settings</h1></div><div class="set-grid">' +
 (cc ? '<section class="box" aria-labelledby="sc-h"><h2 id="sc-h">Your coach</h2><div class="set-coach" data-tint="' + cc.tint + '"><img alt="" width="72" height="72" src="' + OL.Buddy.img(cc.id, 'happy') + '"><div><strong>' + esc(cc.name) + '</strong><span class="sub">' + esc(cc.role) + '</span></div></div>' +
-'<button class="btn" type="button" id="pickcoach">Change coach</button></section>' : '') +
+'<button class="btn" type="button" id="pickcoach">Change coach</button>' + (OL.inClaude ? '' : '<p class="sub set-note">An AI on our server writes the answers, from facts that the lessons and Stockfish have checked. Your questions are sent to it, and we do not save them.</p>') + '</section>' : '') +
 '<section class="box" aria-labelledby="sb-h"><h2 id="sb-h">Board</h2><fieldset class="themes"><legend>Colours</legend>' +
 Object.keys(THEMES).map(function (k) { var t = THEMES[k]; return '<label class="theme"><input type="radio" name="theme" value="' + k + '"' + (s.theme === k ? ' checked' : '') + '><span class="sw" style="--a:' + t[1] + ';--b:' + t[2] + '"><i></i><i></i><i></i><i></i></span>' + t[0] + '</label>'; }).join('') +
 '</fieldset><fieldset class="themes pieces"><legend>Pieces</legend>' +

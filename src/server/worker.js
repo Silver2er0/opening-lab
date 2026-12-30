@@ -1,6 +1,6 @@
 /* Tempo's coach: the AI behind the question box. A Cloudflare Worker with Workers AI, so nobody downloads anything.
-   The site checks every chess fact itself (lesson notes and Stockfish). This server only does what code cannot:
-   understand a free question, say a checked answer more simply or in Arabic, and make small talk.
+   The site finds the chess facts itself (lesson notes and Stockfish) and sends them along. The AI understands the question
+   and answers it in the coach's own words from those facts, so it never has to invent a move.
    The instructions live here, so the address cannot be used as a general chatbot. No question is stored. */
 const MODEL = '@cf/google/gemma-4-26b-a4b-it';
 const SITES = ['https://silver2er0.github.io'];
@@ -25,16 +25,28 @@ TALK = greeting, feelings, thanks, or a question not about this board`;
 const EXAMPLES = [['what is my goal here?', 'PLAN'], ['what is he up to', 'THREAT'], ['is my queen safe', 'THREAT'], ['what is the story with that knight', 'LAST'], ['did I mess up?', 'WHO'], ['let me see it on the board', 'LINE'], ['so what now', 'NEXT'], ['I am lost, too complicated', 'SIMPLE'], ['good morning!', 'TALK'], ['I lose all the time', 'TALK'], ['how can I get better at chess', 'TALK'], ['who invented this', 'TALK'], ['شو بدو الخصم', 'THREAT'], ['مش فاهم شي', 'SIMPLE']];
 const cut = (s, n) => String(s == null ? '' : s).slice(0, n);
 
+const talked = (p) => {   // the last few messages, never with other roles
+  const past = (Array.isArray(p) ? p : []).slice(-4).map((t) => ({ role: t && t.role === 'assistant' ? 'assistant' : 'user', content: cut(t && t.content, 300) }));
+  while (past.length && past[0].role !== 'user') past.shift();
+  return past;
+};
+
 const JOBS = {
   kind: (d) => ({ max: 8, messages: [{ role: 'system', content: KINDS }, ...EXAMPLES.flatMap(([q, k]) => [{ role: 'user', content: q }, { role: 'assistant', content: k }]), { role: 'user', content: cut(d.text, 300) }] }),
+  answer: (d) => ({ max: 260, warm: .4, messages: [{ role: 'system', content: (COACHES[d.coach] || COACHES.kiko) + ` You are a chess coach on a website where people learn chess openings. You talk with a student.
+You get CHECKED FACTS from the lesson and from Stockfish. Answer the student's question in your own words, from these facts only.
+- Answer the question first. 2 to 4 short sentences, simple words, no lists, no headings.
+- Never name a move, a threat or a judgement that is not in the facts. Keep good good, bad bad, equal equal.
+- "You" is the student, who plays ` + (d.side === 'Black' ? 'Black' : 'White') + `. Write moves in bold exactly as in the facts, like **Nf3**.
+- If the facts do not fully answer the question, say what the facts do tell you.
+` + (d.hidden ? '- This is a test. The student must find the move alone: give no move that is not in the facts.\n' : '') + (d.easy ? '- Explain it like to a 10 year old child, in very easy words.\n' : '') + (d.arabic ? '- Answer in ' + (d.coach === 'karim' ? 'simple Levantine' : 'simple, natural') + ' Arabic. Keep moves and squares in Latin letters. Words: king ملك, queen وزير, rook قلعة, bishop فيل, knight حصان, pawn بيدق, check كش, castling تبييت, centre الوسط, opening افتتاح.' : '- Answer in the language of the question.') },
+    ...talked(d.past), { role: 'user', content: 'Opening: ' + cut(d.opening, 80) + '\nMoves so far: ' + cut(d.line, 400) + '\nCHECKED FACTS:\n' + cut(d.facts, 1800) + '\n\nThe student asks: ' + cut(d.text, 500) }] }),
   say: (d) => ({ max: 400, messages: [{ role: 'system', content: d.arabic
     ? 'Translate the chess coach\'s answer into simple, natural Arabic for a student' + (d.easy ? ', with very easy words, in 2 to 4 short sentences' : '. Translate every sentence') + '. Add nothing. Keep chess moves and squares in Latin letters, like **Nf3** and e5. Chess words: king ملك, queen وزير, rook قلعة, bishop فيل, knight حصان, pawn بيدق, check كش, castle تبييت, opening افتتاح. Write only the translation.'
     : 'Say the chess coach\'s answer again for a 10 year old child, in 2 to 4 very short sentences with easy words. Keep the moves, and keep what is good and what is bad. Add no new move and no new fact. Write only the new answer.' }, { role: 'user', content: cut(d.src, 1500) }] }),
   talk: (d) => {
-    const past = (Array.isArray(d.past) ? d.past : []).slice(-4).map((t) => ({ role: t && t.role === 'assistant' ? 'assistant' : 'user', content: cut(t && t.content, 300) }));
-    while (past.length && past[0].role !== 'user') past.shift();
     return { max: 200, warm: .3, messages: [{ role: 'system', content: (COACHES[d.coach] || COACHES.kiko) + ' You are a chess coach on a website where people learn chess openings. The student learns this now: ' + cut(d.opening, 80) + '. About it: ' + cut(d.about, 500) +
-      ' Answer the message in 1 to 3 short, simple sentences. You may use general chess knowledge, but say nothing about the position on the board and name no moves. If you are not sure about a fact, say that you are not sure. If the message is not about chess, answer kindly that you only know chess. ' + (d.arabic ? 'Answer in simple Arabic.' : 'Answer in the language of the message.') }, ...past, { role: 'user', content: cut(d.text, 500) }] };
+      ' Answer the message in 1 to 3 short, simple sentences. You may use general chess knowledge, but say nothing about the position on the board and name no moves. If you are not sure about a fact, say that you are not sure. If the message is not about chess, answer kindly that you only know chess. ' + (d.arabic ? 'Answer in simple Arabic.' : 'Answer in the language of the message.') }, ...talked(d.past), { role: 'user', content: cut(d.text, 500) }] };
   },
 };
 

@@ -2,11 +2,11 @@
    If the server is busy, offline or not there, the coach answers from the lesson notes and Stockfish alone. */
 window.OL = window.OL || {};
 OL.Brain = (function () {
-  var API = '';   // the address of server/worker.js
+  var API = 'https://tempo-coach.ahmadallahham251.workers.dev/';   // the address of server/worker.js
   var rest = 0;   // after a failure: leave the server alone until then
   function ready() { return !!API && !window.claude && navigator.onLine !== false && Date.now() > rest; }
   function run(job, data) {
-    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000);
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 25000);
     return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ job: job }, data)), signal: stop.signal }).then(function (r) {
       if (!r.ok) throw new Error('server ' + r.status);
       return r.json();

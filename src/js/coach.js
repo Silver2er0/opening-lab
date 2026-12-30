@@ -616,8 +616,8 @@ OL.Coach = (function () {
   function localAnswer(text) { return Promise.resolve(look(text)).then(function (a) { return a.text; }); }
 
   // ---------- The AI on our server (js/brain.js) ----------
-  // A checked answer is shown word for word. The AI does what code cannot: it understands free questions, says an answer
-  // again in simpler words or in Arabic, and makes small talk. It is never asked to judge a position.
+  // look() finds the true answer; the AI says it as the coach would, understands free questions, and makes small talk.
+  // It never judges a position: what it says is checked against the facts before the student sees it.
   var AR = /[\u0600-\u06FF]/, MOVES = /O-O-O|O-O|[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]/g, told = null;
   var EASY = /like i.?(a)?m (a |an )?(\d+|five|six|seven|eight|nine|ten|kid|child|baby|beginner|new|stupid|dumb)|for (a )?(kid|child|beginner)|\beasier\b|\bsimpl(er|y|e words)\b|\btoo (hard|long|complicated)|\bshorter\b|بشكل ابسط|ببساطة|أبسط|ابسط|أسهل|اسهل/i;
   function talking() { return !sample && !!OL.Brain && OL.Brain.ready(); }
@@ -638,19 +638,41 @@ OL.Coach = (function () {
       return Promise.resolve(look(ask));
     });
   }
-  // the AI may use only the moves of the checked answer, and must keep its verdict
-  function faithful(out, src, arabic) {
-    var ok = {}; (src.match(MOVES) || []).forEach(function (m) { ok[m.replace('x', '')] = 1; });
-    if ((out.match(MOVES) || []).some(function (m) { return !ok[m.replace('x', '')]; })) return false;
-    if (out.length < Math.min(40, src.length * .3)) return false;
-    if (arabic) return AR.test(out);
-    return (!/is a mistake/.test(src) || /mistake|bad|lose|wrong|not (a )?good/i.test(out)) && (!/about equal/.test(src) || /equal|even|same|balanced/i.test(out)) && (!/cannot|not now|not a legal/.test(src) || /can.?t|cannot|not|n.t\b/i.test(out));
+  // The AI may name only moves and squares that are in the checked facts, and must keep the verdict of the checked answer.
+  function faithful(out, facts, src, arabic) {
+    var has = {}, bad = false; (facts.match(/[a-h][1-8]/g) || []).forEach(function (q) { has[q] = 1; });
+    var ok = {}; (facts.match(MOVES) || []).forEach(function (m) { ok[m.replace('x', '')] = 1; });
+    (out.match(MOVES) || []).forEach(function (m) { if (!ok[m.replace('x', '')]) bad = true; });
+    (out.match(/[a-h][1-8]/g) || []).forEach(function (q) { if (!has[q]) bad = true; });
+    if (bad || out.length < 12) return false;
+    if (arabic) return AR.test(out) && (!/is a mistake/.test(src) || /خطأ|غلط|سيئ|تخسر|ضعيف|ليست جيدة|مش منيح/.test(out));
+    return (!/is a mistake/.test(src) || /mistake|bad|lose|wrong|not (a )?good|weak|cost/i.test(out)) && (!/about equal/.test(src) || /equal|even|same|balance|nobody/i.test(out)) && (!/cannot|not now|not a legal/.test(src) || /can.?t|cannot|not|n.t\b/i.test(out));
   }
-  function rewrite(src, arabic, easy) {
-    return run('say', { src: src, arabic: !!arabic, easy: !!easy }).then(function (out) { speak.last = { src: src, out: out, kept: faithful(out, src, arabic) }; return speak.last.kept ? out : src; });
+  // what the AI may know: the checked answer, and the notes of the lesson around it (in a quiz never the hidden move)
+  function known(b) {
+    var c = ctx || {}, cur = current(), t = [b.text];
+    if (c.prev && c.prev.why) t.push('Last move: ' + c.prev.san + '. ' + c.prev.why);
+    if (c.next && !c.hidden) t.push((c.next.mine ? 'The lesson move for the student now: ' : 'The usual next move of the opponent: ') + c.next.san + '. ' + (c.next.why || ''));
+    if (cur && cur.op && cur.op.intro) t.push('About the opening: ' + cur.op.intro);
+    return t.filter(Boolean).join('\n');
   }
+  // the answer in the coach's own words; if the AI adds a move or changes the verdict twice, the checked answer itself
+  function answer(text, b, arabic, easy) {
+    var c = ctx || {}, cur = current(), facts = known(b), line = cur.moves.map(function (m, i) { return moveLabel(i, m.san); }).join(' ');
+    var data = { text: text, facts: facts, coach: me().id, opening: cur.opName, line: line, side: cur.side === 'black' ? 'Black' : 'White', arabic: !!arabic, easy: !!easy, hidden: !!c.hidden, past: before() };
+    var go = function (n) {
+      return run('answer', data).then(function (out) {
+        var kept = faithful(out, facts + ' ' + line, b.text, arabic);
+        speak.last = { src: b.text, out: out, kept: kept, tries: 3 - n };
+        return kept ? out : n > 1 ? go(n - 1) : plainly(b.text, arabic);
+      });
+    };
+    return go(2).catch(function () { return plainly(b.text, arabic); });
+  }
+  function plainly(text, arabic) { return arabic ? arabicOf(text) : Promise.resolve(text); }
+  function before() { return history.slice(0, -1).slice(-4).map(function (t) { return { role: t.role, content: t.content.slice(0, 300) }; }); }
   function chatter(text) {
-    var who = me(), cur = current(), past = history.slice(0, -1).slice(-4).map(function (t) { return { role: t.role, content: t.content.slice(0, 300) }; });
+    var who = me(), cur = current(), past = before();
     return run('talk', { text: text, coach: who.id, opening: cur.opName, about: cur.op ? cur.op.intro : '', arabic: AR.test(text) || OL.I18n.on, past: past }).then(function (out) {
       speak.last = { out: out, kept: !!out && !out.match(MOVES) };
       return speak.last.kept ? out : AR.test(text) || OL.I18n.on ? arabicOf(HERE) : HERE;
@@ -666,12 +688,10 @@ OL.Coach = (function () {
       if (b.talk) return chatter(text).then(function (t) { return { text: t }; });
       if (b.loose) b = { text: b.text };
       if (!b.exact && !b.loose) told = b.text;
-      if (!arabic && !easy && !b.easy) return b;
-      paint(b);
-      var hard = easy || b.easy, done = function (t) { return { text: t, show: b.show, arrows: b.arrows, painted: true }; };
-      if (arabic && !hard) return arabicOf(b.text).then(function (t) { return AR.test(t) ? t : rewrite(b.text, true, false); }).then(done);   // our own Arabic first, the AI only for a text we do not have
-      return rewrite(b.text, arabic, hard).then(done);
-    }).catch(function () { return a; });
+      if (b.exact) return plainly(b.text, arabic).then(function (t) { return { text: t, show: b.show, arrows: b.arrows }; });   // a hint, or a rule of the game: word for word
+      paint(b);   // the board shows it at once, the words follow
+      return answer(text, b, arabic, easy || b.easy).then(function (t) { return { text: t, show: b.show, arrows: b.arrows, painted: true }; });
+    }).catch(function () { return plainly(a.text, arabic).then(function (t) { return { text: t, show: a.show, arrows: a.arrows }; }); });
   }
   function paint(a) {
     if (a.show) startDemo(a.show.pos, a.show.moves, a.show.title, a.show.ply, true);   // on a phone the page stays at the answer; Replay goes to the board

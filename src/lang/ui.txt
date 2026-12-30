@@ -930,3 +930,4 @@ Inaccuracy|غير دقيقة
 Blunder|خطأ فادح
 Great|رائعة
 Why did they play that?|لماذا لعبوا ذلك؟
+An AI on our server writes the answers, from facts that the lessons and Stockfish have checked. Your questions are sent to it, and we do not save them.|يكتب الأجوبة ذكاء اصطناعي على خادمنا، من حقائق فحصتها الدروس وستوكفيش. ترسل أسئلتك إليه ولا نحفظها.
