@@ -2,7 +2,7 @@
    If the server is busy, offline or not there, the coach answers from the lesson notes and Stockfish alone. */
 window.OL = window.OL || {};
 OL.Brain = (function () {
-  var API = 'https://tempo-coach.ahmadallahham251.workers.dev/';   // the address of server/worker.js
+  var API = 'https://tempo-coach.chessopenings.workers.dev/';   // the address of server/worker.js
   var rest = 0;   // after a failure: leave the server alone until then
   function ready() { return !!API && !window.claude && navigator.onLine !== false && Date.now() > rest; }
   function run(job, data) {

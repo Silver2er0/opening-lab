@@ -6,7 +6,7 @@ export default defineConfig({
     name: 'tempo',
     compatibilityDate: '2026-12-29',
     entrypoint,
-    workersDev: true, // the address <name>.ahmadallahham251.workers.dev
+    workersDev: true, // the address <name>.chessopenings.workers.dev
     // the website: every file is free to serve, only /api runs code
     assets: { notFoundHandling: 'single-page-application', runWorkerFirst: ['/api/*'] },
     env: {
