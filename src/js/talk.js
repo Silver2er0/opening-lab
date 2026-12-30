@@ -164,7 +164,7 @@ OL.Talk = (function () {
       '<div class="buddy-bubble"><svg class="tk-tail" viewBox="0 0 20 28" aria-hidden="true"><path d="M20 0C16 8 9 13 0 15c5 5 13 8 20 6z"/></svg><h1>' + esc(title) + '</h1><p>' + text + '</p></div></div>';
   }
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-pick-coach]')) OL.Buddy.picker(); });
-  document.addEventListener('coachchange', function () { [].forEach.call(document.querySelectorAll('.tk-hello img'), function (i) { i.src = OL.Buddy.img(OL.Buddy.coach().id, 'happy'); }); });
+  document.addEventListener('coachchange', function () { var c = OL.Buddy.coach(); [].forEach.call(document.querySelectorAll('.tk-hello img'), function (i) { i.src = OL.Buddy.img(c.id, 'happy'); i.parentNode.setAttribute('aria-label', 'Your coach is ' + c.name + '. Change coach'); }); });
 
   return { dress: dress, paint: paint, score: score, level: level, badge: badge, hello: hello };
 })();

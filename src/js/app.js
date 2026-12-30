@@ -2208,7 +2208,7 @@
     var tog = function (k, text) { return '<label class="check"><input type="checkbox" data-set="' + k + '"' + (s[k] ? ' checked' : '') + '>' + text + '</label>'; };
     var cc = OL.Buddy ? OL.Buddy.coach() : null;
     mount('settings', '<div class="wrap"><div class="page-head"><h1 class="page-title">Settings</h1></div><div class="set-grid">' +
-      (cc ? '<section class="box" aria-labelledby="sc-h"><h2 id="sc-h">Your coach</h2><div class="set-coach" data-tint="' + cc.tint + '"><img alt="" width="72" height="72" src="' + OL.Buddy.img(cc.id, 'happy') + '"><div><strong>' + esc(cc.name) + '</strong><span class="sub">' + esc(cc.role) + '</span></div></div>' +
+      (cc ? '<section class="box" aria-labelledby="sc-h"><h2 id="sc-h">Your coach</h2><div class="set-coach" data-tint="' + cc.tint + '"><img alt="" width="72" height="72" src="' + OL.Buddy.img(cc.id, 'happy') + '"><div><strong>' + esc(cc.name) + '</strong>' + (cc.role ? '<span class="sub">' + esc(cc.role) + '</span>' : '') + '</div></div>' +
         '<button class="btn" type="button" id="pickcoach">Change coach</button>' + (OL.inClaude ? '' : '<p class="sub set-note">An AI on our server writes the answers, from facts that the lessons and Stockfish have checked. Your questions are sent to it, and we do not save them.</p>') + '</section>' : '') +
       '<section class="box" aria-labelledby="sb-h"><h2 id="sb-h">Board</h2><fieldset class="themes"><legend>Colours</legend>' +
       Object.keys(THEMES).map(function (k) { var t = THEMES[k]; return '<label class="theme"><input type="radio" name="theme" value="' + k + '"' + (s.theme === k ? ' checked' : '') + '><span class="sw" style="--a:' + t[1] + ';--b:' + t[2] + '"><i></i><i></i><i></i><i></i></span>' + t[0] + '</label>'; }).join('') +
