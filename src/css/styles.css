@@ -1484,6 +1484,3 @@ img.pc { -webkit-user-drag: none; user-select: none; pointer-events: none; objec
 @media (min-width: 721px) and (max-width: 960px) { .top .wrap > .lang-btn { margin-left: 0; } }
 @media (max-width: 720px) { .top .wrap > .brand { margin-right: auto; } .top .wrap > .lang-btn { order: 1; margin: 0 52px 0 0; } .top .wrap > .mode-btn:not(.lang-btn) { order: 2; } }
 .cp-note { margin-top: 8px; font-size: 14px; }
-/* the drawn (SVG) coaches are full circles: show the whole face, not a crop */
-.buddy-ava img[src^="data:image/svg"] { transform: none; }
-.play .tk-talk .buddy-ava img[src^="data:image/svg"], .tk-hello .buddy-ava img[src^="data:image/svg"] { width: 100%; height: auto; left: 0; top: 0; }
