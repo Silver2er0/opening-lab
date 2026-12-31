@@ -80,7 +80,7 @@ export function Settings() {
             <img alt="" width="72" height="72" src={coachImage(coach.id)} />
             <div>
               <strong>{coach.name}</strong>
-              <span className="sub">{coach.role}</span>
+              {coach.role && <span className="sub">{coach.role}</span>}
             </div>
           </div>
           <button className="btn" type="button" onClick={showCoachPicker}>

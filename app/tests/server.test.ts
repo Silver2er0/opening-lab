@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { COACHES } from '../src/data/coaches';
 import type { CoachRequest } from '../src/shared/coach';
 import app from '../src/worker';
-import { coachIds } from '../src/worker/coaches';
+import { coachIds, persona } from '../src/worker/coaches';
 
 const SITE = 'https://tempo.example';
 const question: CoachRequest = {
@@ -87,6 +87,7 @@ describe('coach server', () => {
   });
   it('knows every coach of the website', () => {
     expect(coachIds.toSorted()).toEqual(COACHES.map(c => c.id).toSorted());
+    for (const c of COACHES) expect(persona(c.id)).toContain(c.name);
   });
   it('has a health check and a clear 404', async () => {
     const { env } = server();

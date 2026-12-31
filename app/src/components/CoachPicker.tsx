@@ -38,10 +38,6 @@ export function CoachPicker() {
         </button>
       </div>
       <p className="sub">Every coach teaches the same openings and checks moves with Stockfish. They just talk in their own way.</p>
-      <p className="sub cp-note">
-        Twelve of them are characters, each inspired by the style of a famous player. They are not the real players, who have nothing to do
-        with this site.
-      </p>
       <div className="cp-grid">
         {COACHES.map(c => (
           <button
@@ -59,7 +55,7 @@ export function CoachPicker() {
               <img alt="" src={coachImage(c.id)} width="120" height="120" loading="lazy" />
             </span>
             <strong>{c.name}</strong>
-            <span className="cp-role">{c.role}</span>
+            {c.role && <span className="cp-role">{c.role}</span>}
             <span className="cp-line" dir={c.rtl ? 'rtl' : undefined}>
               {c.say.hello[0]}
             </span>

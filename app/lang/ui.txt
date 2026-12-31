@@ -931,31 +931,18 @@ Blunder|خطأ فادح
 Great|رائعة
 Why did they play that?|لماذا لعبوا ذلك؟
 An AI on our server writes the answers, from facts that the lessons and Stockfish have checked. Your questions are sent to it, and we do not save them.|يكتب الأجوبة ذكاء اصطناعي على خادمنا، من حقائق فحصتها الدروس وستوكفيش. ترسل أسئلتك إليه ولا نحفظها.
-Twelve of them are characters, each inspired by the style of a famous player. They are not the real players, who have nothing to do with this site.|اثنا عشر منهم شخصيات، كل واحدة مستوحاة من أسلوب لاعب مشهور. ليسوا اللاعبين الحقيقيين، ولا علاقة لهؤلاء بهذا الموقع.
-The Fighter|المقاتل
-The Magician|الساحر
-The Attacker|المهاجم
-The Strategist|الاستراتيجي
-The Perfectionist|الدقيق
-The Natural|الفطري
-The Defender|المدافع
-The Harmonist|المتناغم
-The Quick Thinker|سريع التفكير
-The Fearless|الجريء
-The Theoretician|المنظر
-The Tactician|التكتيكي
-Inspired by Magnus Carlsen|مستوحى من ماغنوس كارلسن
-Inspired by Mikhail Tal|مستوحى من ميخائيل تال
-Inspired by Garry Kasparov|مستوحى من غاري كاسباروف
-Inspired by Anatoly Karpov|مستوحى من أناتولي كاربوف
-Inspired by Bobby Fischer|مستوحى من بوبي فيشر
-Inspired by José Raúl Capablanca|مستوحى من خوسيه راؤول كابابلانكا
-Inspired by Tigran Petrosian|مستوحى من تيغران بتروسيان
-Inspired by Vasily Smyslov|مستوحى من فاسيلي سميسلوف
-Inspired by Viswanathan Anand|مستوحى من فيسواناثان أناند
-Inspired by Judit Polgár|مستوحى من يوديت بولغار
-Inspired by Vladimir Kramnik|مستوحى من فلاديمير كرامنيك
-Inspired by Hikaru Nakamura|مستوحى من هيكارو ناكامورا
+Magnus Carlsen|ماغنوس كارلسن
+Mikhail Tal|ميخائيل تال
+Garry Kasparov|غاري كاسباروف
+Anatoly Karpov|أناتولي كاربوف
+Bobby Fischer|بوبي فيشر
+José Raúl Capablanca|خوسيه راؤول كابابلانكا
+Tigran Petrosian|تيغران بتروسيان
+Vasily Smyslov|فاسيلي سميسلوف
+Viswanathan Anand|فيسواناثان أناند
+Judit Polgár|يوديت بولغار
+Vladimir Kramnik|فلاديمير كرامنيك
+Hikaru Nakamura|هيكارو ناكامورا
 Find the move that keeps the most pressure.|ابحث عن النقلة التي تبقي أكبر ضغط.
 Look for the practical continuation, not just the flashy one.|ابحث عن النقلة العملية، لا اللامعة فقط.
 Let's make the position uncomfortable for your opponent.|لنجعل الوضع غير مريح لخصمك.
